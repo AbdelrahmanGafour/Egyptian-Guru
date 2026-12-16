@@ -8,7 +8,7 @@
 ## solution
 طلّع سطر الـ `new` في method لوحدها اسمها هنا `createChannel()`. الكود العام في `Notifier` بينادي عليها وبيتعامل مع اللي راجع من خلال الـ interface اللي اسمه `Channel` وبس، مش فارق معاه هو Email ولا SMS.
 
-كل subclass بيعمل override للـ method دي ويرجّع الـ channel بتاعته. عايز channel جديدة؟ بتضيف two classes صغيرين ومش بتلمس الكود القديم.
+كل subclass بيعمل override للـ method دي ويرجّع الـ channel بتاعته. عايز channel جديدة؟ بتضيف classين صغيرين ومش بتلمس الكود القديم.
 ## analogy
 شركة توظيف ماشية بنفس الخطوات في أي وظيفة: إعلان، interview، تعيين. اللي بيختلف من فرع للتاني هو «مين المرشح اللي هيدخل الـ interview»، لكن الخطوات نفسها ثابتة.
 ## diagram
@@ -29,10 +29,10 @@ EmailNotifier, SmsNotifier :: كل واحد بيقرر هيعمل أنهي produ
 خلّي كل الـ products ورا interface واحد.
 ضيف في الـ Creator class حاجة اسمها factory method بترجّع النوع ده.
 بدّل كل `new` مباشر بنداء للـ method دي.
-اعمل subclass لكل نوع product وعمل override للـ method.
+اعمل subclass لكل نوع product واعمل override للـ method.
 ## walk
 `notify()` مكتوبة مرة واحدة في الأب، ومش عارفة هي هتبعت Email ولا SMS.
-لما بتنده `createChannel()`، PHP أو Python بيشغلوا نسخة الـ subclass اللي انت عامل منه object.
+لما بتنده `createChannel()`، اللغة بتشغّل نسخة الـ subclass اللي إنت عامل منه object.
 الـ loop في الآخر بيلف على notifier من كل نوع، ونفس السطر `notify()` بيطلع نتيجتين مختلفين.
 ## use
 مش عارف من بدري الأنواع اللي الكود هيتعامل معاها.
@@ -63,7 +63,7 @@ prototype :: بديل مش معتمد على الـ inheritance
 
 كود الـ checkout بياخد factory واحدة ويطلب منها كل اللي محتاجه، فالخلط بين بلدين بيبقى مستحيل من الـ design نفسه.
 ## analogy
-مطعم عنده منيو فطار ومنيو سحور: كل منيو بيجيلك فيه طبق رئيسي ومشروب وحلو راكبين على بعض. انت بتختار المنيو مرة واحدة، فمش هيجيلك مشروب من المنيو التاني.
+مطعم عنده منيو فطار ومنيو سحور: كل منيو بيجيلك فيه طبق رئيسي ومشروب وحلو راكبين على بعض. إنت بتختار المنيو مرة واحدة، فمش هيجيلك مشروب من المنيو التاني.
 ## diagram
 node F 0 0 i MarketFactory gateway();invoice()
 node C 2 0 c Checkout checkout()
@@ -121,7 +121,7 @@ singleton :: عادة نسخة واحدة من كل factory كفاية
 
 وفي الآخر `build()` بتتأكد إن كله تمام وترجّعلك object مش بيتعدل (immutable).
 ## analogy
-وانت بتطلب ساندوتش: تختار العيش، وبعدين الحشو، وبعدين الإضافات، ومبتستلمش غير لما تقول «كده تمام».
+وإنت بتطلب ساندوتش: تختار العيش، وبعدين الحشو، وبعدين الإضافات، ومبتستلمش غير لما تقول «كده تمام».
 ## diagram
 node Cl 0 0 c Client
 node B 1 0 c QuoteBuilder flight();hotel();transfer();build()
@@ -165,9 +165,9 @@ composite :: الـ Builder طريقة مريحة لتركيب الـ trees
 
 لو نسخت الـ fields من بره، الـ private fields هتقف في طريقك، وكودك هيرتبط بالـ class. والأخطر إن الـ shallow copy بيخلي النسختين شايلين نفس الـ audience، فلما تعدّل واحدة التانية تتغير معاها.
 ## solution
-ادي الـ object method اسمها `clone()` (أو `__clone` في PHP) تعمل النسخ من جوه، وتعمل deep copy للـ objects اللي جواه لو لازم.
+ادّي الـ object method اسمها `clone()` (أو `__clone` في PHP) تعمل النسخ من جوه، وتعمل deep copy للـ objects اللي جواه لو لازم.
 
-انت بتعمل clone وتغير اللي انت عايزه بس.
+إنت بتعمل clone وتغير اللي إنت عايزه بس.
 ## analogy
 نموذج العقد الجاهز في المكتب: بتصور منه نسخة وتكتب اسم العميل الجديد. محدش بيكتب العقد من الأول، ومحدش بيكتب على الأصل.
 ## diagram
@@ -233,11 +233,11 @@ Client :: بيوصلها من خلال `Config::instance()` بس
 ## walk
 `??=` في PHP معناها: لو مفيش instance اعمل واحدة، ولو فيه رجّعها.
 في Python بنستخدم `__new__` عشان كل `Config()` يرجّع نفس الـ object.
-آخر سطر بيطبع `true` لأن النداءين رجّعوا نفس الـ instance بالظبط.
+آخر سطر بيطبع `true` (أو `True` في Python) لأن النداءين رجّعوا نفس الـ instance بالظبط.
 ## use
 resource لازم يبقى واحد فعلًا: logger أو config أو connection pool.
 ## avoid
-انت بس عايز «global variable» مريح. الأحسن تستخدم Dependency Injection: اعمل instance واحدة في الـ container ومررها للي محتاجها.
+إنت بس عايز «global variable» مريح. الأحسن تستخدم Dependency Injection: اعمل instance واحدة في الـ container ومررها للي محتاجها.
 بتكتب tests ومحتاج تبدّل الـ object بـ mock.
 ## pros
 instance واحدة مضمونة.

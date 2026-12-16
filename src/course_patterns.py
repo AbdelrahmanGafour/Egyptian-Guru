@@ -17,7 +17,7 @@ FAMILIES = {
     "creational": ("Creational Patterns", "Creational", "بتنظم طريقة عمل الـ objects، عشان كودك ميتربطش بـ classes معينة.",
                    "استخدمها لما الـ `new` المتبعتر في كل حتة يبقى عائق قدام التغيير: أنواع جديدة، أو عائلات products، أو objects تجهيزها صعب."),
     "structural": ("Structural Patterns", "Structural", "بتركّب الـ classes والـ objects في structures أكبر وتفضل flexible.",
-                   "استخدمها عشان تربط أجزاء متصممتش تشتغل مع بعض، أو تبسط system متشعب، أو تضيف behavior من غير inheritance."),
+                   "استخدمها عشان تربط أجزاء ماتصممتش تشتغل مع بعض، أو تبسط system متشعب، أو تضيف behavior من غير inheritance."),
     "behavioral": ("Behavioral Patterns", "Behavioral", "بتوزع المسؤوليات وتنظم الكلام بين الـ objects.",
                    "استخدمها لما الـ `if` تكبر جوه class واحد، أو الـ calls بين الـ objects تتشابك."),
 }
@@ -256,7 +256,7 @@ def render(slug):
         fams = "".join(
             f'<section class="band {fam}"><h2><a href="{fam}.html" dir="ltr">{ar}</a></h2><p>{inline(lead)}</p>{cards(fam)}</section>'
             for fam, (ar, en, lead, _) in FAMILIES.items())
-        return (f'<header class="course-head"><h1>الـ Design Patterns بالمصري، ومن أول المشكلة</h1><p class="lead">{BLURB}</p>'
+        return (f'<header class="course-head"><h1>الـ Design Patterns بالمصري، من المشكلة للحل</h1><p class="lead">{BLURB}</p>'
                 f'<p class="actions"><a class="button" href="what-is.html">ابدأ من الصفر</a><a class="button ghost" href="guide.html">اختار pattern لمشكلتك</a></p></header>{fams}'), "course", False
     if slug in FAMILIES:
         ar, en, lead, when = FAMILIES[slug]

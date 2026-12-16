@@ -23,7 +23,7 @@ edge A H inh
 edge E H inh
 ## parts
 SupportLevel :: عارف الـ next handler وفيه logic التمرير
-Bot, Agent, Engineer :: كل واحد بيقرر هو يحل إيه
+Bot, Agent, Engineer :: كل واحد بيقرر هو يقدر يحل إيه
 Client :: بيبعت الـ request لأول السلسلة
 ## steps
 اعمل base class فيه reference للي بعده و method للـ handle.
@@ -105,7 +105,7 @@ chain-of-responsibility :: طريقة تانية لربط الـ sender بالـ
 ## problem
 الـ contacts جاية من API على pages. كل شاشة أو report محتاجها بيكتب loop الـ pages وحساب الـ offset من الأول، وبعضهم بيغلط في آخر صفحة.
 ## solution
-حط logic اللف في مكان واحد، وقدّم للـ caller `foreach` عادية. في PHP استخدم `IteratorAggregate` و `Generator`، وفي Python `__iter__` مع `yield`.
+حط logic اللف في مكان واحد، وقدّم للـ caller `foreach` عادية. في PHP استخدم `IteratorAggregate` و `Generator`، وفي Python `__iter__` مع `yield`، وفي JavaScript و C# `yield`، وفي Java `Iterable`، وفي C++ class بيطبّق الـ iterator.
 
 الـ page اللي بعدها بتتطلب بس لما توصلها.
 ## analogy
@@ -178,7 +178,7 @@ Field :: الـ components، عارفين الوسيط بس
 علاقات many-to-many بين UI components أو services.
 عايز تعيد استخدام الـ components في أماكن تانية.
 ## avoid
-two components وعلاقة واحدة بسيطة.
+اتنين components وعلاقة واحدة بسيطة.
 ## pros
 بيقلل الـ coupling ويجمّع الـ rules.
 ## cons
@@ -334,7 +334,7 @@ flyweight :: لمشاركة الـ states بين contexts كتير
 
 في اللغات اللي الـ function فيها value، function واحدة لكل strategy كفاية.
 ## analogy
-دفع الفاتورة: cash أو visa أو wallet. المبلغ واحد، وانت بتختار الطريقة وقت الدفع.
+دفع الفاتورة: cash أو visa أو wallet. المبلغ واحد، وإنت بتختار الطريقة وقت الدفع.
 ## diagram
 node C 0 0 c Cart checkout()
 node D 1.5 0 i Discount apply()
@@ -357,12 +357,12 @@ Percentage, FlatAmount, NoDiscount :: الـ algorithms
 ## walk
 `Cart` عنده total بس، ومعندوش أي `if` للخصومات.
 `checkout()` بتاخد strategy وتنده `apply()`.
-في Python الـ strategy نفسها function، مش محتاجين class.
+في Python و JavaScript الـ strategy ممكن تبقى function عادية، مش محتاجين class.
 ## use
 طرق كتير لعمل نفس الحاجة: pricing أو shipping أو sorting أو export.
 عايز تعمل test لكل algorithm لوحدها.
 ## avoid
-two algorithms مبيتغيروش، `if` واحدة أوضح.
+اتنين algorithms مبيتغيروش، `if` واحدة أوضح.
 ## pros
 تضيف algorithm من غير ما تعدّل الـ Context.
 ## cons
@@ -395,7 +395,7 @@ CsvImporter, JsonImporter :: بينفذوا الخطوات المختلفة
 حط الترتيب في `final` method في الـ parent.
 المختلف يبقى abstract، والـ optional يبقى hook.
 ## walk
-`import()` في الأب هي اللي بتنده `parse()` وبعدين الـ filter وبعدين `report()`.
+الـ method الرئيسية في الأب هي اللي بتنده `parse()` وبعدين الـ filter وبعدين `report()`.
 كل child كتب `parse()` بس.
 الـ filter مكتوب مرة واحدة، فأي تصليح فيه بيوصل للكل.
 ## use
@@ -417,7 +417,7 @@ factory-method :: تخصيص للـ template method في ناحية الـ creat
 ## problem
 بنود الـ invoice يا products يا services. النهارده عايز الـ subtotal، وبكرة الـ tax، وبعده export للحسابات. كل عملية جديدة معناها تفتح كل classes البنود وتزود مسؤولية مش بتاعتهم.
 ## solution
-حط العملية في visitor class فيه method لكل نوع بند. البند بيـ `accept` الـ visitor وينده الـ method المناسبة لنوعه، وده اسمه double dispatch.
+حط العملية في visitor class فيه method لكل نوع بند. البند بيقبل الـ visitor (`accept`) وينده الـ method المناسبة لنوعه، وده اسمه double dispatch.
 ## analogy
 الـ auditor اللي بيلف على الأقسام: الأقسام مبتغيرش شغلها، كل قسم بيديله اللي يخصه، والـ auditor هو اللي عارف هيعمل بيه إيه.
 ## diagram
@@ -441,7 +441,7 @@ Subtotal, Tax :: العمليات
 اكتب interface الـ visitor بـ method لكل نوع.
 أي عملية جديدة = visitor جديد.
 ## walk
-`Product.accept()` بتنده `visitor.product(this)`، و `Service` بتنده `service()`.
+`Product.accept()` بتنده الـ method بتاعة المنتج في الـ visitor، و `Service.accept()` بتنده بتاعة الخدمة.
 `Subtotal` و `Tax` كل واحد عنده حسبة مختلفة لكل نوع.
 بنلف على البنود مرتين، مرة بكل visitor.
 ## use

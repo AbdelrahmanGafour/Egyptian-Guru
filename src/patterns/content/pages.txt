@@ -1,5 +1,5 @@
 @ what-is | يعني إيه Design Pattern؟ | وصف لحل بيتكرر، مش حتة كود جاهزة.
-الـ **Design Pattern** حل متجرب لمشكلة بتتكرر في تصميم الـ software. هو مش library بتعملها install، ولا كود بتعمله copy paste. هو فكرة عن إزاي توزع المسؤوليات بين الـ classes والـ objects، وانت بتطبقها على قد مشروعك.
+الـ **Design Pattern** حل متجرب لمشكلة بتتكرر في تصميم الـ software. هو مش library بتعملها install، ولا كود بتعمله copy paste. هو فكرة عن إزاي توزع المسؤوليات بين الـ classes والـ objects، وإنت بتطبقها على قد مشروعك.
 
 ## الفرق بينه وبين الـ Algorithm
 الـ algorithm خطوات محددة بتطلع نتيجة، زي sorting لـ list. الـ pattern أعلى من كده: بيوصف شكل الحل ومين فيه وعلاقتهم ببعض، ويسيبلك الـ implementation. ممكن نفس الـ pattern يبقى شكله مختلف خالص في PHP وفي Python.
@@ -37,7 +37,7 @@
 ## هتفهم الـ frameworks اللي شغال بيها
 الـ patterns موجودة في أدواتك كل يوم حتى لو محدش سماها:
 
-| حاجة انت عارفها | أقرب pattern ليها |
+| حاجة إنت عارفها | أقرب pattern ليها |
 | Hooks في WordPress (`add_action`) | Observer |
 | Middleware في Laravel و Express | Chain of Responsibility |
 | Jobs و Queues | Command |
@@ -51,7 +51,7 @@
 ## التطبيق الحرفي
 إنك تنقل الـ diagram زي ما هو من غير ما تظبطه على مشروعك بيطلعلك interfaces و factories ملهاش لازمة.
 
-## اللي معاه شاكوش
+## اللي معاه شاكوش شايف كل حاجة مسمار
 اللي لسه متعلم pattern جديد بيبقى نفسه يستخدمه في كل حتة. ابدأ بأبسط حل شغال، ودخّل الـ pattern لما المشكلة اللي بيحلها تظهر فعلًا.
 
 ## اسأل نفسك قبل ما تطبق
@@ -77,7 +77,7 @@
 جنب كل pattern من نقطة لتلاتة، وده تقديرنا لصعوبة فهمه وتطبيقه.
 
 @ guide | أختار أنهي Pattern؟ | ابدأ من المشكلة اللي قدامك.
-## وانت بتعمل objects
+## وإنت بتعمل objects
 | المشكلة | جرّب |
 | نوع الـ object بيتحدد في الـ runtime | [Factory Method](factory-method.html) |
 | محتاج مجموعة objects متوافقة | [Abstract Factory](abstract-factory.html) |
@@ -85,7 +85,7 @@
 | عايز نسخة معدلة من object جاهز | [Prototype](prototype.html) |
 | لازم يبقى فيه instance واحدة بس | [Singleton](singleton.html) |
 
-## وانت بتركّب الأجزاء
+## وإنت بتركّب الأجزاء
 | المشكلة | جرّب |
 | library خارجية الـ interface بتاعها مش راكب | [Adapter](adapter.html) |
 | بُعدين بيضاعفوا عدد الـ classes | [Bridge](bridge.html) |
@@ -95,7 +95,7 @@
 | آلاف الـ objects المتشابهة واكلة الـ memory | [Flyweight](flyweight.html) |
 | عايز أتحكم في الوصول لـ object | [Proxy](proxy.html) |
 
-## وانت بتوزع الـ behavior
+## وإنت بتوزع الـ behavior
 | المشكلة | جرّب |
 | مش عارف مين هيعالج الـ request | [Chain of Responsibility](chain-of-responsibility.html) |
 | عايز undo أو queue | [Command](command.html) |
@@ -112,7 +112,7 @@
 | الاتنين | الفرق |
 | Strategy و State | في الـ Strategy الـ client بيختار الـ algorithm. في الـ State الـ object بينقل بين الحالات بنفسه. |
 | Adapter و Facade | الـ Adapter بيطابق interface مطلوب. الـ Facade بيعمل باب أسهل لكذا system. |
-| Decorator و Proxy | الـ Decorator بيضيف feature الـ client بيركّبها. الـ Proxy بيتحكم في الـ access. |
+| Decorator و Proxy | الـ Decorator بيضيف feature والـ client هو اللي بيركّبها. الـ Proxy بيتحكم في الـ access. |
 | Factory Method و Abstract Factory | الأول بيعمل product واحد بالـ inheritance. التاني بيعمل عيلة بـ factory object. |
 | Observer و Mediator | الـ Observer بيعمل broadcast للـ subscribers. الـ Mediator بيقرر بنفسه مين يتغير. |
 
@@ -120,7 +120,7 @@
 | المصطلح | معناه |
 | Class | القالب اللي بنعمل منه الـ objects |
 | Object / Instance | نسخة من class ليها الـ state بتاعتها |
-| Interface | list من الـ methods الـ class بيلتزم ينفذها |
+| Interface | قايمة بالـ methods اللي الـ class بيلتزم ينفذها |
 | Abstract class | class مبنعملش منه instances، وبيسيب بعض الـ methods لولاده |
 | Inheritance | class بياخد خصائص class تاني ويزود عليها |
 | Composition | object شايل object تاني وبيستعين بيه |

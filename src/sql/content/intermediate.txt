@@ -110,7 +110,7 @@ LEFT JOIN orders o ON o.customer_id = c.id
 GROUP BY c.id, c.name
 ORDER BY orders, c.name;
 
--- منتجات متباعتش خالص
+-- منتجات ماتباعتش خالص
 SELECT p.name
 FROM products p
 LEFT JOIN order_items i ON i.product_id = p.id

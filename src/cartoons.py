@@ -1,7 +1,7 @@
-"""Original cartoon scenes for the home page: one per course, drawn as inline SVG, in the logo's pharaonic palette.
+"""Cartoon scenes for the home page: one per course, drawn as inline SVG, in the logo's pharaonic palette.
 
 Style: thick navy outline, flat fills, a floor shadow, and the site's mascot (cropped from the logo) as the character.
-Everything here is original artwork made from simple shapes.
+Everything here is made from simple shapes.
 """
 import math
 from visuals import icon

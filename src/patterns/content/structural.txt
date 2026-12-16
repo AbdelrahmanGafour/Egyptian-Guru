@@ -1,6 +1,6 @@
 @ adapter | Adapter | المُحوّل | structural | 1
 ## intent
-خلّي object الـ interface بتاعه مش راكب على الـ system بتاعك يشتغل معاه من غير ما تعدّله.
+خلّي object الـ interface بتاعه مش مناسب للـ system بتاعك يشتغل معاه من غير ما تعدّله.
 ## problem
 الـ system بتاعك بيبعت الرسايل بـ `send(phone, message)`. الـ provider الجديد عنده library قديمة فيها `push()` بتاخد array بأسامي مختلفة وبترجّع status code.
 
@@ -25,7 +25,7 @@ LegacySmsApi :: الـ service اللي مش متوافقة
 LegacySmsAdapter :: بيـ implement الـ interface ويترجم للـ service
 Client :: مش عارف إن فيه ترجمة حاصلة أصلًا
 ## steps
-حدد الـ interface اللي كودك انت محتاجه، مش اللي الـ library بتقدمه.
+حدد الـ interface اللي كودك إنت محتاجه، مش اللي الـ library بتقدمه.
 اعمل الـ Adapter واعمل inject للـ library object فيه.
 ترجم الـ parameters والـ results والـ errors.
 خلّي باقي الـ system معتمد على الـ interface بس.
@@ -153,7 +153,7 @@ decorator :: ليه child واحد وبيضيف behavior
 ## problem
 حجز الأوضة ممكن تضيف عليه breakfast و airport pickup و late checkout بأي combination. class لكل combination معناه عشرات الـ classes، و `bool` flags جوه class واحد معناها `if` مبتخلصش.
 ## solution
-كل إضافة تبقى class صغير بياخد booking، وبـ implement نفس الـ interface، فينادي اللي جواه ويزود عليه.
+كل إضافة تبقى class صغير بياخد booking، وبيـ implement نفس الـ interface، فينادي اللي جواه ويزود عليه.
 
 وبما إن الغلاف نفسه booking، تقدر تغلّفه تاني بأي ترتيب.
 ## analogy
@@ -195,7 +195,7 @@ layers حوالين service: logging و retry و caching و compression.
 سلسلة objects طويلة صعبة في الـ debugging.
 ## related
 adapter :: بيغير الـ interface، والـ Decorator بيحافظ عليه
-proxy :: بيتحكم في الـ access، والـ Decorator بيضيف features انت بتختارها
+proxy :: بيتحكم في الـ access، والـ Decorator بيضيف features إنت اللي بتختارها
 chain-of-responsibility :: سلسلة ممكن توقف الـ request، والـ Decorator عادة لأ
 
 @ facade | Facade | الواجهة المبسطة | structural | 1
@@ -208,7 +208,7 @@ chain-of-responsibility :: سلسلة ممكن توقف الـ request، وال�
 
 والـ systems نفسها لسه متاحة للي محتاج control أكتر.
 ## analogy
-مكتب تخليص الورق: بتسلمه ورقك مرة واحدة، وهو يلف على الجهات بالترتيب الصح، وانت مش محتاج تعرف الجهات دي أصلًا.
+مكتب تخليص الورق: بتسلمه ورقك مرة واحدة، وهو يلف على الجهات بالترتيب الصح، وإنت مش محتاج تعرف الجهات دي أصلًا.
 ## diagram
 node Cl 0 0 c Client
 node F 1 0 c Onboarding register()
@@ -241,7 +241,7 @@ library أو system معقد ومحتاج منه جزء صغير.
 ممكن يبقى نقطة كل حاجة بتعدي عليها.
 ## related
 adapter :: بيغير شكل interface موجود
-mediator :: بينسق بين objects عارفاه، والـ Facade الـ subsystems مش عارفاه
+mediator :: الـ Mediator الـ objects عارفينه، لكن الـ Facade الـ subsystems مش عارفاه
 singleton :: غالبًا instance واحدة منه كفاية
 
 @ flyweight | Flyweight | وزن الذبابة | structural | 3
@@ -252,7 +252,7 @@ map بتعرض 10,000 فندق ومطعم. لو كل marker شايل الـ icon
 ## solution
 قسّم الـ state نصين. الـ intrinsic state: اللي بيتكرر ومبيتغيرش، زي الـ icon والـ color، ده يروح في object مشترك immutable. الـ extrinsic state: اللي خاص بكل عنصر، زي الـ location، يفضل بره.
 
-وفيه factory صغيرة بتضمن إن مفيش two objects متطابقين.
+وفيه factory صغيرة بتضمن إن مفيش اتنين objects متطابقين.
 ## analogy
 المطبعة مبتعملش قالب جديد لحرف «م» كل ما يتكرر. قالب واحد بيتستخدم آلاف المرات في أماكن مختلفة.
 ## diagram
@@ -276,7 +276,7 @@ Marker :: الـ state الخاصة + reference للمشترك
 ## walk
 بنعمل 10,000 marker في loop.
 كل marker بيطلب style من الـ factory، والـ factory بترجّع القديم لو موجود.
-النتيجة: 10,000 marker و style objects اتنين بس.
+النتيجة: 10,000 marker واتنين style objects بس.
 ## use
 عدد ضخم من objects متشابهة ضاغط على الـ memory.
 ## avoid
@@ -332,7 +332,7 @@ caching أو logging للـ requests.
 ## pros
 بتتحكم في الـ object من غير ما تعدّله أو تعدّل اللي بيستخدمه.
 ## cons
-ساعات delay غير متوقع، و stale data لو نسيت تعمل refresh.
+ساعات بيحصل delay غير متوقع، و stale data لو نسيت تعمل refresh.
 ## related
 decorator :: الشكل شبهه، بس بيضيف features الـ client بيركّبها
 adapter :: بيقدم interface مختلف

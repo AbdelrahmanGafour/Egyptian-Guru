@@ -62,5 +62,4 @@ The screenshots in `docs/screenshots/` are 1280 px wide captures of the built si
 
 - Lesson text is Egyptian Arabic. Technical terms stay in English, wrapped in backticks when they are code.
 - Every claim about code behaviour must come from the saved real output, never from memory.
-- Keep illustrations original. Do not copy artwork from other websites.
 - Read and write files as UTF-8.

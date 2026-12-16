@@ -31,7 +31,7 @@ def render(courses, all_lessons):
 <h1 dir="ltr">Hello, world!</h1>
 <p class="lead"><strong>Egyptian Guru</strong> بيسهّل عليك تفهم كل اللي محتاج تعرفه عن الـ design patterns والـ SQL والـ refactoring، بالمصري، ومن غير ما تضيع بين الكتب والفيديوهات.</p>
 <p>الموقع ده بيوريك الصورة الكبيرة: إزاي المواضيع دي بتتقاطع وبتشتغل مع بعض. أغلبها اتخترع من سنين وسنين، ولسه شغال، بس الرابط بينها لسه لغز عند أغلب المبرمجين. وده بالظبط اللي الموقع بيحاول يحله.</p>
-<p class="ps"><b>P.S.</b> المحتوى بيتحدّث باستمرار. كل نقطة ليها رسمة، وكل كود اتجرّب فعلًا، وتقدر تتابع المشروع وتساهم فيه على GitHub.<span class="sign">— Egyptian Guru<small>الرسمات والمحتوى أصليين</small></span></p>
+<p class="ps"><b>P.S.</b> المحتوى بيتحدّث باستمرار. كل نقطة ليها رسمة، وكل كود اتجرّب فعلًا، وتقدر تتابع المشروع وتساهم فيه على GitHub.<span class="sign">— Egyptian Guru</span></p>
 </header>
 <div class="duo">
 <section class="card progress"><h2>{icon("flag", size=28)} كمّل من حيث وقفت</h2>
@@ -44,5 +44,4 @@ def render(courses, all_lessons):
 </div>
 {"".join(sections)}
 <footer class="home-foot"><p>© 2026 Egyptian Guru. المحتوى تحت <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC BY-NC-SA 4.0</a> والكود تحت MIT.</p>
-<p><a href="https://github.com/AbdelrahmanGafour/Egyptian-Guru" rel="noopener">GitHub</a> · <a href="https://github.com/AbdelrahmanGafour/Egyptian-Guru/blob/main/CONTRIBUTING.md" rel="noopener">ساهم معانا</a> · <a href="patterns/glossary.html">قاموس المصطلحات</a></p>
-<p class="credit">كل الرسمات أصلية ومرسومة خصيصًا للموقع.</p></footer>"""
+<p><a href="https://github.com/AbdelrahmanGafour/Egyptian-Guru" rel="noopener">GitHub</a> · <a href="https://github.com/AbdelrahmanGafour/Egyptian-Guru/blob/main/CONTRIBUTING.md" rel="noopener">ساهم معانا</a> · <a href="patterns/glossary.html">قاموس المصطلحات</a></p></footer>"""

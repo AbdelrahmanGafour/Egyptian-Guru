@@ -133,7 +133,6 @@ docs/        documentation (English and Arabic) and screenshots
 
 - The SQL boxes run on SQLite in your browser, not on MariaDB/MySQL. Only lessons whose result was identical to a real MariaDB run have an in-lesson box. The other lessons show the real MariaDB output as text. The Playground accepts any SQLite-compatible SQL.
 - Progress is stored in the browser (`localStorage`) on the same device.
-- All text and illustrations are original work.
 
 ## Contributing
 

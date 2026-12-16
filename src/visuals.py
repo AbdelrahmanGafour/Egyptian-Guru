@@ -1,4 +1,4 @@
-"""Original icons, explainer scenes and point cards."""
+"""Icons, explainer scenes and point cards."""
 import html, math, pathlib, re
 
 SRC = pathlib.Path(__file__).parent
@@ -232,7 +232,7 @@ def strip(key):
 
 
 def emblem(spec, fam, size=120):
-    """One original illustration per pattern: a main icon with helpers, laid out to suggest how the pattern works."""
+    """One illustration per pattern: a main icon with helpers, laid out to suggest how the pattern works."""
     layout, main, sats = [x.strip() for x in spec.split("|")]
     sats = [x for x in sats.split(",") if x]
     lines, nodes, extra = [], [], []

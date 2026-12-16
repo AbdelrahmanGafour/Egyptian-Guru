@@ -25,7 +25,6 @@ Thank you for helping Arabic learners. This project is a learning resource first
 - Egyptian Arabic, technical terms in English.
 - Every code example must run, and the page must show what it really prints.
 - Say when a technique should **not** be used.
-- Illustrations must be original. Please do not copy artwork, text or code from other websites or books.
 - By contributing you agree that your code is released under [MIT](LICENSE) and your lessons and illustrations under [CC BY-NC-SA 4.0](LICENSE-CONTENT.md).
 
 ## Commit messages
