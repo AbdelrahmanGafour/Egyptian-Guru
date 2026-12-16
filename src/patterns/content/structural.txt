@@ -1,0 +1,339 @@
+@ adapter | Adapter | المُحوّل | structural | 1
+## intent
+خلّي object الـ interface بتاعه مش راكب على الـ system بتاعك يشتغل معاه من غير ما تعدّله.
+## problem
+الـ system بتاعك بيبعت الرسايل بـ `send(phone, message)`. الـ provider الجديد عنده library قديمة فيها `push()` بتاخد array بأسامي مختلفة وبترجّع status code.
+
+تعديل الـ library مش في إيدك، ولو عدّلت الـ system بتاعك عشان يتكلم لغتها، أول ما تغير الـ provider هتعيد الشغل كله.
+## solution
+اكتب class في النص بيـ implement الـ interface اللي الـ system بتاعك عارفه، وبيترجم كل call لشكل الـ library: أسامي الـ fields، وشكل رقم التليفون، ومعنى الـ status code.
+
+باقي الكود زي ما هو، وتغيير الـ provider معناه Adapter جديد بس.
+## analogy
+مترجم في meeting بين شركتين: محدش فيهم بيغير لغته، والمترجم بينقل الكلام بالشكل اللي كل طرف بيفهمه.
+## diagram
+node Cl 0 0 c Client remind()
+node T 1 0 i SmsSender send()
+node A 1 1 c LegacySmsAdapter send()
+node L 2 1 c LegacySmsApi push()
+edge Cl T use
+edge A T impl
+edge A L has
+## parts
+SmsSender :: الـ interface اللي الـ system مستنيه
+LegacySmsApi :: الـ service اللي مش متوافقة
+LegacySmsAdapter :: بيـ implement الـ interface ويترجم للـ service
+Client :: مش عارف إن فيه ترجمة حاصلة أصلًا
+## steps
+حدد الـ interface اللي كودك انت محتاجه، مش اللي الـ library بتقدمه.
+اعمل الـ Adapter واعمل inject للـ library object فيه.
+ترجم الـ parameters والـ results والـ errors.
+خلّي باقي الـ system معتمد على الـ interface بس.
+## walk
+`remind()` بتطلب أي حاجة من نوع `SmsSender`، ومتعرفش حاجة عن الـ library القديمة.
+الـ Adapter بيحط كود البلد قبل الرقم ويغير اسم الرسالة لـ `txt`.
+ولما الـ library ترجّع `200` بيترجمها لجملة مفهومة.
+## use
+بتربط library خارجية أو legacy system.
+عايز تعزل الـ system عن provider ممكن يتغير.
+## avoid
+الكودين بتوعك وتقدر توحدهم بتعديل بسيط.
+## pros
+الترجمة كلها في مكان واحد.
+سهل تبدّل الـ provider أو تعمل test بـ fake adapter.
+## cons
+layer زيادة محتاجة maintenance.
+## related
+facade :: بيبسط كذا interface، والـ Adapter بيغير شكل interface واحد
+decorator :: بيحافظ على الـ interface ويضيف behavior
+proxy :: بيحافظ على الـ interface ويتحكم في الـ access
+bridge :: بيتخطط له من الأول، والـ Adapter بييجي بعدين يصلّح
+
+@ bridge | Bridge | الجسر | structural | 3
+## intent
+افصل بُعدين بيتغيروا كل واحد لوحده، واربطهم بالـ composition بدل الـ inheritance.
+## problem
+عندك sales report و leads report، وكل واحد ممكن يطلع text أو HTML. بالـ inheritance محتاج 4 classes. ضيف report تالت و format تالت يبقوا 9.
+
+المشكلة إنك حاشر سؤالين في tree واحدة: الـ report فيه إيه؟ وهيتعرض إزاي؟
+## solution
+خلّي كل سؤال له hierarchy لوحده. الـ `Report` شايل reference لـ `Renderer`، والـ reference ده هو الـ «كوبري».
+
+دلوقتي report جديد = class واحد، و format جديد = class واحد، وأي report يشتغل مع أي format.
+## analogy
+مطبعة بتفصل بين الـ design والخامة: أي design ينفع يتطبع على ورق أو قماش أو خشب. design جديد مش محتاج مكنة جديدة، والعكس.
+## diagram
+node R 0 0 a Report show()
+node I 2 0 i Renderer render()
+node S 0 1 c SalesReport show()
+node L 1 1 c LeadsReport show()
+node H 2 1 c HtmlRenderer render()
+edge R I has
+edge S R inh
+edge L R inh
+edge H I impl
+## parts
+Report :: الـ Abstraction، فيه الـ logic العالي وشايل الـ bridge
+SalesReport, LeadsReport :: أنواع الـ Abstraction
+Renderer :: interface الـ Implementation
+TextRenderer, HtmlRenderer :: الـ implementations الحقيقية
+## steps
+حدد البُعدين المستقلين في المشكلة.
+اكتب interface الـ implementation بعمليات بسيطة.
+خلّي الـ Abstraction ياخده في الـ constructor.
+كبّر كل ناحية لوحدها.
+## walk
+`SalesReport` عنده البيانات، بس مش عارف هتطلع بأي شكل.
+الـ Renderer عارف الشكل، بس مش عارف البيانات جاية منين.
+بنركبهم وقت ما نعمل الـ object: sales مع text، و leads مع HTML.
+## use
+عدد الـ classes بيتضاعف مع كل option تزوده.
+عايز تبدّل الـ implementation في الـ runtime.
+## avoid
+البُعد التاني ليه implementation واحدة ومفيش غيرها جاي.
+## pros
+كل ناحية بتتطور لوحدها.
+بيمنع انفجار عدد الـ classes.
+## cons
+تعقيد على الفاضي لو مفيش بُعدين بجد.
+## related
+strategy :: الشكل شبهه، بس الهدف تبديل algorithm
+adapter :: بيصلّح design موجود، والـ Bridge بيتخطط له
+abstract-factory :: ممكن يختار الـ implementation المناسبة
+
+@ composite | Composite | المُركّب | structural | 2
+## intent
+اتعامل مع العنصر الواحد ومع مجموعة العناصر بنفس الطريقة.
+## problem
+الـ project فيه groups، وكل group فيها tasks أو groups أصغر. عشان تجمع الساعات لازم تعرف نوع كل عنصر وعمق الـ tree، فالكود يتملي checks و nested loops.
+## solution
+خلّي الـ Task والـ Group الاتنين يـ implement نفس الـ interface `WorkItem`. الـ Task بترجّع ساعاتها، والـ Group بتسأل كل ولادها وتجمع.
+
+الـ recursion بيتكفل بالعمق مهما كان.
+## analogy
+تكلفة فرش شقة: سعر الحتة معروف، وسعر الأوضة مجموع حتتها، وسعر الشقة مجموع أوضها. السؤال واحد في كل level: بكام؟
+## diagram
+node W 1 0 i WorkItem hours()
+node T 0 1 c Task hours()
+node G 2 1 c Group add();hours()
+edge T W impl
+edge G W impl
+edge G W has elbow
+## parts
+WorkItem :: الـ interface المشترك
+Task :: الـ Leaf، هي اللي فيها الشغل الحقيقي
+Group :: الـ Composite، شايلة عناصر من نفس الـ interface وبتـ delegate ليهم
+## steps
+اتأكد إن البيانات بتاعتك tree فعلًا.
+اكتب interface فيه العمليات المنطقية للاتنين.
+نفّذ الـ Leaf وبعدين الـ Composite.
+حط `add` و `remove` في الـ Composite.
+## walk
+`Group` فيها list من أي `WorkItem`، سواء task أو group تانية.
+`hours()` بتاعتها بتنده `hours()` على كل child وتجمع.
+`project` جواه `design` group وكمان task، وبنسأله سؤال واحد بس.
+## use
+أي tree structure: departments أو menus أو folders أو بنود متداخلة.
+## avoid
+البيانات list عادية.
+الـ Leaf والـ Composite مفيش بينهم عمليات مشتركة ليها معنى.
+## pros
+كود الـ client بسيط ومبيعملش type checks.
+سهل تضيف نوع عنصر جديد.
+## cons
+ممكن الـ interface يبقى عام زيادة عن اللزوم.
+## related
+iterator :: عشان تلف على عناصر الـ tree
+visitor :: عشان تضيف عمليات على الـ tree من غير ما تعدّلها
+decorator :: ليه child واحد وبيضيف behavior
+
+@ decorator | Decorator | المُزخرف | structural | 2
+## intent
+ضيف behavior لـ object بإنك تغلّفه بـ object تاني ليه نفس الـ interface.
+## problem
+حجز الأوضة ممكن تضيف عليه breakfast و airport pickup و late checkout بأي combination. class لكل combination معناه عشرات الـ classes، و `bool` flags جوه class واحد معناها `if` مبتخلصش.
+## solution
+كل إضافة تبقى class صغير بياخد booking، وبـ implement نفس الـ interface، فينادي اللي جواه ويزود عليه.
+
+وبما إن الغلاف نفسه booking، تقدر تغلّفه تاني بأي ترتيب.
+## analogy
+طلب القهوة: تبدأ بالأساس، وبعدين تزود لبن، وبعدين flavor، وبعدين كريمة. كل إضافة بتزود السعر، ولسه اللي في إيدك فنجان قهوة.
+## diagram
+node B 1 0 i Booking price();label()
+node R 0 1 c Room price();label()
+node X 2 1 a BookingExtra inner
+node Br 1 2 c Breakfast price();label()
+node P 2 2 c AirportPickup price();label()
+edge R B impl
+edge X B impl
+edge Br X inh
+edge P X inh
+## parts
+Booking :: الـ interface المشترك
+Room :: الـ object الأساسي
+BookingExtra :: الـ base بتاع الأغلفة، شايل الـ object اللي جواه
+Breakfast, AirportPickup :: behaviors بتتضاف فوقه
+## steps
+حط الـ object الأساسي ورا interface.
+اكتب base decorator شايل object من نوع الـ interface.
+اكتب decorator لكل إضافة بينادي اللي جواه قبل شغله أو بعده.
+ركّبهم في الـ runtime حسب اختيارات العميل.
+## walk
+`new AirportPickup(new Breakfast(new Room()))` بتتقري من جوه لبره.
+`price()` بتاعة الـ pickup بتنده بتاعة الـ breakfast، اللي بتنده بتاعة الـ room.
+الأسعار بتتجمع وهي راجعة: 2000 وبعدين +250 وبعدين +400.
+## use
+إضافات optional بتتركب براحتها.
+layers حوالين service: logging و retry و caching و compression.
+## avoid
+ترتيب الـ layers بيغير النتيجة بشكل صعب يتفهم.
+محتاج تشيل layer من نص السلسلة كتير.
+## pros
+بتضيف وتركّب behavior من غير inheritance.
+كل decorator ليه مسؤولية واحدة.
+## cons
+سلسلة objects طويلة صعبة في الـ debugging.
+## related
+adapter :: بيغير الـ interface، والـ Decorator بيحافظ عليه
+proxy :: بيتحكم في الـ access، والـ Decorator بيضيف features انت بتختارها
+chain-of-responsibility :: سلسلة ممكن توقف الـ request، والـ Decorator عادة لأ
+
+@ facade | Facade | الواجهة المبسطة | structural | 1
+## intent
+اعمل باب واحد بسيط لمجموعة systems متشعبة.
+## problem
+تسجيل عميل جديد محتاج: تعمل account، وتفتح subscription، وتبعت welcome email، بالترتيب. لو كل controller كتب الخطوات دي بنفسه، هتتكرر، وأي تغيير في service هيلمس أماكن كتير.
+## solution
+جمّع الخطوات في class اسمه `Onboarding` فيه method واحدة `register()`. اللي عايز يسجل مش محتاج يعرف وراها كام system.
+
+والـ systems نفسها لسه متاحة للي محتاج control أكتر.
+## analogy
+مكتب تخليص الورق: بتسلمه ورقك مرة واحدة، وهو يلف على الجهات بالترتيب الصح، وانت مش محتاج تعرف الجهات دي أصلًا.
+## diagram
+node Cl 0 0 c Client
+node F 1 0 c Onboarding register()
+node A 0 1 c Accounts create()
+node B 1 1 c Billing openSubscription()
+node M 2 1 c Mailer welcome()
+edge Cl F use
+edge F A use
+edge F B use
+edge F M use
+## parts
+Onboarding :: الـ Facade، بيرتب الـ calls
+Accounts, Billing, Mailer :: الـ subsystems، ميعرفوش حاجة عن الـ Facade
+Client :: بيتعامل مع الـ Facade بس
+## steps
+اكتب السيناريو المتكرر زي ما تتمنى تناديه.
+اعمل class بيقدم الـ method دي وينسق الـ systems اللي تحتها.
+انقل الـ callers ليه واحدة واحدة.
+## walk
+`register()` بتنده التلات services بالترتيب وتجمع ردهم في array.
+الـ client كتب سطر واحد بدل تلات objects وتلات calls.
+## use
+library أو system معقد ومحتاج منه جزء صغير.
+عايز layer واضحة بين الـ controllers والـ business logic (application services).
+## avoid
+الـ class بدأ يلم كل حاجة وبقى God object. قسّمه حسب السيناريو.
+## pros
+بيقلل ارتباط كودك بتفاصيل الـ systems.
+## cons
+ممكن يبقى نقطة كل حاجة بتعدي عليها.
+## related
+adapter :: بيغير شكل interface موجود
+mediator :: بينسق بين objects عارفاه، والـ Facade الـ subsystems مش عارفاه
+singleton :: غالبًا instance واحدة منه كفاية
+
+@ flyweight | Flyweight | وزن الذبابة | structural | 3
+## intent
+وفّر memory بإنك تشارك الأجزاء المتكررة بين عدد ضخم من الـ objects.
+## problem
+map بتعرض 10,000 فندق ومطعم. لو كل marker شايل الـ icon والـ color والـ style بتوعه، الـ memory هتتاكل في آلاف النسخ المتطابقة.
+## solution
+قسّم الـ state نصين. الـ intrinsic state: اللي بيتكرر ومبيتغيرش، زي الـ icon والـ color، ده يروح في object مشترك immutable. الـ extrinsic state: اللي خاص بكل عنصر، زي الـ location، يفضل بره.
+
+وفيه factory صغيرة بتضمن إن مفيش two objects متطابقين.
+## analogy
+المطبعة مبتعملش قالب جديد لحرف «م» كل ما يتكرر. قالب واحد بيتستخدم آلاف المرات في أماكن مختلفة.
+## diagram
+node Cl 0 0 c Map markers
+node F 1 0 c StyleFactory get();cache
+node S 2 0 c MarkerStyle icon;color
+node M 0 1 c Marker lat;lng;style
+edge Cl F use
+edge F S has
+edge Cl M has
+edge M S use
+## parts
+MarkerStyle :: الـ flyweight المشترك، immutable
+StyleFactory :: يرجّع الموجود أو يعمله مرة واحدة
+Marker :: الـ state الخاصة + reference للمشترك
+## steps
+قيس استهلاك الـ memory الأول واتأكد إن المشكلة حقيقية.
+افصل الـ fields المتكررة عن الخاصة.
+خلّي المشترك immutable.
+اعمله من خلال factory فيها cache.
+## walk
+بنعمل 10,000 marker في loop.
+كل marker بيطلب style من الـ factory، والـ factory بترجّع القديم لو موجود.
+النتيجة: 10,000 marker و style objects اتنين بس.
+## use
+عدد ضخم من objects متشابهة ضاغط على الـ memory.
+## avoid
+الأعداد صغيرة. دي optimization ومتتعملش من غير قياس.
+## pros
+توفير كبير في الـ memory.
+## cons
+الكود أعقد، وممكن تدفع CPU time مقابل الـ memory.
+## related
+singleton :: instance واحدة، والـ Flyweight كذا instance حسب القيمة
+composite :: الـ leaves المتكررة في الـ tree مرشحة للمشاركة
+
+@ proxy | Proxy | الوكيل | structural | 2
+## intent
+حط بديل قدام الـ object الحقيقي يتحكم في الوصول له.
+## problem
+سعر الدولار جاي من API خارجي بطيء وليه rate limit، والـ system بيسأل عنه في كل سطر invoice. مش عايز تعدّل class الاتصال، ولا عايز كل caller يعرف إن فيه caching.
+## solution
+اكتب proxy بيـ implement نفس الـ interface `RateSource`. هو اللي يقرر يروح للمصدر الحقيقي إمتى ويرد من الـ cache إمتى.
+
+الـ caller مش هيحس بفرق غير السرعة.
+## analogy
+السكرتير قدام المدير: بيرد على الأسئلة المتكررة بنفسه، ومبيدخلش للمدير غير اللي يستاهل، وأحيانًا يسألك الأول معاك ميعاد ولا لأ.
+## diagram
+node Cl 0 0 c Client
+node I 1 0 i RateSource usdToEgp()
+node P 0 1 c CachedRates usdToEgp()
+node R 2 1 c RemoteRates usdToEgp()
+edge Cl I use
+edge P I impl
+edge R I impl
+edge P R has
+## parts
+RateSource :: الـ interface المشترك
+RemoteRates :: الـ Real Subject
+CachedRates :: الـ Proxy
+## steps
+طلّع interface من الـ object الحقيقي.
+اكتب الـ proxy وخليه شايل reference ليه.
+ضيف الـ control logic: lazy loading أو permissions أو caching.
+في المشاريع الحقيقية حدد الـ cache يخلص إمتى (TTL).
+## walk
+`RemoteRates` بيعد كام مرة اتنادى.
+`CachedRates` بينده عليه أول مرة بس ويحفظ النتيجة.
+بنسأل مرتين، والعداد بيطبع 1، يعني الـ cache اشتغل.
+## use
+lazy loading لـ object تقيل (Virtual proxy).
+check على الـ permissions قبل التنفيذ (Protection proxy).
+caching أو logging للـ requests.
+تمثيل local لـ service بعيدة (Remote proxy).
+## avoid
+مفيش أي control حقيقي هتضيفه، ساعتها الـ proxy طبقة فاضية.
+## pros
+بتتحكم في الـ object من غير ما تعدّله أو تعدّل اللي بيستخدمه.
+## cons
+ساعات delay غير متوقع، و stale data لو نسيت تعمل refresh.
+## related
+decorator :: الشكل شبهه، بس بيضيف features الـ client بيركّبها
+adapter :: بيقدم interface مختلف
+facade :: بيبسط كذا object مش واحد

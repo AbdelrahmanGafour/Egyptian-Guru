@@ -1,0 +1,683 @@
+@ inner-join | INNER JOIN | تربط جدولين | 2
+## intent
+تجمع rows من tables مختلفة لما يكون بينهم قيمة مشتركة.
+## p
+db:orders/customer_id = 1 | question:مين/ده؟ | db:customers ;; 1>2, 3>2 ;; الطلب فيه رقم العميل بس، مش اسمه
+## problem
+table الطلبات فيه `customer_id` مش اسم العميل (وده صح، عشان الاسم ميتكررش). بس في الـ report عايز الاسم جنب الطلب.
+## s
+db:orders, db:customers | link:JOIN ON/customer_id = id | list:طلب + اسم ;; 1>3, 2>3, 3>4 ;; الـ key المشترك بيوصل الاتنين
+## solution
+`JOIN` بيلزق كل row من table على الـ rows المناسبة من table تاني حسب شرط `ON`. الـ `INNER JOIN` بيرجّع اللي ليه مقابل في **الناحيتين** بس.
+## a
+ticket:تذاكر/برقم كرسي | link:نفس الرقم | users:قايمة/الحضور ;; 1>2, 3>2 ;; توصل كل تذكرة بصاحبها
+## analogy
+زي جزم الفرح: كل رقم في كيس ليه نفس الرقم مع صاحبه. اللي ملوش رقم مقابل مبيظهرش.
+## pic
+in orders: SELECT id, customer_id, status FROM orders WHERE id <= 105
+in customers: SELECT id, name FROM customers LIMIT 5
+key: customer_id = id
+out: SELECT o.id AS order_id, c.name, o.status FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.id <= 105 ORDER BY o.id
+## parts
+JOIN t ON ... :: الـ table التاني وشرط الربط.
+table alias :: اسم قصير (`o`, `c`) بيوضح كل column جاي منين.
+ON :: عادة foreign key = primary key.
+## steps
+تبدأ بالـ table اللي في `FROM`.
+لكل row تدور على الـ rows المطابقة في التاني.
+كل تطابق يطلع row مدمج.
+بعدها `WHERE` والباقي.
+## sql
+SELECT o.id AS order_id, c.name, c.city, o.status
+FROM orders AS o
+JOIN customers AS c ON c.id = o.customer_id
+ORDER BY o.id
+LIMIT 5;
+
+-- تلات tables: الطلب ومنتجاته
+SELECT o.id AS order_id, p.name AS product, i.qty, i.qty * i.unit_price AS line_total
+FROM orders o
+JOIN order_items i ON i.order_id = o.id
+JOIN products p    ON p.id = i.product_id
+WHERE o.customer_id = 1
+ORDER BY o.id;
+
+-- مع GROUP BY
+SELECT c.name, SUM(i.qty * i.unit_price) AS spent
+FROM customers c
+JOIN orders o      ON o.customer_id = c.id AND o.status = 'paid'
+JOIN order_items i ON i.order_id = o.id
+GROUP BY c.id, c.name
+ORDER BY spent DESC;
+## walk
+كل طلب جه معاه اسم عميله.
+`JOIN` ورا `JOIN`: من الطلب للسطور للمنتج.
+الطلب الواحد بيظهر كذا مرة لو ليه كذا منتج.
+آخر query: أكتر العملاء صرفًا من الطلبات المدفوعة.
+## use
+أي report بيجمع معلومات من أكتر من table.
+## mistakes
+تنسى شرط `ON`: كل row هيتضرب في كل row (cartesian product).
+تعمل `SUM` بعد join بيكرر الـ rows فالمجموع يتضاعف.
+`GROUP BY` بالاسم بس وفيه اسمين متشابهين.
+## tips
+اعمل index على الـ columns اللي بتربط بيها.
+اكتب alias قبل كل column.
+## exercise
+هات اسم كل موظف مبيعات وعدد الطلبات اللي مسؤول عنها.
+## answer
+SELECT e.name, COUNT(o.id) AS orders
+FROM employees e
+JOIN orders o ON o.employee_id = e.id
+GROUP BY e.id, e.name;
+## related
+outer-join :: لو عايز اللي ملوش مقابل كمان.
+indexes :: سرعة الربط.
+
+@ outer-join | LEFT, RIGHT & FULL JOIN | متضيّعش حد | 2
+## intent
+تحتفظ بكل rows ناحية معينة حتى لو ملهاش مقابل في الناحية التانية.
+## p
+users:8 عملاء | link:INNER JOIN | users:العملاء اللي/طلبوا بس ;; 1>2, 2>3 ;; اللي مطلبش اختفى من الـ report
+## problem
+Report "كل عميل وعدد طلباته" بالـ `INNER JOIN` بيشيل Laila اللي مطلبتش خالص، وهي أصلًا أهم واحدة للتسويق.
+## s
+users:كل العملاء | link:LEFT JOIN/orders | list:الكل، واللي/ملوش = NULL ;; 1>2, 2>3 ;; ناحية الشمال كلها موجودة
+## solution
+`LEFT JOIN` بيرجّع كل rows الـ table الشمال (اللي في `FROM`)، ولو مفيش مقابل، columns اليمين بتبقى `NULL`. `RIGHT JOIN` العكس. `FULL OUTER JOIN` الاتنين، ومش موجود في MySQL/MariaDB فبنعمله بـ `UNION`.
+## a
+list:كشف الفصل | check:حضر = علامة, cross:غاب = فاضي ;; 1>2, 1>3 ;; الغايب اسمه لسه في الكشف
+## analogy
+زي كشف الحضور: كل الأسامي مكتوبة، واللي مجاش خانته فاضية، مش بنمسح اسمه.
+## pic
+in customers: SELECT id, name FROM customers WHERE id >= 6
+in orders: SELECT id, customer_id FROM orders WHERE customer_id >= 6
+key: id = customer_id
+out: SELECT c.name, o.id AS order_id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE c.id >= 6 ORDER BY c.id
+## parts
+LEFT JOIN :: كل الشمال + المطابق من اليمين.
+RIGHT JOIN :: العكس (غالبًا بنقلبها LEFT).
+FULL OUTER JOIN :: الناحيتين كاملين.
+IS NULL :: عشان تلاقي اللي ملوش مقابل (anti-join).
+## steps
+الـ database تعمل الربط حسب `ON`.
+أي row شمال ملقاش مقابل يتضاف ومعاه `NULL`.
+`WHERE` بتتطبق بعد كده.
+## sql
+SELECT c.name, COUNT(o.id) AS orders
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY orders, c.name;
+
+-- منتجات متباعتش خالص
+SELECT p.name
+FROM products p
+LEFT JOIN order_items i ON i.product_id = p.id
+WHERE i.product_id IS NULL;
+
+-- محاكاة FULL OUTER JOIN
+CREATE TABLE crm (email VARCHAR(50));
+CREATE TABLE newsletter (email VARCHAR(50));
+INSERT INTO crm VALUES ('a@x.com'), ('b@x.com');
+INSERT INTO newsletter VALUES ('b@x.com'), ('c@x.com');
+SELECT c.email AS in_crm, n.email AS in_news FROM crm c LEFT JOIN newsletter n ON n.email = c.email
+UNION
+SELECT c.email, n.email FROM crm c RIGHT JOIN newsletter n ON n.email = c.email;
+## walk
+Laila ظهرت بصفر، لأن `COUNT(o.id)` مبتعدش الـ `NULL`.
+`IS NULL` سابت المنتج اللي ملوش أي بيع.
+`UNION` لمّت الناحيتين وشالت التكرار (في data فيها rows متكررة حقيقية، ده هيشيلها كمان).
+## use
+reports لازم تظهر الأصفار.
+تلاقي البيانات اليتيمة.
+## mistakes
+شرط على الـ table اليمين في `WHERE` بيحوّل الـ `LEFT JOIN` لـ inner.
+`COUNT(*)` بدل `COUNT(o.id)`: اللي مطلبش هيتحسب 1.
+## tips
+شروط الـ table اليمين حطها في `ON`.
+ابدأ الـ `FROM` بالـ table اللي لازم يظهر كله.
+## exercise
+هات الموظفين اللي مش مسؤولين عن أي طلب.
+## answer
+SELECT e.name, e.dept
+FROM employees e
+LEFT JOIN orders o ON o.employee_id = e.id
+WHERE o.id IS NULL;
+## related
+inner-join :: الأساس.
+exists :: طريقة تانية لـ "اللي ملوش".
+
+@ self-cross-join | SELF JOIN & CROSS JOIN | الجدول مع نفسه | 2
+## intent
+تربط الـ table بنفسه (مدير وموظف)، أو تطلع كل التركيبات الممكنة.
+## p
+db:employees/manager_id | question:اسم/المدير؟ ;; 1>2 ;; المدير موظف متخزن في نفس الـ table
+## problem
+كل موظف عنده `manager_id`، والمدير نفسه row في `employees`. عايز اسم الموظف وجنبه اسم مديره.
+## s
+db:employees/as e, db:employees/as m | link:e.manager_id/= m.id | list:موظف + مديره ;; 1>3, 2>3, 3>4 ;; نفس الـ table بـ alias مختلفين
+## solution
+**Self join**: تكتب الـ table مرتين بـ alias مختلفين كأنهم اتنين. **Cross join**: كل row من الأول مع كل row من التاني، من غير شرط.
+## a
+palette:3 ألوان, box:2 مقاسات | list:6 اختيارات ;; 1>3, 2>3 ;; الـ cross join بيطلع كل التركيبات
+## analogy
+محل هدوم: 3 ألوان × مقاسين = 6 أصناف على الرف.
+## pic
+in employees: SELECT id, name, manager_id FROM employees LIMIT 4
+in managers: SELECT id, name FROM employees WHERE id IN (1, 2)
+key: manager_id = id
+out: SELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON m.id = e.manager_id ORDER BY e.id LIMIT 4
+## parts
+alias :: إجباري في الـ self join عشان تفرق بين النسختين.
+LEFT JOIN :: عشان اللي ملوش مدير ميختفيش.
+CROSS JOIN :: من غير `ON`.
+## steps
+الـ database بتتعامل مع كل alias كأنه table مستقل.
+تربط حسب `ON`.
+في الـ cross join: عدد النتيجة = rows الأول × rows التاني.
+## sql
+SELECT e.name AS employee, m.name AS manager
+FROM employees e
+LEFT JOIN employees m ON m.id = e.manager_id;
+
+CREATE TABLE colors (color VARCHAR(10));
+CREATE TABLE sizes (size VARCHAR(5));
+INSERT INTO colors VALUES ('red'), ('blue'), ('black');
+INSERT INTO sizes VALUES ('M'), ('L');
+SELECT color, size FROM colors CROSS JOIN sizes ORDER BY color, size;
+
+-- أزواج عملاء من نفس المدينة
+SELECT a.name AS first, b.name AS second, a.city
+FROM customers a
+JOIN customers b ON b.city = a.city AND b.id > a.id
+ORDER BY a.city, a.id;
+## walk
+Hala ملهاش مدير فظهرت بـ `NULL`.
+3 × 2 = 6 rows.
+`b.id > a.id` بتمنع إن الواحد يتجوز مع نفسه أو الزوج يتكرر معكوس.
+## use
+هياكل إدارية، مقارنة rows ببعض.
+توليد تركيبات أو تقويم كامل.
+## mistakes
+cross join بالغلط على tables كبيرة: ملايين الـ rows.
+## tips
+للهياكل العميقة (مدير المدير...) استخدم recursive CTE.
+## exercise
+هات الموظفين اللي مرتبهم زي مرتب زميل تاني.
+## answer
+SELECT a.name AS first, b.name AS second, a.salary
+FROM employees a
+JOIN employees b ON b.salary = a.salary AND b.id > a.id;
+## related
+recursive-cte :: أي عمق من المستويات.
+inner-join :: نفس المبدأ.
+
+@ subquery | Subquery | query جوه query | 2
+## intent
+تستخدم نتيجة query كقيمة أو list أو table جوه query تانية.
+## p
+question:مين أعلى/من المتوسط؟ | calc:المتوسط/كام أصلًا؟ ;; 1>2 ;; الإجابة محتاجة إجابة تانية الأول
+## problem
+"هات الموظفين اللي مرتبهم فوق المتوسط". لازم تحسب المتوسط الأول، وبعدين تقارن بيه.
+## s
+calc:الداخلية/AVG(salary) | filter:الخارجية/salary > ↑ | users:النتيجة ;; 1>2:رقم, 2>3 ;; الداخلية تجاوب، والخارجية تستخدم الإجابة
+## solution
+الـ **subquery** query بين أقواس. لو بترجّع قيمة واحدة (scalar) تقارن بيها، لو list تستخدم `IN`، ولو table تحطها في `FROM` بـ alias (derived table).
+## a
+question:هدية لمين/طوله فوق المتوسط | scale:تقيس/المتوسط | check:تختار ;; 1>2, 2>3 ;; خطوة صغيرة جوه الخطوة الكبيرة
+## analogy
+قبل ما تقول "ده طويل"، لازم تعرف متوسط الطول كام. سؤال جوه سؤال.
+## pic
+in employees: SELECT name, salary FROM employees
+where: salary > (SELECT AVG(salary) FROM employees)
+out: SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees)
+## parts
+scalar subquery :: row واحد و column واحد.
+IN (subquery) :: list قيم.
+derived table :: subquery في `FROM` ولازم alias.
+correlated :: بتستخدم column من الـ query الخارجية.
+## steps
+الـ subquery العادية بتتحسب وتديها للخارجية.
+الـ correlated بتتحسب منطقيًا مرة لكل row خارجي.
+الـ optimizer ممكن يعيد ترتيب التنفيذ.
+## sql
+SELECT name, salary FROM employees
+WHERE salary > (SELECT AVG(salary) FROM employees);
+
+SELECT name FROM customers
+WHERE id IN (SELECT customer_id FROM orders WHERE status = 'pending');
+
+-- derived table
+SELECT ROUND(AVG(total), 2) AS avg_order
+FROM (SELECT order_id, SUM(qty * unit_price) AS total
+      FROM order_items GROUP BY order_id) AS t;
+
+-- correlated: أعلى من متوسط قسمه هو
+SELECT name, dept, salary FROM employees e
+WHERE salary > (SELECT AVG(salary) FROM employees WHERE dept = e.dept);
+## walk
+المتوسط اتحسب وبقى رقم في الشرط.
+`IN` استقبلت list أرقام عملاء.
+متوسط المجاميع محتاج تجمع الأول وبعدين تاخد المتوسط.
+`e.dept` جاية من بره، فالمتوسط بيتغير حسب الموظف.
+## use
+مقارنة بقيمة محسوبة.
+فلترة بناءً على table تاني.
+## mistakes
+scalar subquery ترجّع أكتر من row: error.
+`NOT IN` وفيه `NULL` في النتيجة: ولا row.
+## tips
+لو الـ subquery طولت، حولها لـ CTE.
+## exercise
+هات أغلى منتج (الاسم والسعر) من غير `LIMIT`.
+## answer
+SELECT name, price FROM products WHERE price = (SELECT MAX(price) FROM products);
+## related
+cte :: شكل أنضف.
+exists :: سؤال "فيه ولا لأ".
+
+@ exists | EXISTS & NOT EXISTS | فيه ولا مفيش | 2
+## intent
+تسأل "هل فيه row واحد على الأقل بالمواصفات دي؟" من غير ما تجيبه.
+## p
+users:العملاء | question:طلب أي/كرسي؟ | list:JOIN بيكرر/العميل ;; 1>2, 2>3 ;; إنت عايز تعرف "فيه"، مش تعد
+## problem
+عايز العملاء اللي اشتروا كرسي. الـ `JOIN` هيكرر العميل لو اشترى كرسيين، فتضطر تعمل `DISTINCT`.
+## s
+user:عميل | eye:EXISTS/فيه طلب؟ | check:أيوه يظهر, cross:لأ يتساب ;; 1>2, 2>3, 2>4 ;; أول تطابق كفاية
+## solution
+`EXISTS (subquery)` بترجّع `TRUE` لو الـ subquery طلعت أي row. بتقف عند أول تطابق، ومبتكررش حاجة. `NOT EXISTS` العكس، وآمنة مع `NULL`.
+## a
+folder:درج | eye:فيه شاحن؟ | check:أيوه/خلاص ;; 1>2, 2>3 ;; أول ما تلاقي شاحن بتقفل الدرج
+## analogy
+بتدور في الدرج على أي شاحن: أول ما تلاقي واحد بتقفل، مش بتعد الشواحن.
+## pic
+in customers: SELECT id, name FROM customers
+where: NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = t.id)
+show: NOT EXISTS (طلب للعميل ده)
+out: SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)
+## parts
+EXISTS :: فيه على الأقل row.
+NOT EXISTS :: مفيش خالص.
+SELECT 1 :: الـ columns مش مهمة، المهم فيه row ولا لأ.
+correlation :: الشرط اللي بيربط الداخلية بالخارجية.
+## steps
+لكل row خارجي تتجرب الـ subquery.
+أول row مطابق = `TRUE` ونقف.
+مفيش = `FALSE`.
+## sql
+SELECT c.name FROM customers c
+WHERE EXISTS (
+  SELECT 1 FROM orders o
+  JOIN order_items i ON i.order_id = o.id
+  JOIN products p    ON p.id = i.product_id
+  WHERE o.customer_id = c.id AND p.name LIKE '%Chair%'
+);
+
+SELECT name FROM customers c
+WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);
+
+-- فخ NOT IN مع NULL
+SELECT COUNT(*) AS with_not_in FROM employees
+WHERE id NOT IN (SELECT employee_id FROM orders);
+## walk
+اللي اشترى أي كرسي ظهر مرة واحدة.
+`NOT EXISTS` لقت اللي مطلبش خالص.
+`NOT IN` رجّعت صفر موظفين، لأن فيه طلبات `employee_id` فيها `NULL`.
+## use
+"عنده / معندوش" من table مرتبط.
+## mistakes
+`NOT IN` على column بيقبل `NULL`.
+تنسى الـ correlation فالشرط يبقى `TRUE` للكل.
+## tips
+للنفي استخدم `NOT EXISTS`.
+## exercise
+هات المنتجات اللي مفيش أي طلب مدفوع فيها.
+## answer
+SELECT p.name FROM products p
+WHERE NOT EXISTS (
+  SELECT 1 FROM order_items i JOIN orders o ON o.id = i.order_id
+  WHERE i.product_id = p.id AND o.status = 'paid'
+);
+## related
+subquery :: العيلة الكبيرة.
+outer-join :: الـ anti-join بطريقة تانية.
+
+@ set-operations | UNION, INTERSECT, EXCEPT | عمليات المجموعات | 2
+## intent
+تجمع نتايج queries فوق بعض، أو تطلع المشترك أو الفرق.
+## p
+list:list المبيعات, list:list النشرة | question:كل الأسامي/من غير تكرار؟ ;; 1>3, 2>3 ;; عندك نتيجتين ومحتاج واحدة
+## problem
+عندك مدن العملاء ومدن الفروع. عايزهم كلهم مرة، والمشترك مرة، واللي في دول بس مرة.
+## s
+list:query A, list:query B | layers:UNION/INTERSECT/EXCEPT | list:النتيجة ;; 1>3, 2>3, 3>4 ;; نفس عدد الـ columns وترتيبها
+## solution
+الـ `JOIN` بيلزق **جنب** بعض، والـ set operations بتلزق **فوق** بعض. `UNION` بيشيل التكرار، `UNION ALL` لأ. `INTERSECT` المشترك. `EXCEPT` اللي في الأول ومش في التاني.
+## a
+users:أصحابك, users:أصحاب صاحبك | hub:دايرتين | check:المشتركين ;; 1>3, 2>3, 3>4 ;; دواير فين: اتحاد وتقاطع وفرق
+## analogy
+فاكر أشكال فين من المدرسة؟ هي دي بالظبط.
+## pic
+in cities_a: SELECT DISTINCT city FROM customers
+in cities_b: SELECT 'Cairo' AS city UNION ALL SELECT 'Tanta' UNION ALL SELECT 'Alex'
+key: city = city
+out: SELECT DISTINCT city FROM customers INTERSECT SELECT * FROM (SELECT 'Cairo' AS city UNION ALL SELECT 'Tanta' UNION ALL SELECT 'Alex') b
+## parts
+UNION :: الكل من غير تكرار.
+UNION ALL :: الكل بالتكرار، وأسرع.
+INTERSECT :: المشترك (MySQL من 8.0.31).
+EXCEPT :: الفرق (MySQL من 8.0.31).
+## steps
+كل query تتنفذ لوحدها.
+النتايج تتركب حسب العملية.
+`ORDER BY` في الآخر على النتيجة كلها.
+## sql
+CREATE TABLE branches (city VARCHAR(20));
+INSERT INTO branches VALUES ('Cairo'), ('Alex'), ('Tanta');
+
+SELECT city FROM customers
+UNION
+SELECT city FROM branches
+ORDER BY city;
+
+SELECT city FROM customers
+INTERSECT
+SELECT city FROM branches;
+
+-- مدن فيها عملاء ومفيهاش فرع
+SELECT city FROM customers
+EXCEPT
+SELECT city FROM branches;
+
+SELECT 'customer' AS type, name FROM customers WHERE city = 'Giza'
+UNION ALL
+SELECT 'employee', name FROM employees WHERE dept = 'Support';
+## walk
+`UNION` طلعت كل مدينة مرة.
+`INTERSECT` المشترك بس.
+`EXCEPT` الترتيب فيها مهم.
+column زي `type` بيعرفك كل row جاي منين.
+## use
+دمج data متشابهة من مصادر مختلفة.
+مقارنة نتيجتين.
+## mistakes
+columns بعدد أو ترتيب مختلف.
+`UNION` وإنت مش محتاج تشيل تكرار: شغل زيادة.
+## tips
+الـ default خليه `UNION ALL` إلا لو محتاج تشيل المكرر.
+## exercise
+هات list واحدة بأسامي المنتجات اللي سعرها فوق 30000 أو خلصت من المخزن.
+## answer
+SELECT name FROM products WHERE price > 30000
+UNION
+SELECT name FROM products WHERE stock = 0;
+## related
+inner-join :: لزق بالجنب.
+conditions :: ساعات `OR` تكفي.
+
+@ case | CASE WHEN | شروط جوه الـ query | 2
+## intent
+`if/else` جوه SQL: تطلع قيمة مختلفة حسب الشرط.
+## p
+db:salary = 25000 | invoice:عايز تصنيف/Senior؟ ;; 1>2 ;; المتخزن رقم، والمطلوب تصنيف
+## problem
+عايز تصنف الموظفين حسب المرتب، أو تعمل report فيه column للمدفوع و column للملغي.
+## s
+db:row | question:WHEN ... | crown:Senior, user:Junior ;; 1>2, 2>3:صح, 2>4:ELSE ;; أول شرط يتحقق يكسب
+## solution
+`CASE WHEN شرط THEN قيمة ... ELSE قيمة END`. بتشتغل في `SELECT` و `ORDER BY` وجوه الـ aggregate functions كمان (conditional aggregation).
+## a
+truck:طرد | question:وزنه؟ | coin:سعر خفيف, coin:سعر تقيل ;; 1>2, 2>3, 2>4 ;; الشحن: سعر حسب الوزن
+## analogy
+شركة الشحن: لحد كيلو بسعر، لحد 5 بسعر، غير كده بسعر تالت.
+## pic
+in employees: SELECT name, salary FROM employees
+where: salary >= 25000
+out: SELECT name, CASE WHEN salary >= 25000 THEN 'Senior' WHEN salary >= 15000 THEN 'Mid' ELSE 'Junior' END AS level FROM employees
+## parts
+WHEN ... THEN :: الشرط والنتيجة.
+ELSE :: الباقي. من غيرها النتيجة `NULL`.
+END :: قفلة الـ CASE.
+SUM(CASE ...) :: عد أو جمع مشروط.
+## steps
+الشروط بتتجرب بالترتيب.
+أول واحد `TRUE` بترجع قيمته ونقف.
+مفيش = `ELSE`.
+## sql
+SELECT name, salary,
+  CASE
+    WHEN salary >= 25000 THEN 'Senior'
+    WHEN salary >= 15000 THEN 'Mid'
+    ELSE 'Junior'
+  END AS level
+FROM employees;
+
+-- pivot: column لكل status
+SELECT MONTH(ordered_on) AS month_no,
+  SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) AS paid,
+  SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending,
+  SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled
+FROM orders
+GROUP BY MONTH(ordered_on)
+ORDER BY month_no;
+## walk
+الترتيب مهم: لو بدأت بـ `>= 15000` كله هياخد Mid.
+الـ status اللي كانت rows بقت columns.
+## use
+تصنيف، pivot reports، ترتيب مخصص.
+## mistakes
+ترتيب شروط غلط.
+تنسى `ELSE` فيظهر `NULL`.
+## tips
+لو التصنيف بيتغير كتير، خليه table بدل ما هو جوه الكود.
+## exercise
+اعرض كل منتج ومعاه حالة المخزن: Out أو Low (أقل من 10) أو OK.
+## answer
+SELECT name, stock,
+  CASE WHEN stock = 0 THEN 'Out' WHEN stock < 10 THEN 'Low' ELSE 'OK' END AS state
+FROM products;
+## related
+aggregate :: اللي بنجمع بيه.
+functions :: تحويلات جاهزة.
+
+@ cte | CTE (WITH) | خطوات ليها أسامي | 2
+## intent
+تدي اسم لنتيجة مؤقتة، وتبني الـ query على خطوات واضحة.
+## p
+code:subquery جوه/subquery | cross:محدش/فاهمها ;; 1>2 ;; القراية من جوه لبره متعبة
+## problem
+query فيها 3 subqueries جوه بعض، وبعد شهر إنت نفسك مش فاهمها.
+## s
+list:totals | list:per_customer | crown:أعلى/من المتوسط ;; 1>2, 2>3 ;; كل خطوة ليها اسم، وبتتقرا من فوق لتحت
+## solution
+`WITH name AS (query)` بيعرّف **Common Table Expression** تقدر تستخدمه في الـ query اللي بعده كأنه table، وممكن تعرّف أكتر من واحد وكل واحد يستخدم اللي قبله.
+## a
+book:وصفة | cup:حضّر الصوص | cup:سوّي المكرونة | check:اخلطهم ;; 1>2, 2>3, 3>4 ;; وصفة بخطوات مسماة
+## analogy
+الوصفة بتقول: "حضّر الصوص" وبعدين "ضيف الصوص". مش بتشرح الصوص جوه كل جملة.
+## pic
+in totals: SELECT order_id, SUM(qty * unit_price) AS total FROM order_items GROUP BY order_id LIMIT 6
+where: total > 3000
+out: WITH totals AS (SELECT order_id, SUM(qty * unit_price) AS total FROM order_items GROUP BY order_id) SELECT order_id, total FROM totals WHERE order_id <= 106 AND total > 3000
+## parts
+WITH :: بداية التعريف.
+name AS (...) :: اسم الخطوة ومحتواها.
+, :: CTE تانية من غير `WITH` جديدة.
+main query :: اللي بتستخدم الأسامي.
+## steps
+تعرّف الخطوة الأولى.
+الخطوة اللي بعدها تقرا منها.
+الـ query الأخيرة تطلع النتيجة.
+الأسامي بتختفي بعد الـ statement.
+## sql
+WITH totals AS (
+  SELECT o.customer_id, SUM(i.qty * i.unit_price) AS spent
+  FROM orders o
+  JOIN order_items i ON i.order_id = o.id
+  WHERE o.status = 'paid'
+  GROUP BY o.customer_id
+),
+average AS (
+  SELECT AVG(spent) AS avg_spent FROM totals
+)
+SELECT c.name, t.spent, ROUND(a.avg_spent) AS average
+FROM totals t
+JOIN customers c ON c.id = t.customer_id
+CROSS JOIN average a
+WHERE t.spent > a.avg_spent
+ORDER BY t.spent DESC;
+## walk
+`totals` حسبت صرف كل عميل.
+`average` حسبت المتوسط من `totals` نفسها.
+الـ query الأخيرة قارنت وجابت الأسامي.
+## use
+queries طويلة، أو نفس النتيجة محتاجها أكتر من مرة.
+وأساس الـ recursive queries.
+## mistakes
+تفتكر إن الـ CTE بتتحفظ: دي للـ statement ده بس.
+تفتكرها دايمًا أسرع: هي للقراية أساسًا.
+## tips
+سمّي كل CTE باللي جواها.
+## exercise
+بـ CTE: هات الأقسام اللي متوسط مرتبها أعلى من 15000.
+## answer
+WITH d AS (SELECT dept, AVG(salary) AS avg_salary FROM employees GROUP BY dept)
+SELECT dept, ROUND(avg_salary) AS avg_salary FROM d WHERE avg_salary > 15000;
+## related
+recursive-cte :: CTE بتنادي نفسها.
+views :: لو عايز تحفظها.
+
+@ views | VIEW | query محفوظة باسم | 2
+## intent
+تحفظ query باسم، وتقرا منها كأنها table.
+## p
+user:Ahmed, user:Mona, user:Ali | code:نفس الـ/query الطويلة ;; 1>4, 2>4, 3>4 ;; كل واحد بينسخ نفس الـ join وبيغلط فيه بشكل مختلف
+## problem
+نفس الـ join الطويل بتاع "إجمالي كل طلب" متكرر في عشر أماكن، وأي تعديل لازم يتعمل عشر مرات.
+## s
+code:CREATE VIEW/order_totals | eye:view | users:الكل يقرا/SELECT ;; 1>2, 2>3 ;; التعريف في مكان واحد
+## solution
+الـ `VIEW` مبتخزنش data، بتخزن الـ query نفسها. كل ما تقرا منها بتتنفذ على الـ data الحالية.
+## a
+eye:شباك | leaf:الجنينة ;; 1>2:يشوف ;; الشباك مش نسخة من الجنينة، بيوريك اللي فيها دلوقتي
+## analogy
+شباك على الجنينة: مش صورة قديمة، اللي بتشوفه هو الموجود دلوقتي.
+## pic
+in order_items: SELECT order_id, qty, unit_price FROM order_items WHERE order_id <= 103
+group: order_id
+out: SELECT order_id, SUM(qty * unit_price) AS total FROM order_items WHERE order_id <= 103 GROUP BY order_id
+## parts
+CREATE VIEW name AS :: تعريف الـ view.
+SELECT من view :: زي أي table.
+CREATE OR REPLACE VIEW :: تعديلها.
+DROP VIEW :: مسح التعريف، والـ data في أمان.
+## steps
+تعرّف الـ view مرة.
+أي query تقرا منها الـ database تدمج تعريفها معاها.
+تتنفذ على الـ data الحالية.
+## sql
+CREATE VIEW order_totals AS
+SELECT o.id AS order_id, c.name AS customer, o.status,
+       SUM(i.qty * i.unit_price) AS total
+FROM orders o
+JOIN customers c   ON c.id = o.customer_id
+JOIN order_items i ON i.order_id = o.id
+GROUP BY o.id, c.name, o.status;
+
+SELECT * FROM order_totals WHERE total > 20000 ORDER BY total DESC;
+
+UPDATE orders SET status = 'paid' WHERE id = 106;
+
+SELECT * FROM order_totals WHERE order_id = 106;
+## walk
+الـ join اتكتب مرة واحدة.
+القراية بقت سطر.
+بعد التعديل الـ view ورّتك الحالة الجديدة فورًا.
+## use
+reports متكررة.
+تدي صلاحية على columns معينة بس.
+## mistakes
+view فوق view فوق view: بطء صعب تتبعه.
+تفتكرها بتسرّع: من غير تخزين مفيش سرعة.
+## tips
+MariaDB/MySQL مفيهمش materialized views؛ لو محتاجها اعمل summary table وحدّثه.
+## exercise
+اعمل view اسمها `available_products` للمنتجات الموجودة في المخزن، واقرا منها أرخص 3.
+## answer
+CREATE VIEW available_products AS SELECT id, name, price FROM products WHERE stock > 0;
+SELECT name, price FROM available_products ORDER BY price LIMIT 3;
+## related
+cte :: اسم مؤقت لـ statement واحدة.
+security :: صلاحيات على view.
+
+@ normalization | Normalization | تقسيم الجداول صح | 2
+## intent
+توزع البيانات على tables عشان كل معلومة تتكتب مرة واحدة.
+## p
+file:table واحد/فيه كل حاجة | copy:نفس التليفون/في 50 سطر ;; 1>2 ;; تعديل واحد محتاج 50 تعديل
+## problem
+table واحد فيه الطلب واسم العميل وتليفونه والمنتج. العميل غيّر رقمه؟ لازم تعدل كل سطوره، ولو نسيت واحد بقى عندك رقمين.
+## s
+file:table كبير | wrench:قسّم | db:customers, db:orders, db:products ;; 1>2, 2>3, 2>4, 2>5 ;; كل معلومة ليها بيت واحد
+## solution
+**1NF**: كل خانة قيمة واحدة. **2NF**: كل column معتمد على الـ key كله. **3NF**: مفيش column معتمد على column مش key. والربط بين الـ tables بالـ foreign keys.
+## a
+phone:رقم صاحبك | book:متسجل مرة/في الـ contacts | chat:كل الشاتات/بتقرا منه ;; 1>2, 2>3 ;; تعدله في مكان، يتغير في كل حتة
+## analogy
+رقم صاحبك متسجل مرة في الـ contacts، مش مكتوب جوه كل رسالة.
+## pic
+in flat: SELECT o.id AS order_id, c.name, c.city, o.status FROM orders o JOIN customers c ON c.id = o.customer_id WHERE c.id IN (1, 2) ORDER BY c.id, o.id
+group: name
+cols: name, city
+## parts
+1NF :: مفيش lists جوه خانة.
+2NF :: مهمة مع الـ composite keys.
+3NF :: المعلومة عن العميل في table العميل.
+denormalization :: تكرار مقصود للسرعة، بعد قياس.
+## steps
+اكتب كل المعلومات اللي محتاجها.
+حدد "الحاجات" الحقيقية: عميل، طلب، منتج.
+لكل حاجة table و primary key.
+اربط بـ foreign keys، والـ many-to-many بـ table وسيط.
+## sql
+CREATE TABLE flat_orders (
+  order_id INT, customer VARCHAR(30), phone VARCHAR(20), products VARCHAR(100)
+);
+INSERT INTO flat_orders VALUES
+(1, 'Ahmed', '0100-111', 'Mouse, Keyboard'),
+(2, 'Ahmed', '0100-111', 'Hub');
+
+-- غلطة شائعة: تعديل سطر وسيبان التاني
+UPDATE flat_orders SET phone = '0122-999' WHERE order_id = 1;
+SELECT DISTINCT customer, phone FROM flat_orders;
+
+-- الشكل الصح: many-to-many بـ table وسيط
+SELECT i.order_id, p.name AS product, i.qty
+FROM order_items i JOIN products p ON p.id = i.product_id
+WHERE i.order_id IN (101, 103);
+## walk
+`products` فيها list جوه خانة: كده مش 1NF.
+بقى للعميل رقمين: ده اسمه update anomaly.
+`order_items` بتحط كل منتج في row لوحده.
+## use
+وإنت بتصمم أي database جديدة.
+## mistakes
+columns زي `product1`, `product2`, `product3`.
+تقسيم مبالغ فيه يخلي كل query عشر joins.
+## tips
+ابدأ بـ 3NF، ومتكررش data إلا لسبب مقاس.
+ملاحظة: `unit_price` في `order_items` مش تكرار غلط؛ ده سعر وقت البيع.
+## exercise
+صمم table وسيط لطلاب وكورسات، والطالب ميتسجلش مرتين في نفس الكورس.
+## answer
+CREATE TABLE enrollments (
+  student_id INT NOT NULL,
+  course_id  INT NOT NULL,
+  PRIMARY KEY (student_id, course_id)
+);
+DESCRIBE enrollments;
+## related
+constraints :: الـ keys.
+inner-join :: ترجّع المعلومات مع بعض.

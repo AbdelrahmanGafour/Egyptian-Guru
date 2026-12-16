@@ -1,0 +1,677 @@
+=== chain-of-responsibility php
+<?php
+abstract class SupportLevel {
+    private ?SupportLevel $next = null;
+
+    public function then(SupportLevel $next): SupportLevel {
+        $this->next = $next;
+        return $next;
+    }
+
+    // يا أحل الـ request يا أعدّيه للي بعدي
+    public function handle(int $severity): string {
+        if ($this->canHandle($severity)) {
+            return static::class . " solved severity $severity";
+        }
+        return $this->next?->handle($severity) ?? "no one can handle $severity";
+    }
+
+    abstract protected function canHandle(int $severity): bool;
+}
+final class Bot extends SupportLevel {
+    protected function canHandle(int $severity): bool { return $severity <= 1; }
+}
+final class Agent extends SupportLevel {
+    protected function canHandle(int $severity): bool { return $severity <= 3; }
+}
+final class Engineer extends SupportLevel {
+    protected function canHandle(int $severity): bool { return $severity <= 5; }
+}
+
+$first = new Bot();
+$first->then(new Agent())->then(new Engineer());
+
+foreach ([1, 3, 5, 9] as $severity) {
+    echo $first->handle($severity), PHP_EOL;
+}
+=== chain-of-responsibility python
+class SupportLevel:
+    max_severity = 0
+
+    def __init__(self, next_level=None):
+        self.next_level = next_level
+
+    # يا أحل الـ request يا أعدّيه للي بعدي
+    def handle(self, severity: int) -> str:
+        if severity <= self.max_severity:
+            return f"{type(self).__name__} solved severity {severity}"
+        if self.next_level:
+            return self.next_level.handle(severity)
+        return f"no one can handle {severity}"
+
+
+class Bot(SupportLevel):
+    max_severity = 1
+
+
+class Agent(SupportLevel):
+    max_severity = 3
+
+
+class Engineer(SupportLevel):
+    max_severity = 5
+
+
+first = Bot(Agent(Engineer()))
+
+for severity in (1, 3, 5, 9):
+    print(first.handle(severity))
+=== command php
+<?php
+final class Lead {
+    public string $status = 'New';
+}
+
+interface Command {
+    public function execute(): void;
+    public function undo(): void;
+}
+
+// الطلب نفسه بقى object عارف ينفذ ويعمل undo
+final class ChangeStatus implements Command {
+    private string $previous = '';
+    public function __construct(private Lead $lead, private string $status) {}
+
+    public function execute(): void {
+        $this->previous = $this->lead->status;
+        $this->lead->status = $this->status;
+    }
+    public function undo(): void { $this->lead->status = $this->previous; }
+}
+
+final class History {
+    /** @var Command[] */
+    private array $done = [];
+
+    public function run(Command $command): void {
+        $command->execute();
+        $this->done[] = $command;
+    }
+    public function undo(): void { array_pop($this->done)?->undo(); }
+}
+
+$lead = new Lead();
+$history = new History();
+
+$history->run(new ChangeStatus($lead, 'Contacted'));
+$history->run(new ChangeStatus($lead, 'Won'));
+echo $lead->status, PHP_EOL;
+
+$history->undo();
+echo $lead->status, PHP_EOL;
+=== command python
+class Lead:
+    status = "New"
+
+
+# الطلب نفسه بقى object عارف ينفذ ويعمل undo
+class ChangeStatus:
+    def __init__(self, lead, status):
+        self.lead, self.status = lead, status
+        self.previous = None
+
+    def execute(self):
+        self.previous = self.lead.status
+        self.lead.status = self.status
+
+    def undo(self):
+        self.lead.status = self.previous
+
+
+class History:
+    def __init__(self):
+        self.done = []
+
+    def run(self, command):
+        command.execute()
+        self.done.append(command)
+
+    def undo(self):
+        if self.done:
+            self.done.pop().undo()
+
+
+lead, history = Lead(), History()
+
+history.run(ChangeStatus(lead, "Contacted"))
+history.run(ChangeStatus(lead, "Won"))
+print(lead.status)
+
+history.undo()
+print(lead.status)
+=== iterator php
+<?php
+final class Contacts implements IteratorAggregate {
+    public int $requests = 0;
+
+    public function __construct(private array $all, private int $pageSize = 2) {}
+
+    // بيجيب page بس لما يحتاجها، والـ client مش شايف pages
+    public function getIterator(): Generator {
+        for ($offset = 0; $offset < count($this->all); $offset += $this->pageSize) {
+            $this->requests++;
+            foreach (array_slice($this->all, $offset, $this->pageSize) as $contact) {
+                yield $contact;
+            }
+        }
+    }
+}
+
+$contacts = new Contacts(['Aya', 'Bassem', 'Claudia', 'Dina', 'Emad']);
+
+foreach ($contacts as $name) {
+    echo $name, ' ';
+}
+echo PHP_EOL, "page requests: {$contacts->requests}", PHP_EOL;
+=== iterator python
+class Contacts:
+    def __init__(self, everyone, page_size=2):
+        self._all = everyone
+        self._page_size = page_size
+        self.requests = 0
+
+    # بيجيب page بس لما يحتاجها، والـ client مش شايف pages
+    def __iter__(self):
+        for offset in range(0, len(self._all), self._page_size):
+            self.requests += 1
+            yield from self._all[offset:offset + self._page_size]
+
+
+contacts = Contacts(["Aya", "Bassem", "Claudia", "Dina", "Emad"])
+
+for name in contacts:
+    print(name, end=" ")
+print(f"\npage requests: {contacts.requests}")
+=== mediator php
+<?php
+// الـ Mediator: المكان الوحيد اللي عارف rules الـ fields
+final class BookingForm {
+    public Field $trip;
+    public Field $returnDate;
+    public Field $submit;
+
+    public function __construct() {
+        $this->trip = new Field($this, 'one-way');
+        $this->returnDate = new Field($this, '');
+        $this->submit = new Field($this, 'ready');
+    }
+
+    public function changed(Field $field): void {
+        $roundTrip = $this->trip->value === 'round';
+        $this->returnDate->enabled = $roundTrip;
+        $this->submit->enabled = !$roundTrip || $this->returnDate->value !== '';
+    }
+}
+
+// الـ field ميعرفش الباقي، بيبلّغ الـ mediator بس
+final class Field {
+    public bool $enabled = true;
+    public function __construct(private BookingForm $form, public string $value) {}
+
+    public function set(string $value): void {
+        $this->value = $value;
+        $this->form->changed($this);
+    }
+}
+
+$form = new BookingForm();
+$form->trip->set('round');
+var_dump($form->submit->enabled);
+$form->returnDate->set('2027-01-10');
+var_dump($form->submit->enabled);
+=== mediator python
+# الـ Mediator: المكان الوحيد اللي عارف rules الـ fields
+class BookingForm:
+    def __init__(self):
+        self.trip = Field(self, "one-way")
+        self.return_date = Field(self, "")
+        self.submit = Field(self, "ready")
+
+    def changed(self, field):
+        round_trip = self.trip.value == "round"
+        self.return_date.enabled = round_trip
+        self.submit.enabled = not round_trip or self.return_date.value != ""
+
+
+# الـ field ميعرفش الباقي، بيبلّغ الـ mediator بس
+class Field:
+    def __init__(self, form, value):
+        self.form, self.value = form, value
+        self.enabled = True
+
+    def set(self, value):
+        self.value = value
+        self.form.changed(self)
+
+
+form = BookingForm()
+form.trip.set("round")
+print(form.submit.enabled)
+form.return_date.set("2027-01-10")
+print(form.submit.enabled)
+=== memento php
+<?php
+// الـ snapshot: مبيتعدلش
+final class Snapshot {
+    public function __construct(
+        public readonly float $price,
+        public readonly float $discount,
+    ) {}
+}
+
+final class QuoteDraft {
+    private float $price = 0;
+    private float $discount = 0;
+
+    public function edit(float $price, float $discount): void {
+        $this->price = $price;
+        $this->discount = $discount;
+    }
+    public function save(): Snapshot { return new Snapshot($this->price, $this->discount); }
+    public function restore(Snapshot $s): void {
+        $this->price = $s->price;
+        $this->discount = $s->discount;
+    }
+    public function total(): float { return $this->price - $this->discount; }
+}
+
+$draft = new QuoteDraft();
+$history = [];                 // الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها
+
+$draft->edit(10000, 500);
+$history[] = $draft->save();
+
+$draft->edit(10000, 4000);
+echo $draft->total(), PHP_EOL;
+
+$draft->restore(array_pop($history));
+echo $draft->total(), PHP_EOL;
+=== memento python
+from dataclasses import dataclass
+
+
+# الـ snapshot: مبيتعدلش
+@dataclass(frozen=True)
+class Snapshot:
+    price: float
+    discount: float
+
+
+class QuoteDraft:
+    def __init__(self):
+        self._price = self._discount = 0
+
+    def edit(self, price, discount):
+        self._price, self._discount = price, discount
+
+    def save(self) -> Snapshot:
+        return Snapshot(self._price, self._discount)
+
+    def restore(self, snapshot: Snapshot):
+        self.edit(snapshot.price, snapshot.discount)
+
+    def total(self):
+        return self._price - self._discount
+
+
+draft = QuoteDraft()
+history = []  # الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها
+
+draft.edit(10000, 500)
+history.append(draft.save())
+
+draft.edit(10000, 4000)
+print(draft.total())
+
+draft.restore(history.pop())
+print(draft.total())
+=== observer php
+<?php
+interface LeadListener {
+    public function onStatus(string $lead, string $status): void;
+}
+
+final class Lead {
+    /** @var LeadListener[] */
+    private array $listeners = [];
+    public function __construct(private string $name) {}
+
+    public function subscribe(LeadListener $listener): void { $this->listeners[] = $listener; }
+
+    // الـ publisher ميعرفش الـ subscribers هيعملوا إيه
+    public function setStatus(string $status): void {
+        foreach ($this->listeners as $listener) {
+            $listener->onStatus($this->name, $status);
+        }
+    }
+}
+
+final class SalesAlert implements LeadListener {
+    public function onStatus(string $lead, string $status): void {
+        echo "alert sales: $lead is $status", PHP_EOL;
+    }
+}
+final class AuditLog implements LeadListener {
+    public function onStatus(string $lead, string $status): void {
+        echo "log: $lead -> $status", PHP_EOL;
+    }
+}
+
+$lead = new Lead('Delta Trading');
+$lead->subscribe(new SalesAlert());
+$lead->subscribe(new AuditLog());
+$lead->setStatus('Qualified');
+=== observer python
+class Lead:
+    def __init__(self, name):
+        self.name = name
+        self._listeners = []
+
+    def subscribe(self, listener):
+        self._listeners.append(listener)
+
+    # الـ publisher ميعرفش الـ subscribers هيعملوا إيه
+    def set_status(self, status):
+        for listener in self._listeners:
+            listener(self.name, status)
+
+
+def sales_alert(lead, status):
+    print(f"alert sales: {lead} is {status}")
+
+
+def audit_log(lead, status):
+    print(f"log: {lead} -> {status}")
+
+
+lead = Lead("Delta Trading")
+lead.subscribe(sales_alert)
+lead.subscribe(audit_log)
+lead.set_status("Qualified")
+=== state php
+<?php
+interface OrderState {
+    public function pay(Order $order): string;
+    public function ship(Order $order): string;
+}
+
+final class Order {
+    public OrderState $state;
+    public function __construct() { $this->state = new Fresh(); }
+
+    // الـ order بيـ delegate للـ state الحالية
+    public function pay(): string { return $this->state->pay($this); }
+    public function ship(): string { return $this->state->ship($this); }
+}
+
+final class Fresh implements OrderState {
+    public function pay(Order $o): string { $o->state = new Paid(); return 'payment received'; }
+    public function ship(Order $o): string { return 'cannot ship before payment'; }
+}
+final class Paid implements OrderState {
+    public function pay(Order $o): string { return 'already paid'; }
+    public function ship(Order $o): string { $o->state = new Shipped(); return 'shipped'; }
+}
+final class Shipped implements OrderState {
+    public function pay(Order $o): string { return 'already paid'; }
+    public function ship(Order $o): string { return 'already shipped'; }
+}
+
+$order = new Order();
+echo $order->ship(), PHP_EOL;
+echo $order->pay(), PHP_EOL;
+echo $order->ship(), PHP_EOL;
+echo $order->pay(), PHP_EOL;
+=== state python
+class Fresh:
+    def pay(self, order):
+        order.state = Paid()
+        return "payment received"
+
+    def ship(self, order):
+        return "cannot ship before payment"
+
+
+class Paid:
+    def pay(self, order):
+        return "already paid"
+
+    def ship(self, order):
+        order.state = Shipped()
+        return "shipped"
+
+
+class Shipped:
+    def pay(self, order):
+        return "already paid"
+
+    def ship(self, order):
+        return "already shipped"
+
+
+class Order:
+    def __init__(self):
+        self.state = Fresh()
+
+    # الـ order بيـ delegate للـ state الحالية
+    def pay(self):
+        return self.state.pay(self)
+
+    def ship(self):
+        return self.state.ship(self)
+
+
+order = Order()
+print(order.ship())
+print(order.pay())
+print(order.ship())
+print(order.pay())
+=== strategy php
+<?php
+interface Discount {
+    public function apply(float $total): float;
+}
+final class NoDiscount implements Discount {
+    public function apply(float $total): float { return $total; }
+}
+final class Percentage implements Discount {
+    public function __construct(private float $percent) {}
+    public function apply(float $total): float { return $total * (100 - $this->percent) / 100; }
+}
+final class FlatAmount implements Discount {
+    public function __construct(private float $amount) {}
+    public function apply(float $total): float { return max(0, $total - $this->amount); }
+}
+
+// الـ cart ميعرفش الخصم بيتحسب إزاي
+final class Cart {
+    public function __construct(private float $total) {}
+    public function checkout(Discount $discount): float {
+        return $discount->apply($this->total);
+    }
+}
+
+$cart = new Cart(1200);
+foreach ([new NoDiscount(), new Percentage(10), new FlatAmount(200)] as $strategy) {
+    echo $strategy::class, ': ', $cart->checkout($strategy), PHP_EOL;
+}
+=== strategy python
+from typing import Callable
+
+# في Python الـ functions كفاية كـ strategies
+Discount = Callable[[float], float]
+
+
+def no_discount(total):
+    return total
+
+
+def percentage(percent) -> Discount:
+    return lambda total: total * (100 - percent) / 100
+
+
+def flat_amount(amount) -> Discount:
+    return lambda total: max(0, total - amount)
+
+
+# الـ cart ميعرفش الخصم بيتحسب إزاي
+class Cart:
+    def __init__(self, total):
+        self.total = total
+
+    def checkout(self, discount: Discount) -> float:
+        return discount(self.total)
+
+
+cart = Cart(1200)
+for name, strategy in [("none", no_discount),
+                       ("10%", percentage(10)),
+                       ("flat 200", flat_amount(200))]:
+    print(f"{name}: {cart.checkout(strategy):.0f}")
+=== template-method php
+<?php
+abstract class Importer {
+    // الهيكل ثابت: parse وبعدين filter وبعدين report
+    final public function import(string $raw): string {
+        $rows = $this->parse($raw);
+        $valid = array_filter($rows, fn (string $email) => str_contains($email, '@'));
+        return $this->report(count($valid), count($rows));
+    }
+
+    abstract protected function parse(string $raw): array;
+
+    // hook اختياري، الـ children ممكن يغيروه
+    protected function report(int $ok, int $all): string {
+        return "imported $ok of $all";
+    }
+}
+final class CsvImporter extends Importer {
+    protected function parse(string $raw): array { return explode(',', $raw); }
+}
+final class JsonImporter extends Importer {
+    protected function parse(string $raw): array { return json_decode($raw, true); }
+}
+
+echo (new CsvImporter())->import('a@x.com,broken,b@x.com'), PHP_EOL;
+echo (new JsonImporter())->import('["c@x.com","d@x.com"]'), PHP_EOL;
+=== template-method python
+import json
+from abc import ABC, abstractmethod
+
+
+class Importer(ABC):
+    # الهيكل ثابت: parse وبعدين filter وبعدين report
+    def import_data(self, raw: str) -> str:
+        rows = self.parse(raw)
+        valid = [email for email in rows if "@" in email]
+        return self.report(len(valid), len(rows))
+
+    @abstractmethod
+    def parse(self, raw: str) -> list[str]: ...
+
+    # hook اختياري، الـ children ممكن يغيروه
+    def report(self, ok, total):
+        return f"imported {ok} of {total}"
+
+
+class CsvImporter(Importer):
+    def parse(self, raw):
+        return raw.split(",")
+
+
+class JsonImporter(Importer):
+    def parse(self, raw):
+        return json.loads(raw)
+
+
+print(CsvImporter().import_data("a@x.com,broken,b@x.com"))
+print(JsonImporter().import_data('["c@x.com","d@x.com"]'))
+=== visitor php
+<?php
+interface Visitor {
+    public function product(Product $p): float;
+    public function service(Service $s): float;
+}
+interface Line {
+    public function accept(Visitor $v): float;
+}
+
+final class Product implements Line {
+    public function __construct(public float $price, public int $qty) {}
+    public function accept(Visitor $v): float { return $v->product($this); }
+}
+final class Service implements Line {
+    public function __construct(public float $hourly, public int $hours) {}
+    public function accept(Visitor $v): float { return $v->service($this); }
+}
+
+// عملية جديدة = visitor جديد، من غير ما نلمس classes البنود
+final class Subtotal implements Visitor {
+    public function product(Product $p): float { return $p->price * $p->qty; }
+    public function service(Service $s): float { return $s->hourly * $s->hours; }
+}
+final class Tax implements Visitor {   // نسب للتجربة بس
+    public function product(Product $p): float { return $p->price * $p->qty * 0.14; }
+    public function service(Service $s): float { return $s->hourly * $s->hours * 0.10; }
+}
+
+$lines = [new Product(500, 2), new Service(300, 5)];
+
+foreach ([new Subtotal(), new Tax()] as $visitor) {
+    $sum = array_sum(array_map(fn (Line $l) => $l->accept($visitor), $lines));
+    echo $visitor::class, ': ', $sum, PHP_EOL;
+}
+=== visitor python
+from dataclasses import dataclass
+
+
+@dataclass
+class Product:
+    price: float
+    qty: int
+
+    def accept(self, visitor):
+        return visitor.product(self)
+
+
+@dataclass
+class Service:
+    hourly: float
+    hours: int
+
+    def accept(self, visitor):
+        return visitor.service(self)
+
+
+# عملية جديدة = visitor جديد، من غير ما نلمس classes البنود
+class Subtotal:
+    def product(self, p):
+        return p.price * p.qty
+
+    def service(self, s):
+        return s.hourly * s.hours
+
+
+class Tax:  # نسب للتجربة بس
+    def product(self, p):
+        return p.price * p.qty * 0.14
+
+    def service(self, s):
+        return s.hourly * s.hours * 0.10
+
+
+lines = [Product(500, 2), Service(300, 5)]
+
+for visitor in (Subtotal(), Tax()):
+    total = sum(line.accept(visitor) for line in lines)
+    print(f"{type(visitor).__name__}: {total:.0f}")

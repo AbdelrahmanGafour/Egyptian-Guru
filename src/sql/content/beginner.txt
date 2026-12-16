@@ -1,0 +1,757 @@
+@ select | SELECT & FROM | تقرأ البيانات | 1
+## intent
+أول أمر هتتعلمه: تقول للـ database أنهي columns عايزها، ومن أنهي table.
+## p
+folder:ملف كبير/فيه كل حاجة | user:إنت ;; 1>2:كله ;; بتفتح الملف كله عشان معلومتين
+## problem
+عندك table اسمه `customers` فيه اسم كل عميل ومدينته وإيميله وتاريخ تسجيله. إنت محتاج الأسامي والمدن بس. لو فتحت الـ table كله هتتوه في data ملهاش لازمة.
+## s
+user:إنت | code:SELECT/name, city | db:customers | list:الأسامي/والمدن ;; 1>2:تكتب, 2>3, 3>4 ;; تطلب اللي عايزه بالاسم، ويرجعلك هو بس
+## solution
+الـ `SELECT` معناه "هاتلي"، وبعده أسامي الـ columns. والـ `FROM` معناه "من"، وبعده اسم الـ table. النتيجة اسمها **result set**، وهي table جديد مؤقت، والـ table الأصلي مبيتغيرش.
+## a
+user:الزبون | book:المنيو | cup:طلبك بس ;; 1>2:تختار, 2>3 ;; بتطلب صنفين من المنيو، مش المطعم كله
+## analogy
+زي المنيو: الأكل كله موجود في المطبخ، وإنت بتقول عايز إيه بالظبط.
+## pic
+in customers: SELECT id, name, city, email FROM customers LIMIT 4
+cols: name, city
+out: SELECT name, city FROM customers LIMIT 4
+## parts
+SELECT :: الـ columns اللي عايز تشوفها، مفصولين بـ comma.
+FROM :: الـ table اللي هتقرا منه.
+* :: معناها "كل الـ columns". مفيدة وإنت بتستكشف بس.
+AS :: بتدي اسم مستعار (alias) للـ column في النتيجة.
+;
+## steps
+الأول الـ database بتروح للـ table اللي في `FROM`.
+بعدين بتاخد من كل row الـ columns اللي في `SELECT`.
+وفي الآخر بترجعلك result set.
+## sql
+-- كل الـ columns (للاستكشاف)
+SELECT * FROM categories;
+
+-- columns محددة، مع alias
+SELECT name AS customer, city FROM customers;
+
+-- ممكن تحسب وإنت بتقرا
+SELECT name, price, price * 1.14 AS price_with_vat
+FROM products
+LIMIT 4;
+## walk
+`*` رجّعت كل حاجة في `categories`.
+`AS customer` غيّرت عنوان الـ column في النتيجة بس، مش في الـ table.
+`price * 1.14` عملية حسابية بتتحسب لكل row لوحده.
+## use
+كل مرة عايز تقرا data.
+لما تعمل report أو صفحة بتعرض list.
+## mistakes
+`SELECT *` في كود الـ production: بيجيب data زيادة ويتكسر لو الـ table اتغير.
+تنسى الـ comma بين columns، فالتاني يتفهم على إنه alias.
+## tips
+اكتب أسامي الـ columns صراحة.
+اكتب الـ keywords بـ capital عشان الـ query تتقري بسهولة.
+## exercise
+هات اسم كل موظف وقسمه ومرتبه السنوي (المرتب × 12).
+## answer
+SELECT name, dept, salary * 12 AS yearly_salary FROM employees;
+## related
+where :: تختار rows معينة بس.
+order-limit :: ترتب النتيجة.
+
+@ where | WHERE | تفلتر الـ rows | 1
+## intent
+`WHERE` بيعدّي الـ rows اللي الشرط بتاعها صح بس.
+## p
+db:كل الطلبات | user:إنت/بتدوّر بعينك ;; 1>2:آلاف ;; بتدور بإيدك على المنتجات الغالية
+## problem
+`SELECT` لوحده بيرجّع كل الـ rows. لو عندك 100,000 منتج وعايز اللي أغلى من 5,000 جنيه، مش هتقراهم واحد واحد.
+## s
+db:products | filter:WHERE/price > 5000 | list:الغالي بس ;; 1>2, 2>3:صح ;; الـ database هي اللي بتفلتر، مش إنت
+## solution
+بعد `FROM` تكتب `WHERE` وبعدها شرط. الـ database بتجرب الشرط على كل row: لو طلع `TRUE` الـ row يعدّي، غير كده يتساب.
+## a
+users:ناس كتير | shield:أمن البوابة/معاه تذكرة؟ | check:يدخل ;; 1>2, 2>3:أيوه ;; اللي الشرط ينطبق عليه بس هو اللي يعدي
+## analogy
+زي أمن الحفلة: بيسأل كل واحد نفس السؤال، واللي إجابته "أيوه" يدخل.
+## pic
+in products: SELECT id, name, price, stock FROM products LIMIT 7
+where: price > 5000
+out: SELECT id, name, price, stock FROM (SELECT * FROM products LIMIT 7) p WHERE price > 5000
+## parts
+= <> :: يساوي / مش يساوي.
+> < >= <= :: مقارنة أرقام وتواريخ ونصوص.
+'text' :: النصوص والتواريخ بين single quotes.
+## steps
+`FROM` تحدد الـ table.
+`WHERE` تجرب الشرط على كل row.
+`SELECT` تاخد الـ columns من الـ rows اللي عدّت بس.
+## sql
+SELECT name, price FROM products WHERE price > 5000;
+
+SELECT name, city FROM customers WHERE city = 'Cairo';
+
+-- التواريخ بصيغة 'YYYY-MM-DD'
+SELECT id, ordered_on, status FROM orders WHERE ordered_on >= '2026-04-01';
+## walk
+أول query: الشرط على رقم.
+التانية: مقارنة نص، ولازم single quotes.
+التالتة: التاريخ بيتكتب سنة-شهر-يوم عشان المقارنة تطلع صح.
+## use
+أي وقت عايز جزء من الـ data.
+ومع `UPDATE` و `DELETE`، وهناك هي مسألة حياة أو موت.
+## mistakes
+تكتب `WHERE` على alias عامله في `SELECT`: مش هيشوفه، لأنه بيتنفذ قبله.
+تقارن رقم متخزن كـ text، فيطلع '9' أكبر من '10'.
+## tips
+فلتر في الـ database مش في الكود: أسرع بكتير.
+جرّب الشرط بـ `SELECT` قبل ما تستخدمه في `DELETE`.
+## exercise
+هات المنتجات اللي خلصت من المخزن (stock يساوي صفر).
+## answer
+SELECT name, price, stock FROM products WHERE stock = 0;
+## related
+conditions :: تجمع أكتر من شرط.
+null :: الشرط على القيم الفاضية ليه قصة.
+
+@ conditions | AND, OR, IN, BETWEEN, LIKE | تجمع الشروط | 1
+## intent
+تركّب شروط أكتر تعقيد، وتدور على قيم في list أو range أو pattern.
+## p
+user:عايز من/القاهرة أو الجيزة | question:شرط واحد؟ ;; 1>2 ;; سؤالك فيه أكتر من شرط
+## problem
+"هاتلي عملاء القاهرة أو الجيزة اللي سجّلوا في 2025" سؤال واحد فيه تلات شروط.
+## s
+filter:city IN/(Cairo, Giza) | plus:AND | clock:BETWEEN/تاريخين | check:النتيجة ;; 1>2, 2>3, 3>4 ;; كل شرط بيضيّق النتيجة أكتر
+## solution
+`AND` لازم الشرطين. `OR` أي واحد منهم. `NOT` عكس الشرط. `IN` اختصار لـ OR كتير، و `BETWEEN` لـ range (بيشمل الطرفين)، و `LIKE` للبحث بجزء من النص.
+## a
+user:إنت | hotel:أوضة فيها بحر/و (فطار أو عشا) | check:الحجز ;; 1>2:فلتر, 2>3 ;; فلاتر الحجز: شروط مع بعض
+## analogy
+زي فلاتر موقع الحجز: "على البحر" **و** ("فطار" **أو** "عشا"). الأقواس بتغيّر المعنى.
+## pic
+in customers: SELECT name, city, joined_on FROM customers
+where: city IN ('Cairo','Giza') AND joined_on < '2026-01-01'
+out: SELECT name, city, joined_on FROM customers WHERE city IN ('Cairo','Giza') AND joined_on < '2026-01-01'
+## parts
+AND / OR / NOT :: روابط منطقية. الـ `AND` أقوى من الـ `OR`.
+IN (...) :: القيمة واحدة من الـ list دي.
+BETWEEN a AND b :: من a لحد b، والطرفين داخلين.
+LIKE :: `%` أي عدد حروف، و `_` حرف واحد.
+## steps
+الأقواس بتتحسب الأول.
+بعدها `NOT` وبعدين `AND` وفي الآخر `OR`.
+الـ row اللي النتيجة النهائية بتاعته `TRUE` بس هو اللي يعدي.
+## sql
+SELECT name, city FROM customers
+WHERE city IN ('Cairo', 'Giza') AND joined_on < '2026-01-01';
+
+SELECT name, price FROM products
+WHERE price BETWEEN 950 AND 3200;
+
+SELECT name FROM products WHERE name LIKE '%Chair%';
+
+-- الأقواس بتفرق
+SELECT name, price, stock FROM products
+WHERE (price < 1000 OR price > 30000) AND stock > 10;
+## walk
+`IN` أقصر وأوضح من `city = 'Cairo' OR city = 'Giza'`.
+`BETWEEN` رجّعت 950 و 3200 نفسهم كمان.
+`'%Chair%'` يعني أي نص فيه Chair في أي مكان.
+من غير الأقواس، شرط `stock > 10` كان هيتطبق على الأسعار الأعلى من 30000 بس.
+## use
+شاشات البحث والفلترة.
+reports بشروط كتير.
+## mistakes
+تخلط `AND` و `OR` من غير أقواس.
+`LIKE '%كلمة'` على table كبير: مش بيستفيد من الـ index.
+`BETWEEN` مع `DATETIME`: آخر يوم بيتقطع عند الساعة 00:00.
+## tips
+حط أقواس حتى لو مش لازمة، القارئ هيشكرك.
+للتواريخ استخدم `>= البداية` و `< اليوم اللي بعد النهاية`.
+## exercise
+هات المنتجات اللي اسمها بيبدأ بـ Laptop أو Phone وسعرها أقل من 35000.
+## answer
+SELECT name, price FROM products
+WHERE (name LIKE 'Laptop%' OR name LIKE 'Phone%') AND price < 35000;
+## related
+where :: الأساس.
+indexes :: ليه `LIKE '%x'` بطيئة.
+
+@ null | NULL | القيمة المجهولة | 1
+## intent
+`NULL` معناها "مش معروف"، مش صفر ومش نص فاضي، وليها قواعدها الخاصة.
+## p
+user:Omar | question:الإيميل؟ | cross:= NULL/مبيرجعش حاجة ;; 1>2, 2>3 ;; مقارنة المجهول بأي حاجة نتيجتها مجهولة
+## problem
+فيه عملاء ملهمش إيميل. تكتب `WHERE email = NULL` وتستغرب إن النتيجة فاضية مع إنهم موجودين.
+## s
+db:customers | filter:IS NULL | users:اللي من غير/إيميل ;; 1>2, 2>3 ;; السؤال الصح: هل القيمة مجهولة؟
+## solution
+`NULL = NULL` نتيجتها مش `TRUE`، نتيجتها `UNKNOWN`. عشان كده بنستخدم `IS NULL` و `IS NOT NULL`. ولو عايز قيمة بديلة، `COALESCE` بيرجّع أول قيمة مش `NULL`.
+## a
+box:علبة مقفولة, box:علبة مقفولة | question:نفس اللي/جواهم؟ ;; 1>3, 2>3 ;; متعرفش، يبقى الإجابة UNKNOWN
+## analogy
+علبتين مقفولين: هل اللي جواهم زي بعض؟ مش "أيوه" ومش "لأ"... متعرفش.
+## pic
+in customers: SELECT id, name, email FROM customers
+where: email IS NULL
+cols: email
+out: SELECT id, name, email FROM customers WHERE email IS NULL
+## parts
+IS NULL :: القيمة مجهولة.
+IS NOT NULL :: القيمة موجودة.
+COALESCE(a, b) :: أول قيمة مش `NULL`.
+NULLIF(a, b) :: يرجّع `NULL` لو a تساوي b، ومفيد ضد القسمة على صفر.
+## steps
+الشرط بيتحسب لكل row.
+أي مقارنة فيها `NULL` بتطلع `UNKNOWN`.
+`WHERE` بتعدّي `TRUE` بس، فالـ `UNKNOWN` بيتساب.
+## sql
+-- غلط: مش هترجّع حاجة
+SELECT name FROM customers WHERE email = NULL;
+
+-- صح
+SELECT name FROM customers WHERE email IS NULL;
+
+SELECT name, COALESCE(email, 'no email') AS email
+FROM customers LIMIT 4;
+
+SELECT NULL + 5 AS math, NULL = NULL AS compare, 10 / NULLIF(0, 0) AS safe_div;
+## walk
+الأولى رجعت empty set رغم إن فيه عميلين من غير إيميل.
+`IS NULL` هي اللي لقتهم.
+`COALESCE` غيّرت شكل النتيجة بس.
+أي عملية حسابية مع `NULL` نتيجتها `NULL`.
+## use
+أي column مسموح يكون فاضي.
+مع `LEFT JOIN` عشان تلاقي اللي ملوش مقابل.
+## mistakes
+`NOT IN` على list فيها `NULL` بترجّع ولا row.
+`COUNT(email)` مبتعدّش الـ `NULL`، عكس `COUNT(*)`.
+## tips
+خلي الـ column `NOT NULL` طالما القيمة مطلوبة.
+متستخدمش `''` أو `0` كأنهم "مجهول".
+## exercise
+هات الطلبات اللي مفيش موظف مسؤول عنها.
+## answer
+SELECT id, customer_id, status FROM orders WHERE employee_id IS NULL;
+## related
+outer-join :: الـ `NULL` بيظهر لوحده هناك.
+aggregate :: الـ functions بتتجاهل `NULL`.
+
+@ order-limit | ORDER BY, LIMIT, DISTINCT | ترتّب وتحدد | 1
+## intent
+ترتب النتيجة، تاخد أول كام row، وتشيل التكرار.
+## p
+list:نتيجة/من غير ترتيب | question:أغلى 3؟ ;; 1>2 ;; الـ database مش بتوعدك بأي ترتيب
+## problem
+عايز أغلى 3 منتجات. من غير ترتيب، الـ rows ممكن ترجع بأي شكل، وممكن يتغير بكرة.
+## s
+db:products | sort:ORDER BY/price DESC | filter:LIMIT 3 | crown:أغلى تلاتة ;; 1>2, 2>3, 3>4 ;; رتّب الأول وبعدين قص
+## solution
+`ORDER BY` بيرتب (`ASC` تصاعدي وهو الـ default، و `DESC` تنازلي). `LIMIT` بياخد أول عدد، و `OFFSET` بينط عدد. `DISTINCT` بيشيل الـ rows المكررة.
+## a
+users:المتسابقين | sort:ترتيب/النتيجة | crown:أول/تلاتة ;; 1>2, 2>3 ;; لوحة الشرف: ترتيب وبعدين أول تلاتة
+## analogy
+زي لوحة الأوائل: ترتّب بالدرجات من فوق لتحت، وتعلق أول تلاتة بس.
+## pic
+in products: SELECT name, price FROM products ORDER BY price DESC LIMIT 6
+where: price >= 17000
+out: SELECT name, price FROM products ORDER BY price DESC LIMIT 3
+## parts
+ORDER BY col :: رتّب بالـ column ده، وممكن أكتر من column.
+ASC / DESC :: تصاعدي / تنازلي.
+LIMIT n OFFSET m :: نط m وهات n.
+DISTINCT :: من غير تكرار.
+## steps
+`WHERE` تفلتر.
+`SELECT` و `DISTINCT` يجهزوا النتيجة.
+`ORDER BY` ترتبها.
+`LIMIT` تقص آخر خطوة.
+## sql
+SELECT name, price FROM products ORDER BY price DESC LIMIT 3;
+
+-- رتّب بالقسم، وجوه القسم بالمرتب الأعلى
+SELECT dept, name, salary FROM employees ORDER BY dept, salary DESC;
+
+-- الصفحة التانية، 3 في الصفحة
+SELECT id, name FROM customers ORDER BY id LIMIT 3 OFFSET 3;
+
+SELECT DISTINCT city FROM customers ORDER BY city;
+## walk
+`DESC` خلت الأغلى الأول.
+الـ column التاني في الترتيب بيشتغل لما الأول يتساوى.
+`OFFSET 3` نط أول صفحة.
+المدن ظهرت مرة واحدة لكل مدينة.
+## use
+top lists و pagination.
+تعرف القيم الموجودة في column.
+## mistakes
+`LIMIT` من غير `ORDER BY`: نتيجة عشوائية.
+`OFFSET` كبير جدًا: الـ database بتقرا وترمي كل اللي قبله.
+## tips
+في الـ pagination رتّب بحاجة unique زي `id` عشان متتكررش rows.
+للـ tables الكبيرة استخدم `WHERE id > آخر_id` بدل `OFFSET`.
+## exercise
+هات أحدث طلبين (بالتاريخ).
+## answer
+SELECT id, ordered_on, status FROM orders ORDER BY ordered_on DESC LIMIT 2;
+## related
+window-rank :: أول تلاتة **في كل قسم**.
+indexes :: الترتيب من الـ index أسرع.
+
+@ functions | String, Number & Date Functions | دوال جاهزة | 1
+## intent
+functions جاهزة بتعدل على النصوص والأرقام والتواريخ وإنت بتقرا.
+## p
+db:data خام | invoice:report/شكله وحش ;; 1>2 ;; الـ data متخزنة بشكل، وإنت عايز تعرضها بشكل تاني
+## problem
+عايز الاسم capital، والتاريخ مكتوب "05 Jan 2026"، والسعر متقرب. التخزين حاجة والعرض حاجة.
+## s
+db:data خام | gear:ROUND/DATE_FORMAT | invoice:report/مترتب ;; 1>2, 2>3 ;; الـ function بتاخد قيمة وترجّع قيمة
+## solution
+كل function بتتطبق على كل row لوحده (اسمها scalar function): `CONCAT`, `UPPER`, `CHAR_LENGTH`, `ROUND`, `DATE_FORMAT`, `DATEDIFF` وغيرهم.
+## a
+leaf:خضار | cup:خلاط | cup:عصير ;; 1>2, 2>3 ;; حاجة تدخل، تتحول، وتطلع
+## analogy
+زي الخلاط: تحط حاجة، يطلعلك نفس الحاجة بشكل جديد، والأصل في التلاجة زي ما هو.
+## pic
+in customers: SELECT name, joined_on FROM customers LIMIT 4
+cols: name, joined_on
+out: SELECT UPPER(name) AS name, DATE_FORMAT(joined_on, '%d %b %Y') AS joined FROM customers LIMIT 4
+## parts
+CONCAT, UPPER, LOWER, SUBSTRING :: شغل النصوص.
+ROUND, CEIL, FLOOR, ABS :: شغل الأرقام.
+YEAR, MONTH, DATE_FORMAT, DATEDIFF :: شغل التواريخ.
+CHAR_LENGTH :: عدد الحروف (`LENGTH` بتعد bytes).
+## steps
+الـ database بتقرا الـ row.
+بتمرر قيمة الـ column للـ function.
+بترجّع الناتج في النتيجة من غير ما تغير المتخزن.
+## sql
+SELECT CONCAT(name, ' (', city, ')') AS label, CHAR_LENGTH(name) AS letters
+FROM customers LIMIT 3;
+
+SELECT name, ROUND(price * 1.14) AS with_vat FROM products LIMIT 3;
+
+SELECT id,
+       DATE_FORMAT(ordered_on, '%d %b %Y') AS pretty,
+       MONTH(ordered_on) AS month_no,
+       DATEDIFF('2026-06-01', ordered_on) AS days_ago
+FROM orders LIMIT 3;
+
+SELECT LENGTH('مصر') AS bytes, CHAR_LENGTH('مصر') AS chars;
+## walk
+`CONCAT` لزقت النصوص.
+`ROUND` قربت لأقرب جنيه.
+`DATEDIFF` بترجّع الفرق بالأيام.
+العربي في `utf8mb4` كل حرف فيه 2 bytes، عشان كده الرقمين مختلفين.
+## use
+تجهيز data للـ reports.
+حسابات على التواريخ.
+## mistakes
+function على column جوه `WHERE` (زي `YEAR(ordered_on) = 2026`) بتعطل الـ index.
+`CONCAT` مع `NULL` بترجّع `NULL`.
+## tips
+اكتب الشرط كـ range: `ordered_on >= '2026-01-01' AND ordered_on < '2027-01-01'`.
+استخدم `CONCAT_WS` لو فيه احتمال `NULL`.
+## exercise
+هات اسم كل عميل وعدد الأيام من تسجيله لحد 2026-06-01.
+## answer
+SELECT name, DATEDIFF('2026-06-01', joined_on) AS days FROM customers;
+## related
+case :: تحويل بشروط من عندك.
+explain :: تعرف الـ index اتعطل ولا لأ.
+
+@ aggregate | COUNT, SUM, AVG, MIN, MAX | تلخيص الأرقام | 1
+## intent
+تحوّل rows كتير لرقم واحد: العدد، المجموع، المتوسط، أصغر وأكبر قيمة.
+## p
+list:مئات الـ rows | question:المجموع كام؟ ;; 1>2 ;; المدير مش عايز rows، عايز رقم
+## problem
+"عندنا كام عميل؟ ومتوسط المرتبات كام؟" الإجابة رقم، مش table طويل.
+## s
+list:كل الـ rows | calc:COUNT/SUM | chart:رقم واحد ;; 1>2, 2>3 ;; rows كتير تدخل، رقم واحد يطلع
+## solution
+دي اسمها **aggregate functions**: بتاخد column من rows كتير وترجّع قيمة واحدة. `COUNT(*)` بتعد الـ rows، و `COUNT(col)` بتعد القيم اللي مش `NULL`.
+## a
+coin:حصالة | calc:تعد | coin:المجموع ;; 1>2, 2>3 ;; فكّيت الحصالة وطلعت برقم واحد
+## analogy
+زي ما تفك الحصالة: مش مهم كل عملة لوحدها، المهم المجموع كام.
+## pic
+in employees: SELECT name, salary FROM employees
+cols: salary
+out: SELECT COUNT(*) AS employees, SUM(salary) AS total, ROUND(AVG(salary)) AS average FROM employees
+## parts
+COUNT(*) :: عدد الـ rows.
+COUNT(DISTINCT col) :: عدد القيم المختلفة.
+SUM, AVG :: المجموع والمتوسط.
+MIN, MAX :: أصغر وأكبر قيمة.
+## steps
+`FROM` و `WHERE` يحددوا الـ rows.
+الـ aggregate function تمر عليهم كلهم.
+النتيجة row واحد.
+## sql
+SELECT COUNT(*) AS customers,
+       COUNT(email) AS with_email,
+       COUNT(DISTINCT city) AS cities
+FROM customers;
+
+SELECT MIN(salary) AS lowest, MAX(salary) AS highest, ROUND(AVG(salary), 2) AS average
+FROM employees;
+
+SELECT SUM(qty * unit_price) AS revenue FROM order_items;
+## walk
+8 عملاء، 6 منهم عندهم إيميل، في 4 مدن.
+`AVG` بتتجاهل الـ `NULL` في الحساب.
+`SUM` لتعبير كامل: اضرب لكل row وبعدين اجمع.
+## use
+أرقام الـ dashboard.
+تتأكد من حجم data قبل ما تعدلها.
+## mistakes
+تخلط column عادي مع aggregate من غير `GROUP BY`.
+`SUM` على صفر rows بترجّع `NULL` مش صفر.
+## tips
+`COALESCE(SUM(x), 0)` لو الكود مستني رقم.
+ادي كل aggregate اسم واضح بـ `AS`.
+## exercise
+هات عدد الطلبات المدفوعة (paid) وتاريخ آخر واحد.
+## answer
+SELECT COUNT(*) AS paid_orders, MAX(ordered_on) AS last_paid FROM orders WHERE status = 'paid';
+## related
+group-by :: رقم لكل مجموعة.
+window-running :: تلخيص من غير ما الـ rows تختفي.
+
+@ group-by | GROUP BY | تقسيم لمجموعات | 1
+## intent
+تقسم الـ rows لمجموعات، وتحسب رقم لكل مجموعة لوحدها.
+## p
+list:موظفين/من كل الأقسام | question:مجموع كل/قسم؟ ;; 1>2 ;; رقم واحد للشركة كلها مش كفاية
+## problem
+`SUM(salary)` بتديك رقم واحد. إنت عايز المجموع **لكل قسم**.
+## s
+list:الموظفين | layers:GROUP BY/dept | folder:Sales, folder:IT, folder:Support ;; 1>2, 2>3, 2>4, 2>5 ;; كل مجموعة ليها حسابها
+## solution
+`GROUP BY dept` بيلم الـ rows اللي ليها نفس الـ `dept` في مجموعة، وأي aggregate function بتتحسب جوه كل مجموعة. النتيجة row لكل مجموعة.
+## a
+box:غسيل متلخبط | folder:أبيض, folder:ألوان | calc:عد كل/كومة ;; 1>2, 1>3, 2>4, 3>4 ;; تفرز الأول وبعدين تعد
+## analogy
+زي فرز الغسيل: كومة للأبيض وكومة للألوان، وبعدين تعد كل كومة.
+## pic
+in employees: SELECT name, dept, salary FROM employees
+group: dept
+out: SELECT dept, COUNT(*) AS people, SUM(salary) AS total FROM employees GROUP BY dept ORDER BY dept
+## parts
+GROUP BY col :: أساس التقسيم.
+aggregate :: بتتحسب مرة لكل مجموعة.
+أكتر من column :: مجموعة لكل تركيبة مختلفة.
+## steps
+`WHERE` تفلتر الـ rows.
+`GROUP BY` تلمهم في مجموعات.
+الـ aggregate تتحسب لكل مجموعة.
+`ORDER BY` ترتب المجموعات.
+## sql
+SELECT dept, COUNT(*) AS people, SUM(salary) AS total
+FROM employees
+GROUP BY dept
+ORDER BY total DESC;
+
+SELECT city, COUNT(*) AS customers FROM customers GROUP BY city;
+
+SELECT MONTH(ordered_on) AS month_no, status, COUNT(*) AS orders
+FROM orders
+GROUP BY MONTH(ordered_on), status
+ORDER BY month_no, status
+LIMIT 6;
+
+-- @error
+SELECT dept, name, COUNT(*) FROM employees GROUP BY dept;
+## walk
+أربع أقسام، يبقى أربع rows.
+نفس الفكرة على المدن.
+الـ grouping بعمودين: شهر وحالة.
+الأخيرة غلط: `name` فيه كذا قيمة جوه المجموعة، فأنهي واحدة يعرض؟ (MySQL 8 بيرفضها، و MariaDB بترفضها لو `ONLY_FULL_GROUP_BY` شغال).
+## use
+reports: مبيعات كل شهر، طلبات كل عميل.
+## mistakes
+column في `SELECT` لا هو في `GROUP BY` ولا جوه aggregate.
+تنسى إن `NULL` بتعمل مجموعة لوحدها.
+## tips
+القاعدة: كل column عادي في `SELECT` لازم يبقى في `GROUP BY`.
+فعّل `ONLY_FULL_GROUP_BY` عشان الـ database تمسك الغلط بدالك.
+## exercise
+هات عدد الطلبات لكل status.
+## answer
+SELECT status, COUNT(*) AS orders FROM orders GROUP BY status;
+## related
+having :: تفلتر المجموعات نفسها.
+window-rank :: تقسيم من غير دمج.
+
+@ having | HAVING | تفلتر المجموعات | 1
+## intent
+`HAVING` زي `WHERE` بس بتشتغل على المجموعات بعد الحساب.
+## p
+layers:مجموعات | filter:WHERE | cross:error ;; 1>2:SUM > x, 2>3 ;; وقت WHERE لسه مفيش مجموعات ولا مجاميع
+## problem
+عايز الأقسام اللي مجموع مرتباتها فوق 40,000 بس. `WHERE SUM(salary) > 40000` بتطلع error.
+## s
+filter:WHERE/على الـ rows | layers:GROUP BY | filter:HAVING/على المجموعات | check:النتيجة ;; 1>2, 2>3, 3>4 ;; فلتر قبل التجميع، وفلتر بعده
+## solution
+`WHERE` بتشتغل **قبل** التجميع على الـ rows. `HAVING` بتشتغل **بعده** على المجموعات، وتقدر تستخدم فيها aggregate functions.
+## a
+users:فرق | calc:نقاط كل/فريق | filter:فوق 50 | crown:يتأهل ;; 1>2, 2>3, 3>4 ;; بتفلتر الفرق بمجموعها، مش اللاعيبة
+## analogy
+في المسابقة: الأول بتمنع اللاعيب الموقوفين (WHERE)، وبعدين تحسب نقاط كل فريق وتأهل اللي عدّى الحد (HAVING).
+## pic
+in employees: SELECT dept, COUNT(*) AS people, SUM(salary) AS total FROM employees GROUP BY dept
+where: total > 40000
+out: SELECT dept, SUM(salary) AS total FROM employees GROUP BY dept HAVING SUM(salary) > 40000
+## parts
+WHERE :: فلتر على الـ rows، قبل `GROUP BY`.
+HAVING :: فلتر على المجموعات، بعد `GROUP BY`.
+## steps
+`FROM`
+`WHERE`
+`GROUP BY`
+`HAVING`
+`SELECT` وبعدها `ORDER BY` و `LIMIT`
+## sql
+SELECT dept, SUM(salary) AS total
+FROM employees
+GROUP BY dept
+HAVING SUM(salary) > 40000;
+
+-- الاتنين مع بعض
+SELECT customer_id, COUNT(*) AS paid_orders
+FROM orders
+WHERE status = 'paid'
+GROUP BY customer_id
+HAVING COUNT(*) >= 2
+ORDER BY paid_orders DESC;
+## walk
+`HAVING` شالت الأقسام الصغيرة.
+`WHERE` سابت المدفوع بس، وبعدين `HAVING` سابت العملاء اللي عندهم طلبين أو أكتر.
+## use
+"العملاء اللي اشتروا أكتر من X مرة".
+تلاقي القيم المكررة: `HAVING COUNT(*) > 1`.
+## mistakes
+تحط شرط على column عادي في `HAVING` بدل `WHERE`: أبطأ من غير سبب.
+## tips
+أي شرط ينفع قبل التجميع، حطه في `WHERE`.
+## exercise
+هات المنتجات اللي اتباع منها 4 قطع أو أكتر في المجموع.
+## answer
+SELECT product_id, SUM(qty) AS sold FROM order_items GROUP BY product_id HAVING SUM(qty) >= 4;
+## related
+group-by :: الأساس.
+query-order :: ترتيب التنفيذ كامل.
+
+@ create-table | CREATE TABLE & Data Types | تبني table | 1
+## intent
+تعرّف table جديد: أسامي الـ columns ونوع كل واحد.
+## p
+file:sheet/كل حاجة text | cross:تواريخ وأرقام/متلخبطة ;; 1>2 ;; من غير أنواع، أي حاجة تتكتب في أي مكان
+## problem
+في الـ spreadsheet ممكن تكتب "بكرة" في خانة التاريخ. وبعدها الترتيب والحساب يبوظوا.
+## s
+code:CREATE/TABLE | form:price DECIMAL/day DATE | db:table منضبط ;; 1>2, 2>3 ;; كل column ليه نوع، والـ database بتحرس عليه
+## solution
+`CREATE TABLE` بيحدد شكل الـ table (اسمه **schema**). كل column ليه **data type**: أرقام (`INT`, `DECIMAL`)، نصوص (`VARCHAR`, `TEXT`)، تواريخ (`DATE`, `DATETIME`)، و `BOOLEAN`.
+## a
+box:درج الشوك, box:درج المعالق | check:كل حاجة/في مكانها ;; 1>3, 2>3 ;; كل درج لنوع واحد
+## analogy
+زي درج المطبخ المقسم: خانة للشوك وخانة للمعالق. التنظيم من الأول بيوفر وقت بعدين.
+## pic
+in products_schema: SELECT COLUMN_NAME AS column_name, COLUMN_TYPE AS type, IS_NULLABLE AS nullable FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = 'shop' AND TABLE_NAME = 'products' ORDER BY ORDINAL_POSITION
+cols: type
+## parts
+INT / BIGINT :: أرقام صحيحة.
+DECIMAL(10,2) :: أرقام بدقة ثابتة، وده بتاع الفلوس.
+VARCHAR(n) / TEXT :: نص بحد أقصى / نص طويل.
+DATE / DATETIME / TIMESTAMP :: تاريخ، أو تاريخ ووقت.
+## steps
+حدد الـ table بيمثل إيه (row واحد = حاجة واحدة).
+اختار الـ columns وأنواعها.
+حدد الـ primary key والـ columns اللي لازم تتملي.
+`ALTER TABLE` للتعديل بعدين، و `DROP TABLE` للمسح.
+## sql
+CREATE TABLE suppliers (
+  id        INT PRIMARY KEY AUTO_INCREMENT,
+  name      VARCHAR(80) NOT NULL,
+  phone     VARCHAR(20),
+  rating    TINYINT DEFAULT 3,
+  added_on  DATE NOT NULL
+);
+
+ALTER TABLE suppliers ADD COLUMN city VARCHAR(30);
+
+DESCRIBE suppliers;
+
+-- الفلوس: DECIMAL مش FLOAT
+SELECT CAST(0.1 AS DOUBLE) + CAST(0.2 AS DOUBLE) = 0.3 AS float_ok,
+       CAST(0.1 AS DECIMAL(3,1)) + CAST(0.2 AS DECIMAL(3,1)) = 0.3 AS decimal_ok;
+## walk
+الـ `id` بيزيد لوحده بفضل `AUTO_INCREMENT`.
+`ALTER TABLE` ضافت column على table موجود.
+`DESCRIBE` بتوريك الـ schema.
+`FLOAT/DOUBLE` تقريبية، عشان كده المقارنة طلعت 0، و `DECIMAL` مظبوطة.
+## use
+أي مشروع أو feature جديدة محتاجة تخزين.
+## mistakes
+`FLOAT` للفلوس.
+تخزن التاريخ كـ `VARCHAR`.
+رقم التليفون كـ `INT`: الصفر اللي في الأول هيضيع.
+## tips
+استخدم `utf8mb4` عشان العربي والـ emoji.
+أسامي واضحة وثابتة: `created_on`, `customer_id`.
+## exercise
+اعمل table اسمه `coupons` فيه code ونسبة خصم وتاريخ انتهاء، وبعدين اعرض شكله.
+## answer
+CREATE TABLE coupons (
+  code       VARCHAR(20) PRIMARY KEY,
+  percent    TINYINT NOT NULL,
+  expires_on DATE NOT NULL
+);
+DESCRIBE coupons;
+## related
+constraints :: قواعد تحمي الـ data.
+normalization :: تقسم الـ tables إزاي.
+
+@ insert-update-delete | INSERT, UPDATE, DELETE | تغيّر البيانات | 1
+## intent
+تضيف rows جديدة، تعدل الموجود، وتمسح.
+## p
+user:إنت | cross:UPDATE من/غير WHERE | users:كل العملاء/اتعدلوا ;; 1>2, 2>3 ;; أشهر كارثة في تاريخ المبرمجين
+## problem
+القراية مش كفاية. وكمان `UPDATE` أو `DELETE` من غير `WHERE` بيتطبقوا على **كل** الـ table.
+## s
+plus:INSERT | wrench:UPDATE/... WHERE id=9 | cross:DELETE/... WHERE id=9 | db:table ;; 1>2, 2>3, 3>4 ;; تضيف، تعدل، تمسح، ودايمًا بشرط
+## solution
+`INSERT INTO` بتضيف، `UPDATE ... SET` بتعدل، `DELETE FROM` بتمسح. التلاتة دول اسمهم **DML**. اتعود تكتب الـ `WHERE` الأول.
+## a
+list:دفتر العملاء | plus:تكتب سطر, wrench:تصلح سطر, cross:تشطب سطر ;; 1>2, 1>3, 1>4 ;; دفتر عادي: إضافة وتصليح وشطب
+## analogy
+زي دفتر الحسابات: بتكتب سطر، تصلح سطر، تشطب سطر. بس هنا الشطب ملوش أثر.
+## pic
+in customers: SELECT id, name, city FROM customers LIMIT 5
+where: id = 3
+label: بعد UPDATE ... SET city = 'Cairo' WHERE id = 3
+out: SELECT id, name, IF(id = 3, 'Cairo', city) AS city FROM customers LIMIT 5
+## parts
+INSERT INTO t (cols) VALUES (...) :: إضافة row أو أكتر.
+UPDATE t SET col = v WHERE ... :: تعديل.
+DELETE FROM t WHERE ... :: مسح rows.
+TRUNCATE t :: يفضي الـ table كله بسرعة.
+## steps
+جرّب الشرط بـ `SELECT` الأول.
+نفّذ الـ `UPDATE` أو `DELETE` بنفس الشرط.
+راجع عدد الـ rows المتأثرة.
+في الشغل المهم اعمل ده جوه transaction.
+## sql
+INSERT INTO customers (name, city, email, joined_on)
+VALUES ('Heba Sami', 'Tanta', 'heba@example.com', '2026-06-01'),
+       ('Adel Nasr', 'Cairo', NULL, '2026-06-02');
+
+UPDATE customers SET city = 'Cairo' WHERE id = 3;
+
+UPDATE products SET price = price * 1.10 WHERE category_id = 7;
+
+DELETE FROM customers WHERE name = 'Adel Nasr';
+
+SELECT id, name, city FROM customers WHERE id IN (3, 9, 10);
+
+-- @error
+DELETE FROM customers WHERE id = 1;
+## walk
+صفّين اتضافوا بأمر واحد.
+`WHERE id = 3` حددت row واحد.
+سعر الكراسي زاد 10%.
+Adel اتمسح، فظهر 3 و 9 بس.
+المسح الأخير اترفض: العميل 1 ليه طلبات، والـ foreign key بيحميها.
+## use
+أي إضافة أو تعديل من الـ application.
+## mistakes
+`UPDATE` أو `DELETE` من غير `WHERE`.
+`INSERT` من غير أسامي الـ columns.
+## tips
+فعّل safe update mode وإنت شغال يدوي.
+كتير من الأنظمة (منها CRMs) بتعمل **soft delete** بـ column زي `deleted` بدل المسح الحقيقي.
+## exercise
+ضيف منتج جديد "Desk Lamp" في category رقم 6 بسعر 600، واعرضه.
+## answer
+INSERT INTO products (name, category_id, price) VALUES ('Desk Lamp', 6, 600);
+SELECT id, name, price, stock FROM products WHERE name = 'Desk Lamp';
+## related
+transactions :: تقدر ترجع في كلامك.
+constraints :: ليه المسح اترفض.
+
+@ constraints | PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK | قواعد الحماية | 1
+## intent
+قواعد بتحطها على الـ table، والـ database بترفض أي data تكسرها.
+## p
+robot:bug في/الكود | db:data/غلط | question:طلب لعميل/مش موجود؟ ;; 1>2, 2>3 ;; لو الحراسة في الكود بس، أي bug يعدّي
+## problem
+كود فيه bug، أو حد كتب query بإيده، فظهر طلب لعميل مش موجود، وسعر بالسالب، وإيميلين متكررين.
+## s
+code:أي كود | shield:constraints | db:data/سليمة ;; 1>2, 2>3:لو صح ;; الحارس على باب الـ database نفسها
+## solution
+`PRIMARY KEY` هوية الـ row (unique ومش `NULL`). `FOREIGN KEY` لازم القيمة تكون موجودة في table تاني. `UNIQUE` ممنوع التكرار. `CHECK` شرط لازم يتحقق. و `NOT NULL` و `DEFAULT`.
+## a
+users:الداخلين | shield:أمن العمارة | check:ساكن/معروف ;; 1>2, 2>3:بطاقة ;; مفيش دخول من غير ما القاعدة تتحقق
+## analogy
+زي أمن العمارة: مهما الزائر قال، من غير ما القاعدة تتحقق مش هيعدي.
+## pic
+in orders: SELECT id, customer_id, status FROM orders LIMIT 4
+in customers: SELECT id, name FROM customers LIMIT 4
+key: customer_id = id
+## parts
+PRIMARY KEY :: هوية الـ row. واحد بس لكل table (وممكن من أكتر من column).
+FOREIGN KEY :: رابط لـ row في table تاني (referential integrity).
+UNIQUE :: القيمة متتكررش.
+CHECK :: شرط على القيمة.
+## steps
+تيجي `INSERT` أو `UPDATE`.
+الـ database تراجع كل constraint.
+لو واحدة اتكسرت، الأمر كله بيترفض ويرجعلك error.
+## sql
+CREATE TABLE reviews (
+  id          INT PRIMARY KEY AUTO_INCREMENT,
+  product_id  INT NOT NULL,
+  email       VARCHAR(100) NOT NULL,
+  stars       TINYINT NOT NULL CHECK (stars BETWEEN 1 AND 5),
+  UNIQUE (product_id, email),
+  FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+);
+
+INSERT INTO reviews (product_id, email, stars) VALUES (3, 'mona@example.com', 5);
+
+-- @error
+INSERT INTO reviews (product_id, email, stars) VALUES (3, 'mona@example.com', 4);
+
+-- @error
+INSERT INTO reviews (product_id, email, stars) VALUES (3, 'sara@example.com', 9);
+
+-- @error
+INSERT INTO reviews (product_id, email, stars) VALUES (999, 'sara@example.com', 4);
+## walk
+الأول عدّى.
+نفس الإيميل على نفس المنتج: `UNIQUE` رفض.
+9 نجوم: `CHECK` رفض.
+منتج مش موجود: `FOREIGN KEY` رفض.
+## use
+في كل table تقريبًا.
+## mistakes
+تعتمد على الكود بس وتسيب الـ database من غير قواعد.
+`ON DELETE CASCADE` من غير تفكير: مسح واحد يمسح آلاف.
+## tips
+الـ validation في الكود للمستخدم، والـ constraints للأمان. محتاج الاتنين.
+سمّي الـ constraints بأسامي واضحة عشان رسالة الـ error تبقى مفهومة.
+## exercise
+جرّب تضيف account برصيد سالب.
+## answer
+-- @error
+INSERT INTO accounts (id, owner, balance) VALUES (3, 'Omar', -50);
+## related
+normalization :: الـ keys أساس التقسيم.
+inner-join :: الربط بالـ foreign key.

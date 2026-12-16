@@ -1,0 +1,697 @@
+=== extract-method php
+<?php
+function printInvoice(array $order): void {
+    // subtotal
+    $total = 0;
+    foreach ($order['items'] as $item) {
+        $total += $item['price'] * $item['qty'];
+    }
+    // discount
+    if ($total > 5000) {
+        $total = $total * 0.9;
+    }
+    // shipping
+    if ($order['city'] !== 'Cairo') {
+        $total += 60;
+    }
+    // tax
+    $total = $total * 1.14;
+
+    echo "Customer: {$order['customer']}\n";
+    foreach ($order['items'] as $item) {
+        echo "- {$item['name']} x{$item['qty']}\n";
+    }
+    echo "Total: " . number_format($total, 2) . "\n";
+}
+
+printInvoice([
+    'customer' => 'Mona', 'city' => 'Alex',
+    'items' => [
+        ['name' => 'Laptop bag', 'price' => 3000, 'qty' => 2],
+        ['name' => 'Mouse', 'price' => 450, 'qty' => 1],
+    ],
+]);
+--- after
+<?php
+function subtotal(array $items): float {
+    $total = 0;
+    foreach ($items as $item) {
+        $total += $item['price'] * $item['qty'];
+    }
+    return $total;
+}
+
+function applyDiscount(float $total): float {
+    return $total > 5000 ? $total * 0.9 : $total;
+}
+
+function addShipping(float $total, string $city): float {
+    return $city === 'Cairo' ? $total : $total + 60;
+}
+
+function addTax(float $total): float {
+    return $total * 1.14;
+}
+
+function printInvoice(array $order): void {
+    $total = subtotal($order['items']);
+    $total = applyDiscount($total);
+    $total = addShipping($total, $order['city']);
+    $total = addTax($total);
+
+    echo "Customer: {$order['customer']}\n";
+    foreach ($order['items'] as $item) {
+        echo "- {$item['name']} x{$item['qty']}\n";
+    }
+    echo "Total: " . number_format($total, 2) . "\n";
+}
+
+printInvoice([
+    'customer' => 'Mona', 'city' => 'Alex',
+    'items' => [
+        ['name' => 'Laptop bag', 'price' => 3000, 'qty' => 2],
+        ['name' => 'Mouse', 'price' => 450, 'qty' => 1],
+    ],
+]);
+=== extract-method python
+def print_invoice(order):
+    # subtotal
+    total = 0
+    for item in order["items"]:
+        total += item["price"] * item["qty"]
+    # discount
+    if total > 5000:
+        total = total * 0.9
+    # shipping
+    if order["city"] != "Cairo":
+        total += 60
+    # tax
+    total = total * 1.14
+
+    print(f"Customer: {order['customer']}")
+    for item in order["items"]:
+        print(f"- {item['name']} x{item['qty']}")
+    print(f"Total: {total:,.2f}")
+
+
+print_invoice({
+    "customer": "Mona", "city": "Alex",
+    "items": [
+        {"name": "Laptop bag", "price": 3000, "qty": 2},
+        {"name": "Mouse", "price": 450, "qty": 1},
+    ],
+})
+--- after
+def subtotal(items):
+    return sum(i["price"] * i["qty"] for i in items)
+
+
+def apply_discount(total):
+    return total * 0.9 if total > 5000 else total
+
+
+def add_shipping(total, city):
+    return total if city == "Cairo" else total + 60
+
+
+def add_tax(total):
+    return total * 1.14
+
+
+def print_invoice(order):
+    total = subtotal(order["items"])
+    total = apply_discount(total)
+    total = add_shipping(total, order["city"])
+    total = add_tax(total)
+
+    print(f"Customer: {order['customer']}")
+    for item in order["items"]:
+        print(f"- {item['name']} x{item['qty']}")
+    print(f"Total: {total:,.2f}")
+
+
+print_invoice({
+    "customer": "Mona", "city": "Alex",
+    "items": [
+        {"name": "Laptop bag", "price": 3000, "qty": 2},
+        {"name": "Mouse", "price": 450, "qty": 1},
+    ],
+})
+=== extract-variable php
+<?php
+function showMobileBanner(string $platform, int $width, bool $isTablet): bool {
+    return ($platform === 'ios' || $platform === 'android') && $width < 768 && !$isTablet;
+}
+
+$cases = [['ios', 390, false], ['android', 800, false], ['web', 390, false], ['ios', 1024, true]];
+foreach ($cases as [$platform, $width, $isTablet]) {
+    $result = showMobileBanner($platform, $width, $isTablet) ? 'show' : 'hide';
+    echo "$platform $width: $result\n";
+}
+--- after
+<?php
+function showMobileBanner(string $platform, int $width, bool $isTablet): bool {
+    $isMobilePlatform = $platform === 'ios' || $platform === 'android';
+    $isSmallScreen = $width < 768;
+    return $isMobilePlatform && $isSmallScreen && !$isTablet;
+}
+
+$cases = [['ios', 390, false], ['android', 800, false], ['web', 390, false], ['ios', 1024, true]];
+foreach ($cases as [$platform, $width, $isTablet]) {
+    $result = showMobileBanner($platform, $width, $isTablet) ? 'show' : 'hide';
+    echo "$platform $width: $result\n";
+}
+=== extract-variable python
+def show_mobile_banner(platform, width, is_tablet):
+    return (platform == "ios" or platform == "android") and width < 768 and not is_tablet
+
+
+cases = [("ios", 390, False), ("android", 800, False), ("web", 390, False), ("ios", 1024, True)]
+for platform, width, is_tablet in cases:
+    result = "show" if show_mobile_banner(platform, width, is_tablet) else "hide"
+    print(f"{platform} {width}: {result}")
+--- after
+def show_mobile_banner(platform, width, is_tablet):
+    is_mobile_platform = platform == "ios" or platform == "android"
+    is_small_screen = width < 768
+    return is_mobile_platform and is_small_screen and not is_tablet
+
+
+cases = [("ios", 390, False), ("android", 800, False), ("web", 390, False), ("ios", 1024, True)]
+for platform, width, is_tablet in cases:
+    result = "show" if show_mobile_banner(platform, width, is_tablet) else "hide"
+    print(f"{platform} {width}: {result}")
+=== replace-magic-number php
+<?php
+function loyaltyPoints(int $amount): int {
+    $points = intdiv($amount, 10) * 2;
+    if ($points > 500) {
+        $points = 500;
+    }
+    return $points;
+}
+
+foreach ([95, 1000, 7000] as $amount) {
+    echo "$amount EGP -> " . loyaltyPoints($amount) . " points\n";
+}
+--- after
+<?php
+const EGP_PER_STEP = 10;      // كل 10 جنيه
+const POINTS_PER_STEP = 2;    // بتدّي نقطتين
+const MAX_POINTS = 500;       // والحد الأقصى
+
+function loyaltyPoints(int $amount): int {
+    $points = intdiv($amount, EGP_PER_STEP) * POINTS_PER_STEP;
+    return min($points, MAX_POINTS);
+}
+
+foreach ([95, 1000, 7000] as $amount) {
+    echo "$amount EGP -> " . loyaltyPoints($amount) . " points\n";
+}
+=== replace-magic-number python
+def loyalty_points(amount):
+    points = amount // 10 * 2
+    if points > 500:
+        points = 500
+    return points
+
+
+for amount in [95, 1000, 7000]:
+    print(f"{amount} EGP -> {loyalty_points(amount)} points")
+--- after
+EGP_PER_STEP = 10      # كل 10 جنيه
+POINTS_PER_STEP = 2    # بتدّي نقطتين
+MAX_POINTS = 500       # والحد الأقصى
+
+
+def loyalty_points(amount):
+    points = amount // EGP_PER_STEP * POINTS_PER_STEP
+    return min(points, MAX_POINTS)
+
+
+for amount in [95, 1000, 7000]:
+    print(f"{amount} EGP -> {loyalty_points(amount)} points")
+=== decompose-conditional php
+<?php
+function tripPrice(string $date, int $nights, float $rate): float {
+    if ($date >= '06-01' && $date <= '09-15') {
+        $price = $nights * $rate * 1.3;
+    } else {
+        $price = $nights * $rate * 0.9 + 100;
+    }
+    return $price;
+}
+
+foreach (['07-10', '12-01', '09-15'] as $date) {
+    printf("%s: %.2f EGP\n", $date, tripPrice($date, 3, 1000));
+}
+--- after
+<?php
+function isHighSeason(string $date): bool {
+    return $date >= '06-01' && $date <= '09-15';
+}
+
+function highSeasonPrice(int $nights, float $rate): float {
+    return $nights * $rate * 1.3;
+}
+
+function offSeasonPrice(int $nights, float $rate): float {
+    return $nights * $rate * 0.9 + 100;
+}
+
+function tripPrice(string $date, int $nights, float $rate): float {
+    if (isHighSeason($date)) {
+        return highSeasonPrice($nights, $rate);
+    }
+    return offSeasonPrice($nights, $rate);
+}
+
+foreach (['07-10', '12-01', '09-15'] as $date) {
+    printf("%s: %.2f EGP\n", $date, tripPrice($date, 3, 1000));
+}
+=== decompose-conditional python
+def trip_price(date, nights, rate):
+    if "06-01" <= date <= "09-15":
+        price = nights * rate * 1.3
+    else:
+        price = nights * rate * 0.9 + 100
+    return price
+
+
+for date in ["07-10", "12-01", "09-15"]:
+    print(f"{date}: {trip_price(date, 3, 1000):.2f} EGP")
+--- after
+def is_high_season(date):
+    return "06-01" <= date <= "09-15"
+
+
+def high_season_price(nights, rate):
+    return nights * rate * 1.3
+
+
+def off_season_price(nights, rate):
+    return nights * rate * 0.9 + 100
+
+
+def trip_price(date, nights, rate):
+    if is_high_season(date):
+        return high_season_price(nights, rate)
+    return off_season_price(nights, rate)
+
+
+for date in ["07-10", "12-01", "09-15"]:
+    print(f"{date}: {trip_price(date, 3, 1000):.2f} EGP")
+=== guard-clauses php
+<?php
+function ship(array $order): string {
+    if ($order['items'] > 0) {
+        if ($order['paid']) {
+            if ($order['address'] !== '') {
+                return "Shipped to " . $order['address'];
+            } else {
+                return "Error: no address";
+            }
+        } else {
+            return "Error: unpaid";
+        }
+    } else {
+        return "Error: empty order";
+    }
+}
+
+$orders = [
+    ['items' => 2, 'paid' => true,  'address' => 'Giza'],
+    ['items' => 0, 'paid' => true,  'address' => 'Giza'],
+    ['items' => 2, 'paid' => false, 'address' => 'Giza'],
+    ['items' => 2, 'paid' => true,  'address' => ''],
+];
+foreach ($orders as $order) {
+    echo ship($order), "\n";
+}
+--- after
+<?php
+function ship(array $order): string {
+    if ($order['items'] <= 0) {
+        return "Error: empty order";
+    }
+    if (!$order['paid']) {
+        return "Error: unpaid";
+    }
+    if ($order['address'] === '') {
+        return "Error: no address";
+    }
+    return "Shipped to " . $order['address'];
+}
+
+$orders = [
+    ['items' => 2, 'paid' => true,  'address' => 'Giza'],
+    ['items' => 0, 'paid' => true,  'address' => 'Giza'],
+    ['items' => 2, 'paid' => false, 'address' => 'Giza'],
+    ['items' => 2, 'paid' => true,  'address' => ''],
+];
+foreach ($orders as $order) {
+    echo ship($order), "\n";
+}
+=== guard-clauses python
+def ship(order):
+    if order["items"] > 0:
+        if order["paid"]:
+            if order["address"] != "":
+                return "Shipped to " + order["address"]
+            else:
+                return "Error: no address"
+        else:
+            return "Error: unpaid"
+    else:
+        return "Error: empty order"
+
+
+orders = [
+    {"items": 2, "paid": True,  "address": "Giza"},
+    {"items": 0, "paid": True,  "address": "Giza"},
+    {"items": 2, "paid": False, "address": "Giza"},
+    {"items": 2, "paid": True,  "address": ""},
+]
+for order in orders:
+    print(ship(order))
+--- after
+def ship(order):
+    if order["items"] <= 0:
+        return "Error: empty order"
+    if not order["paid"]:
+        return "Error: unpaid"
+    if order["address"] == "":
+        return "Error: no address"
+    return "Shipped to " + order["address"]
+
+
+orders = [
+    {"items": 2, "paid": True,  "address": "Giza"},
+    {"items": 0, "paid": True,  "address": "Giza"},
+    {"items": 2, "paid": False, "address": "Giza"},
+    {"items": 2, "paid": True,  "address": ""},
+]
+for order in orders:
+    print(ship(order))
+=== introduce-parameter-object php
+<?php
+function nights(string $checkIn, string $checkOut): int {
+    return (new DateTime($checkIn))->diff(new DateTime($checkOut))->days;
+}
+
+function quote(float $rate, string $checkIn, string $checkOut, int $adults, int $children): float {
+    return $rate * nights($checkIn, $checkOut) * ($adults + $children * 0.5);
+}
+
+function describeTrip(string $checkIn, string $checkOut, int $adults, int $children): string {
+    return nights($checkIn, $checkOut) . " nights, $adults adults, $children children";
+}
+
+echo describeTrip('2026-01-10', '2026-01-14', 2, 1), "\n";
+echo number_format(quote(1000, '2026-01-10', '2026-01-14', 2, 1), 2), " EGP\n";
+--- after
+<?php
+final class Trip {
+    public function __construct(
+        public readonly string $checkIn,
+        public readonly string $checkOut,
+        public readonly int $adults,
+        public readonly int $children,
+    ) {}
+
+    public function nights(): int {
+        return (new DateTime($this->checkIn))->diff(new DateTime($this->checkOut))->days;
+    }
+}
+
+function quote(float $rate, Trip $trip): float {
+    return $rate * $trip->nights() * ($trip->adults + $trip->children * 0.5);
+}
+
+function describeTrip(Trip $trip): string {
+    return $trip->nights() . " nights, {$trip->adults} adults, {$trip->children} children";
+}
+
+$trip = new Trip(checkIn: '2026-01-10', checkOut: '2026-01-14', adults: 2, children: 1);
+echo describeTrip($trip), "\n";
+echo number_format(quote(1000, $trip), 2), " EGP\n";
+=== introduce-parameter-object python
+from datetime import date
+
+
+def nights(check_in, check_out):
+    return (date.fromisoformat(check_out) - date.fromisoformat(check_in)).days
+
+
+def quote(rate, check_in, check_out, adults, children):
+    return rate * nights(check_in, check_out) * (adults + children * 0.5)
+
+
+def describe_trip(check_in, check_out, adults, children):
+    return f"{nights(check_in, check_out)} nights, {adults} adults, {children} children"
+
+
+print(describe_trip("2026-01-10", "2026-01-14", 2, 1))
+print(f"{quote(1000, '2026-01-10', '2026-01-14', 2, 1):,.2f} EGP")
+--- after
+from dataclasses import dataclass
+from datetime import date
+
+
+@dataclass(frozen=True)
+class Trip:
+    check_in: str
+    check_out: str
+    adults: int
+    children: int
+
+    def nights(self):
+        return (date.fromisoformat(self.check_out) - date.fromisoformat(self.check_in)).days
+
+
+def quote(rate, trip):
+    return rate * trip.nights() * (trip.adults + trip.children * 0.5)
+
+
+def describe_trip(trip):
+    return f"{trip.nights()} nights, {trip.adults} adults, {trip.children} children"
+
+
+trip = Trip(check_in="2026-01-10", check_out="2026-01-14", adults=2, children=1)
+print(describe_trip(trip))
+print(f"{quote(1000, trip):,.2f} EGP")
+=== replace-conditional-polymorphism php
+<?php
+function shipping(string $type, float $kg): string {
+    switch ($type) {
+        case 'standard':
+            $cost = 30 + 5 * $kg;
+            $days = 4;
+            break;
+        case 'express':
+            $cost = 60 + 9 * $kg;
+            $days = 1;
+            break;
+        case 'pickup':
+            $cost = 0;
+            $days = 0;
+            break;
+        default:
+            throw new InvalidArgumentException("unknown type $type");
+    }
+    return sprintf("%s: %.2f EGP, %d days", $type, $cost, $days);
+}
+
+foreach (['standard', 'express', 'pickup'] as $type) {
+    echo shipping($type, 2), "\n";
+}
+--- after
+<?php
+interface Shipping {
+    public function cost(float $kg): float;
+    public function days(): int;
+}
+
+final class Standard implements Shipping {
+    public function cost(float $kg): float { return 30 + 5 * $kg; }
+    public function days(): int { return 4; }
+}
+
+final class Express implements Shipping {
+    public function cost(float $kg): float { return 60 + 9 * $kg; }
+    public function days(): int { return 1; }
+}
+
+final class Pickup implements Shipping {
+    public function cost(float $kg): float { return 0; }
+    public function days(): int { return 0; }
+}
+
+// الـ switch الوحيد: بيختار الـ class مرة واحدة
+function makeShipping(string $type): Shipping {
+    return match ($type) {
+        'standard' => new Standard(),
+        'express' => new Express(),
+        'pickup' => new Pickup(),
+        default => throw new InvalidArgumentException("unknown type $type"),
+    };
+}
+
+function shipping(string $type, float $kg): string {
+    $s = makeShipping($type);
+    return sprintf("%s: %.2f EGP, %d days", $type, $s->cost($kg), $s->days());
+}
+
+foreach (['standard', 'express', 'pickup'] as $type) {
+    echo shipping($type, 2), "\n";
+}
+=== replace-conditional-polymorphism python
+def shipping(type_, kg):
+    if type_ == "standard":
+        cost, days = 30 + 5 * kg, 4
+    elif type_ == "express":
+        cost, days = 60 + 9 * kg, 1
+    elif type_ == "pickup":
+        cost, days = 0, 0
+    else:
+        raise ValueError(f"unknown type {type_}")
+    return f"{type_}: {cost:.2f} EGP, {days} days"
+
+
+for t in ["standard", "express", "pickup"]:
+    print(shipping(t, 2))
+--- after
+from abc import ABC, abstractmethod
+
+
+class Shipping(ABC):
+    @abstractmethod
+    def cost(self, kg): ...
+
+    @abstractmethod
+    def days(self): ...
+
+
+class Standard(Shipping):
+    def cost(self, kg): return 30 + 5 * kg
+    def days(self): return 4
+
+
+class Express(Shipping):
+    def cost(self, kg): return 60 + 9 * kg
+    def days(self): return 1
+
+
+class Pickup(Shipping):
+    def cost(self, kg): return 0
+    def days(self): return 0
+
+
+# المكان الوحيد اللي بيختار الـ class
+TYPES = {"standard": Standard, "express": Express, "pickup": Pickup}
+
+
+def make_shipping(type_):
+    if type_ not in TYPES:
+        raise ValueError(f"unknown type {type_}")
+    return TYPES[type_]()
+
+
+def shipping(type_, kg):
+    s = make_shipping(type_)
+    return f"{type_}: {s.cost(kg):.2f} EGP, {s.days()} days"
+
+
+for t in ["standard", "express", "pickup"]:
+    print(shipping(t, 2))
+=== move-method php
+<?php
+class Customer {
+    public function __construct(
+        public string $name, public string $street,
+        public string $city, public string $zip
+    ) {}
+}
+
+class Invoice {
+    public function __construct(private Customer $customer) {}
+
+    public function shippingLabel(): string {
+        return strtoupper($this->customer->name) . "\n"
+            . $this->customer->street . "\n"
+            . $this->customer->city . " " . $this->customer->zip;
+    }
+}
+
+$invoice = new Invoice(new Customer('Mona Adel', '12 Nile St', 'Giza', '12511'));
+echo $invoice->shippingLabel(), "\n";
+--- after
+<?php
+class Customer {
+    public function __construct(
+        public string $name, public string $street,
+        public string $city, public string $zip
+    ) {}
+
+    public function shippingLabel(): string {
+        return strtoupper($this->name) . "\n"
+            . $this->street . "\n"
+            . $this->city . " " . $this->zip;
+    }
+}
+
+class Invoice {
+    public function __construct(private Customer $customer) {}
+
+    public function shippingLabel(): string {
+        return $this->customer->shippingLabel();
+    }
+}
+
+$invoice = new Invoice(new Customer('Mona Adel', '12 Nile St', 'Giza', '12511'));
+echo $invoice->shippingLabel(), "\n";
+=== move-method python
+class Customer:
+    def __init__(self, name, street, city, zip_code):
+        self.name = name
+        self.street = street
+        self.city = city
+        self.zip_code = zip_code
+
+
+class Invoice:
+    def __init__(self, customer):
+        self.customer = customer
+
+    def shipping_label(self):
+        return (self.customer.name.upper() + "\n"
+                + self.customer.street + "\n"
+                + self.customer.city + " " + self.customer.zip_code)
+
+
+invoice = Invoice(Customer("Mona Adel", "12 Nile St", "Giza", "12511"))
+print(invoice.shipping_label())
+--- after
+class Customer:
+    def __init__(self, name, street, city, zip_code):
+        self.name = name
+        self.street = street
+        self.city = city
+        self.zip_code = zip_code
+
+    def shipping_label(self):
+        return (self.name.upper() + "\n"
+                + self.street + "\n"
+                + self.city + " " + self.zip_code)
+
+
+class Invoice:
+    def __init__(self, customer):
+        self.customer = customer
+
+    def shipping_label(self):
+        return self.customer.shipping_label()
+
+
+invoice = Invoice(Customer("Mona Adel", "12 Nile St", "Giza", "12511"))
+print(invoice.shipping_label())

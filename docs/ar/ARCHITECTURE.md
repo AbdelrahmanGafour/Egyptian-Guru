@@ -1,0 +1,80 @@
+<div dir="rtl">
+
+# المعمارية
+
+**كود بالمصري** هو static site generator مكتوب بـ Python عادي. محتوى الدروس في ملفات نصية، وأمر واحد بيحوّلها لفولدر صفحات HTML بتشتغل من غير إنترنت.
+
+</div>
+
+```text
+src/<course>/content/*.txt   نص الدروس         ─┐
+src/<course>/code/*.txt      أمثلة الكود         │   run_examples.py       src/<course>/examples.json
+src/quizzes/<course>.txt     أسئلة الاختبارات    ├─► (بينفّذ الكود) ───► (الكود + الـ output الحقيقي)
+src/visuals.py + style.css   الأيقونات والرسمات  │                                  │
+                                                ─┘                                  ▼
+                                                                src/build.py ──► site/*.html
+```
+
+<div dir="rtl">
+
+## الأجزاء
+
+| الملف | مسؤوليته |
+|---|---|
+| `src/build.py` | نقطة البداية. بينسخ الخطوط والسكريبتات لـ `site/assets`، وبيرسم كل صفحة في كل كورس جوه الـ layout المشترك (الهيدر والـ sidebar والبحث والتنقل)، وبيبني فهرس البحث. |
+| `src/course_patterns.py` و`course_sql.py` و`course_refactoring.py` | موديول لكل كورس. بيحمّل ملفات المحتوى، وبيعرّف قالب صفحة الدرس ومجموعات الـ sidebar ونتايج البحث. ليهم كلهم نفس الواجهة (`ID` و`ORDER` و`LESSONS` و`render(slug)` و`nav_groups()` و`title_of()` و`description()` و`search_entries()`). |
+| `src/common.py` | أدوات مشتركة: الـ markup داخل النص (`` `code` `` و`**bold**` والروابط) وقوائم النقاط وبلوكات الاختبار وأزرار التقدّم. |
+| `src/visuals.py` | نظام الرسم: مجموعة الأيقونات، ورسم الـ scenes (المشكلة والحل والتشبيه)، والشرائط الصغيرة لكل نقطة، والـ emblem لكل pattern. |
+| `src/highlight.py` | تلوين الكود (PHP و Python و SQL) من غير أي مكتبات. |
+| `src/home_page.py` | الصفحة الرئيسية. |
+| `src/style.css` و`src/app.js` و`src/theme.js` | الـ styles (فاتح/داكن وRTL) والسلوك (تشغيل الـ scenes خطوة خطوة والتابات والاختبار والتقدّم وواجهة البحث) وتهيئة الثيم. |
+| `tools/make_engine.py` | بيجمّع sql.js (SQLite بـ WebAssembly) مع قاعدة بيانات التمرين ودوال مساعدة على طريقة MySQL في `src/assets/sqlengine.js`. |
+
+## صفحة الدرس بتتركّب إزاي
+
+صفحة الـ pattern (`course_patterns.pattern_page`) قالب ثابت بيتملي من أقسام الدرس:
+
+</div>
+
+```text
+hero (emblem والاسم والـ intent)
+├─ المشكلة       scene "<slug>.p" + فقرات
+├─ الحل          scene "<slug>.s" (بتتشغّل) + فقرات + scene التشبيه "<slug>.a"
+├─ الـ Structure  UML class diagram + نقاط «مين بيعمل إيه» + خطوات «تطبقه إزاي»
+├─ الكود         تابات PHP / Python بالـ output الحقيقي + نقاط «الكود شغال إزاي»
+├─ تستخدمه إمتى  نقاط use / avoid / pros / cons
+├─ قريبة         روابط للـ patterns القريبة
+└─ الاختبار + زر «علّم الدرس إنه خلص»
+```
+
+<div dir="rtl">
+
+دروس SQL و refactoring ليها نفس الفكرة بأقسامها الخاصة.
+
+## نظام الرسم
+
+كل حاجة بصرية بتتولّد كـ SVG داخل الصفحة من specs نصية قصيرة، فالرسمات سهلة المراجعة في الـ diff، وبتاخد ألوان الصفحة (CSS variables)، ومش بتزوّد ملفات.
+
+| الـ spec | الملف | بيرسمه | بيُستخدم في |
+|---|---|---|---|
+| Scenes | `src/<course>/content/scenes.txt` (للـ patterns) أو حقول `p`/`s`/`a` في الدرس | `visuals.scene()` | رسمات المشكلة والحل والتشبيه. العقد أيقونات بعناوين، والأسهم بين العقد. |
+| Class diagrams | قسم `diagram` في الـ pattern | `course_patterns.diagram()` | رسمة الـ structure على طريقة UML. |
+| شرائط النقاط | `src/patterns/content/point_art.txt` | `visuals.strip()` | رسمة صغيرة لكل نقطة في القوايم (353 نقطة). |
+| Emblems | `src/patterns/content/emblems.txt` | `visuals.emblem()` | رسمة لكل pattern في الكتالوج والهيدر وقايمة القريبة وموزاييك الرئيسية. |
+| الأيقونات | `ICONS` في `src/visuals.py` | `visuals.icon()` | حوالي 60 أيقونة كل اللي فوق متركّب منها. |
+
+لو نقطة ملهاش شريط مرسوم، الـ build بيرجع لأيقونة واحدة بيختارها بالكلمات (`visuals.pick()`)، فنقص سطر مش بيكسر أي صفحة.
+
+## الكود حقيقي
+
+`src/patterns/run_examples.py` و`src/refactoring/run_examples.py` بيشغّلوا كل أمثلة PHP و Python (وفي refactoring بيتأكدوا إن نسخة *قبل* ونسخة *بعد* بيطبعوا نفس الحاجة). و`src/sql/run_examples.py` بيشغّل كل دروس SQL على سيرفر MariaDB مؤقت. النتايج بتتحفظ JSON جنب المحتوى والـ build بيحطها في الصفحات. عشان كده الـ output اللي تحت كل مثال هو اللي الكود طبعه فعلًا.
+
+## محرك SQL في المتصفح
+
+مربعات الدروس والـ Playground بيشغّلوا SQLite متحوّل لـ WebAssembly (sql.js). `tools/make_engine.py` بيحط المحرك وقاعدة بيانات التمرين ودوال مساعدة على طريقة MySQL في سكريبت واحد. الدرس مش بياخد مربع تشغيل غير لو نتيجته في المحرك طلعت زي نتيجة MariaDB الحقيقية (`tools/check_playground.py` بيتحقق من ده).
+
+## الناتج والاستضافة
+
+فولدر `site/` مكتفي بنفسه: روابط نسبية وخطوط متضمّنة ومفيش أي طلبات شبكة. التقدّم والثيم بيتحفظوا في `localStorage`. وGitHub Pages بيعرضه مباشرة من فرع `main`: ملف `index.html` اللي في الجذر بيحوّل لـ `site/index.html`.
+
+</div>

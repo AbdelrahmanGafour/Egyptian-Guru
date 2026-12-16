@@ -1,0 +1,65 @@
+{
+ "select": {
+  "sql": "-- كل الـ columns (للاستكشاف)\nSELECT * FROM categories;"
+ },
+ "where": {
+  "sql": "SELECT name, price FROM products WHERE price > 5000;"
+ },
+ "conditions": {
+  "sql": "SELECT name, city FROM customers\nWHERE city IN ('Cairo', 'Giza') AND joined_on < '2026-01-01';"
+ },
+ "order-limit": {
+  "sql": "SELECT name, price FROM products ORDER BY price DESC LIMIT 3;"
+ },
+ "functions": {
+  "sql": "SELECT CONCAT(name, ' (', city, ')') AS label, CHAR_LENGTH(name) AS letters\nFROM customers LIMIT 3;"
+ },
+ "aggregate": {
+  "sql": "SELECT COUNT(*) AS customers,\n       COUNT(email) AS with_email,\n       COUNT(DISTINCT city) AS cities\nFROM customers;"
+ },
+ "group-by": {
+  "sql": "SELECT dept, COUNT(*) AS people, SUM(salary) AS total\nFROM employees\nGROUP BY dept\nORDER BY total DESC;"
+ },
+ "having": {
+  "sql": "SELECT dept, SUM(salary) AS total\nFROM employees\nGROUP BY dept\nHAVING SUM(salary) > 40000;"
+ },
+ "insert-update-delete": {
+  "sql": "INSERT INTO customers (name, city, email, joined_on)\nVALUES ('Heba Sami', 'Tanta', 'heba@example.com', '2026-06-01'),\n       ('Adel Nasr', 'Cairo', NULL, '2026-06-02');\nUPDATE customers SET city = 'Cairo' WHERE id = 3;\nUPDATE products SET price = price * 1.10 WHERE category_id = 7;\nDELETE FROM customers WHERE name = 'Adel Nasr';\nSELECT id, name, city FROM customers WHERE id IN (3, 9, 10);"
+ },
+ "inner-join": {
+  "sql": "SELECT o.id AS order_id, c.name, c.city, o.status\nFROM orders AS o\nJOIN customers AS c ON c.id = o.customer_id\nORDER BY o.id\nLIMIT 5;"
+ },
+ "outer-join": {
+  "sql": "SELECT c.name, COUNT(o.id) AS orders\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY orders, c.name;"
+ },
+ "self-cross-join": {
+  "sql": "SELECT e.name AS employee, m.name AS manager\nFROM employees e\nLEFT JOIN employees m ON m.id = e.manager_id;"
+ },
+ "subquery": {
+  "sql": "SELECT name, salary FROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);"
+ },
+ "exists": {
+  "sql": "SELECT c.name FROM customers c\nWHERE EXISTS (\n  SELECT 1 FROM orders o\n  JOIN order_items i ON i.order_id = o.id\n  JOIN products p    ON p.id = i.product_id\n  WHERE o.customer_id = c.id AND p.name LIKE '%Chair%'\n);"
+ },
+ "set-operations": {
+  "sql": "CREATE TABLE branches (city VARCHAR(20));\nINSERT INTO branches VALUES ('Cairo'), ('Alex'), ('Tanta');\nSELECT city FROM customers\nUNION\nSELECT city FROM branches\nORDER BY city;"
+ },
+ "case": {
+  "sql": "SELECT name, salary,\n  CASE\n    WHEN salary >= 25000 THEN 'Senior'\n    WHEN salary >= 15000 THEN 'Mid'\n    ELSE 'Junior'\n  END AS level\nFROM employees;"
+ },
+ "cte": {
+  "sql": "WITH totals AS (\n  SELECT o.customer_id, SUM(i.qty * i.unit_price) AS spent\n  FROM orders o\n  JOIN order_items i ON i.order_id = o.id\n  WHERE o.status = 'paid'\n  GROUP BY o.customer_id\n),\naverage AS (\n  SELECT AVG(spent) AS avg_spent FROM totals\n)\nSELECT c.name, t.spent, ROUND(a.avg_spent) AS average\nFROM totals t\nJOIN customers c ON c.id = t.customer_id\nCROSS JOIN average a\nWHERE t.spent > a.avg_spent\nORDER BY t.spent DESC;"
+ },
+ "views": {
+  "sql": "CREATE VIEW order_totals AS\nSELECT o.id AS order_id, c.name AS customer, o.status,\n       SUM(i.qty * i.unit_price) AS total\nFROM orders o\nJOIN customers c   ON c.id = o.customer_id\nJOIN order_items i ON i.order_id = o.id\nGROUP BY o.id, c.name, o.status;\nSELECT * FROM order_totals WHERE total > 20000 ORDER BY total DESC;"
+ },
+ "normalization": {
+  "sql": "CREATE TABLE flat_orders (\n  order_id INT, customer VARCHAR(30), phone VARCHAR(20), products VARCHAR(100)\n);\nINSERT INTO flat_orders VALUES\n(1, 'Ahmed', '0100-111', 'Mouse, Keyboard'),\n(2, 'Ahmed', '0100-111', 'Hub');\n-- غلطة شائعة: تعديل سطر وسيبان التاني\nUPDATE flat_orders SET phone = '0122-999' WHERE order_id = 1;\nSELECT DISTINCT customer, phone FROM flat_orders;"
+ },
+ "window-running": {
+  "sql": "WITH monthly AS (\n  SELECT MONTH(o.ordered_on) AS month_no, SUM(i.qty * i.unit_price) AS sales\n  FROM orders o JOIN order_items i ON i.order_id = o.id\n  WHERE o.status = 'paid'\n  GROUP BY MONTH(o.ordered_on)\n)\nSELECT month_no, sales,\n  SUM(sales) OVER (ORDER BY month_no) AS running_total,\n  sales - LAG(sales) OVER (ORDER BY month_no) AS vs_previous,\n  ROUND(AVG(sales) OVER (ORDER BY month_no ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)) AS moving_avg\nFROM monthly\nORDER BY month_no;"
+ },
+ "recursive-cte": {
+  "sql": "WITH RECURSIVE tree AS (\n  SELECT id, name, 0 AS depth, CAST(name AS CHAR(200)) AS path\n  FROM categories WHERE parent_id IS NULL\n  UNION ALL\n  SELECT c.id, c.name, t.depth + 1, CONCAT(t.path, ' > ', c.name)\n  FROM categories c\n  JOIN tree t ON c.parent_id = t.id\n)\nSELECT depth, path FROM tree ORDER BY path;"
+ }
+}

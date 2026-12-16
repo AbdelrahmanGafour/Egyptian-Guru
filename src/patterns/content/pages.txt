@@ -1,0 +1,133 @@
+@ what-is | يعني إيه Design Pattern؟ | وصف لحل بيتكرر، مش حتة كود جاهزة.
+الـ **Design Pattern** حل متجرب لمشكلة بتتكرر في تصميم الـ software. هو مش library بتعملها install، ولا كود بتعمله copy paste. هو فكرة عن إزاي توزع المسؤوليات بين الـ classes والـ objects، وانت بتطبقها على قد مشروعك.
+
+## الفرق بينه وبين الـ Algorithm
+الـ algorithm خطوات محددة بتطلع نتيجة، زي sorting لـ list. الـ pattern أعلى من كده: بيوصف شكل الحل ومين فيه وعلاقتهم ببعض، ويسيبلك الـ implementation. ممكن نفس الـ pattern يبقى شكله مختلف خالص في PHP وفي Python.
+
+## وصف أي pattern فيه إيه
+- **Intent**: المشكلة والحل في سطر.
+- **Problem**: الموقف اللي هيخليك محتاجه.
+- **Structure**: مين الأطراف وعلاقتهم، وغالبًا في class diagram.
+- **Code**: مثال يوضح الفكرة.
+- **Trade-offs**: هتكسب إيه وهتدفع إيه.
+
+## إزاي تقرا الـ diagrams
+| الرمز | معناه |
+| خط متصل آخره مثلث فاضي | بيورث من (extends) |
+| خط متقطع آخره مثلث فاضي | بيـ implement interface |
+| خط أوله معين | شايل reference لـ |
+| خط متقطع آخره سهم مفتوح | بيستخدم (uses) |
+
+@ history | الـ Patterns جت منين؟ | من العمارة للبرمجة.
+## البداية كانت في العمارة
+المعماري **Christopher Alexander** وزمايله نشروا سنة 1977 كتاب *A Pattern Language*، ووصفوا فيه مشاكل بتتكرر في تصميم المدن والمباني وحلولها: الشباك يتحط فين، والمدخل يبقى شكله إيه.
+
+## وبعدين وصلت للبرمجة
+المبرمجين لاحظوا إن نفس المشاكل بتتكرر في الـ OOP. وسنة 1994 أربعة مؤلفين، Erich Gamma و Richard Helm و Ralph Johnson و John Vlissides، نشروا كتاب *Design Patterns: Elements of Reusable Object-Oriented Software* ووثقوا فيه 23 pattern.
+
+الأربعة اتعرفوا باسم **Gang of Four**، ولما تسمع «GoF patterns» يبقى المقصود دول. بعدها ظهرت patterns كتير تانية للـ architecture والـ enterprise والـ distributed systems.
+
+@ why | تتعلمهم ليه؟ | لغة مشتركة وأدوات جاهزة للتفكير.
+## لغة واحدة بينك وبين الـ team
+جملة «نحط Adapter قدام الـ payment provider» بتختصر شرح طويل، وأي حد عارف الـ pattern هيفهمها على طول.
+
+## حلول غيرك جربها
+كل pattern معروف مشكلته ومعروف عيوبه، فمش هتكتشف العيوب بعد الـ delivery.
+
+## هتفهم الـ frameworks اللي شغال بيها
+الـ patterns موجودة في أدواتك كل يوم حتى لو محدش سماها:
+
+| حاجة انت عارفها | أقرب pattern ليها |
+| Hooks في WordPress (`add_action`) | Observer |
+| Middleware في Laravel و Express | Chain of Responsibility |
+| Jobs و Queues | Command |
+| `foreach` مع `Generator` | Iterator |
+| Dependency Injection container | Factory، وغالبًا مع instance واحدة لكل service |
+
+@ criticism | إيه اللي بيتقال ضدهم؟ | الـ patterns أداة، واستخدامها الغلط مكلف.
+## ساعات بتعوّض نقص في اللغة
+بعض الـ patterns بتعوّض feature مش موجودة في اللغة. لما الـ functions تبقى values، الـ Strategy والـ Command بيبقوا كام سطر، و **Peter Norvig** بيّن في التسعينات إن patterns كتير من GoF بتبقى أبسط أو بتختفي في الـ dynamic languages.
+
+## التطبيق الحرفي
+إنك تنقل الـ diagram زي ما هو من غير ما تظبطه على مشروعك بيطلعلك interfaces و factories ملهاش لازمة.
+
+## اللي معاه شاكوش
+اللي لسه متعلم pattern جديد بيبقى نفسه يستخدمه في كل حتة. ابدأ بأبسط حل شغال، ودخّل الـ pattern لما المشكلة اللي بيحلها تظهر فعلًا.
+
+## اسأل نفسك قبل ما تطبق
+- إيه المشكلة اللي عندي **دلوقتي**؟
+- هل فيه حل أبسط في اللغة أو الـ framework؟
+- زميلي هيفهم الكود أسرع ولا أبطأ؟
+
+@ classification | الـ Patterns متقسمة إزاي؟ | حسب الهدف، وحسب الـ level.
+## حسب الهدف
+| العيلة | السؤال اللي بتجاوبه | العدد هنا |
+| [Creational](creational.html) | أعمل الـ objects إزاي؟ | 5 |
+| [Structural](structural.html) | أركّب الـ objects في structures أكبر إزاي؟ | 7 |
+| [Behavioral](behavioral.html) | الـ objects تتعاون وتوزع المسؤوليات إزاي؟ | 10 |
+
+كتاب GoF فيه 23 pattern. الدليل ده بيشرح 22 منهم، ومعملناش صفحة لـ Interpreter لأنه متخصص في تفسير اللغات الصغيرة ونادر في الـ business apps.
+
+## حسب الـ level
+- **Idioms**: عادات خاصة بلغة معينة، زي `with` في Python.
+- **Design Patterns**: علاقات بين classes و objects، وده موضوعنا.
+- **Architectural Patterns**: شكل الـ application كله، زي MVC و layers و microservices.
+
+## درجة الصعوبة
+جنب كل pattern من نقطة لتلاتة، وده تقديرنا لصعوبة فهمه وتطبيقه.
+
+@ guide | أختار أنهي Pattern؟ | ابدأ من المشكلة اللي قدامك.
+## وانت بتعمل objects
+| المشكلة | جرّب |
+| نوع الـ object بيتحدد في الـ runtime | [Factory Method](factory-method.html) |
+| محتاج مجموعة objects متوافقة | [Abstract Factory](abstract-factory.html) |
+| الـ constructor فيه parameters اختيارية كتير | [Builder](builder.html) |
+| عايز نسخة معدلة من object جاهز | [Prototype](prototype.html) |
+| لازم يبقى فيه instance واحدة بس | [Singleton](singleton.html) |
+
+## وانت بتركّب الأجزاء
+| المشكلة | جرّب |
+| library خارجية الـ interface بتاعها مش راكب | [Adapter](adapter.html) |
+| بُعدين بيضاعفوا عدد الـ classes | [Bridge](bridge.html) |
+| بيانات على شكل tree | [Composite](composite.html) |
+| إضافات optional بتتركب فوق بعض | [Decorator](decorator.html) |
+| كذا system عشان مهمة واحدة | [Facade](facade.html) |
+| آلاف الـ objects المتشابهة واكلة الـ memory | [Flyweight](flyweight.html) |
+| عايز أتحكم في الوصول لـ object | [Proxy](proxy.html) |
+
+## وانت بتوزع الـ behavior
+| المشكلة | جرّب |
+| مش عارف مين هيعالج الـ request | [Chain of Responsibility](chain-of-responsibility.html) |
+| عايز undo أو queue | [Command](command.html) |
+| عايز ألف على collection من غير ما أكشفها | [Iterator](iterator.html) |
+| components متشابكة بتعدّل في بعض | [Mediator](mediator.html) |
+| عايز أرجع لـ state قديمة | [Memento](memento.html) |
+| كذا جهة لازم تعرف بالتغيير | [Observer](observer.html) |
+| الـ behavior بيتغير مع الـ state | [State](state.html) |
+| كذا algorithm لنفس المهمة | [Strategy](strategy.html) |
+| الخطوات ثابتة وتفاصيلها بتختلف | [Template Method](template-method.html) |
+| عمليات جديدة على classes ثابتة | [Visitor](visitor.html) |
+
+## Patterns بتتلخبط في بعض
+| الاتنين | الفرق |
+| Strategy و State | في الـ Strategy الـ client بيختار الـ algorithm. في الـ State الـ object بينقل بين الحالات بنفسه. |
+| Adapter و Facade | الـ Adapter بيطابق interface مطلوب. الـ Facade بيعمل باب أسهل لكذا system. |
+| Decorator و Proxy | الـ Decorator بيضيف feature الـ client بيركّبها. الـ Proxy بيتحكم في الـ access. |
+| Factory Method و Abstract Factory | الأول بيعمل product واحد بالـ inheritance. التاني بيعمل عيلة بـ factory object. |
+| Observer و Mediator | الـ Observer بيعمل broadcast للـ subscribers. الـ Mediator بيقرر بنفسه مين يتغير. |
+
+@ glossary | قاموس المصطلحات | المصطلحات اللي بنستخدمها ومعناها ببساطة.
+| المصطلح | معناه |
+| Class | القالب اللي بنعمل منه الـ objects |
+| Object / Instance | نسخة من class ليها الـ state بتاعتها |
+| Interface | list من الـ methods الـ class بيلتزم ينفذها |
+| Abstract class | class مبنعملش منه instances، وبيسيب بعض الـ methods لولاده |
+| Inheritance | class بياخد خصائص class تاني ويزود عليها |
+| Composition | object شايل object تاني وبيستعين بيه |
+| Polymorphism | نفس الـ call بيطلع behavior مختلف حسب نوع الـ object |
+| Encapsulation | نخبي التفاصيل الداخلية ورا methods |
+| Coupling | قد إيه جزء معتمد على تفاصيل جزء تاني |
+| Client | الكود اللي بيستخدم الـ object |
+| Dependency Injection | نمرر للـ object اللي محتاجه من بره بدل ما يعمله بنفسه |
+| Open/Closed | نكبّر الـ behavior بإضافة كود، مش بتعديل الشغال |
+| Runtime | وقت ما البرنامج شغال |

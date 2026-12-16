@@ -1,0 +1,138 @@
+@ what-is | يعني إيه SQL؟ | اللغة اللي بتكلم بيها قاعدة البيانات.
+scene: user:إنت | code:SQL/query | db:database | table:result ;; 1>2:تسأل, 2>3, 3>4 ;; بتقول عايز إيه، والـ database تتصرف في "إزاي"
+## الفكرة
+**SQL** اختصار Structured Query Language. بتقول للـ database **عايز إيه**، مش **تجيبه إزاي**. ده اسمه declarative language.
+
+الـ program اللي بيخزن الـ data وينفذ الأوامر اسمه **DBMS**، ومن أشهرهم MySQL و MariaDB و PostgreSQL و SQL Server و SQLite.
+
+## الكلمات الأساسية
+| الكلمة | معناها |
+| Database | مجموعة tables بتخص نظام واحد |
+| Table | جدول لنوع واحد من الحاجات (عملاء، طلبات) |
+| Row | سطر: حاجة واحدة (عميل واحد) |
+| Column | خانة: معلومة واحدة (المدينة) |
+| Primary key | رقم هوية الـ row |
+| Foreign key | رقم بيشاور على row في table تاني |
+
+## أقسام الأوامر
+| القسم | الأوامر | بيعمل إيه |
+| DQL | `SELECT` | يقرا |
+| DML | `INSERT` `UPDATE` `DELETE` | يغير الـ data |
+| DDL | `CREATE` `ALTER` `DROP` | يغير شكل الـ tables |
+| DCL | `GRANT` `REVOKE` | الصلاحيات |
+| TCL | `COMMIT` `ROLLBACK` | الـ transactions |
+
+@ setup | جهّز الـ database | خمس دقايق وتبقى بتجرب كل الأمثلة بإيدك.
+scene: file:practice.sql | gear:import | db:shop | check:جرّب ;; 1>2, 2>3, 3>4 ;; ملف واحد بيعمل الـ database كلها
+## الخطوات
+- نزّل MySQL 8 أو MariaDB (أو استخدم اللي جوه XAMPP / Laragon / Docker).
+- نزّل ملف [practice.sql](practice.sql).
+- من الـ terminal اكتب: `mysql -u root -p < practice.sql` (في MariaDB: `mariadb` بدل `mysql`).
+- أو من phpMyAdmin / DBeaver / Workbench: اعمل Import للملف.
+- اختار الـ database: `USE shop;` وجرّب `SELECT * FROM products;`.
+
+## ملاحظة على النسخ
+كل النتايج في الموقع طالعة فعلًا من **MariaDB 10.11**. الكلام نفسه ينفع على MySQL 8، بس رسايل الـ errors وشكل `EXPLAIN` ممكن يختلفوا شوية، و `ANALYZE SELECT` اسمها في MySQL `EXPLAIN ANALYZE`.
+
+قبل كل مثال ارجع اعمل import للملف عشان تبدأ من نفس الـ data.
+
+## محتوى الـ database
+| الـ table | فيه إيه |
+| `customers` | 8 عملاء |
+| `employees` | 8 موظفين، وكل واحد ليه مدير |
+| `categories` | أقسام المنتجات (شجرة) |
+| `products` | 10 منتجات |
+| `orders` و `order_items` | 12 طلب وسطورهم |
+| `accounts` | حسابين للـ transactions |
+| `product_specs` | مواصفات بصيغة JSON |
+
+@ query-order | الـ database بتقرا الـ query إزاي | الترتيب اللي بتكتبه مش هو الترتيب اللي بيتنفذ.
+scene: db:FROM/JOIN | filter:WHERE | layers:GROUP BY/HAVING | eye:SELECT | sort:ORDER BY/LIMIT ;; 1>2, 2>3, 3>4, 4>5 ;; الترتيب المنطقي للتنفيذ من اليمين للشمال
+## الترتيب المنطقي
+| الخطوة | الأمر | بيحصل إيه |
+| 1 | `FROM` و `JOIN` | تحديد وربط الـ tables |
+| 2 | `WHERE` | فلترة الـ rows |
+| 3 | `GROUP BY` | تقسيم لمجموعات |
+| 4 | `HAVING` | فلترة المجموعات |
+| 5 | `SELECT` | اختيار الـ columns والـ window functions |
+| 6 | `DISTINCT` | شيل التكرار |
+| 7 | `ORDER BY` | الترتيب |
+| 8 | `LIMIT` | القص |
+
+## ليه ده مهم
+- الـ alias اللي في `SELECT` مينفعش في `WHERE`، لأنه لسه متعملش.
+- aggregate زي `SUM` مينفعش في `WHERE`، مكانها `HAVING`.
+- window function مينفعش تفلتر عليها غير من query بره.
+- ده ترتيب **منطقي**؛ الـ optimizer ممكن ينفذ بشكل تاني طالما النتيجة نفسها.
+
+@ roadmap | خريطة المذاكرة | تمشي إزاي من الصفر لحد المتقدم.
+scene: leaf:المبتدئ | link:المتوسط | bolt:المتقدم | crown:مشروعك ;; 1>2, 2>3, 3>4 ;; كل مستوى مبني على اللي قبله
+## الخطة
+| المستوى | هتتعلم إيه | تعرف إنك خلصته لما |
+| [المبتدئ](beginner.html) | تقرا وتفلتر وتلخص وتعدل | تكتب report فيه `GROUP BY` من غير مساعدة |
+| [المتوسط](intermediate.html) | تربط tables وتصمم schema | تصمم database صغيرة من الصفر |
+| [المتقدم](advanced.html) | window functions والأداء والأمان | تقرا `EXPLAIN` وتصلح query بطيئة |
+
+## إزاي تذاكر
+- اقرا المشكلة وبص على الرسمة قبل الشرح.
+- اكتب الـ query بإيدك، متعملش copy.
+- حل التمرين قبل ما تفتح الحل.
+- غيّر في المثال وخمّن النتيجة قبل ما تشغله.
+
+@ cheatsheet | Cheat Sheet | كل الأوامر المهمة في صفحة واحدة.
+scene: question:عايز أعمل/إيه؟ | list:الـ cheat/sheet | code:الأمر ;; 1>2, 2>3 ;; دوّر على اللي عايز تعمله
+## القراية
+| عايز | اكتب |
+| كل حاجة | `SELECT * FROM t;` |
+| فلترة | `WHERE a = 1 AND b IN (2,3)` |
+| بحث بجزء من نص | `WHERE name LIKE '%ali%'` |
+| القيم الفاضية | `WHERE email IS NULL` |
+| أغلى 5 | `ORDER BY price DESC LIMIT 5` |
+| عدد لكل مجموعة | `SELECT city, COUNT(*) FROM t GROUP BY city` |
+| المكرر | `GROUP BY email HAVING COUNT(*) > 1` |
+
+## الربط
+| عايز | اكتب |
+| المطابق بس | `a JOIN b ON b.a_id = a.id` |
+| كل الشمال | `a LEFT JOIN b ON b.a_id = a.id` |
+| اللي ملوش | `WHERE NOT EXISTS (SELECT 1 FROM b WHERE b.a_id = a.id)` |
+| فوق بعض | `SELECT ... UNION ALL SELECT ...` |
+
+## التعديل
+| عايز | اكتب |
+| إضافة | `INSERT INTO t (a, b) VALUES (1, 2);` |
+| تعديل | `UPDATE t SET a = 1 WHERE id = 5;` |
+| مسح | `DELETE FROM t WHERE id = 5;` |
+| table جديد | `CREATE TABLE t (id INT PRIMARY KEY AUTO_INCREMENT);` |
+| index | `CREATE INDEX idx ON t (a, b);` |
+
+## المتقدم
+| عايز | اكتب |
+| ترتيب جوه مجموعة | `RANK() OVER (PARTITION BY a ORDER BY b DESC)` |
+| مجموع تراكمي | `SUM(x) OVER (ORDER BY d)` |
+| شجرة | `WITH RECURSIVE t AS (... UNION ALL ...)` |
+| يا كله يا بلاش | `START TRANSACTION; ... COMMIT;` |
+| خطة التنفيذ | `EXPLAIN SELECT ...` |
+
+@ glossary | القاموس | المصطلحات بالإنجليزي ومعناها بالبلدي.
+scene: book:مصطلح | bulb:معنى/بسيط ;; 1>2 ;; كل كلمة هتقابلها، بشرح سطر واحد
+## المصطلحات
+| Term | يعني إيه |
+| Query | سؤال أو أمر للـ database |
+| Result set | النتيجة اللي بترجع |
+| Schema | تصميم الـ tables والـ columns |
+| Constraint | قاعدة الـ database بتحرسها |
+| Alias | اسم مستعار لـ column أو table |
+| Aggregate | function بتلخص rows كتير |
+| Join | ربط tables جنب بعض |
+| Subquery | query جوه query |
+| CTE | نتيجة مؤقتة ليها اسم |
+| View | query محفوظة |
+| Index | فهرس للسرعة |
+| Full scan | قراية الـ table كله |
+| Transaction | مجموعة أوامر كوحدة واحدة |
+| Lock | قفل على data |
+| Deadlock | اتنين مستنيين بعض |
+| Normalization | تقسيم يمنع التكرار |
+| Migration | ملف بيسجل تغيير الـ schema |
+| SQL Injection | input بيتحول لأمر |

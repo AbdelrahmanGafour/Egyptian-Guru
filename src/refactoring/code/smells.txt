@@ -1,0 +1,248 @@
+=== long-method php
+<?php
+function salesReport(array $sales): void {
+    $total = 0;
+    $best = null;
+    foreach ($sales as $s) {
+        $total += $s['amount'];
+        if ($best === null || $s['amount'] > $best['amount']) {
+            $best = $s;
+        }
+    }
+    $avg = $total / count($sales);
+
+    $lines = [];
+    foreach ($sales as $s) {
+        $mark = $s['amount'] > $avg ? '*' : ' ';
+        $lines[] = $mark . ' ' . str_pad($s['rep'], 8) . number_format($s['amount']);
+    }
+
+    echo "Sales report\n";
+    echo implode("\n", $lines) . "\n";
+    echo "Total: " . number_format($total) . "\n";
+    echo "Average: " . number_format($avg) . "\n";
+    echo "Best: " . $best['rep'] . "\n";
+}
+
+salesReport([
+    ['rep' => 'Mona', 'amount' => 12000],
+    ['rep' => 'Omar', 'amount' => 8000],
+    ['rep' => 'Sara', 'amount' => 15500],
+]);
+=== long-method python
+def sales_report(sales):
+    total = 0
+    best = None
+    for s in sales:
+        total += s["amount"]
+        if best is None or s["amount"] > best["amount"]:
+            best = s
+    avg = total / len(sales)
+
+    lines = []
+    for s in sales:
+        mark = "*" if s["amount"] > avg else " "
+        lines.append(f"{mark} {s['rep'].ljust(8)}{s['amount']:,}")
+
+    print("Sales report")
+    print("\n".join(lines))
+    print(f"Total: {total:,}")
+    print(f"Average: {avg:,.0f}")
+    print(f"Best: {best['rep']}")
+
+
+sales_report([
+    {"rep": "Mona", "amount": 12000},
+    {"rep": "Omar", "amount": 8000},
+    {"rep": "Sara", "amount": 15500},
+])
+=== duplicate-code php
+<?php
+function retailPrice(float $base): string {
+    $price = $base * 1.14;
+    $price = round($price, 2);
+    return 'EGP ' . number_format($price, 2);
+}
+
+function wholesalePrice(float $base): string {
+    $price = $base * 0.85;
+    $price = $price * 1.14;
+    $price = round($price, 2);
+    return 'EGP ' . number_format($price, 2);
+}
+
+echo retailPrice(1000), "\n";
+echo wholesalePrice(1000), "\n";
+=== duplicate-code python
+def retail_price(base):
+    price = base * 1.14
+    price = round(price, 2)
+    return "EGP " + f"{price:,.2f}"
+
+
+def wholesale_price(base):
+    price = base * 0.85
+    price = price * 1.14
+    price = round(price, 2)
+    return "EGP " + f"{price:,.2f}"
+
+
+print(retail_price(1000))
+print(wholesale_price(1000))
+=== magic-numbers php
+<?php
+function ticketPrice(int $age, float $base): float {
+    if ($age < 6) {
+        return 0;
+    }
+    if ($age > 60) {
+        return $base * 0.5;
+    }
+    return $base;
+}
+
+function expiresInSeconds(int $days): int {
+    return $days * 86400;
+}
+
+function addVat(float $price): float {
+    return $price * 1.14;
+}
+
+printf("%.2f | %.2f | %.2f\n", ticketPrice(4, 200), ticketPrice(65, 200), ticketPrice(30, 200));
+printf("%d seconds\n", expiresInSeconds(2));
+printf("%.2f with VAT\n", addVat(100));
+=== magic-numbers python
+def ticket_price(age, base):
+    if age < 6:
+        return 0
+    if age > 60:
+        return base * 0.5
+    return base
+
+
+def expires_in_seconds(days):
+    return days * 86400
+
+
+def add_vat(price):
+    return price * 1.14
+
+
+print(f"{ticket_price(4, 200):.2f} | {ticket_price(65, 200):.2f} | {ticket_price(30, 200):.2f}")
+print(f"{expires_in_seconds(2)} seconds")
+print(f"{add_vat(100):.2f} with VAT")
+=== long-parameter-list php
+<?php
+function createBooking(
+    string $name, string $phone, string $hotel,
+    string $checkIn, string $checkOut,
+    int $adults, int $children,
+    string $meal, string $notes
+): string {
+    return "$name ($phone) | $hotel | $checkIn -> $checkOut | $adults adults + $children children | $meal | $notes";
+}
+
+echo createBooking('Mona', '0100', 'Hilton', '2026-01-10', '2026-01-14', 2, 1, 'half-board', 'late arrival'), "\n";
+// نفس الأرقام بس بترتيب غلط: الكود يشتغل والحجز يطلع غلط
+echo createBooking('Mona', '0100', 'Hilton', '2026-01-10', '2026-01-14', 1, 2, 'half-board', 'late arrival'), "\n";
+=== long-parameter-list python
+def create_booking(name, phone, hotel, check_in, check_out,
+                   adults, children, meal, notes):
+    return (f"{name} ({phone}) | {hotel} | {check_in} -> {check_out} | "
+            f"{adults} adults + {children} children | {meal} | {notes}")
+
+
+print(create_booking("Mona", "0100", "Hilton", "2026-01-10", "2026-01-14", 2, 1, "half-board", "late arrival"))
+# نفس الأرقام بس بترتيب غلط: الكود يشتغل والحجز يطلع غلط
+print(create_booking("Mona", "0100", "Hilton", "2026-01-10", "2026-01-14", 1, 2, "half-board", "late arrival"))
+=== switch-statements php
+<?php
+function shippingCost(string $type, float $kg): float {
+    switch ($type) {
+        case 'standard': return 30 + 5 * $kg;
+        case 'express':  return 60 + 9 * $kg;
+        case 'pickup':   return 0;
+        default: throw new InvalidArgumentException("unknown type $type");
+    }
+}
+
+function deliveryDays(string $type): int {
+    switch ($type) {
+        case 'standard': return 4;
+        case 'express':  return 1;
+        case 'pickup':   return 0;
+        default: throw new InvalidArgumentException("unknown type $type");
+    }
+}
+
+foreach (['standard', 'express', 'pickup'] as $type) {
+    printf("%s: %.2f EGP, %d days\n", $type, shippingCost($type, 2), deliveryDays($type));
+}
+=== switch-statements python
+def shipping_cost(type_, kg):
+    if type_ == "standard":
+        return 30 + 5 * kg
+    elif type_ == "express":
+        return 60 + 9 * kg
+    elif type_ == "pickup":
+        return 0
+    raise ValueError(f"unknown type {type_}")
+
+
+def delivery_days(type_):
+    if type_ == "standard":
+        return 4
+    elif type_ == "express":
+        return 1
+    elif type_ == "pickup":
+        return 0
+    raise ValueError(f"unknown type {type_}")
+
+
+for t in ["standard", "express", "pickup"]:
+    print(f"{t}: {shipping_cost(t, 2):.2f} EGP, {delivery_days(t)} days")
+=== feature-envy php
+<?php
+class Customer {
+    public function __construct(
+        public string $name, public string $street,
+        public string $city, public string $zip
+    ) {}
+}
+
+class Invoice {
+    public function __construct(private Customer $customer) {}
+
+    // مفيش ولا حاجة من Invoice هنا: كله بيانات Customer
+    public function shippingLabel(): string {
+        return strtoupper($this->customer->name) . "\n"
+            . $this->customer->street . "\n"
+            . $this->customer->city . " " . $this->customer->zip;
+    }
+}
+
+$invoice = new Invoice(new Customer('Mona Adel', '12 Nile St', 'Giza', '12511'));
+echo $invoice->shippingLabel(), "\n";
+=== feature-envy python
+class Customer:
+    def __init__(self, name, street, city, zip_code):
+        self.name = name
+        self.street = street
+        self.city = city
+        self.zip_code = zip_code
+
+
+class Invoice:
+    def __init__(self, customer):
+        self.customer = customer
+
+    # مفيش ولا حاجة من Invoice هنا: كله بيانات Customer
+    def shipping_label(self):
+        return (self.customer.name.upper() + "\n"
+                + self.customer.street + "\n"
+                + self.customer.city + " " + self.customer.zip_code)
+
+
+invoice = Invoice(Customer("Mona Adel", "12 Nile St", "Giza", "12511"))
+print(invoice.shipping_label())

@@ -1,0 +1,458 @@
+@ chain-of-responsibility | Chain of Responsibility | سلسلة المسؤولية | behavioral | 2
+## intent
+عدّي الـ request على سلسلة handlers لحد ما واحد يمسكه.
+## problem
+الـ support ticket ممكن يحلها bot أو agent أو engineer حسب خطورتها. block واحد من الـ `if` بيقرر كل ده هيكبر مع كل level جديد، ومتقدرش تغير ترتيبه ولا تستخدم جزء منه.
+## solution
+خلّي كل level يبقى object عارف حاجتين: أقدر أحل ده؟ ومين اللي بعدي؟ لو مقدرش، يعدّيه.
+
+اللي بيبعت الـ request عارف أول حلقة بس، وترتيب السلسلة بيتبني في الـ runtime.
+## analogy
+طلب إجازة طويلة بيطلع من الـ team leader للـ manager للـ HR، وكل واحد يا يوافق يا يرفعه للي بعده.
+## diagram
+node Cl 0 0 c Client
+node H 1 0 a SupportLevel then();handle();canHandle()
+node B 0 1 c Bot canHandle()
+node A 1 1 c Agent canHandle()
+node E 2 1 c Engineer canHandle()
+node N 2 0 c next:SupportLevel
+edge Cl H use
+edge H N has
+edge B H inh
+edge A H inh
+edge E H inh
+## parts
+SupportLevel :: عارف الـ next handler وفيه logic التمرير
+Bot, Agent, Engineer :: كل واحد بيقرر هو يحل إيه
+Client :: بيبعت الـ request لأول السلسلة
+## steps
+اعمل base class فيه reference للي بعده و method للـ handle.
+اكتب handler لكل مسؤولية.
+اربطهم بالترتيب اللي عايزه.
+قرر هيحصل إيه لو محدش مسك الـ request.
+## walk
+`then()` بتربط الـ Bot بالـ Agent بالـ Engineer.
+كل `handle()` يا يحل، يا ينده على `next`.
+severity رقم 9 بتعدي على التلاتة ومحدش يحلها، فبيرجع «no one can handle».
+## use
+أكتر من جهة ممكن تعالج الـ request ومش عارف أنهي من بدري.
+pipeline ورا بعض، زي الـ middleware في الـ web frameworks.
+الترتيب مهم وممكن يتغير.
+## avoid
+الـ handler واحد ومعروف دايمًا.
+## pros
+بتتحكم في الترتيب وتزود حلقات براحتك.
+الـ sender مفصول عن الـ handler.
+## cons
+الـ request ممكن يوصل للآخر من غير ما حد يعالجه.
+## related
+command :: الـ request اللي ماشي في السلسلة ممكن يبقى command
+decorator :: الشكل شبهه، بس دايمًا بيعدّي ويزود
+composite :: الـ request ممكن يطلع من الـ child للـ parent كأنه chain
+
+@ command | Command | الأمر | behavioral | 2
+## intent
+حوّل الطلب لـ object، فتقدر تحفظه وتأجله وترتبه وتعمله undo.
+## problem
+في الـ CRM ممكن تغير status العميل من button أو من bulk action أو من automation. لو كتبت التغيير مباشرة في كل مكان، مش هتعرف تعمله log ولا undo.
+## solution
+حط كل عملية في object فيه `execute()` و `undo()`، وشايل جواه اللي محتاجه: العميل، والـ status الجديدة، والقديمة.
+
+الـ button أو الـ automation بينفذ «command» من غير ما يعرف تفاصيله، والـ history بيديك الـ undo.
+## analogy
+ticket الصيانة: بيتكتب فيها المطلوب وعلى أنهي جهاز، وتستنى دورها، وممكن تتأجل أو تتلغي، واللي كتبها مش لازم هو اللي ينفذها.
+## diagram
+node H 0 0 c History run();undo()
+node C 1 0 i Command execute();undo()
+node S 1 1 c ChangeStatus execute();undo()
+node L 2 1 c Lead status
+edge H C has
+edge S C impl
+edge S L use
+## parts
+Command :: interface التنفيذ والـ undo
+ChangeStatus :: command حقيقي بيربط العملية بالـ Receiver
+Lead :: الـ Receiver، صاحب البيانات
+History :: الـ Invoker، بينفذ ويحتفظ بالسجل
+## steps
+حدد العمليات المحتاجة log أو undo أو queue.
+اكتب interface الـ Command.
+اكتب class لكل عملية واحفظ فيه اللي يلزم للـ undo.
+خلّي الـ buttons والـ scheduled jobs تتعامل مع الـ interface.
+## walk
+`ChangeStatus` قبل ما يغير الـ status بيحفظ القديمة في `previous`.
+`History` بينفذ الـ command ويحطه في list.
+`undo()` بيطلّع آخر command ويرجّع القيمة القديمة: من Won لـ Contacted.
+## use
+Undo / Redo.
+Queues و background jobs.
+نفس العملية بتتنده من أماكن كتير.
+## avoid
+عملية مباشرة مش محتاجة log ولا تأجيل.
+## pros
+بيفصل اللي بيطلب عن اللي بينفذ.
+تقدر تركّب commands في macro.
+## cons
+class لكل عملية.
+## related
+memento :: بيحفظ الـ state اللازمة للـ undo
+strategy :: بيبدّل طريقة التنفيذ، والـ Command بيغلّف طلب محدد
+chain-of-responsibility :: طريقة تانية لربط الـ sender بالـ handler
+
+@ iterator | Iterator | المُكرِّر | behavioral | 1
+## intent
+لف على عناصر collection من غير ما تعرف هي متخزنة إزاي.
+## problem
+الـ contacts جاية من API على pages. كل شاشة أو report محتاجها بيكتب loop الـ pages وحساب الـ offset من الأول، وبعضهم بيغلط في آخر صفحة.
+## solution
+حط logic اللف في مكان واحد، وقدّم للـ caller `foreach` عادية. في PHP استخدم `IteratorAggregate` و `Generator`، وفي Python `__iter__` مع `yield`.
+
+الـ page اللي بعدها بتتطلب بس لما توصلها.
+## analogy
+الـ playlist: بتدوس «التالي» ومش فارق معاك الأغاني متخزنة فين ولا مترتبة إزاي.
+## diagram
+node Cl 0 0 c Client foreach
+node A 1 0 i IteratorAggregate getIterator()
+node C 1 1 c Contacts getIterator()
+node G 2 1 c Generator current();next()
+edge Cl A use
+edge C A impl
+edge C G use
+## parts
+Contacts :: الـ collection
+Generator :: الـ iterator، فاكر وصل فين
+Client :: بيستخدم `foreach` أو `for`
+## steps
+اسأل: اللغة فيها iterators جاهزة؟ غالبًا أيوه.
+implement الـ interface بتاع اللغة على الـ collection class.
+استخدم `yield` بدل ما تبني array ضخمة في الـ memory.
+## walk
+`yield` بتطلّع عنصر واحد وتقف لحد ما الـ loop تطلب اللي بعده.
+`requests` بيعد كام page اتجابت.
+5 أسامي و page size = 2، يبقى 3 requests.
+## use
+structure معقدة من جوه: trees أو pages أو ملفات كبيرة.
+عايز أكتر من طريقة تلف بيها على نفس الـ collection.
+## avoid
+array بسيطة، الـ loop العادية هي الـ iterator.
+## pros
+طريقة لف موحدة وبتوفر memory.
+## cons
+ممكن يبقى أبطأ من الـ direct access في الحاجات البسيطة.
+## related
+composite :: الـ iterator بيلف على الـ tree
+memento :: ممكن يحفظ مكان اللف عشان ترجعله
+factory-method :: `getIterator()` هي factory method
+
+@ mediator | Mediator | الوسيط | behavioral | 3
+## intent
+جمّع التعاملات بين مجموعة objects في وسيط بدل ما كل واحد يعرف التاني.
+## problem
+في booking form: لما تختار «round trip» يتفعل return date، والـ return date بيأثر على زرار submit. لو كل field عدّل التانيين مباشرة، العلاقات هتتشابك، ومش هتعرف تستخدم أي field في form تانية.
+## solution
+الـ field بيبلّغ الوسيط بس: «أنا اتغيرت». والـ `BookingForm` هو الوحيد اللي عارف الـ rules ويحدّث اللي يلزم.
+
+تعديل rule معناه تفتح ملف واحد.
+## analogy
+الـ wedding planner: المصور والمطعم والقاعة مبيكلموش بعض، كل واحد بيبلّغ الـ planner، وهو يظبط مواعيد الباقيين.
+## diagram
+node M 1 0 c BookingForm changed()
+node A 0 1 c TripType value;set()
+node B 1 1 c ReturnDate value;set()
+node C 2 1 c Submit enabled
+edge M A has
+edge M B has
+edge M C has
+## parts
+BookingForm :: الـ Mediator، فيه rules التفاعل
+Field :: الـ components، عارفين الوسيط بس
+## steps
+دوّر على الـ objects المتشابكة قوي.
+انقل rules التفاعل لـ mediator class.
+خلّي الـ components تبلّغ الـ mediator بالـ events.
+## walk
+`set()` بتغير القيمة وبعدين تنده `changed()` على الـ form.
+الـ form بيقرر: لو round trip ومفيش return date، الـ submit يتقفل.
+عشان كده أول طباعة `false`، وبعد ما نحط التاريخ `true`.
+## use
+علاقات many-to-many بين UI components أو services.
+عايز تعيد استخدام الـ components في أماكن تانية.
+## avoid
+two components وعلاقة واحدة بسيطة.
+## pros
+بيقلل الـ coupling ويجمّع الـ rules.
+## cons
+الوسيط ممكن يتخن ويبقى God object.
+## related
+observer :: الوسيط ممكن يستقبل الـ events من خلاله
+facade :: بيسهل الوصول لـ system من غير ما أجزاؤه تعرفه
+command :: بينظم الطلبات كـ objects بدل النداء المباشر
+
+@ memento | Memento | التذكار | behavioral | 2
+## intent
+خد snapshot من state الـ object عشان ترجعلها، من غير ما تكشف تفاصيله الداخلية.
+## problem
+الـ sales بيجرب discounts على عرض سعر وبعدين عايز يرجع للنسخة اللي قبلها. لو كود من بره قرا الـ fields عشان يحفظها، هتضطر تخليها public، وأي field جديد هيتنسي.
+## solution
+الـ object نفسه بيعمل الـ snapshot بـ `save()` ويرجّعها بـ `restore()`. اللي بيحتفظ بالـ snapshots بيعاملها كأنها صندوق مقفول.
+## analogy
+الـ save point في game: بتحفظ قبل المغامرة، ولو الدنيا باظت ترجعله، من غير ما تعرف هو متخزن إزاي.
+## diagram
+node H 0 0 c History snapshots
+node S 1 0 c Snapshot price;discount
+node D 2 0 c QuoteDraft edit();save();restore()
+edge H S has
+edge D S use
+## parts
+QuoteDraft :: الـ Originator، بيعمل الـ snapshot ويرجّعها
+Snapshot :: الـ Memento، immutable
+History :: الـ Caretaker، بيرتب الـ snapshots
+## steps
+حدد الـ state اللي لازم تتحفظ.
+اكتب snapshot class مبيتعدلش.
+ضيف `save()` و `restore()` للـ object الأصلي.
+حط limit لعدد الـ snapshots.
+## walk
+بنعمل edit بخصم 500 وناخد `save()`.
+بعدين نجرب خصم 4000، فالـ total يبقى 6000.
+`restore()` بترجّع الـ snapshot القديمة، فالـ total يرجع 9500.
+## use
+undo و drafts ونقطة رجوع قبل عملية ممكن تفشل.
+## avoid
+الـ state ضخمة والـ snapshots كتير، احفظ الـ diff بس.
+## pros
+بيحافظ على الـ encapsulation.
+## cons
+استهلاك memory مع كترة الـ snapshots.
+## related
+command :: الـ command بياخد snapshot قبل التنفيذ
+prototype :: نسخ الـ object كله ساعات أبسط
+iterator :: ممكن يحفظ مكان اللف
+
+@ observer | Observer | المُراقِب | behavioral | 1
+## intent
+بلّغ كل المهتمين أوتوماتيك لما حاجة تتغير في object.
+## problem
+لما الـ lead يبقى «Qualified» لازم الـ sales يتبلغوا والحدث يتسجل، وبكرة تبعت message وتحدّث الـ dashboard. لو كتبت كل ده جوه `setStatus()`، الـ Lead class هيبقى عارف كل حاجة في الـ system.
+## solution
+الـ object شايل list من الـ subscribers وبيبلّغهم بالـ event بس. اللي يهمه يعمل subscribe، واللي مش عايز يعمل unsubscribe.
+
+إضافة reaction جديدة مش بتلمس الـ Lead class.
+## analogy
+جروب عروض العملاء: البايع بينزل الخبر مرة واحدة، ويوصل لكل اللي طلب يعرف.
+## diagram
+node L 0 0 c Lead subscribe();setStatus()
+node I 2 0 i LeadListener onStatus()
+node A 1 1 c SalesAlert onStatus()
+node B 2 1 c AuditLog onStatus()
+edge L I has
+edge A I impl
+edge B I impl
+## parts
+Lead :: الـ Publisher
+LeadListener :: interface الـ Subscriber
+SalesAlert, AuditLog :: الـ Subscribers
+## steps
+افصل «الـ event» عن «الـ reactions».
+عرّف interface للـ subscriber.
+ضيف subscribe و unsubscribe للـ publisher.
+ابعت في الـ notification اللي الـ subscriber محتاجه بس.
+## walk
+`subscribe()` بتضيف listener على الـ list.
+`setStatus()` بتلف على الـ list وتنده كل واحد.
+هي مش عارفة مين فيهم بيبعت alert ومين بيكتب log.
+## use
+events و hooks: زي `add_action` في WordPress والـ Hooks في EspoCRM.
+عدد المهتمين مش معروف أو بيتغير.
+## avoid
+ترتيب الـ reactions مهم وحساس.
+events بتطلق events تانية وصعب تتتبعها.
+## pros
+loose coupling، والاشتراك في الـ runtime.
+## cons
+الـ flow مش باين في الكود، وممكن حد ينسى يعمل unsubscribe.
+## related
+mediator :: بيركز التنسيق في مكان، والـ Observer بيوزعه
+command :: الـ reaction ممكن تبقى command في queue
+chain-of-responsibility :: handler واحد بالدور، مش broadcast للكل
+
+@ state | State | الحالة | behavioral | 2
+## intent
+غيّر behavior الـ object بتغيير الـ state، من غير `if` و `switch` ورا بعض.
+## problem
+الـ order يا new يا paid يا shipped. methods زي `pay()` و `ship()` و `cancel()` كل واحدة بتبدأ بـ `switch` على الـ status، وإضافة status اسمها «returned» معناها تعدّلهم كلهم.
+## solution
+class لكل state بيحدد كل عملية بتعمل إيه فيها وبتنقل لأنهي state. الـ order شايل الـ current state وبيـ delegate ليها.
+## analogy
+طلب الإجازة على الـ HR system: وهو draft تقدر تعدّله، وبعد الـ submit تقدر تسحبه بس، وبعد الـ approval مينفعش الاتنين. نفس الطلب، والمسموح بيختلف.
+## diagram
+node O 0 0 c Order pay();ship()
+node S 1.5 0 i OrderState pay();ship()
+node F 0 1 c Fresh pay();ship()
+node P 1 1 c Paid pay();ship()
+node Sh 2 1 c Shipped pay();ship()
+edge O S has
+edge F S impl
+edge P S impl
+edge Sh S impl
+edge F P use
+edge P Sh use
+## parts
+Order :: الـ Context، بيـ delegate للـ state
+OrderState :: العمليات اللي سلوكها بيتغير
+Fresh, Paid, Shipped :: الـ states والـ transitions بتاعتها
+## steps
+ارسم الـ state diagram والـ transitions الأول.
+اكتب interface بالعمليات المتأثرة.
+class لكل state، وحدد فيه الـ transition.
+خلّي الـ Context يـ delegate من غير ما يعمل check.
+## walk
+أول `ship()` بيترفض لأن الـ order لسه `Fresh`.
+`pay()` بتغير `state` لـ `Paid`.
+نفس `ship()` دلوقتي بتشتغل وتنقل لـ `Shipped`.
+## use
+behavior معتمد على الـ state وعدد الـ states بيكبر.
+lifecycle لـ order أو ticket أو booking أو approval.
+## avoid
+حالتين بس والـ behavior مبيتغيرش كتير، `enum` مع `match` أوضح.
+## pros
+كل state في مكانها، ومفيش transitions مستخبية.
+## cons
+classes كتير لو الـ state machine صغيرة.
+## related
+strategy :: نفس الشكل، بس الـ client هو اللي بيختار الـ algorithm
+singleton :: ممكن تشارك state objects لو مفيهاش data
+flyweight :: لمشاركة الـ states بين contexts كتير
+
+@ strategy | Strategy | الاستراتيجية | behavioral | 1
+## intent
+حط كل algorithm في object لوحده، وبدّل بينهم في الـ runtime.
+## problem
+الـ cart بيحسب discount: percentage أو مبلغ ثابت أو عرض موسمي. كل عرض جديد من الـ marketing بيزود branch جوه الـ Cart class، وده أكتر حتة مش عايزها تبوظ.
+## solution
+طلّع كل طريقة حساب في strategy ليها نفس الـ interface. الـ cart بياخد الـ strategy وينفذها وبس.
+
+في اللغات اللي الـ function فيها value، function واحدة لكل strategy كفاية.
+## analogy
+دفع الفاتورة: cash أو visa أو wallet. المبلغ واحد، وانت بتختار الطريقة وقت الدفع.
+## diagram
+node C 0 0 c Cart checkout()
+node D 1.5 0 i Discount apply()
+node N 0 1 c NoDiscount apply()
+node P 1 1 c Percentage apply()
+node F 2 1 c FlatAmount apply()
+edge C D use
+edge N D impl
+edge P D impl
+edge F D impl
+## parts
+Cart :: الـ Context
+Discount :: interface الـ Strategy
+Percentage, FlatAmount, NoDiscount :: الـ algorithms
+## steps
+حدد الـ algorithm المتغيرة جوه الـ class.
+عرّف interface ليها.
+انقل كل branch لـ strategy.
+مرر الـ strategy من بره.
+## walk
+`Cart` عنده total بس، ومعندوش أي `if` للخصومات.
+`checkout()` بتاخد strategy وتنده `apply()`.
+في Python الـ strategy نفسها function، مش محتاجين class.
+## use
+طرق كتير لعمل نفس الحاجة: pricing أو shipping أو sorting أو export.
+عايز تعمل test لكل algorithm لوحدها.
+## avoid
+two algorithms مبيتغيروش، `if` واحدة أوضح.
+## pros
+تضيف algorithm من غير ما تعدّل الـ Context.
+## cons
+الـ client لازم يعرف الفرق عشان يختار.
+## related
+state :: الـ states عارفة بعض وبتنقل، الـ strategies لأ
+template-method :: بيغير أجزاء من الـ algorithm بالـ inheritance
+command :: بيغلّف طلب، مش طريقة تنفيذ
+
+@ template-method | Template Method | دالة القالب | behavioral | 1
+## intent
+ثبّت هيكل الـ algorithm في الـ parent، وسيب بعض الخطوات للـ children.
+## problem
+import العملاء من CSV ومن JSON بيعدي بنفس الخطوات: parse و filter و save و report. نسختين من الكود معناها إنك تصلّح الـ filter في واحدة وتنسى التانية.
+## solution
+اكتب الـ algorithm مرة واحدة في method جوه abstract class، وخلّي الخطوة المختلفة `parse()` تبقى abstract. وممكن تضيف hooks ليها default behavior.
+## analogy
+نموذج العقد الموحد: البنود وترتيبها ثابتين، والفراغات كل عميل بيملاها باللي يخصه.
+## diagram
+node A 1 0 a Importer import();parse();report()
+node C 0 1 c CsvImporter parse()
+node J 2 1 c JsonImporter parse()
+edge C A inh
+edge J A inh
+## parts
+Importer :: بيحدد الترتيب في الـ template method ويمنع تغييره
+CsvImporter, JsonImporter :: بينفذوا الخطوات المختلفة
+## steps
+قسّم الـ algorithm المتكررة لخطوات.
+حط الترتيب في `final` method في الـ parent.
+المختلف يبقى abstract، والـ optional يبقى hook.
+## walk
+`import()` في الأب هي اللي بتنده `parse()` وبعدين الـ filter وبعدين `report()`.
+كل child كتب `parse()` بس.
+الـ filter مكتوب مرة واحدة، فأي تصليح فيه بيوصل للكل.
+## use
+classes بتكرر نفس الـ sequence باختلافات صغيرة.
+بتكتب framework واليوزر بيملا فيه خطوات محددة.
+## avoid
+الاختلافات بتقلب الترتيب نفسه، استخدم Strategy أو composition.
+## pros
+بيشيل التكرار ويحمي الترتيب.
+## cons
+مربوط بالـ inheritance، والـ hooks الكتير بتلخبط.
+## related
+strategy :: البديل المبني على الـ composition
+factory-method :: تخصيص للـ template method في ناحية الـ creation
+
+@ visitor | Visitor | الزائر | behavioral | 3
+## intent
+ضيف عمليات جديدة على مجموعة classes من غير ما تعدّلهم.
+## problem
+بنود الـ invoice يا products يا services. النهارده عايز الـ subtotal، وبكرة الـ tax، وبعده export للحسابات. كل عملية جديدة معناها تفتح كل classes البنود وتزود مسؤولية مش بتاعتهم.
+## solution
+حط العملية في visitor class فيه method لكل نوع بند. البند بيـ `accept` الـ visitor وينده الـ method المناسبة لنوعه، وده اسمه double dispatch.
+## analogy
+الـ auditor اللي بيلف على الأقسام: الأقسام مبتغيرش شغلها، كل قسم بيديله اللي يخصه، والـ auditor هو اللي عارف هيعمل بيه إيه.
+## diagram
+node V 0 0 i Visitor product();service()
+node L 2 0 i Line accept()
+node T 0 1 c Tax product();service()
+node P 1 1 c Product accept()
+node S 2 1 c Service accept()
+edge T V impl
+edge P L impl
+edge S L impl
+edge P V use
+## parts
+Line :: interface العنصر، فيه `accept()`
+Product, Service :: العناصر
+Visitor :: method لكل نوع عنصر
+Subtotal, Tax :: العمليات
+## steps
+اتأكد إن أنواع العناصر ثابتة.
+ضيف `accept()` لكل عنصر.
+اكتب interface الـ visitor بـ method لكل نوع.
+أي عملية جديدة = visitor جديد.
+## walk
+`Product.accept()` بتنده `visitor.product(this)`، و `Service` بتنده `service()`.
+`Subtotal` و `Tax` كل واحد عنده حسبة مختلفة لكل نوع.
+بنلف على البنود مرتين، مرة بكل visitor.
+## use
+عمليات كتير ومتغيرة على أنواع قليلة ثابتة، زي document trees.
+## avoid
+بتضيف أنواع عناصر جديدة كتير، كل نوع هيعدّل كل الـ visitors.
+## pros
+كل عملية متجمعة في مكان واحد.
+## cons
+الـ visitor محتاج يوصل لبيانات العنصر، وده ممكن يضعف الـ encapsulation.
+## related
+composite :: الـ visitor بينفذ عملية على الـ tree كلها
+iterator :: بيلف على العناصر عشان الـ visitor يزورها
+command :: شكل أعم لتغليف العمليات

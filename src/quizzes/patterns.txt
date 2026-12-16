@@ -1,0 +1,373 @@
+@ factory-method
+? إيه اللي بيقرر أنهي class هيتعمل منه object في Factory Method؟
++ الـ subclass اللي بتعمل override للـ factory method
+- الكود اللي بينادي بيعمل `new` بنفسه
+- الـ interface نفسه
+! الـ method بتتعرّف في الـ base class، وكل subclass بترجّع المنتج بتاعها.
+? إمتى Factory Method يفيدك؟
++ لما الكود محتاج يشتغل مع أنواع جديدة من غير ما تعدّل فيه
+- لما عندك class واحد ومش هيتغير
+- لما عايز كل object يتعمل مرة واحدة بس
+! الفايدة إن الكود العام يعتمد على interface، والأنواع الجديدة بتتضاف كـ classes جديدة.
+? إيه تمن الـ pattern ده؟
++ classes كتير أكتر عشان كل نوع
+- الكود بيبقى أبطأ جدًا
+- مبتقدرش تستخدم interfaces
+! كل نوع جديد معناه subclass جديدة، وده بيزود عدد الملفات.
+
+@ abstract-factory
+? Abstract Factory بتحل مشكلة إيه؟
++ إنشاء عائلة objects مترابطة من غير ما تلخبط بين عائلتين
+- إنشاء object واحد بخطوات كتير
+- نسخ object موجود
+! المصنع الواحد بيطلّع كل منتجات نفس العائلة (زي بوابة الدفع وفاتورة نفس البلد).
+? الفرق بينه وبين Factory Method؟
++ Abstract Factory بتنتج أكتر من نوع منتج مرتبطين، والتانية بتنتج نوع واحد
+- مفيش فرق
+- Factory Method أكبر وبتعمل عائلات
+! Abstract Factory غالبًا بتبقى مجموعة factory methods.
+? إيه عيب Abstract Factory؟
++ إضافة نوع منتج جديد بتعدّل في كل المصانع
+- مبتقدرش تبدّل العائلة
+- بتخلي الكود يعتمد على classes معينة
+! لو زودت منتج جديد لازم كل factory تتعدل.
+
+@ builder
+? Builder مناسب لإيه؟
++ object معقد بيتبني على خطوات وليه إعدادات كتير
+- object بسيط بحقلين
+- كلاس واحد في التطبيق
+! بدل constructor فيه 10 parameters، بتبني خطوة خطوة.
+? إيه وظيفة `build()` في الآخر؟
++ ترجّع الـ object الكامل
+- تمسح الـ builder
+- تبدأ البناء من الأول
+! الخطوات بتجمع الإعدادات، و`build()` بتسلّم النتيجة النهائية.
+? أنهي مشكلة بيحلها Builder؟
++ الـ constructor الطويل اللي مفيهوش أسامي واضحة
+- النسخ العميق
+- البحث في الـ collections
+! كل خطوة باسمها، فمفيش لخبطة في ترتيب الـ parameters.
+
+@ prototype
+? Prototype بيعمل object جديد إزاي؟
++ بينسخ object موجود
+- بيبني من الصفر بـ constructor
+- بيطلب من الـ factory
+! بتنادي `clone()` على الأصل وتاخد نسخة.
+? إيه مشكلة الـ shallow copy؟
++ الـ objects اللي جوه النسخة بتتشارك مع الأصل
+- النسخة بتبقى فاضية
+- الـ copy بيبقى بطيء جدًا
+! تعديل object داخلي في النسخة بيغير الأصل، فتحتاج deep copy.
+? مناسب إمتى؟
++ لما إنشاء object من الصفر تقيل أو معقد وفي نسخ شبه بعض
+- لما كل object مختلف تمامًا
+- لما مفيش object أصلًا
+! النسخ أرخص من إعادة التجهيز.
+
+@ singleton
+? Singleton بيضمن إيه؟
++ class ليه instance واحد بس ونقطة وصول عامة
+- كل object ليه نسخة
+- مفيش object خالص
+! بيمنع إنشاء أكتر من واحد.
+? إيه أكبر انتقاد للـ Singleton؟
++ حالة global بتصعّب الـ testing وبتخفي الـ dependencies
+- بيبطّئ الـ database
+- مبيشتغلش مع PHP
+! الكود بيعتمد على حاجة مخفية، فصعب تبدّلها في الـ test.
+? بدائل أحسن غالبًا؟
++ تعمل object واحد وتمرره بـ dependency injection
+- تعمل 10 singletons
+- تستخدم متغيرات global
+! الـ instance الواحد من غير global access أسهل في الاختبار.
+
+@ adapter
+? Adapter بيعمل إيه؟
++ بيخلي interface غير متوافق يشتغل مع الكود بتاعك
+- بيزود خصائص لـ object
+- بيحمي object من الوصول
+! بيترجم نداءاتك للـ interface اللي الـ library بتفهمه.
+? إمتى تستخدمه؟
++ لما مكتبة خارجية interface بتاعها مش زي اللي كودك متوقعه
+- لما عايز تخبي تعقيد system كبير
+- لما عايز تتابع تغييرات
+! مثلًا بوابة دفع بتتكلم بـ `charge()` وكودك متوقع `pay()`.
+? الفرق عن Facade؟
++ Adapter بيغيّر شكل interface واحد، وFacade بيبسّط system كامل
+- مفيش فرق
+- Adapter أكبر
+! Adapter للتوافق، Facade للتبسيط.
+
+@ bridge
+? Bridge بيفصل إيه عن إيه؟
++ الـ abstraction عن الـ implementation
+- الـ data عن الـ view
+- الـ client عن الـ server
+! عشان يتغيروا لوحدهم من غير ما تتضاعف الـ classes.
+? المشكلة اللي بيحلها؟
++ انفجار الـ classes لما عندك بعدين (زي نوع الإشعار × القناة)
+- بطء الـ database
+- نسخ الـ objects
+! بدل 3×3 classes، بتعمل 3+3 وتركبهم.
+? الـ bridge نفسه شكله إيه في الكود؟
++ reference من الـ abstraction للـ implementation (composition)
+- وراثة متعددة
+- global variable
+! الـ abstraction بتفوّض الشغل للـ implementation.
+
+@ composite
+? Composite بيخليك تعامل إيه بنفس الطريقة؟
++ العنصر الواحد ومجموعة العناصر
+- الـ classes والـ interfaces
+- الـ strings والـ numbers
+! الـ leaf والـ container ليهم نفس الـ interface.
+? مثال مناسب؟
++ شجرة ملفات وفولدرات
+- اتصال بالـ database
+- تحويل عملة
+! الفولدر فيه ملفات وفولدرات، وكلهم بيتعدّوا بنفس الطريقة.
+? بيعمل `getSize()` على الفولدر إزاي؟
++ بينادي `getSize()` على كل اللي جواه ويجمع
+- بيرجّع صفر
+- بيفتح كل ملف
+! الـ recursion بتمشي في الشجرة.
+
+@ decorator
+? Decorator بيضيف إيه؟
++ سلوك جديد لـ object من غير ما تغيّر الـ class بتاعه
+- حقول جديدة للـ database
+- subclasses إجبارية
+! بتلف الـ object في wrapper بيعمل حاجة قبل أو بعد النداء.
+? ليه أحسن من الوراثة هنا؟
++ بتركب الإضافات وقت التشغيل بأي ترتيب
+- بيعمل classes أقل دايمًا
+- بيمنع التعديل
+! الوراثة ثابتة وقت الكتابة، الـ decorators مرنة.
+? إيه الـ interface اللي الـ decorator بيطبقه؟
++ نفس interface الـ object اللي بيلفه
+- interface مختلف تمامًا
+- مفيش interface
+! عشان الـ client ميحسش إنه بيتعامل مع wrapper.
+
+@ facade
+? Facade بيعمل إيه؟
++ بيقدّم interface بسيط لـ system معقد
+- بيعمل object copy
+- بيغيّر شكل data
+! بيخبي تفاصيل كتير ورا methods قليلة.
+? إمتى مناسب؟
++ لما الـ client محتاج جزء صغير من system كبير
+- لما محتاج تفاصيل كل class
+- لما فيه class واحد
+! مثلًا `checkout()` بتنادي المخزن والدفع والتوصيل.
+? هل الـ Facade بيمنع الوصول للـ classes الأصلية؟
++ لأ، لسه ممكن تستخدمها مباشرة
+- أيوه دايمًا
+- بيمسحها
+! هو اختصار مش حاجز.
+
+@ flyweight
+? Flyweight بيوفر إيه؟
++ الـ memory بمشاركة الجزء المتكرر بين objects كتير
+- الـ CPU بس
+- وقت الـ network
+! بتفصل الـ shared state عن الـ unique state.
+? إيه الـ intrinsic state؟
++ الجزء المشترك اللي بيتخزن مرة واحدة
+- الجزء الخاص بكل object
+- الـ cache
+! زي شكل الشجرة ولونها، بينما المكان بيتبعت لكل واحدة.
+? مناسب إمتى؟
++ لما عندك آلاف objects بتتكرر فيها بيانات كتير
+- لما عندك 3 objects
+- لما كل object مختلف
+! الفايدة تبان بس مع العدد الكبير.
+
+@ proxy
+? Proxy بيعمل إيه؟
++ بيمثّل object تاني وبيتحكم في الوصول ليه
+- بيحوّل interface
+- بيبدّل object بنسخة
+! ليه نفس الـ interface، والـ client ميعرفش.
+? مثال استخدام؟
++ lazy loading لصورة تقيلة
+- تحويل JSON لـ XML
+- ترتيب list
+! الـ proxy بيحمل الصورة لما تتطلب فعلًا.
+? الفرق عن Decorator؟
++ Proxy بيتحكم في الوصول، Decorator بيضيف سلوك
+- مفيش فرق
+- Proxy أبطأ
+! نفس الشكل تقريبًا، بس الهدف مختلف.
+
+@ chain-of-responsibility
+? الفكرة الأساسية؟
++ الطلب بيعدي على handlers ورا بعض لحد ما واحد يتعامل معاه
+- كل الـ handlers بتشتغل مع بعض
+- handler واحد بس
+! كل handler يقرر يعالج أو يبعت للي بعده.
+? مثال؟
++ middlewares بتفحص الطلب (auth ثم validation ثم logging)
+- ترتيب list
+- نسخ object
+! كل middleware ممكن يوقف الطلب أو يكمّله.
+? إيه الخطر؟
++ طلب ممكن ميتعامل معاه حد لو مفيش handler مناسب
+- الكود بيبطأ جدًا
+- مبتقدرش تضيف handlers
+! لازم تفكر في الحالة الأخيرة.
+
+@ command
+? Command بيحوّل الطلب لإيه؟
++ object فيه كل تفاصيل الطلب
+- string
+- exception
+! بقى ممكن تخزنه وتأجّله وتعمله undo.
+? ده بيسهل إيه؟
++ undo و redo و queue
+- encryption
+- sorting
+! لأن الـ command object بيعرف يعمل ويلغي.
+? مين بينفذ الشغل الفعلي؟
++ الـ receiver اللي الـ command بينادي عليه
+- الـ invoker
+- الـ client
+! الـ command بيفوّض للـ receiver.
+
+@ iterator
+? Iterator بيخليك تعمل إيه؟
++ تمشي على عناصر collection من غير ما تعرف تركيبها
+- ترتب العناصر
+- تمسح العناصر
+! الـ client يشوف `next()` و`hasNext()` وخلاص.
+? فايدته مع trees و lists؟
++ نفس الـ loop شغال على أي نوع
+- بيخليهم أسرع
+- بيحوّلهم arrays
+! كل collection بتدّيك iterator بتاعها.
+? في PHP و Python الفكرة موجودة بشكل جاهز؟
++ أيوه، `Iterator` و`__iter__`
+- لأ
+- في Python بس
+! اللغتين بتدعم iterators في الـ `foreach` و`for`.
+
+@ mediator
+? Mediator بيحل إيه؟
++ التشابك المباشر بين objects كتير
+- بطء الـ database
+- نسخ البيانات
+! بدل كل object يكلم الباقي، كلهم بيكلموا الوسيط.
+? إيه خطر الـ Mediator؟
++ ممكن يتحول لـ class ضخم بيعرف كل حاجة
+- بيمنع الـ events
+- بيعمل deadlock دايمًا
+! لازم تحافظ عليه صغير ومركّز.
+? مثال؟
++ شاشة فورم: الـ checkbox بتغير الـ button عن طريق مدير الفورم
+- cache
+- logger
+! الـ components مبتعرفش بعض.
+
+@ memento
+? Memento بيسمحلك بإيه؟
++ تحفظ حالة object وترجعله بعدين من غير ما تكشف تفاصيله
+- تنسخ الـ class
+- تمسح الـ state
+! الحالة بتتخزن في object مغلق.
+? بيستخدم في إيه؟
++ undo
+- caching للـ queries
+- logging
+! كل خطوة snapshot ممكن ترجع ليه.
+? مين بيعمل الـ snapshot؟
++ الـ object نفسه (originator)
+- الـ client
+- الـ database
+! عشان هو الوحيد اللي عارف حالته الداخلية.
+
+@ observer
+? Observer بيعمل إيه؟
++ لما object يتغير، بيبلّغ كل اللي مشتركين فيه
+- بيراقب الأخطاء بس
+- بيحوّل data
+! الـ subject عنده list subscribers وبينادي عليهم.
+? مثال؟
++ ابعت إيميل ونوتيفيكيشن لما الطلب يتأكد
+- ترتيب list
+- نسخ object
+! الأحداث بتوصل لكل اللي مهتم من غير ما الـ subject يعرفهم.
+? إيه الخطر؟
++ subscribers كتير ممكن يبطّأوا أو يعملوا ترتيب غير متوقع
+- الكود بيبقى مستحيل
+- الـ memory بتتمسح
+! لازم تنتبه لترتيب التنفيذ وتنضيف الاشتراكات.
+
+@ state
+? State بيحل مشكلة إيه؟
++ object سلوكه بيتغير حسب حالته وفيه if/switch كتير
+- بطء الـ query
+- نسخ object
+! كل حالة بقت class بيعرف يتصرف.
+? الانتقال بين الحالات بيتم إزاي؟
++ الـ state بتغيّر الـ state الحالية للـ context
+- بالـ if في الـ client
+- بالـ database
+! `order.setState(new Paid())` مثلًا.
+? الفرق عن Strategy؟
++ في State الحالات بتبدّل نفسها، وفي Strategy العميل بيختار
+- مفيش فرق
+- Strategy أكبر
+! الشكل متشابه، النية مختلفة.
+
+@ strategy
+? Strategy بيسمحلك بإيه؟
++ تبدّل الـ algorithm وقت التشغيل
+- تخزن data
+- تنسخ object
+! كل algorithm class بنفس الـ interface.
+? ده بيشيل إيه من الكود؟
++ الـ if/switch اللي بتختار algorithm
+- الـ classes
+- الـ tests
+! الـ context بياخد strategy جاهزة.
+? مثال؟
++ طرق حساب الشحن (عادي، سريع، استلام)
+- اتصال database
+- logging
+! كل طريقة class بتحسب بطريقتها.
+
+@ template-method
+? Template Method بيحدد إيه؟
++ هيكل algorithm في base class والخطوات المتغيرة في subclasses
+- الـ data
+- الـ database
+! الـ base بيقول الترتيب، والـ subclass يملا الخطوات.
+? بيستخدم إيه ميكانيزم؟
++ الوراثة
+- الـ composition بس
+- الـ global
+! subclasses بتعمل override لخطوات معينة.
+? إيه عيبه؟
++ بيربطك بالوراثة وبيصعّب تغيّر الهيكل
+- بطيء
+- مفيش عيوب
+! لو محتاج تبدّل في runtime، Strategy أحسن.
+
+@ visitor
+? Visitor بيخليك تعمل إيه؟
++ تضيف عملية جديدة على objects من غير ما تعدّل classes بتاعتهم
+- تنسخ objects
+- تحذفهم
+! العملية بتتحط في visitor وكل element بيقبله.
+? إيه الـ double dispatch؟
++ element بينادي visitor بنوعه هو، فالـ method الصح بتتنفذ
+- نداء مرتين للـ database
+- نسخ مرتين
+! `$element->accept($v)` ثم `$v->visitX($this)`.
+? عيبه؟
++ إضافة نوع element جديد بتعدّل في كل الـ visitors
+- مبيشتغلش مع trees
+- بطيء جدًا
+! كل visitor لازم يعرف النوع الجديد.

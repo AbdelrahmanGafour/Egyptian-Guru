@@ -1,0 +1,166 @@
+"""Build كود بالمصري: one static site, three courses, shared sidebar, quizzes and progress."""
+import json, pathlib, shutil, sys, tarfile
+import visuals
+from common import e, inline, parse_quiz, quiz_block, done_block
+from visuals import icon, scene, SCENES
+
+SRC = pathlib.Path(__file__).parent
+ROOT = SRC.parent
+OUT = ROOT / "site"
+SITE = "كود بالمصري"
+
+import course_patterns, course_sql
+COURSES = [course_patterns, course_sql]
+try:
+    import course_refactoring
+    COURSES.append(course_refactoring)
+except ModuleNotFoundError:
+    pass
+BY_ID = {c.ID: c for c in COURSES}
+COLORS = {"patterns": "#2b4a9b", "sql": "#2f7d32", "refactoring": "#c2410c"}
+
+QUIZ = {c.ID: parse_quiz(SRC / "quizzes" / f"{c.ID}.txt") for c in COURSES}
+ALL_LESSONS = [f"{c.ID}/{s}" for c in COURSES for s in c.LESSONS]
+GLOBAL = [(c.ID, s) for c in COURSES for s in c.ORDER]
+
+
+def path_of(cid, slug):
+    return "index.html" if cid is None else f"{cid}/{slug}.html"
+
+
+def nav(cid, slug, base):
+    def link(c, s, label, small="", lesson=False):
+        cur = ' aria-current="page"' if (c.ID, s) == (cid, slug) else ""
+        data = f' data-id="{c.ID}/{s}"' if lesson else ""
+        extra = f"<small>{small}</small>" if small else ""
+        return f'<li><a href="{base}{c.ID}/{s}.html"{data}{cur}>{label}{extra}</a></li>'
+
+    top = [f'<li><a href="{base}index.html"{" aria-current=page" if cid is None else ""}>الرئيسية</a></li>']
+    out = ["<ul>" + "".join(top) + "</ul>"]
+    for c in COURSES:
+        is_cur = c.ID == cid
+        body = []
+        for heading, fam, items in c.nav_groups():
+            body.append(f'<h2 class="{fam}">{heading}</h2><ul class="{fam}">')
+            body += [link(c, s, label, small, lesson=s in c.LESSONS) for s, label, small in items]
+            body.append("</ul>")
+        out.append(f'<details class="course c-{c.ID}"{" open" if is_cur else ""}><summary>'
+                   f'<span class="ci">{icon(c.ICON, size=26)}</span><b>{c.TITLE_AR}</b>'
+                   f'<small class="prog" data-course="{c.ID}" data-total="{len(c.LESSONS)}"></small></summary>{"".join(body)}</details>')
+    return "".join(out)
+
+
+def layout(cid, slug, title, main, cls="", desc=""):
+    base = "" if cid is None else "../"
+    i = GLOBAL.index((cid, slug)) if cid else -1
+    pager = ""
+    if cid:
+        pager = '<nav class="pager" aria-label="التنقل بين الصفحات">'
+        if i > 0:
+            pc, ps = GLOBAL[i - 1]
+            tag = "" if pc == cid else f" ({BY_ID[pc].TITLE_AR})"
+            pager += f'<a rel="prev" href="{base}{pc}/{ps}.html"><small>السابق{e(tag)}</small><span>{e(BY_ID[pc].title_of(ps))}</span></a>'
+        if i < len(GLOBAL) - 1:
+            nc, ns = GLOBAL[i + 1]
+            tag = "" if nc == cid else f" ({BY_ID[nc].TITLE_AR})"
+            pager += f'<a rel="next" href="{base}{nc}/{ns}.html"><small>التالي{e(tag)}</small><span>{e(BY_ID[nc].title_of(ns))}</span></a>'
+        pager += "</nav>"
+    full = SITE + ": تعلّم البرمجة بالمصري" if cid is None else (f"{BY_ID[cid].TITLE_AR}" if slug == "index" else f"{title} | {BY_ID[cid].TITLE_AR} | {SITE}")
+    page_id = "" if cid is None else f"{cid}/{slug}"
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full)}</title>
+<meta name="description" content="{e(desc or 'شرح Design Patterns و SQL و Refactoring بالمصري، برسومات وأمثلة شغالة واختبارات.')}">
+<link rel="icon" href="{base}assets/icon.svg">
+<link rel="stylesheet" href="{base}assets/style.css">
+<script src="{base}assets/theme.js"></script>
+</head>
+<body class="{cls} {'c-' + cid if cid else ''}" data-base="{base}" data-page="{page_id}">
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="top">
+<button id="menu" aria-expanded="false" aria-controls="side">المنيو</button>
+<a class="brand" href="{base}index.html">كود<span> بالمصري</span></a>
+<div class="search"><input id="q" type="search" placeholder="دوّر على pattern أو أمر SQL أو مشكلة" aria-label="بحث" autocomplete="off"><ul id="results" hidden></ul></div>
+<button id="theme">Dark mode</button>
+</header>
+<div class="shell">
+<nav id="side" aria-label="المحتويات">{nav(cid, slug, base)}</nav>
+<main id="main">{main}{pager}</main>
+</div>
+<script src="{base}assets/search.js"></script>
+<script src="{base}assets/meta.js"></script>
+<script src="{base}assets/app.js"></script>
+</body>
+</html>
+"""
+
+
+def assets():
+    a = OUT / "assets"
+    (a / "fonts").mkdir(parents=True, exist_ok=True)
+    wanted = {
+        "fontsource-ibm-plex-sans-arabic": ["arabic-400", "arabic-600", "latin-400", "latin-600"],
+        "fontsource-readex-pro": ["arabic-600", "latin-600"],
+        "fontsource-jetbrains-mono": ["latin-400", "latin-600"],
+    }
+    faces = []
+    names = {"fontsource-ibm-plex-sans-arabic": "Plex Arabic", "fontsource-readex-pro": "Readex", "fontsource-jetbrains-mono": "JetMono"}
+    ranges = {"arabic": "U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F", "latin": "U+0000-00FF,U+2000-206F,U+20AC,U+2122"}
+    for pkg, variants in wanted.items():
+        with tarfile.open(next((ROOT / "fonts").glob(pkg + "-*.tgz"))) as tar:
+            short = pkg.replace("fontsource-", "")
+            for v in variants:
+                fname = f"{short}-{v}-normal.woff2"
+                (a / "fonts" / fname).write_bytes(tar.extractfile(f"package/files/{fname}").read())
+                subset, weight = v.split("-")
+                faces.append(f"@font-face{{font-family:'{names[pkg]}';src:url(fonts/{fname}) format('woff2');font-weight:{weight};font-display:swap;unicode-range:{ranges[subset]}}}")
+            (a / "fonts" / f"LICENSE-{short}.txt").write_bytes(tar.extractfile("package/LICENSE").read())
+    (a / "style.css").write_text("\n".join(faces) + "\n" + (SRC / "style.css").read_text())
+    (a / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#132238"/>'
+                                '<path d="M12 9l-6 7 6 7M20 9l6 7-6 7" fill="none" stroke="#ffd45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    for f in ("theme.js", "app.js"):
+        shutil.copy(SRC / f, a / f)
+    index = []
+    for c in COURSES:
+        index += c.search_entries()
+    (a / "search.js").write_text("window.SEARCH=" + json.dumps(index, ensure_ascii=False) + ";")
+    (a / "meta.js").write_text("window.LESSONS=" + json.dumps(ALL_LESSONS) + ";window.TITLES=" + json.dumps(
+        {f"{c.ID}/{s}": c.title_of(s) for c in COURSES for s in c.LESSONS}, ensure_ascii=False) + ";")
+    if (SRC / "sql" / "practice.sql").exists():
+        (OUT / "sql").mkdir(exist_ok=True)
+        shutil.copy(SRC / "sql" / "practice.sql", OUT / "sql" / "practice.sql")
+    for extra in (SRC / "assets").glob("*") if (SRC / "assets").exists() else []:
+        shutil.copy(extra, a / extra.name)
+
+
+def home():
+    import home_page
+    return home_page.render(COURSES, ALL_LESSONS)
+
+
+def build():
+    shutil.rmtree(OUT, ignore_errors=True)
+    OUT.mkdir()
+    assets()
+    (OUT / "index.html").write_text(layout(None, "index", SITE, home(), "home"))
+    count = 1
+    for c in COURSES:
+        visuals.use_words(c.ID)
+        (OUT / c.ID).mkdir(exist_ok=True)
+        for slug in c.ORDER + [x for x in getattr(c, "EXTRA", [])]:
+            main, cls, lesson = c.render(slug)
+            if lesson:
+                main = main.replace("</article>", quiz_block(c.ID, slug, QUIZ[c.ID].get(slug, [])) + done_block(c.ID, slug) + "</article>")
+            (OUT / c.ID / f"{slug}.html").write_text(layout(c.ID, slug, c.title_of(slug), main, cls, c.description(slug)))
+            count += 1
+    print(count, "pages,", len(SCENES), "scenes")
+    missing = [l for l in ALL_LESSONS if not QUIZ[l.split("/")[0]].get(l.split("/")[1])]
+    if missing:
+        print("no quiz for", len(missing), "lessons")
+
+
+if __name__ == "__main__":
+    build()

@@ -1,0 +1,68 @@
+# Architecture
+
+Egyptian Guru is a **static site generator** written in plain Python. Lesson content lives in text files; one command turns it into a folder of HTML pages that works offline.
+
+```text
+src/<course>/content/*.txt   lesson text      ─┐
+src/<course>/code/*.txt      code examples     │   run_examples.py      src/<course>/examples.json
+src/quizzes/<course>.txt     quiz questions    ├─► (executes code) ───► (real code + real output)
+src/visuals.py + style.css   icons, scenes     │                                  │
+                                              ─┘                                  ▼
+                                                              src/build.py ──► site/*.html
+```
+
+## The pieces
+
+| File | Responsibility |
+|---|---|
+| `src/build.py` | Entry point. Copies fonts and scripts into `site/assets`, renders every page of every course into the shared layout (header, sidebar, search, pager), builds the search index. |
+| `src/course_patterns.py`, `course_sql.py`, `course_refactoring.py` | One module per course. Each loads its content files, defines the page template of a lesson, the sidebar groups and the search entries. They all expose the same interface (`ID`, `ORDER`, `LESSONS`, `render(slug)`, `nav_groups()`, `title_of()`, `description()`, `search_entries()`). |
+| `src/common.py` | Shared helpers: inline markup (`` `code` ``, `**bold**`, links), point lists, quiz blocks, progress buttons. |
+| `src/visuals.py` | The drawing system: the icon set, the scene renderer (problem / solution / analogy diagrams), the per-point strips, and the per-pattern emblems. |
+| `src/highlight.py` | Syntax highlighting for the PHP, Python and SQL code blocks, with no dependencies. |
+| `src/home_page.py` | The home page. |
+| `src/style.css`, `src/app.js`, `src/theme.js` | Styles (light/dark, RTL), behaviour (step-by-step scenes, tabs, quiz, progress, search UI) and theme bootstrap. |
+| `tools/make_engine.py` | Bundles sql.js (SQLite as WebAssembly) with the practice database and MySQL-style helper functions into `src/assets/sqlengine.js`. |
+
+## How a lesson page is assembled
+
+A pattern page (`course_patterns.pattern_page`) is a fixed template filled from the lesson's sections:
+
+```text
+hero (emblem, name, intent)
+├─ Problem        scene "<slug>.p" + paragraphs
+├─ Solution       scene "<slug>.s" (playable) + paragraphs + analogy scene "<slug>.a"
+├─ Structure      UML class diagram + "who does what" points + "how to apply" steps
+├─ Code           PHP / Python tabs with real output + "how the code works" points
+├─ When           use / avoid / pros / cons points
+├─ Related        links to neighbouring patterns
+└─ Quiz + "mark lesson as done"
+```
+
+SQL and refactoring lessons use the same idea with their own sections.
+
+## The drawing system
+
+Everything visual is generated as inline SVG from short text specs, so illustrations are diffable, themeable (they use the page's CSS variables) and cost no extra files.
+
+| Spec | File | Rendered by | Used for |
+|---|---|---|---|
+| Scenes | `src/<course>/content/scenes.txt` (patterns) or the `p`/`s`/`a` fields of a lesson | `visuals.scene()` | Problem, solution and analogy diagrams. Nodes are icons with labels, edges are arrows. |
+| Class diagrams | the `diagram` section of a pattern | `course_patterns.diagram()` | UML-style structure diagram. |
+| Point strips | `src/patterns/content/point_art.txt` | `visuals.strip()` | One small illustration for each point of a list (353 points). |
+| Emblems | `src/patterns/content/emblems.txt` | `visuals.emblem()` | One illustration per pattern for the catalog, header, related list and home mosaic. |
+| Icons | `ICONS` in `src/visuals.py` | `visuals.icon()` | The 60-odd icons all of the above are made from. |
+
+If a point has no hand-made strip, the build falls back to a single icon picked by keyword (`visuals.pick()`), so a missing entry never breaks a page.
+
+## Code examples are real
+
+`src/patterns/run_examples.py` and `src/refactoring/run_examples.py` run every PHP and Python example (and, for refactoring, check that the *before* and *after* versions print the same thing). `src/sql/run_examples.py` runs every SQL lesson on a throw-away MariaDB server. The results are saved as JSON next to the content, and the build embeds those saved outputs. That is why the output you see under each example is what the code really printed.
+
+## The in-browser SQL engine
+
+The lesson boxes and the Playground run SQLite compiled to WebAssembly (sql.js). `tools/make_engine.py` inlines the engine, the practice database and some MySQL-style helper functions into one script. A lesson only gets a runnable box if its result in the engine matched the real MariaDB result (`tools/check_playground.py` verifies this).
+
+## Output and hosting
+
+`site/` is self-contained: relative links, bundled fonts, no network requests. Progress and theme are stored in `localStorage`. GitHub Pages serves it straight from the `main` branch: the root `index.html` redirects to `site/index.html`.

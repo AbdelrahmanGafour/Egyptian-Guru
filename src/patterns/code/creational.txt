@@ -1,0 +1,344 @@
+=== factory-method php
+<?php
+interface Channel {
+    public function send(string $to, string $text): string;
+}
+final class EmailChannel implements Channel {
+    public function send(string $to, string $text): string { return "Email to $to: $text"; }
+}
+final class SmsChannel implements Channel {
+    public function send(string $to, string $text): string { return "SMS to $to: $text"; }
+}
+
+abstract class Notifier {
+    // Factory Method: كل subclass يقرر هيعمل أنهي channel
+    abstract protected function createChannel(): Channel;
+
+    public function notify(string $to, string $text): string {
+        return $this->createChannel()->send($to, $text);
+    }
+}
+final class EmailNotifier extends Notifier {
+    protected function createChannel(): Channel { return new EmailChannel(); }
+}
+final class SmsNotifier extends Notifier {
+    protected function createChannel(): Channel { return new SmsChannel(); }
+}
+
+foreach ([new EmailNotifier(), new SmsNotifier()] as $notifier) {
+    echo $notifier->notify('Mona', 'Your invoice is ready'), PHP_EOL;
+}
+=== factory-method python
+from abc import ABC, abstractmethod
+
+
+class Channel(ABC):
+    @abstractmethod
+    def send(self, to: str, text: str) -> str: ...
+
+
+class EmailChannel(Channel):
+    def send(self, to, text):
+        return f"Email to {to}: {text}"
+
+
+class SmsChannel(Channel):
+    def send(self, to, text):
+        return f"SMS to {to}: {text}"
+
+
+class Notifier(ABC):
+    # Factory Method: كل subclass يقرر هيعمل أنهي channel
+    @abstractmethod
+    def create_channel(self) -> Channel: ...
+
+    def notify(self, to: str, text: str) -> str:
+        return self.create_channel().send(to, text)
+
+
+class EmailNotifier(Notifier):
+    def create_channel(self):
+        return EmailChannel()
+
+
+class SmsNotifier(Notifier):
+    def create_channel(self):
+        return SmsChannel()
+
+
+for notifier in (EmailNotifier(), SmsNotifier()):
+    print(notifier.notify("Mona", "Your invoice is ready"))
+=== abstract-factory php
+<?php
+interface Gateway { public function charge(float $amount): string; }
+interface Invoice { public function total(float $amount): float; }
+
+final class Fawry implements Gateway {
+    public function charge(float $amount): string { return "Fawry charged $amount EGP"; }
+}
+final class EgyptInvoice implements Invoice {
+    public function total(float $amount): float { return round($amount * 1.14, 2); }
+}
+final class Mada implements Gateway {
+    public function charge(float $amount): string { return "Mada charged $amount SAR"; }
+}
+final class SaudiInvoice implements Invoice {
+    public function total(float $amount): float { return round($amount * 1.15, 2); }
+}
+
+// Abstract Factory: بيعمل عيلة كاملة من objects متوافقة
+interface MarketFactory {
+    public function gateway(): Gateway;
+    public function invoice(): Invoice;
+}
+final class EgyptFactory implements MarketFactory {
+    public function gateway(): Gateway { return new Fawry(); }
+    public function invoice(): Invoice { return new EgyptInvoice(); }
+}
+final class SaudiFactory implements MarketFactory {
+    public function gateway(): Gateway { return new Mada(); }
+    public function invoice(): Invoice { return new SaudiInvoice(); }
+}
+
+function checkout(MarketFactory $market, float $amount): string {
+    $total = $market->invoice()->total($amount);
+    return $market->gateway()->charge($total);
+}
+
+echo checkout(new EgyptFactory(), 1000), PHP_EOL;
+echo checkout(new SaudiFactory(), 1000), PHP_EOL;
+=== abstract-factory python
+from typing import Protocol
+
+
+class Gateway(Protocol):
+    def charge(self, amount: float) -> str: ...
+
+
+class Invoice(Protocol):
+    def total(self, amount: float) -> float: ...
+
+
+class Fawry:
+    def charge(self, amount):
+        return f"Fawry charged {amount:.2f} EGP"
+
+
+class EgyptInvoice:
+    def total(self, amount):
+        return round(amount * 1.14, 2)
+
+
+class Mada:
+    def charge(self, amount):
+        return f"Mada charged {amount:.2f} SAR"
+
+
+class SaudiInvoice:
+    def total(self, amount):
+        return round(amount * 1.15, 2)
+
+
+# Abstract Factory: بيعمل عيلة كاملة من objects متوافقة
+class EgyptFactory:
+    def gateway(self) -> Gateway:
+        return Fawry()
+
+    def invoice(self) -> Invoice:
+        return EgyptInvoice()
+
+
+class SaudiFactory:
+    def gateway(self) -> Gateway:
+        return Mada()
+
+    def invoice(self) -> Invoice:
+        return SaudiInvoice()
+
+
+def checkout(market, amount: float) -> str:
+    total = market.invoice().total(amount)
+    return market.gateway().charge(total)
+
+
+print(checkout(EgyptFactory(), 1000))
+print(checkout(SaudiFactory(), 1000))
+=== builder php
+<?php
+final class Quote {
+    /** @param string[] $items */
+    public function __construct(
+        public readonly string $client,
+        public readonly array $items,
+        public readonly float $total,
+    ) {}
+}
+
+final class QuoteBuilder {
+    private array $items = [];
+    private float $total = 0;
+
+    public function __construct(private readonly string $client) {}
+
+    public function flight(float $price): static { return $this->add('Flight', $price); }
+    public function hotel(int $nights, float $perNight): static {
+        return $this->add("Hotel x$nights", $nights * $perNight);
+    }
+    public function transfer(float $price): static { return $this->add('Transfer', $price); }
+
+    private function add(string $label, float $price): static {
+        $this->items[] = $label;
+        $this->total += $price;
+        return $this;
+    }
+
+    // العرض مبيطلعش غير لما نتأكد إنه كامل
+    public function build(): Quote {
+        if ($this->items === []) {
+            throw new LogicException('Quote has no items');
+        }
+        return new Quote($this->client, $this->items, $this->total);
+    }
+}
+
+$quote = (new QuoteBuilder('Omar'))->flight(9000)->hotel(4, 2500)->transfer(600)->build();
+echo $quote->client, ': ', implode(', ', $quote->items), ' = ', $quote->total, PHP_EOL;
+=== builder python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Quote:
+    client: str
+    items: tuple[str, ...]
+    total: float
+
+
+class QuoteBuilder:
+    def __init__(self, client: str):
+        self._client = client
+        self._items: list[str] = []
+        self._total = 0.0
+
+    def flight(self, price):
+        return self._add("Flight", price)
+
+    def hotel(self, nights, per_night):
+        return self._add(f"Hotel x{nights}", nights * per_night)
+
+    def transfer(self, price):
+        return self._add("Transfer", price)
+
+    def _add(self, label, price):
+        self._items.append(label)
+        self._total += price
+        return self
+
+    # العرض مبيطلعش غير لما نتأكد إنه كامل
+    def build(self) -> Quote:
+        if not self._items:
+            raise ValueError("Quote has no items")
+        return Quote(self._client, tuple(self._items), self._total)
+
+
+quote = QuoteBuilder("Omar").flight(9000).hotel(4, 2500).transfer(600).build()
+print(f"{quote.client}: {', '.join(quote.items)} = {quote.total:.0f}")
+=== prototype php
+<?php
+final class Audience {
+    public function __construct(public array $cities) {}
+}
+
+final class Campaign {
+    public function __construct(
+        public string $title,
+        public string $body,
+        public Audience $audience,
+    ) {}
+
+    // deep copy: كل نسخة ليها Audience لوحدها
+    public function __clone() {
+        $this->audience = clone $this->audience;
+    }
+}
+
+$template = new Campaign('Ramadan offer', 'Save 20% this week', new Audience(['Cairo']));
+
+$copy = clone $template;
+$copy->title = 'Eid offer';
+$copy->audience->cities[] = 'Alexandria';
+
+echo $template->title, ' -> ', implode(', ', $template->audience->cities), PHP_EOL;
+echo $copy->title, ' -> ', implode(', ', $copy->audience->cities), PHP_EOL;
+=== prototype python
+import copy
+from dataclasses import dataclass
+
+
+@dataclass
+class Audience:
+    cities: list[str]
+
+
+@dataclass
+class Campaign:
+    title: str
+    body: str
+    audience: Audience
+
+    def clone(self) -> "Campaign":
+        # deep copy: كل نسخة ليها Audience لوحدها
+        return copy.deepcopy(self)
+
+
+template = Campaign("Ramadan offer", "Save 20% this week", Audience(["Cairo"]))
+
+duplicate = template.clone()
+duplicate.title = "Eid offer"
+duplicate.audience.cities.append("Alexandria")
+
+for campaign in (template, duplicate):
+    print(f"{campaign.title} -> {', '.join(campaign.audience.cities)}")
+=== singleton php
+<?php
+final class Config {
+    private static ?Config $instance = null;
+    private array $values = [];
+
+    // محدش يعمل new أو clone من بره
+    private function __construct() {}
+    private function __clone() {}
+
+    public static function instance(): Config {
+        return self::$instance ??= new Config();
+    }
+
+    public function set(string $key, string $value): void { $this->values[$key] = $value; }
+    public function get(string $key): ?string { return $this->values[$key] ?? null; }
+}
+
+Config::instance()->set('currency', 'EGP');
+
+echo Config::instance()->get('currency'), PHP_EOL;
+var_dump(Config::instance() === Config::instance());
+=== singleton python
+import threading
+
+
+class Config:
+    _instance = None
+    _lock = threading.Lock()
+
+    def __new__(cls):
+        # الـ lock بيمنع two threads يعملوا instance في نفس اللحظة
+        with cls._lock:
+            if cls._instance is None:
+                cls._instance = super().__new__(cls)
+                cls._instance.values = {}
+        return cls._instance
+
+
+Config().values["currency"] = "EGP"
+
+print(Config().values["currency"])
+print(Config() is Config())

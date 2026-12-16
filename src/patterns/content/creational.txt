@@ -1,0 +1,251 @@
+@ factory-method | Factory Method | دالة المصنع | creational | 1
+## intent
+سيب قرار «هنعمل object من أنهي class» لـ method، والـ subclasses هي اللي تقرر.
+## problem
+عندك system بيبعت notifications للعملاء بالـ Email، والكود اللي بيجهز الرسالة هو نفسه اللي بيعمل `new EmailChannel()`. بعدين العميل قالك: عايزين SMS. وبعدها بأسبوع: و WhatsApp كمان.
+
+كل channel جديدة معناها إنك تفتح نفس الكود وتزود `if` كمان. شوية وتلاقي الـ `if` دي متكررة في كل حتة، وأي تعديل في channel ممكن يبوظ الباقي.
+## solution
+طلّع سطر الـ `new` في method لوحدها اسمها هنا `createChannel()`. الكود العام في `Notifier` بينادي عليها وبيتعامل مع اللي راجع من خلال الـ interface اللي اسمه `Channel` وبس، مش فارق معاه هو Email ولا SMS.
+
+كل subclass بيعمل override للـ method دي ويرجّع الـ channel بتاعته. عايز channel جديدة؟ بتضيف two classes صغيرين ومش بتلمس الكود القديم.
+## analogy
+شركة توظيف ماشية بنفس الخطوات في أي وظيفة: إعلان، interview، تعيين. اللي بيختلف من فرع للتاني هو «مين المرشح اللي هيدخل الـ interview»، لكن الخطوات نفسها ثابتة.
+## diagram
+node N 0 0 a Notifier notify();createChannel()
+node C 2 0 i Channel send()
+node EN 0 1 c EmailNotifier createChannel()
+node E 2 1 c EmailChannel send()
+edge EN N inh
+edge E C impl
+edge N C use
+edge EN E use
+## parts
+Channel :: الـ interface المشترك لكل الـ products اللي ممكن تتعمل
+EmailChannel, SmsChannel :: الـ products الحقيقية
+Notifier :: الـ Creator، فيه الـ logic العام وبيعرّف الـ factory method
+EmailNotifier, SmsNotifier :: كل واحد بيقرر هيعمل أنهي product
+## steps
+خلّي كل الـ products ورا interface واحد.
+ضيف في الـ Creator class حاجة اسمها factory method بترجّع النوع ده.
+بدّل كل `new` مباشر بنداء للـ method دي.
+اعمل subclass لكل نوع product وعمل override للـ method.
+## walk
+`notify()` مكتوبة مرة واحدة في الأب، ومش عارفة هي هتبعت Email ولا SMS.
+لما بتنده `createChannel()`، PHP أو Python بيشغلوا نسخة الـ subclass اللي انت عامل منه object.
+الـ loop في الآخر بيلف على notifier من كل نوع، ونفس السطر `notify()` بيطلع نتيجتين مختلفين.
+## use
+مش عارف من بدري الأنواع اللي الكود هيتعامل معاها.
+بتكتب library أو plugin وعايز غيرك يعمله extend من غير ما يعدّل فيه.
+عايز تعيد استخدام objects موجودة (زي connection pool) بدل ما تعمل جديدة كل مرة.
+## avoid
+عندك نوع واحد ومفيش أي دليل إن فيه غيره جاي.
+function بسيطة فيها `match` واحدة هتقضي الغرض وأسهل في القراية.
+## pros
+بيفصل الـ business logic عن تفاصيل الـ creation.
+تضيف أنواع جديدة من غير ما تلمس الكود الـ stable (ده مبدأ Open/Closed).
+## cons
+عدد الـ classes بيزيد، وغالبًا هتحتاج subclass لكل product.
+## related
+abstract-factory :: لما تحتاج عيلة كاملة من الـ products مش واحد بس
+template-method :: الـ factory method كتير بتبقى step جوه template method
+prototype :: بديل مش معتمد على الـ inheritance
+
+@ abstract-factory | Abstract Factory | المصنع المجرد | creational | 2
+## intent
+اعمل عيلة objects متوافقة مع بعض من غير ما الكود يعرف الـ classes الحقيقية بتاعتها.
+## problem
+الـ store بتاعك شغال في مصر وهيفتح في السعودية. كل market ليه payment gateway وطريقة حساب invoice، ومينفعش تخلط: invoice بضريبة بلد مع gateway بلد تانية دي غلطة غالية.
+
+لو وزعت `if country` في الكود كله، حد هينسى مكان، وهتطلعلك combination غلط ومحدش هياخد باله.
+## solution
+اعمل interface اسمه `MarketFactory` بيعمل كل أفراد العيلة: الـ gateway والـ invoice. وبعدين اكتب factory لكل market.
+
+كود الـ checkout بياخد factory واحدة ويطلب منها كل اللي محتاجه، فالخلط بين بلدين بيبقى مستحيل من الـ design نفسه.
+## analogy
+مطعم عنده منيو فطار ومنيو سحور: كل منيو بيجيلك فيه طبق رئيسي ومشروب وحلو راكبين على بعض. انت بتختار المنيو مرة واحدة، فمش هيجيلك مشروب من المنيو التاني.
+## diagram
+node F 0 0 i MarketFactory gateway();invoice()
+node C 2 0 c Checkout checkout()
+node EG 0 1 c EgyptFactory gateway();invoice()
+node G 1 1 i Gateway charge()
+node I 2 1 i Invoice total()
+node FA 1 2 c Fawry charge()
+node EI 2 2 c EgyptInvoice total()
+edge C F use
+edge EG F impl
+edge FA G impl
+edge EI I impl
+edge EG G use
+## parts
+Gateway, Invoice :: interfaces لأنواع الـ products اللي في العيلة
+Fawry, Mada, EgyptInvoice, SaudiInvoice :: الـ products الحقيقية لكل market
+MarketFactory :: الـ Abstract Factory، فيه method لكل نوع product
+EgyptFactory, SaudiFactory :: factory حقيقية لكل عيلة
+## steps
+ارسم جدول: أنواع الـ products في الأعمدة، والعائلات في الصفوف.
+اكتب interface لكل نوع product.
+اكتب interface الـ factory وفيه method لكل عمود.
+اكتب factory لكل صف.
+اختار الـ factory مرة واحدة في أول الـ request ومررها للكود.
+## walk
+`checkout()` مش عارفة أي بلد خالص، هي بس بتسأل الـ factory على invoice و gateway.
+`EgyptFactory` بترجّع Fawry مع ضريبة مصر، و `SaudiFactory` بترجّع Mada مع ضريبة السعودية.
+نفس الـ function بنناديها مرتين بـ factory مختلفة، والنتيجة كل مرة متظبطة على بلدها.
+## use
+الـ products بتيجي في مجموعات لازم تفضل متوافقة.
+عايز تبدّل العيلة كلها من مكان واحد (market أو cloud provider أو UI theme).
+## avoid
+عندك نوع product واحد بس، الـ Factory Method كفاية.
+متوقع تضيف أنواع products جديدة كتير، لأن كل نوع جديد هيخليك تعدّل كل الـ factories.
+## pros
+بيضمن إن الـ products متوافقة.
+إضافة market جديد مش بتغير كود الـ checkout.
+## cons
+interfaces و classes كتير.
+إضافة نوع product جديد مكلفة.
+## related
+factory-method :: غالبًا methods الـ Abstract Factory بتتبني بيه
+builder :: مركّز على بناء object واحد خطوة بخطوة
+singleton :: عادة نسخة واحدة من كل factory كفاية
+
+@ builder | Builder | الباني | creational | 1
+## intent
+ابني object معقد خطوة خطوة، ومتسلمهوش غير وهو كامل.
+## problem
+عرض السعر السياحي ممكن يكون فيه flight و hotel و transfer و insurance، وكلهم optional. الـ constructor اللي بياخد كل ده بيتحول لسطر زي `new Quote(null, null, 600, true, null)` ومحدش فاهم منه حاجة.
+
+ولو عملت subclass لكل combination، العدد هينفجر مع كل option جديد.
+## solution
+انقل خطوات التجميع لـ object لوحده فيه method واضحة لكل خطوة، وكل method بترجّع الـ builder نفسه فتقدر تكتبهم ورا بعض (method chaining).
+
+وفي الآخر `build()` بتتأكد إن كله تمام وترجّعلك object مش بيتعدل (immutable).
+## analogy
+وانت بتطلب ساندوتش: تختار العيش، وبعدين الحشو، وبعدين الإضافات، ومبتستلمش غير لما تقول «كده تمام».
+## diagram
+node Cl 0 0 c Client
+node B 1 0 c QuoteBuilder flight();hotel();transfer();build()
+node Q 2 0 c Quote client;items;total
+edge Cl B use
+edge B Q use
+## parts
+QuoteBuilder :: بيجمّع الأجزاء ويتأكد إنها صح
+Quote :: الـ product النهائي
+Client :: هو اللي بيقرر الخطوات وترتيبها
+Director (اختياري) :: class بيحفظ وصفات جاهزة زي «باقة العمرة» أو «باقة شهر العسل»
+## steps
+حدد الخطوات المشتركة لبناء أي نسخة من الـ product.
+اعمل الـ builder class وفيه method لكل خطوة بترجّع `this`.
+ضيف `build()` وحط فيها الـ validation.
+لو فيه combinations بتتكرر، جمّعها في Director.
+## walk
+كل method زي `flight()` بتضيف بند وتزود الـ total وترجّع نفس الـ builder.
+`add()` دي private، فيها الشغل المتكرر مرة واحدة.
+`build()` بترمي exception لو العرض فاضي، ولو تمام بترجّع `Quote` جاهز.
+## use
+object ليه parameters اختيارية كتير.
+البناء بيعدي على مراحل، أو محتاج validation قبل الاستخدام.
+نفس خطوات البناء بتطلع أشكال مختلفة.
+## avoid
+الـ object بسيط. في PHP 8 و Python الـ named arguments بتحل حالات كتير.
+## pros
+الكود اللي بيستخدمه بيتقري كأنه جملة.
+مفيش object نص مبني بيلف في الـ system.
+## cons
+class زيادة لكل product، وتكرار في الـ fields.
+## related
+abstract-factory :: بيرجّع الـ product على طول، والـ Builder بعد كذا خطوة
+composite :: الـ Builder طريقة مريحة لتركيب الـ trees
+
+@ prototype | Prototype | النموذج الأولي | creational | 1
+## intent
+اعمل object جديد بإنك تنسخ واحد موجود، وسيب الـ object نفسه هو اللي يعرف يتنسخ إزاي.
+## problem
+الـ marketing team جهزوا campaign كاملة: title و body و audience و settings. ودلوقتي عايزين نسخة للعيد بتعديلين بس.
+
+لو نسخت الـ fields من بره، الـ private fields هتقف في طريقك، وكودك هيرتبط بالـ class. والأخطر إن الـ shallow copy بيخلي النسختين شايلين نفس الـ audience، فلما تعدّل واحدة التانية تتغير معاها.
+## solution
+ادي الـ object method اسمها `clone()` (أو `__clone` في PHP) تعمل النسخ من جوه، وتعمل deep copy للـ objects اللي جواه لو لازم.
+
+انت بتعمل clone وتغير اللي انت عايزه بس.
+## analogy
+نموذج العقد الجاهز في المكتب: بتصور منه نسخة وتكتب اسم العميل الجديد. محدش بيكتب العقد من الأول، ومحدش بيكتب على الأصل.
+## diagram
+node Cl 0 0 c Client
+node P 1 0 i Prototype clone()
+node C 1 1 c Campaign title;audience;clone()
+node A 2 1 c Audience cities
+edge Cl P use
+edge C P impl
+edge C A has
+## parts
+Prototype :: بيعرّف عملية الـ clone
+Campaign :: بينسخ نفسه ويقرر إيه اللي يتعمله deep copy
+Client :: بيطلب نسخة ويعدّل فيها
+Registry (اختياري) :: فهرس templates جاهزة بتطلبها بالاسم
+## steps
+ضيف method الـ clone للـ class.
+قرر لكل field: هيتشارك ولا هيتنسخ؟ أي object بيتعدل لازم يتنسخ.
+لو عندك templates متكررة حطها في registry.
+## walk
+`__clone` في PHP و `deepcopy` في Python بيعملوا `Audience` جديد للنسخة.
+بنغير الـ title ونضيف Alexandria على النسخة بس.
+لما بنطبع الاتنين، الأصلي لسه فيه Cairo لوحدها. ده معناه إن الـ deep copy اشتغل.
+## use
+تجهيز الـ object مكلف (queries وحسابات) والنسخ أرخص.
+عندك configurations كتير لنفس الـ class ومش عايز subclass لكل واحدة.
+تعرف الـ object من الـ interface بتاعه بس ومتعرفش الـ class.
+## avoid
+الـ object شايل resources مبتتنسخش، زي database connection أو file مفتوح.
+## pros
+الـ client مش معتمد على الـ class الحقيقي.
+بيقلل تكرار كود الـ initialization.
+## cons
+الـ circular references والـ deep copy مصدر bugs خبيثة.
+## related
+factory-method :: بيعمل الـ objects بالـ inheritance، والـ Prototype بالنسخ
+memento :: الاتنين بيحفظوا state، بس الـ Memento عشان ترجعلها
+command :: ساعات بتنسخ الـ command قبل ما تحطه في الـ history
+
+@ singleton | Singleton | النسخة الوحيدة | creational | 1
+## intent
+اتأكد إن الـ class ليه instance واحدة بس، ووفر طريقة معروفة توصلها بيها.
+## problem
+الـ app config بتتقري من file. لو كل جزء عمل object config لنفسه، هتقرا الملف كذا مرة، والأسوأ إن تعديل في نسخة مش هيبان في التانية.
+## solution
+خلّي الـ constructor يبقى private عشان محدش يعمل `new` من بره، وضيف static method تعمل الـ instance أول مرة وبعدين ترجّع نفسها دايمًا.
+
+لو الـ environment فيها multi-threading لازم تحمي لحظة الإنشاء بـ lock، زي مثال Python.
+## analogy
+دفتر الحسابات في محل صغير: كل اللي شغالين بيسجلوا في نفس الدفتر. لو كل واحد مسك دفتر لوحده، آخر اليوم الأرقام هتضرب.
+## diagram
+node Cl 0 0 c Client
+node S 1 0 c Config instance;instance();get();set()
+edge Cl S use
+## parts
+Config :: بيخبي الـ constructor وشايل الـ instance الوحيدة
+Client :: بيوصلها من خلال `Config::instance()` بس
+## steps
+ضيف private static field تحفظ فيه الـ instance.
+خلّي الـ constructor والـ clone private.
+اكتب static method تعمل الـ instance عند أول طلب.
+لو فيه threads، فكر فيها.
+## walk
+`??=` في PHP معناها: لو مفيش instance اعمل واحدة، ولو فيه رجّعها.
+في Python بنستخدم `__new__` عشان كل `Config()` يرجّع نفس الـ object.
+آخر سطر بيطبع `true` لأن النداءين رجّعوا نفس الـ instance بالظبط.
+## use
+resource لازم يبقى واحد فعلًا: logger أو config أو connection pool.
+## avoid
+انت بس عايز «global variable» مريح. الأحسن تستخدم Dependency Injection: اعمل instance واحدة في الـ container ومررها للي محتاجها.
+بتكتب tests ومحتاج تبدّل الـ object بـ mock.
+## pros
+instance واحدة مضمونة.
+بتتعمل بس لما تحتاجها (lazy).
+## cons
+dependency مستخبية مبتبانش في الـ method signature.
+صعب تعمله test، والـ state بتتنقل من test للتاني.
+بيعمل شغلانتين: الـ logic بتاعه وإدارة عمره.
+## related
+facade :: غالبًا instance واحدة منه كفاية
+flyweight :: بيشارك instances كتير حسب القيمة، مش واحدة بس

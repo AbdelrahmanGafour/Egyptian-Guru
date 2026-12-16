@@ -1,0 +1,420 @@
+=== adapter php
+<?php
+// الـ interface اللي الـ system بتاعنا معتمد عليه
+interface SmsSender {
+    public function send(string $phone, string $message): string;
+}
+
+// library خارجية قديمة مش هنقدر نعدّلها
+final class LegacySmsApi {
+    public function push(array $payload): int {
+        return strlen($payload['txt']) > 0 ? 200 : 400;
+    }
+}
+
+final class LegacySmsAdapter implements SmsSender {
+    public function __construct(private LegacySmsApi $api) {}
+
+    public function send(string $phone, string $message): string {
+        $status = $this->api->push(['msisdn' => '2' . $phone, 'txt' => $message]);
+        return $status === 200 ? "sent to $phone" : "failed for $phone";
+    }
+}
+
+function remind(SmsSender $sender): string {
+    return $sender->send('01000000000', 'Meeting at 10');
+}
+
+echo remind(new LegacySmsAdapter(new LegacySmsApi())), PHP_EOL;
+=== adapter python
+from typing import Protocol
+
+
+# الـ interface اللي الـ system بتاعنا معتمد عليه
+class SmsSender(Protocol):
+    def send(self, phone: str, message: str) -> str: ...
+
+
+# library خارجية قديمة مش هنقدر نعدّلها
+class LegacySmsApi:
+    def push(self, payload: dict) -> int:
+        return 200 if payload["txt"] else 400
+
+
+class LegacySmsAdapter:
+    def __init__(self, api: LegacySmsApi):
+        self._api = api
+
+    def send(self, phone, message):
+        status = self._api.push({"msisdn": "2" + phone, "txt": message})
+        return f"sent to {phone}" if status == 200 else f"failed for {phone}"
+
+
+def remind(sender: SmsSender) -> str:
+    return sender.send("01000000000", "Meeting at 10")
+
+
+print(remind(LegacySmsAdapter(LegacySmsApi())))
+=== bridge php
+<?php
+// الناحية الأولى: الـ output هيطلع إزاي
+interface Renderer {
+    public function render(string $title, array $rows): string;
+}
+final class TextRenderer implements Renderer {
+    public function render(string $title, array $rows): string {
+        return "$title: " . implode(' | ', $rows);
+    }
+}
+final class HtmlRenderer implements Renderer {
+    public function render(string $title, array $rows): string {
+        return "<h1>$title</h1><ul><li>" . implode('</li><li>', $rows) . '</li></ul>';
+    }
+}
+
+// الناحية التانية: نوع الـ report، وشايل reference (الـ bridge) للـ renderer
+abstract class Report {
+    public function __construct(protected Renderer $renderer) {}
+    abstract public function show(): string;
+}
+final class SalesReport extends Report {
+    public function show(): string { return $this->renderer->render('Sales', ['Jan 40', 'Feb 55']); }
+}
+final class LeadsReport extends Report {
+    public function show(): string { return $this->renderer->render('Leads', ['Web 12', 'Ads 30']); }
+}
+
+echo (new SalesReport(new TextRenderer()))->show(), PHP_EOL;
+echo (new LeadsReport(new HtmlRenderer()))->show(), PHP_EOL;
+=== bridge python
+from abc import ABC, abstractmethod
+
+
+# الناحية الأولى: الـ output هيطلع إزاي
+class TextRenderer:
+    def render(self, title, rows):
+        return f"{title}: " + " | ".join(rows)
+
+
+class HtmlRenderer:
+    def render(self, title, rows):
+        items = "".join(f"<li>{row}</li>" for row in rows)
+        return f"<h1>{title}</h1><ul>{items}</ul>"
+
+
+# الناحية التانية: نوع الـ report، وشايل reference (الـ bridge) للـ renderer
+class Report(ABC):
+    def __init__(self, renderer):
+        self.renderer = renderer
+
+    @abstractmethod
+    def show(self) -> str: ...
+
+
+class SalesReport(Report):
+    def show(self):
+        return self.renderer.render("Sales", ["Jan 40", "Feb 55"])
+
+
+class LeadsReport(Report):
+    def show(self):
+        return self.renderer.render("Leads", ["Web 12", "Ads 30"])
+
+
+print(SalesReport(TextRenderer()).show())
+print(LeadsReport(HtmlRenderer()).show())
+=== composite php
+<?php
+interface WorkItem {
+    public function hours(): int;
+}
+
+final class Task implements WorkItem {
+    public function __construct(private int $hours) {}
+    public function hours(): int { return $this->hours; }
+}
+
+// الـ Group شايلة نفس النوع: tasks أو groups تانية
+final class Group implements WorkItem {
+    /** @var WorkItem[] */
+    private array $children = [];
+
+    public function add(WorkItem $item): static {
+        $this->children[] = $item;
+        return $this;
+    }
+    public function hours(): int {
+        return array_sum(array_map(fn (WorkItem $c) => $c->hours(), $this->children));
+    }
+}
+
+$design = (new Group())->add(new Task(8))->add(new Task(5));
+$project = (new Group())->add($design)->add(new Task(20));
+
+echo "Design: {$design->hours()}h", PHP_EOL;
+echo "Project: {$project->hours()}h", PHP_EOL;
+=== composite python
+from typing import Protocol
+
+
+class WorkItem(Protocol):
+    def hours(self) -> int: ...
+
+
+class Task:
+    def __init__(self, hours: int):
+        self._hours = hours
+
+    def hours(self):
+        return self._hours
+
+
+# الـ Group شايلة نفس النوع: tasks أو groups تانية
+class Group:
+    def __init__(self, *children: WorkItem):
+        self.children = list(children)
+
+    def hours(self):
+        return sum(child.hours() for child in self.children)
+
+
+design = Group(Task(8), Task(5))
+project = Group(design, Task(20))
+
+print(f"Design: {design.hours()}h")
+print(f"Project: {project.hours()}h")
+=== decorator php
+<?php
+interface Booking {
+    public function price(): float;
+    public function label(): string;
+}
+
+final class Room implements Booking {
+    public function price(): float { return 2000; }
+    public function label(): string { return 'Room'; }
+}
+
+// الـ base: بيغلّف booking وليه نفس الـ interface
+abstract class BookingExtra implements Booking {
+    public function __construct(protected Booking $inner) {}
+}
+final class Breakfast extends BookingExtra {
+    public function price(): float { return $this->inner->price() + 250; }
+    public function label(): string { return $this->inner->label() . ' + breakfast'; }
+}
+final class AirportPickup extends BookingExtra {
+    public function price(): float { return $this->inner->price() + 400; }
+    public function label(): string { return $this->inner->label() . ' + pickup'; }
+}
+
+$booking = new AirportPickup(new Breakfast(new Room()));
+
+echo $booking->label(), ' = ', $booking->price(), PHP_EOL;
+=== decorator python
+class Room:
+    def price(self):
+        return 2000
+
+    def label(self):
+        return "Room"
+
+
+# الـ base: بيغلّف booking وليه نفس الـ interface
+class BookingExtra:
+    def __init__(self, inner):
+        self.inner = inner
+
+
+class Breakfast(BookingExtra):
+    def price(self):
+        return self.inner.price() + 250
+
+    def label(self):
+        return self.inner.label() + " + breakfast"
+
+
+class AirportPickup(BookingExtra):
+    def price(self):
+        return self.inner.price() + 400
+
+    def label(self):
+        return self.inner.label() + " + pickup"
+
+
+booking = AirportPickup(Breakfast(Room()))
+
+print(f"{booking.label()} = {booking.price()}")
+=== facade php
+<?php
+final class Accounts {
+    public function create(string $name): string { return "account for $name"; }
+}
+final class Billing {
+    public function openSubscription(string $plan): string { return "$plan plan opened"; }
+}
+final class Mailer {
+    public function welcome(string $name): string { return "welcome mail to $name"; }
+}
+
+// الـ Facade: method واحدة بتنسق التلات systems
+final class Onboarding {
+    public function __construct(
+        private Accounts $accounts = new Accounts(),
+        private Billing $billing = new Billing(),
+        private Mailer $mailer = new Mailer(),
+    ) {}
+
+    public function register(string $name, string $plan): array {
+        return [
+            $this->accounts->create($name),
+            $this->billing->openSubscription($plan),
+            $this->mailer->welcome($name),
+        ];
+    }
+}
+
+echo implode(PHP_EOL, (new Onboarding())->register('Nile Co', 'Pro')), PHP_EOL;
+=== facade python
+class Accounts:
+    def create(self, name):
+        return f"account for {name}"
+
+
+class Billing:
+    def open_subscription(self, plan):
+        return f"{plan} plan opened"
+
+
+class Mailer:
+    def welcome(self, name):
+        return f"welcome mail to {name}"
+
+
+# الـ Facade: method واحدة بتنسق التلات systems
+class Onboarding:
+    def __init__(self):
+        self._accounts = Accounts()
+        self._billing = Billing()
+        self._mailer = Mailer()
+
+    def register(self, name, plan):
+        return [
+            self._accounts.create(name),
+            self._billing.open_subscription(plan),
+            self._mailer.welcome(name),
+        ]
+
+
+print("\n".join(Onboarding().register("Nile Co", "Pro")))
+=== flyweight php
+<?php
+// الـ shared state: تقيلة ومبتتغيرش من marker للتاني
+final class MarkerStyle {
+    public function __construct(
+        public readonly string $icon,
+        public readonly string $color,
+    ) {}
+}
+
+final class StyleFactory {
+    private array $cache = [];
+
+    public function get(string $icon, string $color): MarkerStyle {
+        return $this->cache["$icon-$color"] ??= new MarkerStyle($icon, $color);
+    }
+    public function count(): int { return count($this->cache); }
+}
+
+$styles = new StyleFactory();
+$markers = [];
+for ($i = 0; $i < 10000; $i++) {
+    // الـ location خاصة بكل marker، والـ style مشترك
+    $type = $i % 2 === 0 ? ['bed', 'blue'] : ['fork', 'red'];
+    $markers[] = ['lat' => 30 + $i / 10000, 'style' => $styles->get(...$type)];
+}
+
+echo count($markers), ' markers, ', $styles->count(), ' style objects', PHP_EOL;
+=== flyweight python
+from dataclasses import dataclass
+from functools import lru_cache
+
+
+# الـ shared state: تقيلة ومبتتغيرش من marker للتاني
+@dataclass(frozen=True)
+class MarkerStyle:
+    icon: str
+    color: str
+
+
+@lru_cache(maxsize=None)
+def marker_style(icon: str, color: str) -> MarkerStyle:
+    return MarkerStyle(icon, color)
+
+
+markers = []
+for i in range(10_000):
+    # الـ location خاصة بكل marker، والـ style مشترك
+    kind = ("bed", "blue") if i % 2 == 0 else ("fork", "red")
+    markers.append((30 + i / 10_000, marker_style(*kind)))
+
+styles = {id(style) for _, style in markers}
+print(f"{len(markers)} markers, {len(styles)} style objects")
+=== proxy php
+<?php
+interface RateSource {
+    public function usdToEgp(): float;
+}
+
+final class RemoteRates implements RateSource {
+    public int $calls = 0;
+    public function usdToEgp(): float {
+        $this->calls++;          // تخيل هنا network request بطيء
+        return 50.0;             // رقم للتجربة بس
+    }
+}
+
+// الـ Proxy: نفس الـ interface، وبيزود cache قدام المصدر الحقيقي
+final class CachedRates implements RateSource {
+    private ?float $cached = null;
+    public function __construct(private RateSource $source) {}
+
+    public function usdToEgp(): float {
+        return $this->cached ??= $this->source->usdToEgp();
+    }
+}
+
+$remote = new RemoteRates();
+$rates = new CachedRates($remote);
+
+echo $rates->usdToEgp() * 10, PHP_EOL;
+echo $rates->usdToEgp() * 25, PHP_EOL;
+echo "remote calls: {$remote->calls}", PHP_EOL;
+=== proxy python
+class RemoteRates:
+    def __init__(self):
+        self.calls = 0
+
+    def usd_to_egp(self) -> float:
+        self.calls += 1  # تخيل هنا network request بطيء
+        return 50.0      # رقم للتجربة بس
+
+
+# الـ Proxy: نفس الـ interface، وبيزود cache قدام المصدر الحقيقي
+class CachedRates:
+    def __init__(self, source):
+        self._source = source
+        self._cached = None
+
+    def usd_to_egp(self) -> float:
+        if self._cached is None:
+            self._cached = self._source.usd_to_egp()
+        return self._cached
+
+
+remote = RemoteRates()
+rates = CachedRates(remote)
+
+print(rates.usd_to_egp() * 10)
+print(rates.usd_to_egp() * 25)
+print(f"remote calls: {remote.calls}")

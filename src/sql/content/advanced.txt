@@ -1,0 +1,772 @@
+@ window-rank | Window Functions & Ranking | ترتيب جوه مجموعات | 3
+## intent
+تحسب ترتيب أو رقم لكل row بالنسبة لمجموعته، من غير ما الـ rows تندمج.
+## p
+layers:GROUP BY | cross:الأسامي/اختفت ;; 1>2 ;; التجميع بيدمج، وإنت عايز التفاصيل كمان
+## problem
+"ترتيب كل موظف جوه قسمه حسب المرتب". `GROUP BY` بيرجّع row لكل قسم، فالموظفين بيختفوا.
+## s
+list:كل الموظفين | layers:PARTITION/BY dept | sort:ORDER BY/salary DESC | crown:ترتيب/لكل واحد ;; 1>2, 2>3, 3>4 ;; كل row فاضل، ومعاه ترتيبه
+## solution
+الـ **window function** بتتكتب مع `OVER (...)`. `PARTITION BY` بيقسم، و `ORDER BY` بيرتب جوه القسم. `ROW_NUMBER` رقم فريد، `RANK` المتساويين نفس الرقم وبينط، `DENSE_RANK` من غير نط.
+## a
+users:سباق | sort:ترتيب كل/فئة عمرية | crown:كل واحد/ورقمه ;; 1>2, 2>3 ;; ترتيب جوه الفئة، ومحدش بيتشال
+## analogy
+ماراثون: كل متسابق ليه ترتيب جوه فئته العمرية، وكلهم فاضلين في الكشف.
+## pic
+in employees: SELECT name, dept, salary FROM employees ORDER BY dept, salary DESC
+group: dept
+out: SELECT name, dept, salary, RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk FROM employees ORDER BY dept, salary DESC
+## parts
+OVER () :: بيحول الـ function لـ window function.
+PARTITION BY :: الأقسام، والعد بيبدأ من جديد في كل قسم.
+ORDER BY :: ترتيب العد جوه القسم.
+ROW_NUMBER / RANK / DENSE_RANK :: أنواع الترقيم.
+## steps
+`FROM` و `WHERE` و `GROUP BY` يخلصوا الأول.
+الـ window تتقسم وتترتب.
+كل row ياخد قيمته.
+الفلترة على النتيجة محتاجة CTE أو subquery.
+## sql
+SELECT name, dept, salary,
+  ROW_NUMBER() OVER w AS row_no,
+  RANK()       OVER w AS rnk,
+  DENSE_RANK() OVER w AS dense
+FROM employees
+WINDOW w AS (PARTITION BY dept ORDER BY salary DESC)
+ORDER BY dept, salary DESC;
+
+-- أعلى مرتب في كل قسم
+WITH ranked AS (
+  SELECT name, dept, salary,
+         RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk
+  FROM employees
+)
+SELECT dept, name, salary FROM ranked WHERE rnk = 1 ORDER BY dept;
+## walk
+Hassan و Salma متساويين: `ROW_NUMBER` فرقت بينهم، و `RANK` إدتهم نفس الرقم.
+`WINDOW w` بتعرّف الـ window مرة واحدة.
+`WHERE rnk = 1` لازم من بره، لأن الـ window بتتحسب بعد `WHERE`.
+## use
+top-N في كل مجموعة.
+تشيل التكرار وتسيب أحدث row.
+## mistakes
+تكتب window function في `WHERE`.
+`ROW_NUMBER` مع ties من غير tie-breaker: نتيجة مش ثابتة.
+## tips
+ضيف `id` في آخر `ORDER BY` لو عايز ترقيم ثابت.
+محتاجة MySQL 8 أو MariaDB 10.2 فأحدث.
+## exercise
+رقّم طلبات كل عميل بترتيب التاريخ، واعرض أول 6 rows.
+## answer
+SELECT customer_id, id, ordered_on,
+  ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY ordered_on) AS order_no
+FROM orders ORDER BY customer_id, ordered_on LIMIT 6;
+## related
+group-by :: لما الدمج هو المطلوب.
+window-running :: مجاميع تراكمية.
+
+@ window-running | Running Totals, LAG & LEAD | التراكمي والمقارنة | 3
+## intent
+مجموع تراكمي، ومقارنة كل row باللي قبله أو بعده.
+## p
+chart:مبيعات كل/شهر | question:الإجمالي/لحد دلوقتي؟ ;; 1>2 ;; محتاج تبص على اللي فات وإنت في السطر الحالي
+## problem
+عايز جنب كل شهر: الإجمالي من أول السنة، والفرق عن الشهر اللي فات.
+## s
+list:شهر شهر | plus:SUM OVER/تراكمي | scale:LAG/اللي قبله | chart:report ;; 1>2, 2>3, 3>4 ;; كل سطر شايف جيرانه
+## solution
+`SUM(x) OVER (ORDER BY ...)` بتجمع من الأول لحد الـ row الحالي. `LAG` بتجيب قيمة row قبلك، و `LEAD` بعدك. والـ **frame** زي `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` بيعمل متوسط متحرك.
+## a
+coin:كشف حساب | plus:كل حركة | scale:الرصيد بعدها ;; 1>2, 2>3 ;; الرصيد تراكمي جنب كل حركة
+## analogy
+كشف حساب البنك: كل سطر فيه الحركة والرصيد بعدها.
+## pic
+in monthly: SELECT MONTH(o.ordered_on) AS month_no, SUM(i.qty * i.unit_price) AS sales FROM orders o JOIN order_items i ON i.order_id = o.id WHERE o.status = 'paid' GROUP BY MONTH(o.ordered_on)
+cols: sales
+out: SELECT month_no, sales, SUM(sales) OVER (ORDER BY month_no) AS running FROM (SELECT MONTH(o.ordered_on) AS month_no, SUM(i.qty * i.unit_price) AS sales FROM orders o JOIN order_items i ON i.order_id = o.id WHERE o.status = 'paid' GROUP BY MONTH(o.ordered_on)) m ORDER BY month_no
+## parts
+SUM() OVER (ORDER BY) :: تراكمي.
+LAG(col) :: القيمة اللي قبل.
+LEAD(col) :: القيمة اللي بعد.
+ROWS BETWEEN :: حدود الـ frame.
+## steps
+الـ rows تترتب حسب `ORDER BY` بتاع الـ window.
+لكل row يتحدد الـ frame بتاعه.
+الـ function تتحسب على الـ frame ده.
+## sql
+WITH monthly AS (
+  SELECT MONTH(o.ordered_on) AS month_no, SUM(i.qty * i.unit_price) AS sales
+  FROM orders o JOIN order_items i ON i.order_id = o.id
+  WHERE o.status = 'paid'
+  GROUP BY MONTH(o.ordered_on)
+)
+SELECT month_no, sales,
+  SUM(sales) OVER (ORDER BY month_no) AS running_total,
+  sales - LAG(sales) OVER (ORDER BY month_no) AS vs_previous,
+  ROUND(AVG(sales) OVER (ORDER BY month_no ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)) AS moving_avg
+FROM monthly
+ORDER BY month_no;
+## walk
+الـ CTE جهزت مبيعات كل شهر.
+`running_total` بتزيد سطر بعد سطر.
+أول شهر `vs_previous` فيه `NULL` لأن مفيش قبله.
+`moving_avg` متوسط آخر 3 شهور.
+## use
+dashboards: نمو شهري، رصيد، متوسط متحرك.
+## mistakes
+`ORDER BY` فيه قيم متكررة: الـ frame الـ default (`RANGE`) بيجمعهم مرة واحدة.
+## tips
+اكتب `ROWS` صراحة لما تقصد rows.
+الشهور اللي مفيهاش بيع مش هتظهر؛ اعمل calendar table لو محتاجها.
+## exercise
+لكل طلب للعميل 1: التاريخ وعدد الأيام من الطلب اللي قبله.
+## answer
+SELECT id, ordered_on,
+  DATEDIFF(ordered_on, LAG(ordered_on) OVER (ORDER BY ordered_on)) AS days_since
+FROM orders WHERE customer_id = 1;
+## related
+window-rank :: الترقيم.
+cte :: تجهيز الـ data.
+
+@ recursive-cte | Recursive CTE | الهياكل الشجرية | 3
+## intent
+query بتنادي نفسها عشان تمشي في شجرة بأي عمق.
+## p
+tree:categories/جوه categories | question:كام/مستوى؟ ;; 1>2 ;; مش عارف تكتب كام self join
+## problem
+`Electronics > Computers > Laptops`. عدد المستويات مش ثابت، والـ self join محتاج join لكل مستوى.
+## s
+flag:البداية/anchor | undo:الخطوة/المتكررة | tree:الشجرة/كاملة ;; 1>2, 2>3:لحد ما يخلص ;; كل لفة بتنزل مستوى
+## solution
+`WITH RECURSIVE` فيه جزئين بينهم `UNION ALL`: **anchor** بيجيب البداية، و **recursive part** بيربط الـ table بنتيجة اللفة اللي فاتت، لحد ما ميرجعش rows.
+## a
+folder:فولدر | folder:جواه فولدرات | file:لحد/الملفات ;; 1>2, 2>3 ;; بتفتح كل فولدر وتكرر
+## analogy
+بتفتح فولدر، وكل فولدر جواه بتفتحه بنفس الطريقة، لحد ما مفيش فولدرات.
+## pic
+in categories: SELECT id, name, parent_id FROM categories
+key: parent_id = parent_id
+out: WITH RECURSIVE t AS (SELECT id, name, 0 AS depth, CAST(name AS CHAR(200)) AS path FROM categories WHERE parent_id IS NULL UNION ALL SELECT c.id, c.name, t.depth + 1, CONCAT(t.path, ' > ', c.name) FROM categories c JOIN t ON c.parent_id = t.id) SELECT depth, path FROM t ORDER BY path
+## parts
+anchor :: نقطة البداية (الجذور).
+UNION ALL :: بيضم كل لفة.
+recursive member :: join على الـ CTE نفسها.
+depth / path :: columns بتبنيها وإنت ماشي.
+## steps
+نفّذ الـ anchor.
+خد rows اللفة دي وهات أولادهم.
+كرر على الأولاد.
+مفيش أولاد جداد = النهاية.
+## sql
+WITH RECURSIVE tree AS (
+  SELECT id, name, 0 AS depth, CAST(name AS CHAR(200)) AS path
+  FROM categories WHERE parent_id IS NULL
+  UNION ALL
+  SELECT c.id, c.name, t.depth + 1, CONCAT(t.path, ' > ', c.name)
+  FROM categories c
+  JOIN tree t ON c.parent_id = t.id
+)
+SELECT depth, path FROM tree ORDER BY path;
+
+-- توليد أيام
+WITH RECURSIVE days AS (
+  SELECT DATE '2026-03-01' AS d
+  UNION ALL
+  SELECT d + INTERVAL 1 DAY FROM days WHERE d < '2026-03-05'
+)
+SELECT d FROM days;
+## walk
+الجذور `depth = 0`، وأولادهم 1، وأحفادهم 2.
+`CAST` مهم: من غيره عرض الـ `path` بيتحدد من أول لفة ويتقطع.
+نفس الفكرة بتولد تقويم من غير table.
+## use
+categories، هياكل إدارية، تعليقات متداخلة.
+## mistakes
+دورة في الـ data (A أب لـ B و B أب لـ A): loop لحد الحد الأقصى.
+تنسى شرط التوقف في التوليد.
+## tips
+MySQL عندها `cte_max_recursion_depth` (الـ default 1000).
+## exercise
+هات كل اللي تحت Rania (مباشر أو غير مباشر) شامل هي.
+## answer
+WITH RECURSIVE team AS (
+  SELECT id, name FROM employees WHERE name = 'Rania Fouad'
+  UNION ALL
+  SELECT e.id, e.name FROM employees e JOIN team t ON e.manager_id = t.id
+)
+SELECT name FROM team;
+## related
+self-cross-join :: مستوى واحد.
+cte :: الأساس.
+
+@ indexes | Indexes | تسريع البحث | 3
+## intent
+structure مساعد بيخلي الـ database تلاقي الـ rows من غير ما تقرا الـ table كله.
+## p
+db:100,000 row | eye:full scan/واحد واحد ;; 1>2 ;; عشان تلاقي row واحد قرت الكل
+## problem
+query بسيطة على table كبير بقت بطيئة، لأن الـ database بتقرا كل row تسأله: إنت المطلوب؟
+## s
+question:user = 42 | index:index/B-tree | db:الـ rows/المطلوبة بس ;; 1>2, 2>3:نط ;; الـ index مرتب، فالبحث بيبقى قفزات
+## solution
+الـ **index** (غالبًا B-tree) نسخة مرتبة من column أو أكتر مع مؤشر للـ row. بيسرّع `WHERE` و `JOIN` و `ORDER BY`، وتمنه مساحة وكتابة أبطأ شوية.
+## a
+book:كتاب كبير | index:الفهرس | check:صفحة 214 ;; 1>2, 2>3 ;; مش بتقلب الكتاب كله
+## analogy
+فهرس الكتاب: تدور على الكلمة في الفهرس وتروح للصفحة على طول.
+## pic
+in index_on_city: SELECT city, id AS row_id FROM customers ORDER BY city, id
+where: city = 'Cairo'
+group: city
+## parts
+CREATE INDEX :: إنشاء.
+composite index :: أكتر من column، والترتيب مهم (leftmost prefix).
+UNIQUE index :: سرعة + منع تكرار.
+EXPLAIN :: بيقولك الـ index اتستخدم ولا لأ.
+## steps
+الـ database تشوف الشرط.
+تدور في الـ B-tree على أول قيمة مطابقة.
+تمشي على المطابقين بالترتيب.
+تجيب باقي الـ columns من الـ table لو محتاجة.
+## sql
+CREATE TABLE digits (d INT);
+INSERT INTO digits VALUES (0),(1),(2),(3),(4),(5),(6),(7),(8),(9);
+CREATE TABLE visits (id INT PRIMARY KEY AUTO_INCREMENT, user_id INT, day DATE, page VARCHAR(20));
+-- 100,000 row للتجربة
+INSERT INTO visits (user_id, day, page)
+SELECT (a.d*10 + b.d*1 + c.d*100 + e.d*1000) % 500,
+       DATE '2026-01-01' + INTERVAL (c.d*10 + f.d) DAY, 'home'
+FROM digits a, digits b, digits c, digits e, digits f;
+ANALYZE TABLE visits;
+
+EXPLAIN SELECT * FROM visits WHERE user_id = 42;
+
+CREATE INDEX idx_user_day ON visits (user_id, day);
+
+EXPLAIN SELECT * FROM visits WHERE user_id = 42;
+
+EXPLAIN SELECT * FROM visits WHERE day = '2026-02-01';
+## walk
+قبل الـ index: `type = ALL` يعني full scan، و `rows` قريبة من حجم الـ table.
+بعده: `type = ref` و `key = idx_user_day`، وعدد rows أصغر بكتير.
+البحث بـ `day` لوحده مش بيقدر يستخدم أول الـ index، لأن `user_id` هو الأول.
+## use
+columns في `WHERE` و `JOIN` و `ORDER BY` المتكررين.
+## mistakes
+index على كل column: الكتابة تبطأ ومساحة تضيع.
+function على الـ column بتعطل الـ index.
+`LIKE '%x'` من الأول.
+## tips
+حط column المساواة الأول، وبعده الـ range.
+قيس بـ `EXPLAIN` قبل وبعد.
+## exercise
+اعمل index على `orders(status, ordered_on)` واعرض الـ indexes بتاعة الـ table.
+## answer
+CREATE INDEX idx_status_date ON orders (status, ordered_on);
+SELECT INDEX_NAME, SEQ_IN_INDEX, COLUMN_NAME FROM information_schema.STATISTICS
+WHERE TABLE_SCHEMA = 'shop' AND TABLE_NAME = 'orders' ORDER BY INDEX_NAME, SEQ_IN_INDEX;
+## related
+explain :: قراية الخطة.
+order-limit :: ترتيب من الـ index.
+
+@ explain | EXPLAIN & Query Optimization | ليه بطيئة | 3
+## intent
+تشوف الـ database ناوية تنفذ الـ query إزاي، وتصلح البطء بدليل.
+## p
+clock:query/بطيئة | question:ليه؟ | wrench:تخمين ;; 1>2, 2>3 ;; التخمين بيضيع ساعات
+## problem
+صفحة بتاخد 8 ثواني. تضيف indexes عشوائي وتغير الكود، ومحدش عارف السبب الحقيقي.
+## s
+code:EXPLAIN/SELECT ... | eye:type, key, rows | wrench:صلح المشكلة/الحقيقية | bolt:أسرع ;; 1>2, 2>3, 3>4 ;; اقرا الخطة الأول
+## solution
+حط `EXPLAIN` قبل الـ query. أهم columns: `type` (طريقة الوصول، و `ALL` يعني full scan)، `key` (الـ index المستخدم)، `rows` (تقدير المقروء)، و `Extra`.
+## a
+pin:مشوار | globe:الخريطة/قبل ما تتحرك | car:الطريق/الأقصر ;; 1>2, 2>3 ;; تشوف الخطة قبل التنفيذ
+## analogy
+الخريطة بتوريك الطريق قبل ما تتحرك: لو لقيته بيلف البلد كلها، تعرف إن فيه مشكلة.
+## pic
+in access_types: SELECT 'const' AS type, 'row واحد بالـ primary key' AS meaning, 1 AS speed UNION ALL SELECT 'ref', 'rows بقيمة من index', 2 UNION ALL SELECT 'range', 'جزء من index', 3 UNION ALL SELECT 'index', 'الـ index كله', 4 UNION ALL SELECT 'ALL', 'الـ table كله', 5
+where: speed <= 3
+cols: type
+## parts
+type :: من الأحسن للأوحش: `const`, `eq_ref`, `ref`, `range`, `index`, `ALL`.
+key :: الـ index المختار، أو `NULL`.
+rows :: تقدير عدد الـ rows اللي هتتقرا.
+Extra :: ملاحظات زي `Using filesort` و `Using temporary`.
+## steps
+لاقي الـ query البطيئة (slow query log).
+شغّل `EXPLAIN`.
+صلّح أكبر `rows` و `ALL` الأول.
+قيس تاني.
+## sql
+CREATE INDEX idx_date ON orders (ordered_on);
+
+-- function على الـ column: الـ index مش مستخدم
+EXPLAIN SELECT id FROM orders WHERE YEAR(ordered_on) = 2026 AND MONTH(ordered_on) = 2;
+
+-- نفس السؤال كـ range
+EXPLAIN SELECT id FROM orders
+WHERE ordered_on >= '2026-02-01' AND ordered_on < '2026-03-01';
+
+EXPLAIN SELECT * FROM orders WHERE id = 105;
+
+-- بينفذ فعلًا ويقارن التقدير بالحقيقة
+ANALYZE SELECT * FROM orders WHERE ordered_on >= '2026-05-01';
+## walk
+الأولى بتقرا كل حاجة (`index` أو `ALL`) وتحسب الـ function لكل row.
+التانية `range`: راحت للجزء المطلوب من الـ index.
+البحث بالـ primary key `const`: أسرع نوع.
+`ANALYZE` في MariaDB، وفي MySQL 8 اسمها `EXPLAIN ANALYZE`.
+## use
+أي query بطيئة أو على table كبير.
+## mistakes
+تختبر على table فيه 10 rows: الخطة هتختلف في الحقيقة.
+`SELECT *` وإنت محتاج columnين.
+N+1: query لكل row من الكود بدل join واحد.
+## tips
+اختبر على data بحجم قريب من الـ production.
+index بيغطي الـ query كلها (covering) أسرع.
+## exercise
+اعرض خطة البحث عن عميل بالإيميل (من غير index).
+## answer
+EXPLAIN SELECT * FROM customers WHERE email = 'mona@example.com';
+## related
+indexes :: الحل في أغلب الأحوال.
+functions :: ليه بتعطل الـ index.
+
+@ transactions | Transactions & ACID | يا كله يا بلاش | 3
+## intent
+مجموعة أوامر تتنفذ كلها مع بعض، أو ولا واحد فيها.
+## p
+coin:خصم من/Ahmed | cross:السيرفر/وقع | question:Mona/استلمت؟ ;; 1>2, 2>3 ;; نص عملية: الفلوس اختفت
+## problem
+تحويل فلوس خطوتين: خصم من حساب وإضافة لحساب. لو حصل error بينهم، الفلوس تضيع.
+## s
+flag:START/TRANSACTION | coin:الخصم/والإضافة | check:COMMIT, undo:ROLLBACK ;; 1>2, 2>3:تمام, 2>4:مشكلة ;; يا تتأكد كلها، يا ترجع كلها
+## solution
+`START TRANSACTION` ثم الأوامر ثم `COMMIT` للتثبيت أو `ROLLBACK` للإلغاء. **ACID**: Atomicity (كله أو لا شيء)، Consistency (القواعد محفوظة)، Isolation (كل transaction معزولة)، Durability (اللي اتأكد مش هيضيع).
+## a
+cart:عربية/السوبر ماركت | card:الدفع | check:تاخد/كل حاجة ;; 1>2, 2>3:نجح ;; الدفع اترفض؟ الحاجة كلها بترجع الرف
+## analogy
+الكاشير: يا تدفع وتاخد كل الحاجة، يا ترجعها كلها. مفيش "خد نصها".
+## pic
+in accounts: SELECT id, owner, balance FROM accounts
+cols: balance
+label: بعد تحويل 1500 و COMMIT
+out: SELECT id, owner, IF(id = 1, balance - 1500, balance + 1500) AS balance FROM accounts
+## parts
+START TRANSACTION :: البداية.
+COMMIT :: ثبّت.
+ROLLBACK :: الغي كل اللي حصل.
+SAVEPOINT :: نقطة ترجع لها جوه الـ transaction.
+## steps
+ابدأ الـ transaction.
+نفّذ الأوامر وافحص كل نتيجة.
+نجحوا كلهم: `COMMIT`.
+أي error: `ROLLBACK`.
+## sql
+START TRANSACTION;
+UPDATE accounts SET balance = balance - 1500 WHERE id = 1;
+UPDATE accounts SET balance = balance + 1500 WHERE id = 2;
+COMMIT;
+SELECT * FROM accounts;
+
+-- تحويل أكبر من الرصيد
+START TRANSACTION;
+UPDATE accounts SET balance = balance + 9000 WHERE id = 2;
+-- @error
+UPDATE accounts SET balance = balance - 9000 WHERE id = 1;
+ROLLBACK;
+SELECT * FROM accounts;
+## walk
+التحويل الأول اتثبت: 3500 و 2500.
+في التاني الإضافة نجحت، والخصم رفضه الـ `CHECK`.
+الـ error مبيلغيش الـ transaction لوحده هنا: الـ `ROLLBACK` هو اللي رجّع إضافة Mona.
+## use
+فلوس، طلبات ومخزن، أي خطوات مرتبطة.
+## mistakes
+`COMMIT` من غير ما تفحص الـ errors.
+transaction طويلة (مستنية API أو مستخدم): بتقفل rows على غيرك.
+`CREATE`/`ALTER TABLE` جوه transaction: بيعمل commit تلقائي.
+## tips
+محتاج engine بيدعمها زي InnoDB.
+خليها قصيرة.
+## exercise
+امسح كل order_items جوه transaction، وبعدين ارجع في كلامك وعدّهم.
+## answer
+START TRANSACTION;
+DELETE FROM order_items;
+ROLLBACK;
+SELECT COUNT(*) AS items FROM order_items;
+## related
+locks-isolation :: لما اتنين يشتغلوا سوا.
+constraints :: اللي رفض الخصم.
+
+@ locks-isolation | Isolation Levels & Locking | لما اتنين يشتغلوا سوا | 3
+## intent
+تتحكم في اللي transaction تشوفه من شغل غيرها، وتقفل الـ rows وقت الحاجة.
+## p
+user:موظف A, user:موظف B | box:آخر قطعة/في المخزن | cross:اتباعت/مرتين ;; 1>3:شافها, 2>3:شافها, 3>4 ;; الاتنين قرأوا قبل ما حد يكتب
+## problem
+اتنين بيشتروا آخر قطعة في نفس اللحظة: الاتنين قرأوا `stock = 1`، والاتنين باعوا.
+## s
+user:A | lock:SELECT/FOR UPDATE | clock:B يستنى | check:دوره ;; 1>2:يقفل, 2>3, 3>4:COMMIT ;; الـ lock بيخليهم طابور
+## solution
+مستويات العزل: `READ UNCOMMITTED`, `READ COMMITTED`, `REPEATABLE READ` (الـ default في InnoDB)، `SERIALIZABLE`. ولو هتقرا عشان تعدل، استخدم `SELECT ... FOR UPDATE` فتقفل الـ row لحد الـ `COMMIT`.
+## a
+user:واحد جوه | lock:أوضة القياس/مقفولة | users:الباقي/مستني ;; 1>2:قفل, 2>3 ;; الباب مقفول لحد ما يخرج
+## analogy
+أوضة القياس: اللي جوه قافل، واللي بره يستنى.
+## pic
+in levels: SELECT 'READ UNCOMMITTED' AS level, 'yes' AS dirty_read, 'yes' AS non_repeatable UNION ALL SELECT 'READ COMMITTED', 'no', 'yes' UNION ALL SELECT 'REPEATABLE READ', 'no', 'no' UNION ALL SELECT 'SERIALIZABLE', 'no', 'no'
+where: level = 'REPEATABLE READ'
+## parts
+dirty read :: تقرا تعديل لسه متأكدش.
+non-repeatable read :: نفس الـ row يتغير بين قرايتين.
+FOR UPDATE :: قفل للكتابة.
+deadlock :: اتنين كل واحد مستني التاني؛ الـ database بتلغي واحد منهم.
+## steps
+A تبدأ وتقفل الـ row.
+B تحاول تعدل نفس الـ row فتستنى.
+A تعمل `COMMIT`.
+B تكمل على القيمة الجديدة.
+## sql
+-- snapshot: A شايفة نفس القيمة طول الـ transaction
+START TRANSACTION;
+SELECT balance FROM accounts WHERE id = 1;
+-- @B
+UPDATE accounts SET balance = 4000 WHERE id = 1;
+SELECT balance FROM accounts WHERE id = 1;
+COMMIT;
+SELECT balance FROM accounts WHERE id = 1;
+
+-- القفل
+START TRANSACTION;
+SELECT balance FROM accounts WHERE id = 1 FOR UPDATE;
+-- @B
+SET SESSION innodb_lock_wait_timeout = 1;
+-- @B
+-- @error
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+UPDATE accounts SET balance = balance - 500 WHERE id = 1;
+COMMIT;
+-- @B
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+SELECT balance FROM accounts WHERE id = 1;
+## walk
+B عدّلت وأكدت، و A لسه شايفة 5000 لحد ما خلصت: ده `REPEATABLE READ`.
+`FOR UPDATE` قفلت الـ row.
+B استنت ثانية وطلعلها lock wait timeout.
+بعد `COMMIT` اللي من A، B عدّلت عادي، والخصمين الاتنين محسوبين.
+## use
+مخزن، حجز مقاعد، أرصدة.
+## mistakes
+تقرا، تحسب في الكود، وتكتب من غير lock (lost update).
+تقفل rows بترتيب مختلف في أماكن مختلفة: deadlocks.
+## tips
+ساعات سطر واحد يكفي: `UPDATE ... SET stock = stock - 1 WHERE id = ? AND stock > 0`.
+اعمل retry لما يحصل deadlock.
+## exercise
+بيع قطعة من منتج 6 (المخزن فيه صفر) بأمر واحد آمن، واعرض المخزن.
+## answer
+UPDATE products SET stock = stock - 1 WHERE id = 6 AND stock > 0;
+SELECT name, stock FROM products WHERE id = 6;
+## related
+transactions :: الأساس.
+indexes :: من غير index الـ lock ممكن يقفل rows كتير.
+
+@ procedures | Stored Procedures & Functions | كود جوه الـ database | 3
+## intent
+تحفظ logic باسم جوه الـ database، وتناديه من أي application.
+## p
+screen:web, phone:mobile, robot:script | copy:نفس الـ logic/3 مرات ;; 1>4, 2>4, 3>4 ;; كل client بيكتب القواعد بطريقته
+## problem
+عملية "ضيف طلب وانقص المخزن" متكررة في الموقع والتطبيق والـ script، وكل واحد بيعملها بشكل شوية مختلف.
+## s
+screen:web, phone:mobile, robot:script | gear:CALL/place_order() | db:data ;; 1>4, 2>4, 3>4, 4>5 ;; مكان واحد للقواعد
+## solution
+**Procedure** بتتنادى بـ `CALL` وممكن تعمل كذا أمر و transaction. **Function** بترجّع قيمة وتتستخدم جوه `SELECT`. `DELIMITER` بيخلي الـ client ميقطعش التعريف عند أول `;`.
+## a
+phone:زرار/مكنة القهوة | gear:خطوات جوه | cup:القهوة ;; 1>2, 2>3 ;; زرار واحد، والخطوات محفوظة جوه
+## analogy
+مكنة القهوة: دوسة زرار واحدة، والخطوات متبرمجة جوه المكنة.
+## pic
+in calls: SELECT 'CALL' AS how, 'procedure' AS kind, 'actions' AS returns_ UNION ALL SELECT 'SELECT', 'function', 'one value'
+cols: how
+## parts
+IN / OUT :: parameters داخلة وخارجة.
+DECLARE :: متغير محلي.
+IF / SIGNAL :: شرط ورمي error.
+DETERMINISTIC :: نفس الـ input يدي نفس الـ output.
+## steps
+تعرّف الـ procedure مرة.
+الـ application تعمل `CALL` بالقيم.
+الأوامر تتنفذ على السيرفر.
+الـ error بيرجع للـ application.
+## sql
+CREATE FUNCTION with_vat(amount DECIMAL(10,2))
+RETURNS DECIMAL(10,2) DETERMINISTIC
+RETURN ROUND(amount * 1.14, 2);
+
+SELECT name, price, with_vat(price) AS total FROM products LIMIT 3;
+
+DELIMITER $$
+CREATE PROCEDURE sell(IN p_id INT, IN p_qty INT)
+BEGIN
+  UPDATE products SET stock = stock - p_qty
+  WHERE id = p_id AND stock >= p_qty;
+
+  IF ROW_COUNT() = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Not enough stock';
+  END IF;
+END$$
+DELIMITER ;
+
+CALL sell(3, 2);
+SELECT name, stock FROM products WHERE id = 3;
+
+-- @error
+CALL sell(9, 50);
+## walk
+الـ function اتستخدمت زي أي function جاهزة.
+`DELIMITER $$` عشان جسم الـ procedure فيه `;`.
+أول `CALL` نقصت المخزن من 60 لـ 58.
+التانية رمت error واضح.
+## use
+عمليات حساسة مشتركة بين أكتر من application.
+## mistakes
+تحط كل الـ business logic في الـ database: صعب تختبره وتعمله version.
+function بتعمل query جوه `SELECT` على آلاف الـ rows.
+## tips
+خلي ملفات التعريف في git مع الكود (migrations).
+## exercise
+اعمل function بترجّع خصم 10% من رقم، وجربها على 500.
+## answer
+CREATE FUNCTION after_discount(amount DECIMAL(10,2)) RETURNS DECIMAL(10,2) DETERMINISTIC
+RETURN amount * 0.90;
+SELECT after_discount(500) AS price;
+## related
+triggers :: كود بيشتغل لوحده.
+transactions :: جوه الـ procedure.
+
+@ triggers | Triggers | كود بيشتغل لوحده | 3
+## intent
+أوامر بتتنفذ تلقائي قبل أو بعد `INSERT` / `UPDATE` / `DELETE`.
+## p
+user:حد غيّر/السعر | question:مين؟ إمتى؟/كان كام؟ ;; 1>2 ;; من غير سجل مفيش إجابة
+## problem
+سعر منتج اتغير، ومحدش عارف كان كام ولا اتغير إمتى، عشان مش كل الأماكن بتسجّل.
+## s
+wrench:UPDATE/price | bolt:trigger/AFTER UPDATE | file:price_log ;; 1>2, 2>3 ;; أي تعديل من أي مكان بيتسجل
+## solution
+الـ **trigger** مربوط بـ table وحدث. جواه `OLD` (القيمة القديمة) و `NEW` (الجديدة). `BEFORE` تقدر تعدل أو ترفض، و `AFTER` للتسجيل.
+## a
+eye:حساس الباب | bell:الجرس ;; 1>2:حد دخل ;; محدش بيدوس على الجرس، بيرن لوحده
+## analogy
+حساس باب المحل: أي حد يدخل الجرس يرن من غير ما حد يفتكر يدوس.
+## pic
+in events: SELECT 'BEFORE' AS timing, 'INSERT / UPDATE' AS event, 'validate or change NEW' AS job UNION ALL SELECT 'AFTER', 'INSERT / UPDATE / DELETE', 'write a log'
+cols: timing
+## parts
+BEFORE / AFTER :: التوقيت.
+OLD / NEW :: الـ row قبل وبعد.
+FOR EACH ROW :: مرة لكل row متأثر.
+SIGNAL :: يرفض العملية برسالة.
+## steps
+أمر يتنفذ على الـ table.
+الـ `BEFORE` triggers تشتغل.
+التعديل يحصل.
+الـ `AFTER` triggers تشتغل، وكله في نفس الـ transaction.
+## sql
+CREATE TABLE price_log (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  product_id INT, old_price DECIMAL(10,2), new_price DECIMAL(10,2),
+  changed_by VARCHAR(100)
+);
+
+DELIMITER $$
+CREATE TRIGGER log_price AFTER UPDATE ON products
+FOR EACH ROW
+BEGIN
+  IF NEW.price <> OLD.price THEN
+    INSERT INTO price_log (product_id, old_price, new_price, changed_by)
+    VALUES (OLD.id, OLD.price, NEW.price, USER());
+  END IF;
+END$$
+
+CREATE TRIGGER no_free_products BEFORE UPDATE ON products
+FOR EACH ROW
+BEGIN
+  IF NEW.price <= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Price must be positive';
+  END IF;
+END$$
+DELIMITER ;
+
+UPDATE products SET price = 500 WHERE id = 3;
+SELECT product_id, old_price, new_price FROM price_log;
+
+-- @error
+UPDATE products SET price = 0 WHERE id = 3;
+## walk
+أول trigger بيسجل بس لما السعر يتغير فعلًا.
+التاني بيرفض السعر صفر قبل ما يتكتب.
+الـ log اتملى من غير أي كود في الـ application.
+## use
+audit log، وقواعد الـ `CHECK` مش كفاية ليها.
+## mistakes
+logic مستخبي محدش فاكره، فيبقى الـ debugging لغز.
+trigger تقيل على table بيتكتب فيه كتير.
+## tips
+وثّق كل trigger، و `SHOW TRIGGERS` بتعرضهم.
+## exercise
+اعمل trigger يرفض أي order_item الكمية فيه أقل من 1، وجربه.
+## answer
+DELIMITER $$
+CREATE TRIGGER qty_check BEFORE INSERT ON order_items FOR EACH ROW
+BEGIN
+  IF NEW.qty < 1 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'qty must be at least 1'; END IF;
+END$$
+DELIMITER ;
+-- @error
+INSERT INTO order_items VALUES (101, 1, 0, 42000);
+## related
+procedures :: تتنادى بإيدك.
+constraints :: الأبسط أولًا.
+
+@ json | JSON Columns | بيانات مرنة | 3
+## intent
+تخزن وتقرا بيانات شكلها متغير جوه column واحد.
+## p
+box:laptop/ram, storage, box:chair/material | question:columns/لكل ده؟ ;; 1>3, 2>3 ;; كل نوع منتج ليه مواصفات مختلفة
+## problem
+مواصفات اللابتوب غير مواصفات الكرسي. column لكل مواصفة = عشرات الـ columns الفاضية.
+## s
+db:products | code:specs/JSON | filter:JSON_VALUE/JSON_CONTAINS ;; 1>2, 2>3 ;; شكل حر، وتقدر تسأل جواه
+## solution
+column نوعه `JSON` وفيه object أو array. بتقرا منه بـ **JSON path** زي `$.ram` أو `$.colors[0]`.
+## a
+folder:ملف العميل | file:ورق ثابت, chat:ملاحظات حرة ;; 1>2, 1>3 ;; خانات ثابتة وخانة ملاحظات مرنة
+## analogy
+استمارة فيها خانات ثابتة، وخانة "تفاصيل تانية" كل واحد بيملاها على حسب حالته.
+## pic
+in product_specs: SELECT product_id, specs FROM product_specs
+cols: specs
+out: SELECT product_id, JSON_VALUE(specs, '$.ram') AS ram, JSON_VALUE(specs, '$.storage') AS storage FROM product_specs
+## parts
+JSON_VALUE :: قيمة واحدة من path.
+JSON_EXTRACT :: object أو array من path.
+JSON_CONTAINS :: هل القيمة موجودة؟
+JSON_SET :: تعديل أو إضافة key.
+## steps
+الـ database تتأكد إن النص JSON صحيح.
+تقرا الـ path المطلوب لكل row.
+تقارن أو ترجّع القيمة.
+## sql
+SELECT p.name, JSON_VALUE(s.specs, '$.ram') AS ram,
+       JSON_EXTRACT(s.specs, '$.colors') AS colors
+FROM products p JOIN product_specs s ON s.product_id = p.id;
+
+SELECT p.name FROM products p
+JOIN product_specs s ON s.product_id = p.id
+WHERE JSON_CONTAINS(s.specs, '"silver"', '$.colors');
+
+UPDATE product_specs SET specs = JSON_SET(specs, '$.ssd', true) WHERE product_id = 1;
+SELECT specs FROM product_specs WHERE product_id = 1;
+
+-- @error
+INSERT INTO product_specs VALUES (3, 'not json');
+## walk
+`JSON_VALUE` لقيمة، و `JSON_EXTRACT` لـ array كاملة.
+`'"silver"'`: القيمة المطلوبة نفسها JSON string.
+`JSON_SET` ضافت key جديد.
+النص الغلط اترفض.
+## use
+مواصفات متغيرة، إعدادات، رد API عايز تحتفظ بيه.
+## mistakes
+تحط كل حاجة JSON وتخسر الأنواع والـ constraints.
+تفلتر على JSON في table كبير من غير index.
+## tips
+اللي بتبحث أو تربط بيه كتير خليه column عادي.
+أو اعمل generated column من الـ JSON وحط عليها index.
+## exercise
+هات المنتجات اللي الـ RAM فيها 16 أو أكتر.
+## answer
+SELECT p.name FROM products p JOIN product_specs s ON s.product_id = p.id
+WHERE CAST(JSON_VALUE(s.specs, '$.ram') AS UNSIGNED) >= 16;
+## related
+normalization :: إمتى ده غلط.
+indexes :: على generated column.
+
+@ security | SQL Security | أمان البيانات | 3
+## intent
+تمنع إن input المستخدم يتحول لأمر، وتدي كل user أقل صلاحيات يحتاجها.
+## p
+user:مستخدم | code:نص ملزوق/جوه الـ query | cross:الـ input بقى/جزء من الأمر ;; 1>2:input, 2>3 ;; اللي اتكتب في form ممكن يغيّر معنى الـ query
+## problem
+لو الكود بيبني الـ query بلزق النص اللي المستخدم كتبه، النص ممكن يغير الأمر نفسه. دي **SQL Injection**، ومن أشهر الثغرات.
+## s
+code:query فيها ?, form:القيمة/لوحدها | shield:prepared/statement | db:data ;; 1>3, 2>3, 3>4 ;; الأمر في طريق، والـ data في طريق
+## solution
+استخدم **prepared statements**: الـ query فيها `?` والقيم بتتبعت منفصلة، فمستحيل تتفهم كأوامر. وطبّق **least privilege**: كل application ليها user بصلاحيات محدودة.
+## a
+key:مفتاح/البوابة بس | user:السواق ;; 1>2 ;; تدي السواق مفتاح العربية، مش مفاتيح البيت
+## analogy
+مفتاح الـ valet: يشغل العربية بس، ميفتحش الشنطة ولا الدرج.
+## pic
+in grants: SELECT 'report_user' AS db_user, 'SELECT' AS privilege, 'yes' AS allowed UNION ALL SELECT 'report_user', 'UPDATE', 'no' UNION ALL SELECT 'report_user', 'DELETE', 'no'
+where: allowed = 'yes'
+## parts
+placeholder ? :: مكان القيمة.
+PREPARE / EXECUTE :: نفس الفكرة جوه SQL.
+CREATE USER / GRANT / REVOKE :: المستخدمين والصلاحيات.
+least privilege :: أقل صلاحية تكفي.
+## steps
+الـ application تبعت شكل الـ query.
+الـ database تفهمه وتجهزه.
+القيم تتبعت لوحدها.
+تتعامل كـ data بس، مهما كان فيها.
+## sql
+PREPARE find FROM 'SELECT id, name, city FROM customers WHERE name = ?';
+SET @name = 'Mona Adel';
+EXECUTE find USING @name;
+
+-- علامة ' في الاسم مجرد حرف
+SET @name = 'O''Brien';
+EXECUTE find USING @name;
+
+CREATE USER 'report_user'@'localhost' IDENTIFIED BY 'change-this-password';
+GRANT SELECT ON shop.* TO 'report_user'@'localhost';
+
+-- @report
+SELECT COUNT(*) AS orders FROM orders;
+-- @report
+-- @error
+DELETE FROM orders;
+## walk
+الـ query اتجهزت مرة واتنفذت بقيم مختلفة.
+`O'Brien` متعملش أي مشكلة: رجعت empty set لأن مفيش عميل بالاسم ده.
+user الـ reports يقدر يقرا بس.
+المسح اترفض من الـ database نفسها.
+## use
+دايمًا، في كل query فيها قيمة من بره.
+## mistakes
+تلزق النص بإيدك "مع شوية تنضيف".
+الـ application داخلة بـ `root`.
+الـ password جوه الكود على git.
+الـ passwords متخزنة plain text (استخدم hashing في الـ application).
+## tips
+في PHP: PDO أو `$wpdb->prepare()` في WordPress.
+أسامي الـ tables والترتيب مينفعوش `?`: استخدم whitelist.
+اعمل backups وجرب الـ restore.
+## exercise
+اسحب صلاحية القراية من `report_user` على الـ database.
+## answer
+CREATE USER 'temp_user'@'localhost';
+GRANT SELECT ON shop.* TO 'temp_user'@'localhost';
+REVOKE SELECT ON shop.* FROM 'temp_user'@'localhost';
+DROP USER 'temp_user'@'localhost';
+## related
+views :: صلاحية على view بدل table.
+procedures :: صلاحية `EXECUTE` بس.
