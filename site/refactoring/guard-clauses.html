@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-refactoring" data-base="../" data-page="refactoring/guard-clauses">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -34,19 +35,19 @@
 <section id="solution"><h2>الحل</h2><figure class="scene k-s"><figcaption><b>الحل في صورة</b><button class="play">شغّلها خطوة خطوة</button></figcaption><div class="stage" dir="rtl" tabindex="0"><svg viewBox="0 0 348 248" style="max-width:348px" role="img" aria-label="الغلط يخرج أول، والصح يكمل مباشرة"><g class="link" data-n="0" data-to="1"><path d="M235.8 93.0L114.2 56.6"/><polygon points="112.2,56.0 125.5,53.7 122.0,65.2"/></g><g class="link" data-n="1" data-to="2"><path d="M235.8 117.0L114.2 153.4"/><polygon points="112.2,154.0 122.0,144.8 125.5,156.3"/></g><g class="node" data-i="0"><circle cx="276.0" cy="105.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="253.0" y="82.0" aria-hidden="true"><rect class="w" x="5" y="9" width="38" height="30" rx="4"/><path class="l" d="M5 17H43"/><path class="l" d="M18 23l-6 5 6 5M30 23l6 5-6 5M26 22l-4 12"/></svg><text x="276.0" y="159.0" direction="ltr">ship()</text></g><g class="node" data-i="1"><circle cx="72.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="21.0" aria-hidden="true"><path class="f" d="M24 4l17 6v13c0 11-8 18-17 21C15 41 7 34 7 23V10z"/><path class="l" d="M16 24l6 6 11-12"/></svg><text x="72.0" y="98.0" direction="rtl">الحالات الغلط</text></g><g class="node" data-i="2"><circle cx="72.0" cy="166.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="143.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M14 25l7 7 14-15"/></svg><text x="72.0" y="220.0" direction="rtl">الطريق الأساسي</text></g><g class="tag"><rect x="132.8" y="63.8" width="84.4" height="22" rx="11"/><text x="175.0" y="79.3" direction="rtl">ترجع بدري</text></g></svg></div><p>الغلط يخرج أول، والصح يكمل مباشرة</p></figure><p>اقلب الشروط: بدل "لو كل حاجة تمام اعمل..." قول "لو فاضي، اخرج. لو مدفعش، اخرج. لو من غير عنوان، اخرج". وبعدين الكود الأساسي بيكمل في المستوى الأول من غير ولا <code dir="ltr">else</code>.</p><p>الدالة بقت بتتقرا من فوق لتحت زي قايمة، والحالات الغلط مرصوصة في الأول.</p>
 <aside><figure class="scene k-a"><figcaption><b>من حياتنا</b><button class="play">شغّلها خطوة خطوة</button></figcaption><div class="stage" dir="rtl" tabindex="0"><svg viewBox="0 0 552 126" style="max-width:552px" role="img" aria-label="البواب بيرجّع اللي معاهوش تذكرة، والباقي يدخل"><g class="link" data-n="0" data-to="1"><path d="M438.0 44.0L320.0 44.0"/><polygon points="318.0,44.0 330.0,38.0 330.0,50.0"/></g><g class="link" data-n="1" data-to="2"><path d="M234.0 44.0L116.0 44.0"/><polygon points="114.0,44.0 126.0,38.0 126.0,50.0"/></g><g class="node" data-i="0"><circle cx="480.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="457.0" y="21.0" aria-hidden="true"><path class="f" d="M24 4l17 6v13c0 11-8 18-17 21C15 41 7 34 7 23V10z"/><path class="l" d="M16 24l6 6 11-12"/></svg><text x="480.0" y="98.0" direction="rtl">بوابة</text></g><g class="node" data-i="1"><circle cx="276.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="253.0" y="21.0" aria-hidden="true"><circle class="f" cx="17" cy="17" r="7"/><path class="f" d="M4 40c0-9 6-14 13-14s13 5 13 14z"/><circle class="w" cx="33" cy="14" r="6"/><path class="w" d="M30 25c8-2 14 4 14 12H34"/></svg><text x="276.0" y="98.0" direction="rtl">ناس</text></g><g class="node" data-i="2"><circle cx="72.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="21.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M14 25l7 7 14-15"/></svg><text x="72.0" y="98.0" direction="rtl">اللي معاهم تذكرة</text></g><g class="tag"><rect x="352.0" y="33.0" width="54.0" height="22" rx="11"/><text x="379.0" y="48.5" direction="rtl">بتفحص</text></g></svg></div><p>البواب بيرجّع اللي معاهوش تذكرة، والباقي يدخل</p></figure><p>زي بواب بيوقف اللي معهوش تذكرة عند الباب. اللي جوه مش بيتشك فيهم تاني.</p></aside></section>
 <section id="code"><h2>قبل وبعد</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" data-lang="php" aria-selected="true">PHP</button><button role="tab" data-lang="python" aria-selected="false">Python</button></div><div role="tabpanel" data-lang="php"><div class="pane before"><p class="plabel"><b>قبل</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code>&lt;?php
-<span class="k">function</span> ship(<span class="k">array</span> <span class="v">$order</span>): <span class="k">string</span> {
-    <span class="k">if</span> (<span class="v">$order</span>[<span class="s">'items'</span>] &gt; <span class="n">0</span>) {
-        <span class="k">if</span> (<span class="v">$order</span>[<span class="s">'paid'</span>]) {
-            <span class="k">if</span> (<span class="v">$order</span>[<span class="s">'address'</span>] !== <span class="s">''</span>) {
-                <span class="k">return</span> <span class="s">"Shipped to "</span> . <span class="v">$order</span>[<span class="s">'address'</span>];
-            } <span class="k">else</span> {
-                <span class="k">return</span> <span class="s">"Error: no address"</span>;
+<span class="k">function</span> <span class="f">ship</span>(<span class="k">array</span> <span class="v">$order</span>): <span class="k">string</span> {
+    <span class="kc">if</span> (<span class="v">$order</span>[<span class="s">'items'</span>] &gt; <span class="n">0</span>) {
+        <span class="kc">if</span> (<span class="v">$order</span>[<span class="s">'paid'</span>]) {
+            <span class="kc">if</span> (<span class="v">$order</span>[<span class="s">'address'</span>] !== <span class="s">''</span>) {
+                <span class="kc">return</span> <span class="s">"Shipped to "</span> . <span class="v">$order</span>[<span class="s">'address'</span>];
+            } <span class="kc">else</span> {
+                <span class="kc">return</span> <span class="s">"Error: no address"</span>;
             }
-        } <span class="k">else</span> {
-            <span class="k">return</span> <span class="s">"Error: unpaid"</span>;
+        } <span class="kc">else</span> {
+            <span class="kc">return</span> <span class="s">"Error: unpaid"</span>;
         }
-    } <span class="k">else</span> {
-        <span class="k">return</span> <span class="s">"Error: empty order"</span>;
+    } <span class="kc">else</span> {
+        <span class="kc">return</span> <span class="s">"Error: empty order"</span>;
     }
 }
 
@@ -56,21 +57,21 @@
     [<span class="s">'items'</span> =&gt; <span class="n">2</span>, <span class="s">'paid'</span> =&gt; <span class="k">false</span>, <span class="s">'address'</span> =&gt; <span class="s">'Giza'</span>],
     [<span class="s">'items'</span> =&gt; <span class="n">2</span>, <span class="s">'paid'</span> =&gt; <span class="k">true</span>,  <span class="s">'address'</span> =&gt; <span class="s">''</span>],
 ];
-<span class="k">foreach</span> (<span class="v">$orders</span> <span class="k">as</span> <span class="v">$order</span>) {
-    <span class="k">echo</span> ship(<span class="v">$order</span>), <span class="s">"\n"</span>;
+<span class="kc">foreach</span> (<span class="v">$orders</span> <span class="k">as</span> <span class="v">$order</span>) {
+    <span class="k">echo</span> <span class="f">ship</span>(<span class="v">$order</span>), <span class="s">"\n"</span>;
 }
 </code></pre></div><p class="step-arrow"><span>بعد التنضيف</span></p><div class="pane after"><p class="plabel"><b>بعد</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code>&lt;?php
-<span class="k">function</span> ship(<span class="k">array</span> <span class="v">$order</span>): <span class="k">string</span> {
-    <span class="k">if</span> (<span class="v">$order</span>[<span class="s">'items'</span>] &lt;= <span class="n">0</span>) {
-        <span class="k">return</span> <span class="s">"Error: empty order"</span>;
+<span class="k">function</span> <span class="f">ship</span>(<span class="k">array</span> <span class="v">$order</span>): <span class="k">string</span> {
+    <span class="kc">if</span> (<span class="v">$order</span>[<span class="s">'items'</span>] &lt;= <span class="n">0</span>) {
+        <span class="kc">return</span> <span class="s">"Error: empty order"</span>;
     }
-    <span class="k">if</span> (!<span class="v">$order</span>[<span class="s">'paid'</span>]) {
-        <span class="k">return</span> <span class="s">"Error: unpaid"</span>;
+    <span class="kc">if</span> (!<span class="v">$order</span>[<span class="s">'paid'</span>]) {
+        <span class="kc">return</span> <span class="s">"Error: unpaid"</span>;
     }
-    <span class="k">if</span> (<span class="v">$order</span>[<span class="s">'address'</span>] === <span class="s">''</span>) {
-        <span class="k">return</span> <span class="s">"Error: no address"</span>;
+    <span class="kc">if</span> (<span class="v">$order</span>[<span class="s">'address'</span>] === <span class="s">''</span>) {
+        <span class="kc">return</span> <span class="s">"Error: no address"</span>;
     }
-    <span class="k">return</span> <span class="s">"Shipped to "</span> . <span class="v">$order</span>[<span class="s">'address'</span>];
+    <span class="kc">return</span> <span class="s">"Shipped to "</span> . <span class="v">$order</span>[<span class="s">'address'</span>];
 }
 
 <span class="v">$orders</span> = [
@@ -79,20 +80,20 @@
     [<span class="s">'items'</span> =&gt; <span class="n">2</span>, <span class="s">'paid'</span> =&gt; <span class="k">false</span>, <span class="s">'address'</span> =&gt; <span class="s">'Giza'</span>],
     [<span class="s">'items'</span> =&gt; <span class="n">2</span>, <span class="s">'paid'</span> =&gt; <span class="k">true</span>,  <span class="s">'address'</span> =&gt; <span class="s">''</span>],
 ];
-<span class="k">foreach</span> (<span class="v">$orders</span> <span class="k">as</span> <span class="v">$order</span>) {
-    <span class="k">echo</span> ship(<span class="v">$order</span>), <span class="s">"\n"</span>;
+<span class="kc">foreach</span> (<span class="v">$orders</span> <span class="k">as</span> <span class="v">$order</span>) {
+    <span class="k">echo</span> <span class="f">ship</span>(<span class="v">$order</span>), <span class="s">"\n"</span>;
 }
-</code></pre></div></div><div role="tabpanel" data-lang="python" hidden><div class="pane before"><p class="plabel"><b>قبل</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="k">def</span> ship(order):
-    <span class="k">if</span> order[<span class="s">"items"</span>] &gt; <span class="n">0</span>:
-        <span class="k">if</span> order[<span class="s">"paid"</span>]:
-            <span class="k">if</span> order[<span class="s">"address"</span>] != <span class="s">""</span>:
-                <span class="k">return</span> <span class="s">"Shipped to "</span> + order[<span class="s">"address"</span>]
-            <span class="k">else</span>:
-                <span class="k">return</span> <span class="s">"Error: no address"</span>
-        <span class="k">else</span>:
-            <span class="k">return</span> <span class="s">"Error: unpaid"</span>
-    <span class="k">else</span>:
-        <span class="k">return</span> <span class="s">"Error: empty order"</span>
+</code></pre></div></div><div role="tabpanel" data-lang="python" hidden><div class="pane before"><p class="plabel"><b>قبل</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="k">def</span> <span class="f">ship</span>(order):
+    <span class="kc">if</span> order[<span class="s">"items"</span>] &gt; <span class="n">0</span>:
+        <span class="kc">if</span> order[<span class="s">"paid"</span>]:
+            <span class="kc">if</span> order[<span class="s">"address"</span>] != <span class="s">""</span>:
+                <span class="kc">return</span> <span class="s">"Shipped to "</span> + order[<span class="s">"address"</span>]
+            <span class="kc">else</span>:
+                <span class="kc">return</span> <span class="s">"Error: no address"</span>
+        <span class="kc">else</span>:
+            <span class="kc">return</span> <span class="s">"Error: unpaid"</span>
+    <span class="kc">else</span>:
+        <span class="kc">return</span> <span class="s">"Error: empty order"</span>
 
 
 orders = [
@@ -101,16 +102,16 @@ orders = [
     {<span class="s">"items"</span>: <span class="n">2</span>, <span class="s">"paid"</span>: <span class="k">False</span>, <span class="s">"address"</span>: <span class="s">"Giza"</span>},
     {<span class="s">"items"</span>: <span class="n">2</span>, <span class="s">"paid"</span>: <span class="k">True</span>,  <span class="s">"address"</span>: <span class="s">""</span>},
 ]
-<span class="k">for</span> order <span class="k">in</span> orders:
-    <span class="k">print</span>(ship(order))
-</code></pre></div><p class="step-arrow"><span>بعد التنضيف</span></p><div class="pane after"><p class="plabel"><b>بعد</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="k">def</span> ship(order):
-    <span class="k">if</span> order[<span class="s">"items"</span>] &lt;= <span class="n">0</span>:
-        <span class="k">return</span> <span class="s">"Error: empty order"</span>
-    <span class="k">if</span> <span class="k">not</span> order[<span class="s">"paid"</span>]:
-        <span class="k">return</span> <span class="s">"Error: unpaid"</span>
-    <span class="k">if</span> order[<span class="s">"address"</span>] == <span class="s">""</span>:
-        <span class="k">return</span> <span class="s">"Error: no address"</span>
-    <span class="k">return</span> <span class="s">"Shipped to "</span> + order[<span class="s">"address"</span>]
+<span class="kc">for</span> order <span class="k">in</span> orders:
+    <span class="k">print</span>(<span class="f">ship</span>(order))
+</code></pre></div><p class="step-arrow"><span>بعد التنضيف</span></p><div class="pane after"><p class="plabel"><b>بعد</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="k">def</span> <span class="f">ship</span>(order):
+    <span class="kc">if</span> order[<span class="s">"items"</span>] &lt;= <span class="n">0</span>:
+        <span class="kc">return</span> <span class="s">"Error: empty order"</span>
+    <span class="kc">if</span> <span class="k">not</span> order[<span class="s">"paid"</span>]:
+        <span class="kc">return</span> <span class="s">"Error: unpaid"</span>
+    <span class="kc">if</span> order[<span class="s">"address"</span>] == <span class="s">""</span>:
+        <span class="kc">return</span> <span class="s">"Error: no address"</span>
+    <span class="kc">return</span> <span class="s">"Shipped to "</span> + order[<span class="s">"address"</span>]
 
 
 orders = [
@@ -119,8 +120,8 @@ orders = [
     {<span class="s">"items"</span>: <span class="n">2</span>, <span class="s">"paid"</span>: <span class="k">False</span>, <span class="s">"address"</span>: <span class="s">"Giza"</span>},
     {<span class="s">"items"</span>: <span class="n">2</span>, <span class="s">"paid"</span>: <span class="k">True</span>,  <span class="s">"address"</span>: <span class="s">""</span>},
 ]
-<span class="k">for</span> order <span class="k">in</span> orders:
-    <span class="k">print</span>(ship(order))
+<span class="kc">for</span> order <span class="k">in</span> orders:
+    <span class="k">print</span>(<span class="f">ship</span>(order))
 </code></pre></div></div><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Shipped to Giza
 Error: empty order
 Error: unpaid

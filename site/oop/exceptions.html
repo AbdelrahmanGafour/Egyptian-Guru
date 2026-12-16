@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/exceptions">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,29 +40,29 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="c"><bdi>// exception خاصة بيك بتحمل معلومات مفيدة</bdi></span>
 <span class="k">class</span> <span class="t">InsufficientFunds</span> <span class="k">extends</span> <span class="t">Exception</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">int</span> <span class="v">$need</span>, <span class="k">int</span> <span class="v">$have</span>) {
-        parent::__construct(<span class="s">"need $need but only $have"</span>);
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">int</span> <span class="v">$need</span>, <span class="k">int</span> <span class="v">$have</span>) {
+        parent::<span class="f">__construct</span>(<span class="s">"need $need but only $have"</span>);
     }
 }
 
 <span class="k">class</span> <span class="t">BankAccount</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="k">int</span> <span class="v">$balance</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="k">int</span> <span class="v">$balance</span>) {}
 
-    <span class="k">public</span> <span class="k">function</span> withdraw(<span class="k">int</span> <span class="v">$n</span>): <span class="k">int</span> {
-        <span class="k">if</span> (<span class="v">$n</span> &gt; <span class="v">$this</span>-&gt;balance) {
-            <span class="k">throw</span> <span class="k">new</span> <span class="t">InsufficientFunds</span>(<span class="v">$n</span>, <span class="v">$this</span>-&gt;balance); <span class="c"><bdi>// بنرمي بدل ما نرجّع كود خطأ</bdi></span>
+    <span class="k">public</span> <span class="k">function</span> <span class="f">withdraw</span>(<span class="k">int</span> <span class="v">$n</span>): <span class="k">int</span> {
+        <span class="kc">if</span> (<span class="v">$n</span> &gt; <span class="v">$this</span>-&gt;balance) {
+            <span class="kc">throw</span> <span class="k">new</span> <span class="t">InsufficientFunds</span>(<span class="v">$n</span>, <span class="v">$this</span>-&gt;balance); <span class="c"><bdi>// بنرمي بدل ما نرجّع كود خطأ</bdi></span>
         }
         <span class="v">$this</span>-&gt;balance -= <span class="v">$n</span>;
-        <span class="k">return</span> <span class="v">$this</span>-&gt;balance;
+        <span class="kc">return</span> <span class="v">$this</span>-&gt;balance;
     }
 }
 
 <span class="v">$account</span> = <span class="k">new</span> <span class="t">BankAccount</span>(<span class="n">1000</span>);
 try {
-    <span class="k">echo</span> <span class="s">"withdrew 300, left "</span>, <span class="v">$account</span>-&gt;withdraw(<span class="n">300</span>), <span class="t">PHP_EOL</span>;
-    <span class="v">$account</span>-&gt;withdraw(<span class="n">1500</span>);
+    <span class="k">echo</span> <span class="s">"withdrew 300, left "</span>, <span class="v">$account</span>-&gt;<span class="f">withdraw</span>(<span class="n">300</span>), <span class="t">PHP_EOL</span>;
+    <span class="v">$account</span>-&gt;<span class="f">withdraw</span>(<span class="n">1500</span>);
 } catch (<span class="t">InsufficientFunds</span> <span class="v">$e</span>) {
-    <span class="k">echo</span> <span class="s">"error: "</span>, <span class="v">$e</span>-&gt;getMessage(), <span class="t">PHP_EOL</span>;
+    <span class="k">echo</span> <span class="s">"error: "</span>, <span class="v">$e</span>-&gt;<span class="f">getMessage</span>(), <span class="t">PHP_EOL</span>;
 } finally {
     <span class="k">echo</span> <span class="s">"cleanup done"</span>, <span class="t">PHP_EOL</span>; <span class="c"><bdi>// بيتنفذ في الحالتين</bdi></span>
 }
@@ -69,28 +70,28 @@ try {
 error: need 1500 but only 700
 cleanup done</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi># exception خاصة بيك بتحمل معلومات مفيدة</bdi></span>
 <span class="k">class</span> <span class="t">InsufficientFunds</span>(<span class="t">Exception</span>):
-    <span class="k">def</span> __init__(<span class="k">self</span>, need, have):
-        super().__init__(<span class="s">f"need {need} but only {have}"</span>)
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, need, have):
+        <span class="f">super</span>().<span class="f">__init__</span>(<span class="s">f"need {need} but only {have}"</span>)
 
 
 <span class="k">class</span> <span class="t">BankAccount</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, balance):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, balance):
         <span class="k">self</span>.__balance = balance
 
-    <span class="k">def</span> withdraw(<span class="k">self</span>, n):
-        <span class="k">if</span> n &gt; <span class="k">self</span>.__balance:
-            <span class="k">raise</span> <span class="t">InsufficientFunds</span>(n, <span class="k">self</span>.__balance)  <span class="c"><bdi># بنرمي بدل ما نرجّع كود خطأ</bdi></span>
+    <span class="k">def</span> <span class="f">withdraw</span>(<span class="k">self</span>, n):
+        <span class="kc">if</span> n &gt; <span class="k">self</span>.__balance:
+            <span class="kc">raise</span> <span class="t">InsufficientFunds</span>(n, <span class="k">self</span>.__balance)  <span class="c"><bdi># بنرمي بدل ما نرجّع كود خطأ</bdi></span>
         <span class="k">self</span>.__balance -= n
-        <span class="k">return</span> <span class="k">self</span>.__balance
+        <span class="kc">return</span> <span class="k">self</span>.__balance
 
 
 account = <span class="t">BankAccount</span>(<span class="n">1000</span>)
-<span class="k">try</span>:
-    <span class="k">print</span>(<span class="s">"withdrew 300, left"</span>, account.withdraw(<span class="n">300</span>))
-    account.withdraw(<span class="n">1500</span>)
-<span class="k">except</span> <span class="t">InsufficientFunds</span> <span class="k">as</span> e:
+<span class="kc">try</span>:
+    <span class="k">print</span>(<span class="s">"withdrew 300, left"</span>, account.<span class="f">withdraw</span>(<span class="n">300</span>))
+    account.<span class="f">withdraw</span>(<span class="n">1500</span>)
+<span class="kc">except</span> <span class="t">InsufficientFunds</span> <span class="k">as</span> e:
     <span class="k">print</span>(<span class="s">"error:"</span>, e)
-<span class="k">finally</span>:
+<span class="kc">finally</span>:
     <span class="k">print</span>(<span class="s">"cleanup done"</span>)  <span class="c"><bdi># بيتنفذ في الحالتين</bdi></span>
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>withdrew 300, left 700
 error: need 1500 but only 700
@@ -106,27 +107,27 @@ cleanup done</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre d
 
   <span class="k">constructor</span>(balance) { <span class="k">this</span>.#balance = balance; }
 
-  withdraw(n) {
-    <span class="k">if</span> (n &gt; <span class="k">this</span>.#balance) {
-      <span class="k">throw</span> <span class="k">new</span> <span class="t">InsufficientFunds</span>(n, <span class="k">this</span>.#balance); <span class="c"><bdi>// بنرمي بدل ما نرجّع كود خطأ</bdi></span>
+  <span class="f">withdraw</span>(n) {
+    <span class="kc">if</span> (n &gt; <span class="k">this</span>.#balance) {
+      <span class="kc">throw</span> <span class="k">new</span> <span class="t">InsufficientFunds</span>(n, <span class="k">this</span>.#balance); <span class="c"><bdi>// بنرمي بدل ما نرجّع كود خطأ</bdi></span>
     }
     <span class="k">this</span>.#balance -= n;
-    <span class="k">return</span> <span class="k">this</span>.#balance;
+    <span class="kc">return</span> <span class="k">this</span>.#balance;
   }
 }
 
 <span class="k">const</span> account = <span class="k">new</span> <span class="t">BankAccount</span>(<span class="n">1000</span>);
-<span class="k">try</span> {
-  console.log(<span class="s">"withdrew 300, left "</span> + account.withdraw(<span class="n">300</span>));
-  account.withdraw(<span class="n">1500</span>);
-} <span class="k">catch</span> (e) {
-  <span class="k">if</span> (e <span class="k">instanceof</span> <span class="t">InsufficientFunds</span>) {
-    console.log(<span class="s">"error: "</span> + e.message);
-  } <span class="k">else</span> {
-    <span class="k">throw</span> e;
+<span class="kc">try</span> {
+  console.<span class="f">log</span>(<span class="s">"withdrew 300, left "</span> + account.<span class="f">withdraw</span>(<span class="n">300</span>));
+  account.<span class="f">withdraw</span>(<span class="n">1500</span>);
+} <span class="kc">catch</span> (e) {
+  <span class="kc">if</span> (e <span class="k">instanceof</span> <span class="t">InsufficientFunds</span>) {
+    console.<span class="f">log</span>(<span class="s">"error: "</span> + e.message);
+  } <span class="kc">else</span> {
+    <span class="kc">throw</span> e;
   }
-} <span class="k">finally</span> {
-  console.log(<span class="s">"cleanup done"</span>); <span class="c"><bdi>// بيتنفذ في الحالتين</bdi></span>
+} <span class="kc">finally</span> {
+  console.<span class="f">log</span>(<span class="s">"cleanup done"</span>); <span class="c"><bdi>// بيتنفذ في الحالتين</bdi></span>
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>withdrew 300, left 700
 error: need 1500 but only 700
@@ -142,40 +143,40 @@ cleanup done</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre d
 
   <span class="k">constructor</span>(balance: <span class="k">number</span>) { <span class="k">this</span>.balance = balance; }
 
-  withdraw(n: <span class="k">number</span>): <span class="k">number</span> {
-    <span class="k">if</span> (n &gt; <span class="k">this</span>.balance) {
-      <span class="k">throw</span> <span class="k">new</span> <span class="t">InsufficientFunds</span>(n, <span class="k">this</span>.balance); <span class="c"><bdi>// بنرمي بدل ما نرجّع كود خطأ</bdi></span>
+  <span class="f">withdraw</span>(n: <span class="k">number</span>): <span class="k">number</span> {
+    <span class="kc">if</span> (n &gt; <span class="k">this</span>.balance) {
+      <span class="kc">throw</span> <span class="k">new</span> <span class="t">InsufficientFunds</span>(n, <span class="k">this</span>.balance); <span class="c"><bdi>// بنرمي بدل ما نرجّع كود خطأ</bdi></span>
     }
     <span class="k">this</span>.balance -= n;
-    <span class="k">return</span> <span class="k">this</span>.balance;
+    <span class="kc">return</span> <span class="k">this</span>.balance;
   }
 }
 
 <span class="k">const</span> account = <span class="k">new</span> <span class="t">BankAccount</span>(<span class="n">1000</span>);
-<span class="k">try</span> {
-  console.log(<span class="s">"withdrew 300, left "</span> + account.withdraw(<span class="n">300</span>));
-  account.withdraw(<span class="n">1500</span>);
-} <span class="k">catch</span> (e) {
-  <span class="k">if</span> (e <span class="k">instanceof</span> <span class="t">InsufficientFunds</span>) {
-    console.log(<span class="s">"error: "</span> + e.message);
-  } <span class="k">else</span> {
-    <span class="k">throw</span> e;
+<span class="kc">try</span> {
+  console.<span class="f">log</span>(<span class="s">"withdrew 300, left "</span> + account.<span class="f">withdraw</span>(<span class="n">300</span>));
+  account.<span class="f">withdraw</span>(<span class="n">1500</span>);
+} <span class="kc">catch</span> (e) {
+  <span class="kc">if</span> (e <span class="k">instanceof</span> <span class="t">InsufficientFunds</span>) {
+    console.<span class="f">log</span>(<span class="s">"error: "</span> + e.message);
+  } <span class="kc">else</span> {
+    <span class="kc">throw</span> e;
   }
-} <span class="k">finally</span> {
-  console.log(<span class="s">"cleanup done"</span>); <span class="c"><bdi>// بيتنفذ في الحالتين</bdi></span>
+} <span class="kc">finally</span> {
+  console.<span class="f">log</span>(<span class="s">"cleanup done"</span>); <span class="c"><bdi>// بيتنفذ في الحالتين</bdi></span>
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>withdrew 300, left 700
 error: need 1500 but only 700
 cleanup done</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">BankAccount</span> account = <span class="k">new</span> <span class="t">BankAccount</span>(<span class="n">1000</span>);
-        <span class="k">try</span> {
-            <span class="t">System</span>.out.println(<span class="s">"withdrew 300, left "</span> + account.withdraw(<span class="n">300</span>));
-            account.withdraw(<span class="n">1500</span>);
-        } <span class="k">catch</span> (<span class="t">InsufficientFunds</span> e) {
-            <span class="t">System</span>.out.println(<span class="s">"error: "</span> + e.getMessage());
-        } <span class="k">finally</span> {
-            <span class="t">System</span>.out.println(<span class="s">"cleanup done"</span>); <span class="c"><bdi>// بيتنفذ في الحالتين</bdi></span>
+        <span class="kc">try</span> {
+            <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"withdrew 300, left "</span> + account.<span class="f">withdraw</span>(<span class="n">300</span>));
+            account.<span class="f">withdraw</span>(<span class="n">1500</span>);
+        } <span class="kc">catch</span> (<span class="t">InsufficientFunds</span> e) {
+            <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"error: "</span> + e.<span class="f">getMessage</span>());
+        } <span class="kc">finally</span> {
+            <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"cleanup done"</span>); <span class="c"><bdi>// بيتنفذ في الحالتين</bdi></span>
         }
     }
 }
@@ -192,33 +193,33 @@ cleanup done</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre
 
     <span class="t">BankAccount</span>(<span class="k">int</span> balance) { <span class="k">this</span>.balance = balance; }
 
-    <span class="k">int</span> withdraw(<span class="k">int</span> n) <span class="k">throws</span> <span class="t">InsufficientFunds</span> {
-        <span class="k">if</span> (n &gt; balance) {
-            <span class="k">throw</span> <span class="k">new</span> <span class="t">InsufficientFunds</span>(n, balance); <span class="c"><bdi>// بنرمي بدل ما نرجّع كود خطأ</bdi></span>
+    <span class="k">int</span> <span class="f">withdraw</span>(<span class="k">int</span> n) <span class="k">throws</span> <span class="t">InsufficientFunds</span> {
+        <span class="kc">if</span> (n &gt; balance) {
+            <span class="kc">throw</span> <span class="k">new</span> <span class="t">InsufficientFunds</span>(n, balance); <span class="c"><bdi>// بنرمي بدل ما نرجّع كود خطأ</bdi></span>
         }
         balance -= n;
-        <span class="k">return</span> balance;
+        <span class="kc">return</span> balance;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>withdrew 300, left 700
 error: need 1500 but only 700
-cleanup done</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+cleanup done</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
     <span class="k">static</span> <span class="k">void</span> <span class="t">Main</span>()
     {
         <span class="t">BankAccount</span> account = <span class="k">new</span> <span class="t">BankAccount</span>(<span class="n">1000</span>);
-        <span class="k">try</span>
+        <span class="kc">try</span>
         {
             <span class="t">Console</span>.<span class="t">WriteLine</span>(<span class="s">"withdrew 300, left "</span> + account.<span class="t">Withdraw</span>(<span class="n">300</span>));
             account.<span class="t">Withdraw</span>(<span class="n">1500</span>);
         }
-        <span class="k">catch</span> (<span class="t">InsufficientFunds</span> e)
+        <span class="kc">catch</span> (<span class="t">InsufficientFunds</span> e)
         {
             <span class="t">Console</span>.<span class="t">WriteLine</span>(<span class="s">"error: "</span> + e.<span class="t">Message</span>);
         }
-        <span class="k">finally</span>
+        <span class="kc">finally</span>
         {
             <span class="t">Console</span>.<span class="t">WriteLine</span>(<span class="s">"cleanup done"</span>); <span class="c"><bdi>// بيتنفذ في الحالتين</bdi></span>
         }
@@ -228,7 +229,7 @@ cleanup done</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre d
 <span class="c"><bdi>// exception خاصة بيك بتحمل معلومات مفيدة</bdi></span>
 <span class="k">class</span> <span class="t">InsufficientFunds</span> : <span class="t">Exception</span>
 {
-    <span class="k">public</span> <span class="t">InsufficientFunds</span>(<span class="k">int</span> need, <span class="k">int</span> have) : base(<span class="s">"need "</span> + need + <span class="s">" but only "</span> + have) { }
+    <span class="k">public</span> <span class="t">InsufficientFunds</span>(<span class="k">int</span> need, <span class="k">int</span> have) : <span class="f">base</span>(<span class="s">"need "</span> + need + <span class="s">" but only "</span> + have) { }
 }
 
 <span class="k">class</span> <span class="t">BankAccount</span>
@@ -239,12 +240,12 @@ cleanup done</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre d
 
     <span class="k">public</span> <span class="k">int</span> <span class="t">Withdraw</span>(<span class="k">int</span> n)
     {
-        <span class="k">if</span> (n &gt; balance)
+        <span class="kc">if</span> (n &gt; balance)
         {
-            <span class="k">throw</span> <span class="k">new</span> <span class="t">InsufficientFunds</span>(n, balance); <span class="c"><bdi>// بنرمي بدل ما نرجّع كود خطأ</bdi></span>
+            <span class="kc">throw</span> <span class="k">new</span> <span class="t">InsufficientFunds</span>(n, balance); <span class="c"><bdi>// بنرمي بدل ما نرجّع كود خطأ</bdi></span>
         }
         balance -= n;
-        <span class="k">return</span> balance;
+        <span class="kc">return</span> balance;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>withdrew 300, left 700
@@ -257,31 +258,31 @@ cleanup done</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre 
 <span class="k">class</span> <span class="t">InsufficientFunds</span> : <span class="k">public</span> <span class="k">std</span>::runtime_error {
 <span class="k">public</span>:
     <span class="t">InsufficientFunds</span>(<span class="k">int</span> need, <span class="k">int</span> have)
-        : <span class="k">std</span>::runtime_error(<span class="s">"need "</span> + <span class="k">std</span>::to_string(need) + <span class="s">" but only "</span> + <span class="k">std</span>::to_string(have)) {}
+        : <span class="k">std</span>::<span class="f">runtime_error</span>(<span class="s">"need "</span> + <span class="k">std</span>::<span class="f">to_string</span>(need) + <span class="s">" but only "</span> + <span class="k">std</span>::<span class="f">to_string</span>(have)) {}
 };
 
 <span class="k">class</span> <span class="t">BankAccount</span> {
     <span class="k">int</span> balance_;
 
 <span class="k">public</span>:
-    <span class="k">explicit</span> <span class="t">BankAccount</span>(<span class="k">int</span> balance) : balance_(balance) {}
+    <span class="k">explicit</span> <span class="t">BankAccount</span>(<span class="k">int</span> balance) : <span class="f">balance_</span>(balance) {}
 
-    <span class="k">int</span> withdraw(<span class="k">int</span> n) {
-        <span class="k">if</span> (n &gt; balance_) {
-            <span class="k">throw</span> <span class="t">InsufficientFunds</span>(n, balance_); <span class="c"><bdi>// بنرمي بدل ما نرجّع كود خطأ</bdi></span>
+    <span class="k">int</span> <span class="f">withdraw</span>(<span class="k">int</span> n) {
+        <span class="kc">if</span> (n &gt; balance_) {
+            <span class="kc">throw</span> <span class="t">InsufficientFunds</span>(n, balance_); <span class="c"><bdi>// بنرمي بدل ما نرجّع كود خطأ</bdi></span>
         }
         balance_ -= n;
-        <span class="k">return</span> balance_;
+        <span class="kc">return</span> balance_;
     }
 };
 
-<span class="k">int</span> main() {
-    <span class="t">BankAccount</span> account(<span class="n">1000</span>);
-    <span class="k">try</span> {
-        <span class="k">std</span>::cout &lt;&lt; <span class="s">"withdrew 300, left "</span> &lt;&lt; account.withdraw(<span class="n">300</span>) &lt;&lt; <span class="s">"\n"</span>;
-        account.withdraw(<span class="n">1500</span>);
-    } <span class="k">catch</span> (<span class="k">const</span> <span class="t">InsufficientFunds</span>&amp; e) {
-        <span class="k">std</span>::cout &lt;&lt; <span class="s">"error: "</span> &lt;&lt; e.what() &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">BankAccount</span> <span class="f">account</span>(<span class="n">1000</span>);
+    <span class="kc">try</span> {
+        <span class="k">std</span>::cout &lt;&lt; <span class="s">"withdrew 300, left "</span> &lt;&lt; account.<span class="f">withdraw</span>(<span class="n">300</span>) &lt;&lt; <span class="s">"\n"</span>;
+        account.<span class="f">withdraw</span>(<span class="n">1500</span>);
+    } <span class="kc">catch</span> (<span class="k">const</span> <span class="t">InsufficientFunds</span>&amp; e) {
+        <span class="k">std</span>::cout &lt;&lt; <span class="s">"error: "</span> &lt;&lt; e.<span class="f">what</span>() &lt;&lt; <span class="s">"\n"</span>;
     }
     <span class="k">std</span>::cout &lt;&lt; <span class="s">"cleanup done\n"</span>; <span class="c"><bdi>// C++ مفيهوش finally: بنستخدم RAII أو كود بعد الـ catch</bdi></span>
 }

@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-refactoring" data-base="../" data-page="refactoring/feature-envy">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -35,27 +36,27 @@
 <aside><figure class="scene k-a"><figcaption><b>من حياتنا</b><button class="play">شغّلها خطوة خطوة</button></figcaption><div class="stage" dir="rtl" tabindex="0"><svg viewBox="0 0 552 126" style="max-width:552px" role="img" aria-label="الأقصر إنك تسأل الملف مباشرة"><g class="link" data-n="0" data-to="1"><path d="M438.0 44.0L320.0 44.0"/><polygon points="318.0,44.0 330.0,38.0 330.0,50.0"/></g><g class="link" data-n="1" data-to="2"><path d="M234.0 44.0L116.0 44.0"/><polygon points="114.0,44.0 126.0,38.0 126.0,50.0"/></g><g class="node" data-i="0"><circle cx="480.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="457.0" y="21.0" aria-hidden="true"><rect class="w" x="6" y="6" width="36" height="36" rx="5"/><circle class="d" cx="14" cy="15" r="2.5"/><path class="l" d="M21 15h14"/><circle class="d" cx="14" cy="24" r="2.5"/><path class="l" d="M21 24h14"/><circle class="d" cx="14" cy="33" r="2.5"/><path class="l" d="M21 33h14"/></svg><text x="480.0" y="98.0" direction="rtl">الطلب</text></g><g class="node" data-i="1"><circle cx="276.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="253.0" y="21.0" aria-hidden="true"><circle class="f" cx="24" cy="15" r="8"/><path class="f" d="M8 42c0-10 7-16 16-16s16 6 16 16z"/></svg><text x="276.0" y="98.0" direction="rtl">المحاسب</text></g><g class="node" data-i="2"><circle cx="72.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="21.0" aria-hidden="true"><path class="f" d="M24 11C18 6 10 6 5 9v30c5-3 13-3 19 2 6-5 14-5 19-2V9c-5-3-13-3-19 2z"/><path class="l" d="M24 11v30"/></svg><text x="72.0" y="98.0" direction="rtl">ملف العميل</text></g><g class="tag"><rect x="352.0" y="33.0" width="54.0" height="22" rx="11"/><text x="379.0" y="48.5" direction="rtl">بتسأل</text></g><g class="tag"><rect x="125.2" y="33.0" width="99.6" height="22" rx="11"/><text x="175.0" y="48.5" direction="rtl">بيرجع للملف</text></g></svg></div><p>الأقصر إنك تسأل الملف مباشرة</p></figure><p>زي إنك تسأل المحاسب عن عنوان العميل بدل ما تفتح ملف العميل. المحاسب هيرجع للملف برضه.</p></aside></section>
 <section id="code"><h2>الكود اللي ريحته وحشة</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" data-lang="php" aria-selected="true">PHP</button><button role="tab" data-lang="python" aria-selected="false">Python</button></div><div role="tabpanel" data-lang="php"><div class="pane before"><p class="plabel"><b>الكود اللي ريحته وحشة</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">class</span> <span class="t">Customer</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(
         <span class="k">public</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">public</span> <span class="k">string</span> <span class="v">$street</span>,
         <span class="k">public</span> <span class="k">string</span> <span class="v">$city</span>, <span class="k">public</span> <span class="k">string</span> <span class="v">$zip</span>
     ) {}
 }
 
 <span class="k">class</span> <span class="t">Invoice</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="t">Customer</span> <span class="v">$customer</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="t">Customer</span> <span class="v">$customer</span>) {}
 
     <span class="c"><bdi>// مفيش ولا حاجة من Invoice هنا: كله بيانات Customer</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> shippingLabel(): <span class="k">string</span> {
-        <span class="k">return</span> strtoupper(<span class="v">$this</span>-&gt;customer-&gt;name) . <span class="s">"\n"</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="f">shippingLabel</span>(): <span class="k">string</span> {
+        <span class="kc">return</span> <span class="f">strtoupper</span>(<span class="v">$this</span>-&gt;customer-&gt;name) . <span class="s">"\n"</span>
             . <span class="v">$this</span>-&gt;customer-&gt;street . <span class="s">"\n"</span>
             . <span class="v">$this</span>-&gt;customer-&gt;city . <span class="s">" "</span> . <span class="v">$this</span>-&gt;customer-&gt;zip;
     }
 }
 
 <span class="v">$invoice</span> = <span class="k">new</span> <span class="t">Invoice</span>(<span class="k">new</span> <span class="t">Customer</span>(<span class="s">'Mona Adel'</span>, <span class="s">'12 Nile St'</span>, <span class="s">'Giza'</span>, <span class="s">'12511'</span>));
-<span class="k">echo</span> <span class="v">$invoice</span>-&gt;shippingLabel(), <span class="s">"\n"</span>;
+<span class="k">echo</span> <span class="v">$invoice</span>-&gt;<span class="f">shippingLabel</span>(), <span class="s">"\n"</span>;
 </code></pre></div></div><div role="tabpanel" data-lang="python" hidden><div class="pane before"><p class="plabel"><b>الكود اللي ريحته وحشة</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Customer</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, name, street, city, zip_code):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, name, street, city, zip_code):
         <span class="k">self</span>.name = name
         <span class="k">self</span>.street = street
         <span class="k">self</span>.city = city
@@ -63,18 +64,18 @@
 
 
 <span class="k">class</span> <span class="t">Invoice</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, customer):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, customer):
         <span class="k">self</span>.customer = customer
 
     <span class="c"><bdi># مفيش ولا حاجة من Invoice هنا: كله بيانات Customer</bdi></span>
-    <span class="k">def</span> shipping_label(<span class="k">self</span>):
-        <span class="k">return</span> (<span class="k">self</span>.customer.name.upper() + <span class="s">"\n"</span>
+    <span class="k">def</span> <span class="f">shipping_label</span>(<span class="k">self</span>):
+        <span class="kc">return</span> (<span class="k">self</span>.customer.name.<span class="f">upper</span>() + <span class="s">"\n"</span>
                 + <span class="k">self</span>.customer.street + <span class="s">"\n"</span>
                 + <span class="k">self</span>.customer.city + <span class="s">" "</span> + <span class="k">self</span>.customer.zip_code)
 
 
 invoice = <span class="t">Invoice</span>(<span class="t">Customer</span>(<span class="s">"Mona Adel"</span>, <span class="s">"12 Nile St"</span>, <span class="s">"Giza"</span>, <span class="s">"12511"</span>))
-<span class="k">print</span>(invoice.shipping_label())
+<span class="k">print</span>(invoice.<span class="f">shipping_label</span>())
 </code></pre></div></div><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>MONA ADEL
 12 Nile St
 Giza 12511</code></pre><p class="same">✓ شغّلنا النسختين (PHP و Python) والـ output واحد</p></div>

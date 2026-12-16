@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/abstract-classes">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,164 +40,164 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">Report</span> {
     <span class="c"><bdi>// template method: الهيكل ثابت</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> render(): <span class="k">string</span> {
-        <span class="k">return</span> <span class="s">"== "</span> . <span class="v">$this</span>-&gt;title() . <span class="s">" ==\n"</span> . <span class="v">$this</span>-&gt;body();
+    <span class="k">public</span> <span class="k">function</span> <span class="f">render</span>(): <span class="k">string</span> {
+        <span class="kc">return</span> <span class="s">"== "</span> . <span class="v">$this</span>-&gt;<span class="f">title</span>() . <span class="s">" ==\n"</span> . <span class="v">$this</span>-&gt;<span class="f">body</span>();
     }
 
-    <span class="k">abstract</span> <span class="k">protected</span> <span class="k">function</span> title(): <span class="k">string</span>; <span class="c"><bdi>// لازم الأبناء يكتبوها</bdi></span>
-    <span class="k">abstract</span> <span class="k">protected</span> <span class="k">function</span> body(): <span class="k">string</span>;
+    <span class="k">abstract</span> <span class="k">protected</span> <span class="k">function</span> <span class="f">title</span>(): <span class="k">string</span>; <span class="c"><bdi>// لازم الأبناء يكتبوها</bdi></span>
+    <span class="k">abstract</span> <span class="k">protected</span> <span class="k">function</span> <span class="f">body</span>(): <span class="k">string</span>;
 }
 
 <span class="k">class</span> <span class="t">SalesReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-    <span class="k">protected</span> <span class="k">function</span> title(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Sales"</span>; }
-    <span class="k">protected</span> <span class="k">function</span> body(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"total 5000"</span>; }
+    <span class="k">protected</span> <span class="k">function</span> <span class="f">title</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Sales"</span>; }
+    <span class="k">protected</span> <span class="k">function</span> <span class="f">body</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"total 5000"</span>; }
 }
 
 <span class="k">class</span> <span class="t">StockReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-    <span class="k">protected</span> <span class="k">function</span> title(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Stock"</span>; }
-    <span class="k">protected</span> <span class="k">function</span> body(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"items 40"</span>; }
+    <span class="k">protected</span> <span class="k">function</span> <span class="f">title</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Stock"</span>; }
+    <span class="k">protected</span> <span class="k">function</span> <span class="f">body</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"items 40"</span>; }
 }
 
 <span class="c"><bdi>// new Report();  // Error: Cannot instantiate abstract class</bdi></span>
-<span class="k">foreach</span> ([<span class="k">new</span> <span class="t">SalesReport</span>(), <span class="k">new</span> <span class="t">StockReport</span>()] <span class="k">as</span> <span class="v">$report</span>) {
-    <span class="k">echo</span> <span class="v">$report</span>-&gt;render(), <span class="t">PHP_EOL</span>;
+<span class="kc">foreach</span> ([<span class="k">new</span> <span class="t">SalesReport</span>(), <span class="k">new</span> <span class="t">StockReport</span>()] <span class="k">as</span> <span class="v">$report</span>) {
+    <span class="k">echo</span> <span class="v">$report</span>-&gt;<span class="f">render</span>(), <span class="t">PHP_EOL</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>== Sales ==
 total 5000
 == Stock ==
-items 40</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">from</span> abc <span class="k">import</span> <span class="t">ABC</span>, abstractmethod
+items 40</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> abc <span class="kc">import</span> <span class="t">ABC</span>, abstractmethod
 
 
 <span class="k">class</span> <span class="t">Report</span>(<span class="t">ABC</span>):
     <span class="c"><bdi># template method: الهيكل ثابت</bdi></span>
-    <span class="k">def</span> render(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">f"== {self.title()} ==\n{self.body()}"</span>
+    <span class="k">def</span> <span class="f">render</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">f"== {self.title()} ==\n{self.body()}"</span>
 
     @abstractmethod
-    <span class="k">def</span> title(<span class="k">self</span>):  <span class="c"><bdi># لازم الأبناء يكتبوها</bdi></span>
+    <span class="k">def</span> <span class="f">title</span>(<span class="k">self</span>):  <span class="c"><bdi># لازم الأبناء يكتبوها</bdi></span>
         ...
 
     @abstractmethod
-    <span class="k">def</span> body(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">body</span>(<span class="k">self</span>):
         ...
 
 
 <span class="k">class</span> <span class="t">SalesReport</span>(<span class="t">Report</span>):
-    <span class="k">def</span> title(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"Sales"</span>
+    <span class="k">def</span> <span class="f">title</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"Sales"</span>
 
-    <span class="k">def</span> body(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"total 5000"</span>
+    <span class="k">def</span> <span class="f">body</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"total 5000"</span>
 
 
 <span class="k">class</span> <span class="t">StockReport</span>(<span class="t">Report</span>):
-    <span class="k">def</span> title(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"Stock"</span>
+    <span class="k">def</span> <span class="f">title</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"Stock"</span>
 
-    <span class="k">def</span> body(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"items 40"</span>
+    <span class="k">def</span> <span class="f">body</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"items 40"</span>
 
 
 <span class="c"><bdi># Report()  # TypeError: Can't instantiate abstract class</bdi></span>
-<span class="k">for</span> report <span class="k">in</span> [<span class="t">SalesReport</span>(), <span class="t">StockReport</span>()]:
-    <span class="k">print</span>(report.render())
+<span class="kc">for</span> report <span class="k">in</span> [<span class="t">SalesReport</span>(), <span class="t">StockReport</span>()]:
+    <span class="k">print</span>(report.<span class="f">render</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>== Sales ==
 total 5000
 == Stock ==
 items 40</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// JavaScript مفيهوش abstract: بنمنع الـ object ونرمي error في الدوال الناقصة</bdi></span>
 <span class="k">class</span> <span class="t">Report</span> {
   <span class="k">constructor</span>() {
-    <span class="k">if</span> (<span class="k">new</span>.target === <span class="t">Report</span>) {
-      <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"Report is abstract"</span>);
+    <span class="kc">if</span> (<span class="k">new</span>.target === <span class="t">Report</span>) {
+      <span class="kc">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"Report is abstract"</span>);
     }
   }
 
   <span class="c"><bdi>// template method: الهيكل ثابت</bdi></span>
-  render() {
-    <span class="k">return</span> <span class="s">`== ${this.title()} ==\n${this.body()}`</span>;
+  <span class="f">render</span>() {
+    <span class="kc">return</span> <span class="s">`== ${this.title()} ==\n${this.body()}`</span>;
   }
 
-  title() { <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"title() must be implemented"</span>); }
-  body() { <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"body() must be implemented"</span>); }
+  <span class="f">title</span>() { <span class="kc">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"title() must be implemented"</span>); }
+  <span class="f">body</span>() { <span class="kc">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"body() must be implemented"</span>); }
 }
 
 <span class="k">class</span> <span class="t">SalesReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-  title() { <span class="k">return</span> <span class="s">"Sales"</span>; }
-  body() { <span class="k">return</span> <span class="s">"total 5000"</span>; }
+  <span class="f">title</span>() { <span class="kc">return</span> <span class="s">"Sales"</span>; }
+  <span class="f">body</span>() { <span class="kc">return</span> <span class="s">"total 5000"</span>; }
 }
 
 <span class="k">class</span> <span class="t">StockReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-  title() { <span class="k">return</span> <span class="s">"Stock"</span>; }
-  body() { <span class="k">return</span> <span class="s">"items 40"</span>; }
+  <span class="f">title</span>() { <span class="kc">return</span> <span class="s">"Stock"</span>; }
+  <span class="f">body</span>() { <span class="kc">return</span> <span class="s">"items 40"</span>; }
 }
 
 <span class="c"><bdi>// new Report();  // Error: Report is abstract</bdi></span>
-<span class="k">for</span> (<span class="k">const</span> report <span class="k">of</span> [<span class="k">new</span> <span class="t">SalesReport</span>(), <span class="k">new</span> <span class="t">StockReport</span>()]) {
-  console.log(report.render());
+<span class="kc">for</span> (<span class="k">const</span> report <span class="k">of</span> [<span class="k">new</span> <span class="t">SalesReport</span>(), <span class="k">new</span> <span class="t">StockReport</span>()]) {
+  console.<span class="f">log</span>(report.<span class="f">render</span>());
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>== Sales ==
 total 5000
 == Stock ==
 items 40</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">abstract</span> <span class="k">class</span> <span class="t">Report</span> {
   <span class="c"><bdi>// template method: الهيكل ثابت</bdi></span>
-  render(): <span class="k">string</span> {
-    <span class="k">return</span> <span class="s">`== ${this.title()} ==\n${this.body()}`</span>;
+  <span class="f">render</span>(): <span class="k">string</span> {
+    <span class="kc">return</span> <span class="s">`== ${this.title()} ==\n${this.body()}`</span>;
   }
 
-  <span class="k">abstract</span> title(): <span class="k">string</span>; <span class="c"><bdi>// لازم الأبناء يكتبوها</bdi></span>
-  <span class="k">abstract</span> body(): <span class="k">string</span>;
+  <span class="k">abstract</span> <span class="f">title</span>(): <span class="k">string</span>; <span class="c"><bdi>// لازم الأبناء يكتبوها</bdi></span>
+  <span class="k">abstract</span> <span class="f">body</span>(): <span class="k">string</span>;
 }
 
 <span class="k">class</span> <span class="t">SalesReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-  title(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Sales"</span>; }
-  body(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"total 5000"</span>; }
+  <span class="f">title</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Sales"</span>; }
+  <span class="f">body</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"total 5000"</span>; }
 }
 
 <span class="k">class</span> <span class="t">StockReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-  title(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Stock"</span>; }
-  body(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"items 40"</span>; }
+  <span class="f">title</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Stock"</span>; }
+  <span class="f">body</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"items 40"</span>; }
 }
 
 <span class="c"><bdi>// new Report();  // Error: Cannot create an instance of an abstract class</bdi></span>
-<span class="k">for</span> (<span class="k">const</span> report <span class="k">of</span> [<span class="k">new</span> <span class="t">SalesReport</span>(), <span class="k">new</span> <span class="t">StockReport</span>()]) {
-  console.log(report.render());
+<span class="kc">for</span> (<span class="k">const</span> report <span class="k">of</span> [<span class="k">new</span> <span class="t">SalesReport</span>(), <span class="k">new</span> <span class="t">StockReport</span>()]) {
+  console.<span class="f">log</span>(report.<span class="f">render</span>());
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>== Sales ==
 total 5000
 == Stock ==
 items 40</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="c"><bdi>// new Report();  // Error: Report is abstract</bdi></span>
         <span class="t">Report</span>[] reports = { <span class="k">new</span> <span class="t">SalesReport</span>(), <span class="k">new</span> <span class="t">StockReport</span>() };
-        <span class="k">for</span> (<span class="t">Report</span> report : reports) {
-            <span class="t">System</span>.out.println(report.render());
+        <span class="kc">for</span> (<span class="t">Report</span> report : reports) {
+            <span class="t">System</span>.out.<span class="f">println</span>(report.<span class="f">render</span>());
         }
     }
 }
 
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">Report</span> {
     <span class="c"><bdi>// template method: الهيكل ثابت</bdi></span>
-    <span class="t">String</span> render() {
-        <span class="k">return</span> <span class="s">"== "</span> + title() + <span class="s">" ==\n"</span> + body();
+    <span class="t">String</span> <span class="f">render</span>() {
+        <span class="kc">return</span> <span class="s">"== "</span> + <span class="f">title</span>() + <span class="s">" ==\n"</span> + <span class="f">body</span>();
     }
 
-    <span class="k">abstract</span> <span class="t">String</span> title(); <span class="c"><bdi>// لازم الأبناء يكتبوها</bdi></span>
-    <span class="k">abstract</span> <span class="t">String</span> body();
+    <span class="k">abstract</span> <span class="t">String</span> <span class="f">title</span>(); <span class="c"><bdi>// لازم الأبناء يكتبوها</bdi></span>
+    <span class="k">abstract</span> <span class="t">String</span> <span class="f">body</span>();
 }
 
 <span class="k">class</span> <span class="t">SalesReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-    <span class="t">String</span> title() { <span class="k">return</span> <span class="s">"Sales"</span>; }
-    <span class="t">String</span> body() { <span class="k">return</span> <span class="s">"total 5000"</span>; }
+    <span class="t">String</span> <span class="f">title</span>() { <span class="kc">return</span> <span class="s">"Sales"</span>; }
+    <span class="t">String</span> <span class="f">body</span>() { <span class="kc">return</span> <span class="s">"total 5000"</span>; }
 }
 
 <span class="k">class</span> <span class="t">StockReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-    <span class="t">String</span> title() { <span class="k">return</span> <span class="s">"Stock"</span>; }
-    <span class="t">String</span> body() { <span class="k">return</span> <span class="s">"items 40"</span>; }
+    <span class="t">String</span> <span class="f">title</span>() { <span class="kc">return</span> <span class="s">"Stock"</span>; }
+    <span class="t">String</span> <span class="f">body</span>() { <span class="kc">return</span> <span class="s">"items 40"</span>; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>== Sales ==
 total 5000
 == Stock ==
-items 40</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+items 40</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -204,7 +205,7 @@ items 40</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="
     {
         <span class="c"><bdi>// new Report();  // Error: Cannot create an instance of the abstract class</bdi></span>
         <span class="t">Report</span>[] reports = { <span class="k">new</span> <span class="t">SalesReport</span>(), <span class="k">new</span> <span class="t">StockReport</span>() };
-        <span class="k">foreach</span> (<span class="t">Report</span> report <span class="k">in</span> reports)
+        <span class="kc">foreach</span> (<span class="t">Report</span> report <span class="k">in</span> reports)
         {
             <span class="t">Console</span>.<span class="t">WriteLine</span>(report.<span class="t">Render</span>());
         }
@@ -216,7 +217,7 @@ items 40</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="
     <span class="c"><bdi>// template method: الهيكل ثابت</bdi></span>
     <span class="k">public</span> <span class="k">string</span> <span class="t">Render</span>()
     {
-        <span class="k">return</span> <span class="s">"== "</span> + <span class="t">Title</span>() + <span class="s">" ==\n"</span> + <span class="t">Body</span>();
+        <span class="kc">return</span> <span class="s">"== "</span> + <span class="t">Title</span>() + <span class="s">" ==\n"</span> + <span class="t">Body</span>();
     }
 
     <span class="k">protected</span> <span class="k">abstract</span> <span class="k">string</span> <span class="t">Title</span>(); <span class="c"><bdi>// لازم الأبناء يكتبوها</bdi></span>
@@ -225,14 +226,14 @@ items 40</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="
 
 <span class="k">class</span> <span class="t">SalesReport</span> : <span class="t">Report</span>
 {
-    <span class="k">protected</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Title</span>() { <span class="k">return</span> <span class="s">"Sales"</span>; }
-    <span class="k">protected</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Body</span>() { <span class="k">return</span> <span class="s">"total 5000"</span>; }
+    <span class="k">protected</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Title</span>() { <span class="kc">return</span> <span class="s">"Sales"</span>; }
+    <span class="k">protected</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Body</span>() { <span class="kc">return</span> <span class="s">"total 5000"</span>; }
 }
 
 <span class="k">class</span> <span class="t">StockReport</span> : <span class="t">Report</span>
 {
-    <span class="k">protected</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Title</span>() { <span class="k">return</span> <span class="s">"Stock"</span>; }
-    <span class="k">protected</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Body</span>() { <span class="k">return</span> <span class="s">"items 40"</span>; }
+    <span class="k">protected</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Title</span>() { <span class="kc">return</span> <span class="s">"Stock"</span>; }
+    <span class="k">protected</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Body</span>() { <span class="kc">return</span> <span class="s">"items 40"</span>; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>== Sales ==
 total 5000
@@ -244,37 +245,37 @@ items 40</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir=
 
 <span class="k">class</span> <span class="t">Report</span> {
 <span class="k">public</span>:
-    <span class="k">virtual</span> ~<span class="t">Report</span>() = <span class="k">default</span>;
+    <span class="k">virtual</span> ~<span class="t">Report</span>() = <span class="kc">default</span>;
 
     <span class="c"><bdi>// template method: الهيكل ثابت</bdi></span>
-    <span class="k">std</span>::string render() <span class="k">const</span> {
-        <span class="k">return</span> <span class="s">"== "</span> + title() + <span class="s">" ==\n"</span> + body();
+    <span class="k">std</span>::string <span class="f">render</span>() <span class="k">const</span> {
+        <span class="kc">return</span> <span class="s">"== "</span> + <span class="f">title</span>() + <span class="s">" ==\n"</span> + <span class="f">body</span>();
     }
 
 <span class="k">protected</span>:
-    <span class="k">virtual</span> <span class="k">std</span>::string title() <span class="k">const</span> = <span class="n">0</span>; <span class="c"><bdi>// pure virtual: لازم الأبناء يكتبوها</bdi></span>
-    <span class="k">virtual</span> <span class="k">std</span>::string body() <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">title</span>() <span class="k">const</span> = <span class="n">0</span>; <span class="c"><bdi>// pure virtual: لازم الأبناء يكتبوها</bdi></span>
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">body</span>() <span class="k">const</span> = <span class="n">0</span>;
 };
 
 <span class="k">class</span> <span class="t">SalesReport</span> : <span class="k">public</span> <span class="t">Report</span> {
 <span class="k">protected</span>:
-    <span class="k">std</span>::string title() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Sales"</span>; }
-    <span class="k">std</span>::string body() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"total 5000"</span>; }
+    <span class="k">std</span>::string <span class="f">title</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Sales"</span>; }
+    <span class="k">std</span>::string <span class="f">body</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"total 5000"</span>; }
 };
 
 <span class="k">class</span> <span class="t">StockReport</span> : <span class="k">public</span> <span class="t">Report</span> {
 <span class="k">protected</span>:
-    <span class="k">std</span>::string title() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Stock"</span>; }
-    <span class="k">std</span>::string body() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"items 40"</span>; }
+    <span class="k">std</span>::string <span class="f">title</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Stock"</span>; }
+    <span class="k">std</span>::string <span class="f">body</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"items 40"</span>; }
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="c"><bdi>// Report r;  // Error: abstract class</bdi></span>
     <span class="k">std</span>::vector&lt;<span class="k">std</span>::unique_ptr&lt;<span class="t">Report</span>&gt;&gt; reports;
-    reports.push_back(<span class="k">std</span>::make_unique&lt;<span class="t">SalesReport</span>&gt;());
-    reports.push_back(<span class="k">std</span>::make_unique&lt;<span class="t">StockReport</span>&gt;());
-    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; report : reports) {
-        <span class="k">std</span>::cout &lt;&lt; report-&gt;render() &lt;&lt; <span class="s">"\n"</span>;
+    reports.<span class="f">push_back</span>(<span class="k">std</span>::make_unique&lt;<span class="t">SalesReport</span>&gt;());
+    reports.<span class="f">push_back</span>(<span class="k">std</span>::make_unique&lt;<span class="t">StockReport</span>&gt;());
+    <span class="kc">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; report : reports) {
+        <span class="k">std</span>::cout &lt;&lt; report-&gt;<span class="f">render</span>() &lt;&lt; <span class="s">"\n"</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>== Sales ==

@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/constructors">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,32 +40,32 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">class</span> <span class="t">Coffee</span> {
     <span class="c"><bdi>// sugar له قيمة افتراضية 1</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">public</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">public</span> <span class="k">int</span> <span class="v">$sugar</span> = <span class="n">1</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">public</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">public</span> <span class="k">int</span> <span class="v">$sugar</span> = <span class="n">1</span>) {}
 
-    <span class="k">public</span> <span class="k">function</span> describe(): <span class="k">string</span> {
-        <span class="k">return</span> <span class="s">"{$this-&gt;name} with {$this-&gt;sugar} sugar"</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">describe</span>(): <span class="k">string</span> {
+        <span class="kc">return</span> <span class="s">"{$this-&gt;name} with {$this-&gt;sugar} sugar"</span>;
     }
 }
 
 <span class="v">$espresso</span> = <span class="k">new</span> <span class="t">Coffee</span>(<span class="s">"Espresso"</span>);
 <span class="v">$latte</span> = <span class="k">new</span> <span class="t">Coffee</span>(<span class="s">"Latte"</span>, <span class="n">2</span>);
-<span class="k">echo</span> <span class="v">$espresso</span>-&gt;describe(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$latte</span>-&gt;describe(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$espresso</span>-&gt;<span class="f">describe</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$latte</span>-&gt;<span class="f">describe</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Espresso with 1 sugar
 Latte with 2 sugar</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Coffee</span>:
     <span class="c"><bdi># sugar له قيمة افتراضية 1</bdi></span>
-    <span class="k">def</span> __init__(<span class="k">self</span>, name, sugar=<span class="n">1</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, name, sugar=<span class="n">1</span>):
         <span class="k">self</span>.name = name
         <span class="k">self</span>.sugar = sugar
 
-    <span class="k">def</span> describe(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">f"{self.name} with {self.sugar} sugar"</span>
+    <span class="k">def</span> <span class="f">describe</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">f"{self.name} with {self.sugar} sugar"</span>
 
 
 espresso = <span class="t">Coffee</span>(<span class="s">"Espresso"</span>)
 latte = <span class="t">Coffee</span>(<span class="s">"Latte"</span>, <span class="n">2</span>)
-<span class="k">print</span>(espresso.describe())
-<span class="k">print</span>(latte.describe())
+<span class="k">print</span>(espresso.<span class="f">describe</span>())
+<span class="k">print</span>(latte.<span class="f">describe</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Espresso with 1 sugar
 Latte with 2 sugar</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Coffee</span> {
   <span class="c"><bdi>// sugar له قيمة افتراضية 1</bdi></span>
@@ -73,15 +74,15 @@ Latte with 2 sugar</code></pre></div><div role="tabpanel" data-lang="js" hidden>
     <span class="k">this</span>.sugar = sugar;
   }
 
-  describe() {
-    <span class="k">return</span> <span class="s">`${this.name} with ${this.sugar} sugar`</span>;
+  <span class="f">describe</span>() {
+    <span class="kc">return</span> <span class="s">`${this.name} with ${this.sugar} sugar`</span>;
   }
 }
 
 <span class="k">const</span> espresso = <span class="k">new</span> <span class="t">Coffee</span>(<span class="s">"Espresso"</span>);
 <span class="k">const</span> latte = <span class="k">new</span> <span class="t">Coffee</span>(<span class="s">"Latte"</span>, <span class="n">2</span>);
-console.log(espresso.describe());
-console.log(latte.describe());
+console.<span class="f">log</span>(espresso.<span class="f">describe</span>());
+console.<span class="f">log</span>(latte.<span class="f">describe</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Espresso with 1 sugar
 Latte with 2 sugar</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Coffee</span> {
   name: <span class="k">string</span>;
@@ -93,22 +94,22 @@ Latte with 2 sugar</code></pre></div><div role="tabpanel" data-lang="ts" hidden>
     <span class="k">this</span>.sugar = sugar;
   }
 
-  describe(): <span class="k">string</span> {
-    <span class="k">return</span> <span class="s">`${this.name} with ${this.sugar} sugar`</span>;
+  <span class="f">describe</span>(): <span class="k">string</span> {
+    <span class="kc">return</span> <span class="s">`${this.name} with ${this.sugar} sugar`</span>;
   }
 }
 
 <span class="k">const</span> espresso = <span class="k">new</span> <span class="t">Coffee</span>(<span class="s">"Espresso"</span>);
 <span class="k">const</span> latte = <span class="k">new</span> <span class="t">Coffee</span>(<span class="s">"Latte"</span>, <span class="n">2</span>);
-console.log(espresso.describe());
-console.log(latte.describe());
+console.<span class="f">log</span>(espresso.<span class="f">describe</span>());
+console.<span class="f">log</span>(latte.<span class="f">describe</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Espresso with 1 sugar
 Latte with 2 sugar</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Coffee</span> espresso = <span class="k">new</span> <span class="t">Coffee</span>(<span class="s">"Espresso"</span>);
         <span class="t">Coffee</span> latte = <span class="k">new</span> <span class="t">Coffee</span>(<span class="s">"Latte"</span>, <span class="n">2</span>);
-        <span class="t">System</span>.out.println(espresso.describe());
-        <span class="t">System</span>.out.println(latte.describe());
+        <span class="t">System</span>.out.<span class="f">println</span>(espresso.<span class="f">describe</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(latte.<span class="f">describe</span>());
     }
 }
 
@@ -126,12 +127,12 @@ Latte with 2 sugar</code></pre></div><div role="tabpanel" data-lang="java" hidde
         <span class="k">this</span>(name, <span class="n">1</span>);
     }
 
-    <span class="t">String</span> describe() {
-        <span class="k">return</span> name + <span class="s">" with "</span> + sugar + <span class="s">" sugar"</span>;
+    <span class="t">String</span> <span class="f">describe</span>() {
+        <span class="kc">return</span> name + <span class="s">" with "</span> + sugar + <span class="s">" sugar"</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Espresso with 1 sugar
-Latte with 2 sugar</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+Latte with 2 sugar</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -158,7 +159,7 @@ Latte with 2 sugar</code></pre></div><div role="tabpanel" data-lang="cs" hidden>
 
     <span class="k">public</span> <span class="k">string</span> <span class="t">Describe</span>()
     {
-        <span class="k">return</span> <span class="t">Name</span> + <span class="s">" with "</span> + <span class="t">Sugar</span> + <span class="s">" sugar"</span>;
+        <span class="kc">return</span> <span class="t">Name</span> + <span class="s">" with "</span> + <span class="t">Sugar</span> + <span class="s">" sugar"</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Espresso with 1 sugar
@@ -171,18 +172,18 @@ Latte with 2 sugar</code></pre></div><div role="tabpanel" data-lang="cpp" hidden
     <span class="k">int</span> sugar;
 
     <span class="c"><bdi>// sugar له قيمة افتراضية 1</bdi></span>
-    <span class="t">Coffee</span>(<span class="k">std</span>::string name, <span class="k">int</span> sugar = <span class="n">1</span>) : name(name), sugar(sugar) {}
+    <span class="t">Coffee</span>(<span class="k">std</span>::string name, <span class="k">int</span> sugar = <span class="n">1</span>) : <span class="f">name</span>(name), <span class="f">sugar</span>(sugar) {}
 
-    <span class="k">std</span>::string describe() <span class="k">const</span> {
-        <span class="k">return</span> name + <span class="s">" with "</span> + <span class="k">std</span>::to_string(sugar) + <span class="s">" sugar"</span>;
+    <span class="k">std</span>::string <span class="f">describe</span>() <span class="k">const</span> {
+        <span class="kc">return</span> name + <span class="s">" with "</span> + <span class="k">std</span>::<span class="f">to_string</span>(sugar) + <span class="s">" sugar"</span>;
     }
 };
 
-<span class="k">int</span> main() {
-    <span class="t">Coffee</span> espresso(<span class="s">"Espresso"</span>);
-    <span class="t">Coffee</span> latte(<span class="s">"Latte"</span>, <span class="n">2</span>);
-    <span class="k">std</span>::cout &lt;&lt; espresso.describe() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; latte.describe() &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">Coffee</span> <span class="f">espresso</span>(<span class="s">"Espresso"</span>);
+    <span class="t">Coffee</span> <span class="f">latte</span>(<span class="s">"Latte"</span>, <span class="n">2</span>);
+    <span class="k">std</span>::cout &lt;&lt; espresso.<span class="f">describe</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; latte.<span class="f">describe</span>() &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Espresso with 1 sugar
 Latte with 2 sugar</code></pre></div></div><details class="try"><summary>▶ جرّب الكود بنفسك: عدّل وشغّل</summary><div class="cbox" data-mode="example"></div></details><h3>الكود شغال إزاي</h3><ol class="points walk"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M5 42V22l12 8v-8l12 8v-8h6V8h8v34z"/><rect class="w" x="11" y="34" width="6" height="5" rx="1"/><rect class="w" x="23" y="34" width="6" height="5" rx="1"/></svg></span><span>الـ constructor بياخد <code dir="ltr">name</code> و <code dir="ltr">sugar</code> ويحطهم في الخصائص.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M3 24C9 14 16 10 24 10s15 4 21 14c-6 10-13 14-21 14S9 34 3 24z"/><circle class="w" cx="24" cy="24" r="8"/><circle class="d" cx="24" cy="24" r="3.5"/></svg></span><span><code dir="ltr">sugar</code> له قيمة افتراضية 1، فالقهوة الأولانية خدت 1.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 4a14 14 0 019 25c-3 3-3 5-3 7H18c0-2 0-4-3-7a14 14 0 019-25z"/><path class="l" d="M19 41h10M21 45h6"/></svg></span><span>القهوة التانية بعتت 2 فبقت <code dir="ltr">sugar = 2</code>.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg></span><span><code dir="ltr">describe()</code> بتشتغل على object جاهز دايمًا.</span></li></ol></section>

@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/static-members">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -41,36 +42,36 @@
     <span class="k">private</span> <span class="k">static</span> <span class="k">int</span> <span class="v">$nextId</span> = <span class="n">1</span>; <span class="c"><bdi>// static: نسخة واحدة للـ class كله</bdi></span>
     <span class="k">public</span> <span class="k">int</span> <span class="v">$id</span>;                 <span class="c"><bdi>// عادية: نسخة لكل object</bdi></span>
 
-    <span class="k">public</span> <span class="k">function</span> __construct() {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>() {
         <span class="v">$this</span>-&gt;id = self::<span class="v">$nextId</span>++;
     }
 
-    <span class="k">public</span> <span class="k">static</span> <span class="k">function</span> issued(): <span class="k">int</span> {
-        <span class="k">return</span> self::<span class="v">$nextId</span> - <span class="n">1</span>;
+    <span class="k">public</span> <span class="k">static</span> <span class="k">function</span> <span class="f">issued</span>(): <span class="k">int</span> {
+        <span class="kc">return</span> self::<span class="v">$nextId</span> - <span class="n">1</span>;
     }
 }
 
-<span class="k">for</span> (<span class="v">$i</span> = <span class="n">0</span>; <span class="v">$i</span> &lt; <span class="n">3</span>; <span class="v">$i</span>++) {
+<span class="kc">for</span> (<span class="v">$i</span> = <span class="n">0</span>; <span class="v">$i</span> &lt; <span class="n">3</span>; <span class="v">$i</span>++) {
     <span class="v">$ticket</span> = <span class="k">new</span> <span class="t">Ticket</span>();
     <span class="k">echo</span> <span class="s">"Ticket #{$ticket-&gt;id}"</span>, <span class="t">PHP_EOL</span>;
 }
-<span class="k">echo</span> <span class="t">Ticket</span>::issued(), <span class="s">" tickets issued"</span>, <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="t">Ticket</span>::<span class="f">issued</span>(), <span class="s">" tickets issued"</span>, <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Ticket #1
 Ticket #2
 Ticket #3
 3 tickets issued</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Ticket</span>:
     next_id = <span class="n">1</span>  <span class="c"><bdi># static: نسخة واحدة للـ class كله</bdi></span>
 
-    <span class="k">def</span> __init__(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>):
         <span class="k">self</span>.id = <span class="t">Ticket</span>.next_id  <span class="c"><bdi># عادية: نسخة لكل object</bdi></span>
         <span class="t">Ticket</span>.next_id += <span class="n">1</span>
 
     @staticmethod
-    <span class="k">def</span> issued():
-        <span class="k">return</span> <span class="t">Ticket</span>.next_id - <span class="n">1</span>
+    <span class="k">def</span> <span class="f">issued</span>():
+        <span class="kc">return</span> <span class="t">Ticket</span>.next_id - <span class="n">1</span>
 
 
-<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">3</span>):
+<span class="kc">for</span> _ <span class="k">in</span> <span class="f">range</span>(<span class="n">3</span>):
     ticket = <span class="t">Ticket</span>()
     <span class="k">print</span>(<span class="s">f"Ticket #{ticket.id}"</span>)
 <span class="k">print</span>(<span class="s">f"{Ticket.issued()} tickets issued"</span>)
@@ -84,16 +85,16 @@ Ticket #3
     <span class="k">this</span>.id = <span class="t">Ticket</span>.nextId++; <span class="c"><bdi>// عادية: نسخة لكل object</bdi></span>
   }
 
-  <span class="k">static</span> issued() {
-    <span class="k">return</span> <span class="t">Ticket</span>.nextId - <span class="n">1</span>;
+  <span class="k">static</span> <span class="f">issued</span>() {
+    <span class="kc">return</span> <span class="t">Ticket</span>.nextId - <span class="n">1</span>;
   }
 }
 
-<span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+<span class="kc">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
   <span class="k">const</span> ticket = <span class="k">new</span> <span class="t">Ticket</span>();
-  console.log(<span class="s">`Ticket #${ticket.id}`</span>);
+  console.<span class="f">log</span>(<span class="s">`Ticket #${ticket.id}`</span>);
 }
-console.log(<span class="s">`${Ticket.issued()} tickets issued`</span>);
+console.<span class="f">log</span>(<span class="s">`${Ticket.issued()} tickets issued`</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Ticket #1
 Ticket #2
 Ticket #3
@@ -105,26 +106,26 @@ Ticket #3
     <span class="k">this</span>.id = <span class="t">Ticket</span>.nextId++;
   }
 
-  <span class="k">static</span> issued(): <span class="k">number</span> {
-    <span class="k">return</span> <span class="t">Ticket</span>.nextId - <span class="n">1</span>;
+  <span class="k">static</span> <span class="f">issued</span>(): <span class="k">number</span> {
+    <span class="kc">return</span> <span class="t">Ticket</span>.nextId - <span class="n">1</span>;
   }
 }
 
-<span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+<span class="kc">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
   <span class="k">const</span> ticket = <span class="k">new</span> <span class="t">Ticket</span>();
-  console.log(<span class="s">`Ticket #${ticket.id}`</span>);
+  console.<span class="f">log</span>(<span class="s">`Ticket #${ticket.id}`</span>);
 }
-console.log(<span class="s">`${Ticket.issued()} tickets issued`</span>);
+console.<span class="f">log</span>(<span class="s">`${Ticket.issued()} tickets issued`</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Ticket #1
 Ticket #2
 Ticket #3
 3 tickets issued</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
-        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+        <span class="kc">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
             <span class="t">Ticket</span> ticket = <span class="k">new</span> <span class="t">Ticket</span>();
-            <span class="t">System</span>.out.println(<span class="s">"Ticket #"</span> + ticket.id);
+            <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"Ticket #"</span> + ticket.id);
         }
-        <span class="t">System</span>.out.println(<span class="t">Ticket</span>.issued() + <span class="s">" tickets issued"</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="t">Ticket</span>.<span class="f">issued</span>() + <span class="s">" tickets issued"</span>);
     }
 }
 
@@ -136,20 +137,20 @@ Ticket #3
         <span class="k">this</span>.id = nextId++;
     }
 
-    <span class="k">static</span> <span class="k">int</span> issued() {
-        <span class="k">return</span> nextId - <span class="n">1</span>;
+    <span class="k">static</span> <span class="k">int</span> <span class="f">issued</span>() {
+        <span class="kc">return</span> nextId - <span class="n">1</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Ticket #1
 Ticket #2
 Ticket #3
-3 tickets issued</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+3 tickets issued</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
     <span class="k">static</span> <span class="k">void</span> <span class="t">Main</span>()
     {
-        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++)
+        <span class="kc">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++)
         {
             <span class="t">Ticket</span> ticket = <span class="k">new</span> <span class="t">Ticket</span>();
             <span class="t">Console</span>.<span class="t">WriteLine</span>(<span class="s">"Ticket #"</span> + ticket.<span class="t">Id</span>);
@@ -170,7 +171,7 @@ Ticket #3
 
     <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> <span class="t">Issued</span>()
     {
-        <span class="k">return</span> nextId - <span class="n">1</span>;
+        <span class="kc">return</span> nextId - <span class="n">1</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Ticket #1
@@ -184,19 +185,19 @@ Ticket #3
 <span class="k">public</span>:
     <span class="k">int</span> id; <span class="c"><bdi>// عادية: نسخة لكل object</bdi></span>
 
-    <span class="t">Ticket</span>() : id(nextId++) {}
+    <span class="t">Ticket</span>() : <span class="f">id</span>(nextId++) {}
 
-    <span class="k">static</span> <span class="k">int</span> issued() {
-        <span class="k">return</span> nextId - <span class="n">1</span>;
+    <span class="k">static</span> <span class="k">int</span> <span class="f">issued</span>() {
+        <span class="kc">return</span> nextId - <span class="n">1</span>;
     }
 };
 
-<span class="k">int</span> main() {
-    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="kc">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
         <span class="t">Ticket</span> ticket;
         <span class="k">std</span>::cout &lt;&lt; <span class="s">"Ticket #"</span> &lt;&lt; ticket.id &lt;&lt; <span class="s">"\n"</span>;
     }
-    <span class="k">std</span>::cout &lt;&lt; <span class="t">Ticket</span>::issued() &lt;&lt; <span class="s">" tickets issued\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="t">Ticket</span>::<span class="f">issued</span>() &lt;&lt; <span class="s">" tickets issued\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Ticket #1
 Ticket #2

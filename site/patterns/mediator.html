@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="pattern c-patterns" data-base="../" data-page="patterns/mediator">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -43,13 +44,13 @@
     <span class="k">public</span> <span class="t">Field</span> <span class="v">$returnDate</span>;
     <span class="k">public</span> <span class="t">Field</span> <span class="v">$submit</span>;
 
-    <span class="k">public</span> <span class="k">function</span> __construct() {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>() {
         <span class="v">$this</span>-&gt;trip = <span class="k">new</span> <span class="t">Field</span>(<span class="v">$this</span>, <span class="s">'one-way'</span>);
         <span class="v">$this</span>-&gt;returnDate = <span class="k">new</span> <span class="t">Field</span>(<span class="v">$this</span>, <span class="s">''</span>);
         <span class="v">$this</span>-&gt;submit = <span class="k">new</span> <span class="t">Field</span>(<span class="v">$this</span>, <span class="s">'ready'</span>);
     }
 
-    <span class="k">public</span> <span class="k">function</span> changed(<span class="t">Field</span> <span class="v">$field</span>): <span class="k">void</span> {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">changed</span>(<span class="t">Field</span> <span class="v">$field</span>): <span class="k">void</span> {
         <span class="v">$roundTrip</span> = <span class="v">$this</span>-&gt;trip-&gt;value === <span class="s">'round'</span>;
         <span class="v">$this</span>-&gt;returnDate-&gt;enabled = <span class="v">$roundTrip</span>;
         <span class="v">$this</span>-&gt;submit-&gt;enabled = !<span class="v">$roundTrip</span> || <span class="v">$this</span>-&gt;returnDate-&gt;value !== <span class="s">''</span>;
@@ -59,28 +60,28 @@
 <span class="c"><bdi>// الـ field ميعرفش الباقي، بيبلّغ الـ mediator بس</bdi></span>
 <span class="k">final</span> <span class="k">class</span> <span class="t">Field</span> {
     <span class="k">public</span> <span class="k">bool</span> <span class="v">$enabled</span> = <span class="k">true</span>;
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="t">BookingForm</span> <span class="v">$form</span>, <span class="k">public</span> <span class="k">string</span> <span class="v">$value</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="t">BookingForm</span> <span class="v">$form</span>, <span class="k">public</span> <span class="k">string</span> <span class="v">$value</span>) {}
 
-    <span class="k">public</span> <span class="k">function</span> set(<span class="k">string</span> <span class="v">$value</span>): <span class="k">void</span> {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">set</span>(<span class="k">string</span> <span class="v">$value</span>): <span class="k">void</span> {
         <span class="v">$this</span>-&gt;value = <span class="v">$value</span>;
-        <span class="v">$this</span>-&gt;form-&gt;changed(<span class="v">$this</span>);
+        <span class="v">$this</span>-&gt;form-&gt;<span class="f">changed</span>(<span class="v">$this</span>);
     }
 }
 
 <span class="v">$form</span> = <span class="k">new</span> <span class="t">BookingForm</span>();
-<span class="v">$form</span>-&gt;trip-&gt;set(<span class="s">'round'</span>);
-var_dump(<span class="v">$form</span>-&gt;submit-&gt;enabled);
-<span class="v">$form</span>-&gt;returnDate-&gt;set(<span class="s">'2027-01-10'</span>);
-var_dump(<span class="v">$form</span>-&gt;submit-&gt;enabled);
+<span class="v">$form</span>-&gt;trip-&gt;<span class="f">set</span>(<span class="s">'round'</span>);
+<span class="f">var_dump</span>(<span class="v">$form</span>-&gt;submit-&gt;enabled);
+<span class="v">$form</span>-&gt;returnDate-&gt;<span class="f">set</span>(<span class="s">'2027-01-10'</span>);
+<span class="f">var_dump</span>(<span class="v">$form</span>-&gt;submit-&gt;enabled);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>bool(false)
 bool(true)</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi># الـ Mediator: المكان الوحيد اللي عارف rules الـ fields</bdi></span>
 <span class="k">class</span> <span class="t">BookingForm</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>):
         <span class="k">self</span>.trip = <span class="t">Field</span>(<span class="k">self</span>, <span class="s">"one-way"</span>)
         <span class="k">self</span>.return_date = <span class="t">Field</span>(<span class="k">self</span>, <span class="s">""</span>)
         <span class="k">self</span>.submit = <span class="t">Field</span>(<span class="k">self</span>, <span class="s">"ready"</span>)
 
-    <span class="k">def</span> changed(<span class="k">self</span>, field):
+    <span class="k">def</span> <span class="f">changed</span>(<span class="k">self</span>, field):
         round_trip = <span class="k">self</span>.trip.value == <span class="s">"round"</span>
         <span class="k">self</span>.return_date.enabled = round_trip
         <span class="k">self</span>.submit.enabled = <span class="k">not</span> round_trip <span class="k">or</span> <span class="k">self</span>.return_date.value != <span class="s">""</span>
@@ -88,19 +89,19 @@ bool(true)</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre
 
 <span class="c"><bdi># الـ field ميعرفش الباقي، بيبلّغ الـ mediator بس</bdi></span>
 <span class="k">class</span> <span class="t">Field</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, form, value):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, form, value):
         <span class="k">self</span>.form, <span class="k">self</span>.value = form, value
         <span class="k">self</span>.enabled = <span class="k">True</span>
 
-    <span class="k">def</span> set(<span class="k">self</span>, value):
+    <span class="k">def</span> <span class="f">set</span>(<span class="k">self</span>, value):
         <span class="k">self</span>.value = value
-        <span class="k">self</span>.form.changed(<span class="k">self</span>)
+        <span class="k">self</span>.form.<span class="f">changed</span>(<span class="k">self</span>)
 
 
 form = <span class="t">BookingForm</span>()
-form.trip.set(<span class="s">"round"</span>)
+form.trip.<span class="f">set</span>(<span class="s">"round"</span>)
 <span class="k">print</span>(form.submit.enabled)
-form.return_date.set(<span class="s">"2027-01-10"</span>)
+form.return_date.<span class="f">set</span>(<span class="s">"2027-01-10"</span>)
 <span class="k">print</span>(form.submit.enabled)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>False
 True</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// الـ Mediator: المكان الوحيد اللي عارف rules الـ fields</bdi></span>
@@ -111,7 +112,7 @@ True</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr"
     <span class="k">this</span>.submit = <span class="k">new</span> <span class="t">Field</span>(<span class="k">this</span>, <span class="s">"ready"</span>);
   }
 
-  changed(field) {
+  <span class="f">changed</span>(field) {
     <span class="k">const</span> roundTrip = <span class="k">this</span>.trip.value === <span class="s">"round"</span>;
     <span class="k">this</span>.returnDate.enabled = roundTrip;
     <span class="k">this</span>.submit.enabled = !roundTrip || <span class="k">this</span>.returnDate.value !== <span class="s">""</span>;
@@ -129,18 +130,18 @@ True</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr"
 
   <span class="k">set</span>(value) {
     <span class="k">this</span>.value = value;
-    <span class="k">this</span>.form.changed(<span class="k">this</span>);
+    <span class="k">this</span>.form.<span class="f">changed</span>(<span class="k">this</span>);
   }
 }
 
 <span class="k">const</span> form = <span class="k">new</span> <span class="t">BookingForm</span>();
 form.trip.<span class="k">set</span>(<span class="s">"round"</span>);
-console.log(form.submit.enabled);
+console.<span class="f">log</span>(form.submit.enabled);
 form.returnDate.<span class="k">set</span>(<span class="s">"2027-01-10"</span>);
-console.log(form.submit.enabled);
+console.<span class="f">log</span>(form.submit.enabled);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>false
 true</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">interface</span> <span class="t">Mediator</span> {
-  changed(field: <span class="t">Field</span>): <span class="k">void</span>;
+  <span class="f">changed</span>(field: <span class="t">Field</span>): <span class="k">void</span>;
 }
 
 <span class="c"><bdi>// الـ Mediator: المكان الوحيد اللي عارف rules الـ fields</bdi></span>
@@ -149,7 +150,7 @@ true</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr"
   returnDate = <span class="k">new</span> <span class="t">Field</span>(<span class="k">this</span>, <span class="s">""</span>);
   submit = <span class="k">new</span> <span class="t">Field</span>(<span class="k">this</span>, <span class="s">"ready"</span>);
 
-  changed(_field: <span class="t">Field</span>): <span class="k">void</span> {
+  <span class="f">changed</span>(_field: <span class="t">Field</span>): <span class="k">void</span> {
     <span class="k">const</span> roundTrip = <span class="k">this</span>.trip.value === <span class="s">"round"</span>;
     <span class="k">this</span>.returnDate.enabled = roundTrip;
     <span class="k">this</span>.submit.enabled = !roundTrip || <span class="k">this</span>.returnDate.value !== <span class="s">""</span>;
@@ -169,28 +170,28 @@ true</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr"
 
   <span class="k">set</span>(value: <span class="k">string</span>): <span class="k">void</span> {
     <span class="k">this</span>.value = value;
-    <span class="k">this</span>.form.changed(<span class="k">this</span>);
+    <span class="k">this</span>.form.<span class="f">changed</span>(<span class="k">this</span>);
   }
 }
 
 <span class="k">const</span> form = <span class="k">new</span> <span class="t">BookingForm</span>();
 form.trip.<span class="k">set</span>(<span class="s">"round"</span>);
-console.log(form.submit.enabled);
+console.<span class="f">log</span>(form.submit.enabled);
 form.returnDate.<span class="k">set</span>(<span class="s">"2027-01-10"</span>);
-console.log(form.submit.enabled);
+console.<span class="f">log</span>(form.submit.enabled);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>false
 true</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">BookingForm</span> form = <span class="k">new</span> <span class="t">BookingForm</span>();
-        form.trip.set(<span class="s">"round"</span>);
-        <span class="t">System</span>.out.println(form.submit.enabled);
-        form.returnDate.set(<span class="s">"2027-01-10"</span>);
-        <span class="t">System</span>.out.println(form.submit.enabled);
+        form.trip.<span class="f">set</span>(<span class="s">"round"</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(form.submit.enabled);
+        form.returnDate.<span class="f">set</span>(<span class="s">"2027-01-10"</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(form.submit.enabled);
     }
 }
 
 <span class="k">interface</span> <span class="t">Mediator</span> {
-    <span class="k">void</span> changed(<span class="t">Field</span> field);
+    <span class="k">void</span> <span class="f">changed</span>(<span class="t">Field</span> field);
 }
 
 <span class="c"><bdi>// الـ Mediator: المكان الوحيد اللي عارف rules الـ fields</bdi></span>
@@ -199,10 +200,10 @@ true</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="lt
     <span class="k">final</span> <span class="t">Field</span> returnDate = <span class="k">new</span> <span class="t">Field</span>(<span class="k">this</span>, <span class="s">""</span>);
     <span class="k">final</span> <span class="t">Field</span> submit = <span class="k">new</span> <span class="t">Field</span>(<span class="k">this</span>, <span class="s">"ready"</span>);
 
-    <span class="k">public</span> <span class="k">void</span> changed(<span class="t">Field</span> field) {
-        <span class="k">boolean</span> roundTrip = trip.value.equals(<span class="s">"round"</span>);
+    <span class="k">public</span> <span class="k">void</span> <span class="f">changed</span>(<span class="t">Field</span> field) {
+        <span class="k">boolean</span> roundTrip = trip.value.<span class="f">equals</span>(<span class="s">"round"</span>);
         returnDate.enabled = roundTrip;
-        submit.enabled = !roundTrip || !returnDate.value.isEmpty();
+        submit.enabled = !roundTrip || !returnDate.value.<span class="f">isEmpty</span>();
     }
 }
 
@@ -217,13 +218,13 @@ true</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="lt
         <span class="k">this</span>.value = value;
     }
 
-    <span class="k">void</span> set(<span class="t">String</span> value) {
+    <span class="k">void</span> <span class="f">set</span>(<span class="t">String</span> value) {
         <span class="k">this</span>.value = value;
-        form.changed(<span class="k">this</span>);
+        form.<span class="f">changed</span>(<span class="k">this</span>);
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>false
-true</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+true</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">var</span> form = <span class="k">new</span> <span class="t">BookingForm</span>();
 form.<span class="t">Trip</span>.<span class="t">Set</span>(<span class="s">"round"</span>);
@@ -285,8 +286,8 @@ True</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir="ltr
 <span class="k">class</span> <span class="t">Field</span>;
 
 <span class="k">struct</span> <span class="t">Mediator</span> {
-    <span class="k">virtual</span> ~<span class="t">Mediator</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">void</span> changed(<span class="t">Field</span>&amp; field) = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">Mediator</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">void</span> <span class="f">changed</span>(<span class="t">Field</span>&amp; field) = <span class="n">0</span>;
 };
 
 <span class="c"><bdi>// الـ field ميعرفش الباقي، بيبلّغ الـ mediator بس</bdi></span>
@@ -294,11 +295,11 @@ True</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir="ltr
     <span class="t">Mediator</span>&amp; form_;
 
 <span class="k">public</span>:
-    <span class="t">Field</span>(<span class="t">Mediator</span>&amp; form, <span class="k">std</span>::string value) : form_(form), value(<span class="k">std</span>::move(value)) {}
+    <span class="t">Field</span>(<span class="t">Mediator</span>&amp; form, <span class="k">std</span>::string value) : <span class="f">form_</span>(form), <span class="f">value</span>(<span class="k">std</span>::<span class="f">move</span>(value)) {}
 
-    <span class="k">void</span> set(<span class="k">std</span>::string newValue) {
-        value = <span class="k">std</span>::move(newValue);
-        form_.changed(*<span class="k">this</span>);
+    <span class="k">void</span> <span class="f">set</span>(<span class="k">std</span>::string newValue) {
+        value = <span class="k">std</span>::<span class="f">move</span>(newValue);
+        form_.<span class="f">changed</span>(*<span class="k">this</span>);
     }
 
     <span class="k">std</span>::string value;
@@ -312,20 +313,20 @@ True</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir="ltr
     <span class="t">Field</span> returnDate{*<span class="k">this</span>, <span class="s">""</span>};
     <span class="t">Field</span> submit{*<span class="k">this</span>, <span class="s">"ready"</span>};
 
-    <span class="k">void</span> changed(<span class="t">Field</span>&amp;) <span class="k">override</span> {
+    <span class="k">void</span> <span class="f">changed</span>(<span class="t">Field</span>&amp;) <span class="k">override</span> {
         <span class="k">bool</span> roundTrip = trip.value == <span class="s">"round"</span>;
         returnDate.enabled = roundTrip;
-        submit.enabled = !roundTrip || !returnDate.value.empty();
+        submit.enabled = !roundTrip || !returnDate.value.<span class="f">empty</span>();
     }
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="t">BookingForm</span> form;
     <span class="k">std</span>::cout &lt;&lt; <span class="k">std</span>::boolalpha;
 
-    form.trip.set(<span class="s">"round"</span>);
+    form.trip.<span class="f">set</span>(<span class="s">"round"</span>);
     <span class="k">std</span>::cout &lt;&lt; form.submit.enabled &lt;&lt; <span class="s">'\n'</span>;
-    form.returnDate.set(<span class="s">"2027-01-10"</span>);
+    form.returnDate.<span class="f">set</span>(<span class="s">"2027-01-10"</span>);
     <span class="k">std</span>::cout &lt;&lt; form.submit.enabled &lt;&lt; <span class="s">'\n'</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>false

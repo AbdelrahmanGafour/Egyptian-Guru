@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="pattern c-patterns" data-base="../" data-page="patterns/iterator">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -40,13 +41,13 @@
 <span class="k">final</span> <span class="k">class</span> <span class="t">Contacts</span> <span class="k">implements</span> <span class="t">IteratorAggregate</span> {
     <span class="k">public</span> <span class="k">int</span> <span class="v">$requests</span> = <span class="n">0</span>;
 
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="k">array</span> <span class="v">$all</span>, <span class="k">private</span> <span class="k">int</span> <span class="v">$pageSize</span> = <span class="n">2</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="k">array</span> <span class="v">$all</span>, <span class="k">private</span> <span class="k">int</span> <span class="v">$pageSize</span> = <span class="n">2</span>) {}
 
     <span class="c"><bdi>// بيجيب page بس لما يحتاجها، والـ client مش شايف pages</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> getIterator(): <span class="t">Generator</span> {
-        <span class="k">for</span> (<span class="v">$offset</span> = <span class="n">0</span>; <span class="v">$offset</span> &lt; count(<span class="v">$this</span>-&gt;all); <span class="v">$offset</span> += <span class="v">$this</span>-&gt;pageSize) {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">getIterator</span>(): <span class="t">Generator</span> {
+        <span class="kc">for</span> (<span class="v">$offset</span> = <span class="n">0</span>; <span class="v">$offset</span> &lt; <span class="f">count</span>(<span class="v">$this</span>-&gt;all); <span class="v">$offset</span> += <span class="v">$this</span>-&gt;pageSize) {
             <span class="v">$this</span>-&gt;requests++;
-            <span class="k">foreach</span> (array_slice(<span class="v">$this</span>-&gt;all, <span class="v">$offset</span>, <span class="v">$this</span>-&gt;pageSize) <span class="k">as</span> <span class="v">$contact</span>) {
+            <span class="kc">foreach</span> (<span class="f">array_slice</span>(<span class="v">$this</span>-&gt;all, <span class="v">$offset</span>, <span class="v">$this</span>-&gt;pageSize) <span class="k">as</span> <span class="v">$contact</span>) {
                 yield <span class="v">$contact</span>;
             }
         }
@@ -55,27 +56,27 @@
 
 <span class="v">$contacts</span> = <span class="k">new</span> <span class="t">Contacts</span>([<span class="s">'Aya'</span>, <span class="s">'Bassem'</span>, <span class="s">'Claudia'</span>, <span class="s">'Dina'</span>, <span class="s">'Emad'</span>]);
 
-<span class="k">foreach</span> (<span class="v">$contacts</span> <span class="k">as</span> <span class="v">$name</span>) {
+<span class="kc">foreach</span> (<span class="v">$contacts</span> <span class="k">as</span> <span class="v">$name</span>) {
     <span class="k">echo</span> <span class="v">$name</span>, <span class="s">' '</span>;
 }
 <span class="k">echo</span> <span class="t">PHP_EOL</span>, <span class="s">"page requests: {$contacts-&gt;requests}"</span>, <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Aya Bassem Claudia Dina Emad 
 page requests: 3</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Contacts</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, everyone, page_size=<span class="n">2</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, everyone, page_size=<span class="n">2</span>):
         <span class="k">self</span>._all = everyone
         <span class="k">self</span>._page_size = page_size
         <span class="k">self</span>.requests = <span class="n">0</span>
 
     <span class="c"><bdi># بيجيب page بس لما يحتاجها، والـ client مش شايف pages</bdi></span>
-    <span class="k">def</span> __iter__(<span class="k">self</span>):
-        <span class="k">for</span> offset <span class="k">in</span> range(<span class="n">0</span>, len(<span class="k">self</span>._all), <span class="k">self</span>._page_size):
+    <span class="k">def</span> <span class="f">__iter__</span>(<span class="k">self</span>):
+        <span class="kc">for</span> offset <span class="k">in</span> <span class="f">range</span>(<span class="n">0</span>, <span class="f">len</span>(<span class="k">self</span>._all), <span class="k">self</span>._page_size):
             <span class="k">self</span>.requests += <span class="n">1</span>
-            <span class="k">yield</span> <span class="k">from</span> <span class="k">self</span>._all[offset:offset + <span class="k">self</span>._page_size]
+            <span class="kc">yield</span> <span class="kc">from</span> <span class="k">self</span>._all[offset:offset + <span class="k">self</span>._page_size]
 
 
 contacts = <span class="t">Contacts</span>([<span class="s">"Aya"</span>, <span class="s">"Bassem"</span>, <span class="s">"Claudia"</span>, <span class="s">"Dina"</span>, <span class="s">"Emad"</span>])
 
-<span class="k">for</span> name <span class="k">in</span> contacts:
+<span class="kc">for</span> name <span class="k">in</span> contacts:
     <span class="k">print</span>(name, end=<span class="s">" "</span>)
 <span class="k">print</span>(<span class="s">f"\npage requests: {contacts.requests}"</span>)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Aya Bassem Claudia Dina Emad 
@@ -91,19 +92,19 @@ page requests: 3</code></pre></div><div role="tabpanel" data-lang="js" hidden><p
 
   <span class="c"><bdi>// بيجيب page بس لما يحتاجها، والـ client مش شايف pages</bdi></span>
   *[<span class="t">Symbol</span>.iterator]() {
-    <span class="k">for</span> (<span class="k">let</span> offset = <span class="n">0</span>; offset &lt; <span class="k">this</span>.#all.length; offset += <span class="k">this</span>.#pageSize) {
+    <span class="kc">for</span> (<span class="k">let</span> offset = <span class="n">0</span>; offset &lt; <span class="k">this</span>.#all.length; offset += <span class="k">this</span>.#pageSize) {
       <span class="k">this</span>.requests += <span class="n">1</span>;
-      <span class="k">yield</span>* <span class="k">this</span>.#all.slice(offset, offset + <span class="k">this</span>.#pageSize);
+      <span class="kc">yield</span>* <span class="k">this</span>.#all.<span class="f">slice</span>(offset, offset + <span class="k">this</span>.#pageSize);
     }
   }
 }
 
 <span class="k">const</span> contacts = <span class="k">new</span> <span class="t">Contacts</span>([<span class="s">"Aya"</span>, <span class="s">"Bassem"</span>, <span class="s">"Claudia"</span>, <span class="s">"Dina"</span>, <span class="s">"Emad"</span>]);
 
-<span class="k">for</span> (<span class="k">const</span> name <span class="k">of</span> contacts) {
-  process.stdout.write(name + <span class="s">" "</span>);
+<span class="kc">for</span> (<span class="k">const</span> name <span class="k">of</span> contacts) {
+  process.stdout.<span class="f">write</span>(name + <span class="s">" "</span>);
 }
-console.log(<span class="s">`\npage requests: ${contacts.requests}`</span>);
+console.<span class="f">log</span>(<span class="s">`\npage requests: ${contacts.requests}`</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Aya Bassem Claudia Dina Emad 
 page requests: 3</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Contacts</span> <span class="k">implements</span> <span class="t">Iterable</span>&lt;<span class="k">string</span>&gt; {
   requests = <span class="n">0</span>;
@@ -117,31 +118,31 @@ page requests: 3</code></pre></div><div role="tabpanel" data-lang="ts" hidden><p
 
   <span class="c"><bdi>// بيجيب page بس لما يحتاجها، والـ client مش شايف pages</bdi></span>
   *[<span class="t">Symbol</span>.iterator](): <span class="t">Iterator</span>&lt;<span class="k">string</span>&gt; {
-    <span class="k">for</span> (<span class="k">let</span> offset = <span class="n">0</span>; offset &lt; <span class="k">this</span>.all.length; offset += <span class="k">this</span>.pageSize) {
+    <span class="kc">for</span> (<span class="k">let</span> offset = <span class="n">0</span>; offset &lt; <span class="k">this</span>.all.length; offset += <span class="k">this</span>.pageSize) {
       <span class="k">this</span>.requests += <span class="n">1</span>;
-      <span class="k">yield</span>* <span class="k">this</span>.all.slice(offset, offset + <span class="k">this</span>.pageSize);
+      <span class="kc">yield</span>* <span class="k">this</span>.all.<span class="f">slice</span>(offset, offset + <span class="k">this</span>.pageSize);
     }
   }
 }
 
 <span class="k">const</span> contacts = <span class="k">new</span> <span class="t">Contacts</span>([<span class="s">"Aya"</span>, <span class="s">"Bassem"</span>, <span class="s">"Claudia"</span>, <span class="s">"Dina"</span>, <span class="s">"Emad"</span>]);
 
-<span class="k">for</span> (<span class="k">const</span> name <span class="k">of</span> contacts) {
-  process.stdout.write(name + <span class="s">" "</span>);
+<span class="kc">for</span> (<span class="k">const</span> name <span class="k">of</span> contacts) {
+  process.stdout.<span class="f">write</span>(name + <span class="s">" "</span>);
 }
-console.log(<span class="s">`\npage requests: ${contacts.requests}`</span>);
+console.<span class="f">log</span>(<span class="s">`\npage requests: ${contacts.requests}`</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Aya Bassem Claudia Dina Emad 
-page requests: 3</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> java.util.<span class="t">Iterator</span>;
-<span class="k">import</span> java.util.<span class="t">List</span>;
+page requests: 3</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> java.util.<span class="t">Iterator</span>;
+<span class="kc">import</span> java.util.<span class="t">List</span>;
 
 <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
-        <span class="t">Contacts</span> contacts = <span class="k">new</span> <span class="t">Contacts</span>(<span class="t">List</span>.of(<span class="s">"Aya"</span>, <span class="s">"Bassem"</span>, <span class="s">"Claudia"</span>, <span class="s">"Dina"</span>, <span class="s">"Emad"</span>), <span class="n">2</span>);
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+        <span class="t">Contacts</span> contacts = <span class="k">new</span> <span class="t">Contacts</span>(<span class="t">List</span>.<span class="f">of</span>(<span class="s">"Aya"</span>, <span class="s">"Bassem"</span>, <span class="s">"Claudia"</span>, <span class="s">"Dina"</span>, <span class="s">"Emad"</span>), <span class="n">2</span>);
 
-        <span class="k">for</span> (<span class="t">String</span> name : contacts) {
-            <span class="t">System</span>.out.print(name + <span class="s">" "</span>);
+        <span class="kc">for</span> (<span class="t">String</span> name : contacts) {
+            <span class="t">System</span>.out.<span class="f">print</span>(name + <span class="s">" "</span>);
         }
-        <span class="t">System</span>.out.println(<span class="s">"\npage requests: "</span> + contacts.requests);
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"\npage requests: "</span> + contacts.requests);
     }
 }
 
@@ -156,35 +157,35 @@ page requests: 3</code></pre></div><div role="tabpanel" data-lang="java" hidden>
     }
 
     <span class="c"><bdi>// بيجيب page بس لما يحتاجها، والـ client مش شايف pages</bdi></span>
-    <span class="k">public</span> <span class="t">Iterator</span>&lt;<span class="t">String</span>&gt; iterator() {
-        <span class="k">return</span> <span class="k">new</span> <span class="t">Iterator</span>&lt;&gt;() {
+    <span class="k">public</span> <span class="t">Iterator</span>&lt;<span class="t">String</span>&gt; <span class="f">iterator</span>() {
+        <span class="kc">return</span> <span class="k">new</span> <span class="t">Iterator</span>&lt;&gt;() {
             <span class="k">private</span> <span class="k">int</span> offset = <span class="n">0</span>;
-            <span class="k">private</span> <span class="t">Iterator</span>&lt;<span class="t">String</span>&gt; page = <span class="t">List</span>.&lt;<span class="t">String</span>&gt;of().iterator();
+            <span class="k">private</span> <span class="t">Iterator</span>&lt;<span class="t">String</span>&gt; page = <span class="t">List</span>.&lt;<span class="t">String</span>&gt;<span class="f">of</span>().<span class="f">iterator</span>();
 
-            <span class="k">public</span> <span class="k">boolean</span> hasNext() {
-                <span class="k">if</span> (!page.hasNext() &amp;&amp; offset &lt; all.size()) {
+            <span class="k">public</span> <span class="k">boolean</span> <span class="f">hasNext</span>() {
+                <span class="kc">if</span> (!page.<span class="f">hasNext</span>() &amp;&amp; offset &lt; all.<span class="f">size</span>()) {
                     requests += <span class="n">1</span>;
-                    page = all.subList(offset, <span class="t">Math</span>.min(offset + pageSize, all.size())).iterator();
+                    page = all.<span class="f">subList</span>(offset, <span class="t">Math</span>.<span class="f">min</span>(offset + pageSize, all.<span class="f">size</span>())).<span class="f">iterator</span>();
                     offset += pageSize;
                 }
-                <span class="k">return</span> page.hasNext();
+                <span class="kc">return</span> page.<span class="f">hasNext</span>();
             }
 
-            <span class="k">public</span> <span class="t">String</span> next() {
-                hasNext();
-                <span class="k">return</span> page.next();
+            <span class="k">public</span> <span class="t">String</span> <span class="f">next</span>() {
+                <span class="f">hasNext</span>();
+                <span class="kc">return</span> page.<span class="f">next</span>();
             }
         };
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Aya Bassem Claudia Dina Emad 
-page requests: 3</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Collections</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
+page requests: 3</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Collections</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
 
 <span class="k">var</span> contacts = <span class="k">new</span> <span class="t">Contacts</span>(<span class="k">new</span>[] { <span class="s">"Aya"</span>, <span class="s">"Bassem"</span>, <span class="s">"Claudia"</span>, <span class="s">"Dina"</span>, <span class="s">"Emad"</span> });
 
-<span class="k">foreach</span> (<span class="k">string</span> name <span class="k">in</span> contacts)
+<span class="kc">foreach</span> (<span class="k">string</span> name <span class="k">in</span> contacts)
 {
     <span class="t">Console</span>.<span class="t">Write</span>(name + <span class="s">" "</span>);
 }
@@ -206,10 +207,10 @@ page requests: 3</code></pre></div><div role="tabpanel" data-lang="cs" hidden><p
     <span class="c"><bdi>// بيجيب page بس لما يحتاجها، والـ client مش شايف pages</bdi></span>
     <span class="k">public</span> <span class="t">IEnumerator</span>&lt;<span class="k">string</span>&gt; <span class="t">GetEnumerator</span>()
     {
-        <span class="k">for</span> (<span class="k">int</span> offset = <span class="n">0</span>; offset &lt; _all.<span class="t">Length</span>; offset += _pageSize)
+        <span class="kc">for</span> (<span class="k">int</span> offset = <span class="n">0</span>; offset &lt; _all.<span class="t">Length</span>; offset += _pageSize)
         {
             <span class="t">Requests</span>++;
-            <span class="k">for</span> (<span class="k">int</span> i = offset; i &lt; <span class="t">Math</span>.<span class="t">Min</span>(offset + _pageSize, _all.<span class="t">Length</span>); i++) <span class="k">yield</span> <span class="k">return</span> _all[i];
+            <span class="kc">for</span> (<span class="k">int</span> i = offset; i &lt; <span class="t">Math</span>.<span class="t">Min</span>(offset + _pageSize, _all.<span class="t">Length</span>); i++) <span class="kc">yield</span> <span class="kc">return</span> _all[i];
         }
     }
 
@@ -225,38 +226,38 @@ page requests: 3</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><
     <span class="k">int</span> requests = <span class="n">0</span>;
 
     <span class="k">explicit</span> <span class="t">Contacts</span>(<span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; everyone, <span class="k">std</span>::size_t pageSize = <span class="n">2</span>)
-        : all_(<span class="k">std</span>::move(everyone)), pageSize_(pageSize) {}
+        : <span class="f">all_</span>(<span class="k">std</span>::<span class="f">move</span>(everyone)), <span class="f">pageSize_</span>(pageSize) {}
 
     <span class="k">class</span> <span class="t">Iterator</span> {
     <span class="k">public</span>:
-        <span class="t">Iterator</span>(<span class="t">Contacts</span>&amp; owner, <span class="k">std</span>::size_t index) : owner_(owner), index_(index) { loadPage(); }
+        <span class="t">Iterator</span>(<span class="t">Contacts</span>&amp; owner, <span class="k">std</span>::size_t index) : <span class="f">owner_</span>(owner), <span class="f">index_</span>(index) { <span class="f">loadPage</span>(); }
 
-        <span class="k">const</span> <span class="k">std</span>::string&amp; <span class="k">operator</span>*() <span class="k">const</span> { <span class="k">return</span> owner_.all_[index_]; }
-        <span class="t">Iterator</span>&amp; <span class="k">operator</span>++() { ++index_; loadPage(); <span class="k">return</span> *<span class="k">this</span>; }
-        <span class="k">bool</span> <span class="k">operator</span>!=(<span class="k">const</span> <span class="t">Iterator</span>&amp; other) <span class="k">const</span> { <span class="k">return</span> index_ != other.index_; }
+        <span class="k">const</span> <span class="k">std</span>::string&amp; <span class="k">operator</span>*() <span class="k">const</span> { <span class="kc">return</span> owner_.all_[index_]; }
+        <span class="t">Iterator</span>&amp; <span class="k">operator</span>++() { ++index_; <span class="f">loadPage</span>(); <span class="kc">return</span> *<span class="k">this</span>; }
+        <span class="k">bool</span> <span class="k">operator</span>!=(<span class="k">const</span> <span class="t">Iterator</span>&amp; other) <span class="k">const</span> { <span class="kc">return</span> index_ != other.index_; }
 
     <span class="k">private</span>:
         <span class="c"><bdi>// بيجيب page جديدة بس لما نوصل لأول عنصر فيها</bdi></span>
-        <span class="k">void</span> loadPage() {
-            <span class="k">if</span> (index_ &lt; owner_.all_.size() &amp;&amp; index_ % owner_.pageSize_ == <span class="n">0</span>) ++owner_.requests;
+        <span class="k">void</span> <span class="f">loadPage</span>() {
+            <span class="kc">if</span> (index_ &lt; owner_.all_.<span class="f">size</span>() &amp;&amp; index_ % owner_.pageSize_ == <span class="n">0</span>) ++owner_.requests;
         }
 
         <span class="t">Contacts</span>&amp; owner_;
         <span class="k">std</span>::size_t index_;
     };
 
-    <span class="t">Iterator</span> begin() { <span class="k">return</span> <span class="t">Iterator</span>(*<span class="k">this</span>, <span class="n">0</span>); }
-    <span class="t">Iterator</span> end() { <span class="k">return</span> <span class="t">Iterator</span>(*<span class="k">this</span>, all_.size()); }
+    <span class="t">Iterator</span> <span class="f">begin</span>() { <span class="kc">return</span> <span class="t">Iterator</span>(*<span class="k">this</span>, <span class="n">0</span>); }
+    <span class="t">Iterator</span> <span class="f">end</span>() { <span class="kc">return</span> <span class="t">Iterator</span>(*<span class="k">this</span>, all_.<span class="f">size</span>()); }
 
 <span class="k">private</span>:
     <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; all_;
     <span class="k">std</span>::size_t pageSize_;
 };
 
-<span class="k">int</span> main() {
-    <span class="t">Contacts</span> contacts({<span class="s">"Aya"</span>, <span class="s">"Bassem"</span>, <span class="s">"Claudia"</span>, <span class="s">"Dina"</span>, <span class="s">"Emad"</span>});
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">Contacts</span> <span class="f">contacts</span>({<span class="s">"Aya"</span>, <span class="s">"Bassem"</span>, <span class="s">"Claudia"</span>, <span class="s">"Dina"</span>, <span class="s">"Emad"</span>});
 
-    <span class="k">for</span> (<span class="k">const</span> <span class="k">std</span>::string&amp; name : contacts) {
+    <span class="kc">for</span> (<span class="k">const</span> <span class="k">std</span>::string&amp; name : contacts) {
         <span class="k">std</span>::cout &lt;&lt; name &lt;&lt; <span class="s">' '</span>;
     }
     <span class="k">std</span>::cout &lt;&lt; <span class="s">"\npage requests: "</span> &lt;&lt; contacts.requests &lt;&lt; <span class="s">'\n'</span>;

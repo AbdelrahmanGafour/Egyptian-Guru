@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/relationships">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -41,82 +42,82 @@
 <h3>تطبقها إزاي</h3><ol class="points steps"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg></span><span>اسأل: هل الجزء له معنى من غير الكل؟</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M5 42V22l12 8v-8l12 8v-8h6V8h8v34z"/><rect class="w" x="11" y="34" width="6" height="5" rx="1"/><rect class="w" x="23" y="34" width="6" height="5" rx="1"/></svg></span><span>لو لأ، composition: اعمله جوه الـ constructor.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 4a14 14 0 019 25c-3 3-3 5-3 7H18c0-2 0-4-3-7a14 14 0 019-25z"/><path class="l" d="M19 41h10M21 45h6"/></svg></span><span>لو أيوه، aggregation: خده في الـ constructor من برا.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg></span><span>لو الاتنين مستقلين وبس بيتعاملوا، association: ابعته كـ parameter للدالة.</span></li></ol></section>
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">class</span> <span class="t">Engine</span> {
-    <span class="k">public</span> <span class="k">function</span> start(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"V6 engine started"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">start</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"V6 engine started"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Car</span> {
     <span class="k">private</span> <span class="t">Engine</span> <span class="v">$engine</span>;
 
-    <span class="k">public</span> <span class="k">function</span> __construct() {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>() {
         <span class="v">$this</span>-&gt;engine = <span class="k">new</span> <span class="t">Engine</span>(); <span class="c"><bdi>// composition: العربية بتعمل المحرك بنفسها</bdi></span>
     }
 
-    <span class="k">public</span> <span class="k">function</span> start(): <span class="k">string</span> { <span class="k">return</span> <span class="v">$this</span>-&gt;engine-&gt;start(); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">start</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="v">$this</span>-&gt;engine-&gt;<span class="f">start</span>(); }
 }
 
 <span class="k">class</span> <span class="t">Player</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">public</span> <span class="k">string</span> <span class="v">$name</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">public</span> <span class="k">string</span> <span class="v">$name</span>) {}
 }
 
 <span class="k">class</span> <span class="t">Team</span> {
     <span class="k">private</span> <span class="k">array</span> <span class="v">$players</span>;
 
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">public</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">array</span> <span class="v">$players</span>) {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">public</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">array</span> <span class="v">$players</span>) {
         <span class="v">$this</span>-&gt;players = <span class="v">$players</span>; <span class="c"><bdi>// aggregation: اللاعيبة جايين من برا</bdi></span>
     }
 
-    <span class="k">public</span> <span class="k">function</span> size(): <span class="k">int</span> { <span class="k">return</span> count(<span class="v">$this</span>-&gt;players); }
-    <span class="k">public</span> <span class="k">function</span> disband(): <span class="k">void</span> { <span class="v">$this</span>-&gt;players = []; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">size</span>(): <span class="k">int</span> { <span class="kc">return</span> <span class="f">count</span>(<span class="v">$this</span>-&gt;players); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">disband</span>(): <span class="k">void</span> { <span class="v">$this</span>-&gt;players = []; }
 }
 
 <span class="v">$players</span> = [<span class="k">new</span> <span class="t">Player</span>(<span class="s">"Ali"</span>), <span class="k">new</span> <span class="t">Player</span>(<span class="s">"Hany"</span>)];
 <span class="v">$team</span> = <span class="k">new</span> <span class="t">Team</span>(<span class="s">"Ahly"</span>, <span class="v">$players</span>);
-<span class="k">echo</span> (<span class="k">new</span> <span class="t">Car</span>())-&gt;start(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> (<span class="k">new</span> <span class="t">Car</span>())-&gt;<span class="f">start</span>(), <span class="t">PHP_EOL</span>;
 <span class="k">echo</span> <span class="s">"{$team-&gt;name} has {$team-&gt;size()} players"</span>, <span class="t">PHP_EOL</span>;
-<span class="v">$team</span>-&gt;disband();
-<span class="k">echo</span> <span class="s">"after disbanding: {$team-&gt;size()} in team, "</span> . count(<span class="v">$players</span>) . <span class="s">" players still exist"</span>, <span class="t">PHP_EOL</span>;
+<span class="v">$team</span>-&gt;<span class="f">disband</span>();
+<span class="k">echo</span> <span class="s">"after disbanding: {$team-&gt;size()} in team, "</span> . <span class="f">count</span>(<span class="v">$players</span>) . <span class="s">" players still exist"</span>, <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>V6 engine started
 Ahly has 2 players
 after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Engine</span>:
-    <span class="k">def</span> start(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"V6 engine started"</span>
+    <span class="k">def</span> <span class="f">start</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"V6 engine started"</span>
 
 
 <span class="k">class</span> <span class="t">Car</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>):
         <span class="k">self</span>.__engine = <span class="t">Engine</span>()  <span class="c"><bdi># composition: العربية بتعمل المحرك بنفسها</bdi></span>
 
-    <span class="k">def</span> start(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.__engine.start()
+    <span class="k">def</span> <span class="f">start</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.__engine.<span class="f">start</span>()
 
 
 <span class="k">class</span> <span class="t">Player</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, name):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, name):
         <span class="k">self</span>.name = name
 
 
 <span class="k">class</span> <span class="t">Team</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, name, players):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, name, players):
         <span class="k">self</span>.name = name
-        <span class="k">self</span>.__players = list(players)  <span class="c"><bdi># aggregation: اللاعيبة جايين من برا</bdi></span>
+        <span class="k">self</span>.__players = <span class="f">list</span>(players)  <span class="c"><bdi># aggregation: اللاعيبة جايين من برا</bdi></span>
 
-    <span class="k">def</span> size(<span class="k">self</span>):
-        <span class="k">return</span> len(<span class="k">self</span>.__players)
+    <span class="k">def</span> <span class="f">size</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="f">len</span>(<span class="k">self</span>.__players)
 
-    <span class="k">def</span> disband(<span class="k">self</span>):
-        <span class="k">self</span>.__players.clear()
+    <span class="k">def</span> <span class="f">disband</span>(<span class="k">self</span>):
+        <span class="k">self</span>.__players.<span class="f">clear</span>()
 
 
 players = [<span class="t">Player</span>(<span class="s">"Ali"</span>), <span class="t">Player</span>(<span class="s">"Hany"</span>)]
 team = <span class="t">Team</span>(<span class="s">"Ahly"</span>, players)
-<span class="k">print</span>(<span class="t">Car</span>().start())
+<span class="k">print</span>(<span class="t">Car</span>().<span class="f">start</span>())
 <span class="k">print</span>(<span class="s">f"{team.name} has {team.size()} players"</span>)
-team.disband()
+team.<span class="f">disband</span>()
 <span class="k">print</span>(<span class="s">f"after disbanding: {team.size()} in team, {len(players)} players still exist"</span>)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>V6 engine started
 Ahly has 2 players
 after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Engine</span> {
-  start() { <span class="k">return</span> <span class="s">"V6 engine started"</span>; }
+  <span class="f">start</span>() { <span class="kc">return</span> <span class="s">"V6 engine started"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Car</span> {
@@ -126,7 +127,7 @@ after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="
     <span class="k">this</span>.#engine = <span class="k">new</span> <span class="t">Engine</span>(); <span class="c"><bdi>// composition: العربية بتعمل المحرك بنفسها</bdi></span>
   }
 
-  start() { <span class="k">return</span> <span class="k">this</span>.#engine.start(); }
+  <span class="f">start</span>() { <span class="kc">return</span> <span class="k">this</span>.#engine.<span class="f">start</span>(); }
 }
 
 <span class="k">class</span> <span class="t">Player</span> {
@@ -141,20 +142,20 @@ after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="
     <span class="k">this</span>.#players = [...players]; <span class="c"><bdi>// aggregation: اللاعيبة جايين من برا</bdi></span>
   }
 
-  size() { <span class="k">return</span> <span class="k">this</span>.#players.length; }
-  disband() { <span class="k">this</span>.#players = []; }
+  <span class="f">size</span>() { <span class="kc">return</span> <span class="k">this</span>.#players.length; }
+  <span class="f">disband</span>() { <span class="k">this</span>.#players = []; }
 }
 
 <span class="k">const</span> players = [<span class="k">new</span> <span class="t">Player</span>(<span class="s">"Ali"</span>), <span class="k">new</span> <span class="t">Player</span>(<span class="s">"Hany"</span>)];
 <span class="k">const</span> team = <span class="k">new</span> <span class="t">Team</span>(<span class="s">"Ahly"</span>, players);
-console.log(<span class="k">new</span> <span class="t">Car</span>().start());
-console.log(<span class="s">`${team.name} has ${team.size()} players`</span>);
-team.disband();
-console.log(<span class="s">`after disbanding: ${team.size()} in team, ${players.length} players still exist`</span>);
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">Car</span>().<span class="f">start</span>());
+console.<span class="f">log</span>(<span class="s">`${team.name} has ${team.size()} players`</span>);
+team.<span class="f">disband</span>();
+console.<span class="f">log</span>(<span class="s">`after disbanding: ${team.size()} in team, ${players.length} players still exist`</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>V6 engine started
 Ahly has 2 players
 after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Engine</span> {
-  start(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"V6 engine started"</span>; }
+  <span class="f">start</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"V6 engine started"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Car</span> {
@@ -164,7 +165,7 @@ after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="
     <span class="k">this</span>.engine = <span class="k">new</span> <span class="t">Engine</span>(); <span class="c"><bdi>// composition: العربية بتعمل المحرك بنفسها</bdi></span>
   }
 
-  start(): <span class="k">string</span> { <span class="k">return</span> <span class="k">this</span>.engine.start(); }
+  <span class="f">start</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="k">this</span>.engine.<span class="f">start</span>(); }
 }
 
 <span class="k">class</span> <span class="t">Player</span> {
@@ -181,36 +182,36 @@ after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="
     <span class="k">this</span>.players = [...players]; <span class="c"><bdi>// aggregation: اللاعيبة جايين من برا</bdi></span>
   }
 
-  size(): <span class="k">number</span> { <span class="k">return</span> <span class="k">this</span>.players.length; }
-  disband(): <span class="k">void</span> { <span class="k">this</span>.players = []; }
+  <span class="f">size</span>(): <span class="k">number</span> { <span class="kc">return</span> <span class="k">this</span>.players.length; }
+  <span class="f">disband</span>(): <span class="k">void</span> { <span class="k">this</span>.players = []; }
 }
 
 <span class="k">const</span> players = [<span class="k">new</span> <span class="t">Player</span>(<span class="s">"Ali"</span>), <span class="k">new</span> <span class="t">Player</span>(<span class="s">"Hany"</span>)];
 <span class="k">const</span> team = <span class="k">new</span> <span class="t">Team</span>(<span class="s">"Ahly"</span>, players);
-console.log(<span class="k">new</span> <span class="t">Car</span>().start());
-console.log(<span class="s">`${team.name} has ${team.size()} players`</span>);
-team.disband();
-console.log(<span class="s">`after disbanding: ${team.size()} in team, ${players.length} players still exist`</span>);
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">Car</span>().<span class="f">start</span>());
+console.<span class="f">log</span>(<span class="s">`${team.name} has ${team.size()} players`</span>);
+team.<span class="f">disband</span>();
+console.<span class="f">log</span>(<span class="s">`after disbanding: ${team.size()} in team, ${players.length} players still exist`</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>V6 engine started
 Ahly has 2 players
-after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> java.util.<span class="t">ArrayList</span>;
-<span class="k">import</span> java.util.<span class="t">List</span>;
+after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> java.util.<span class="t">ArrayList</span>;
+<span class="kc">import</span> java.util.<span class="t">List</span>;
 
 <span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">List</span>&lt;<span class="t">Player</span>&gt; players = <span class="k">new</span> <span class="t">ArrayList</span>&lt;&gt;();
-        players.add(<span class="k">new</span> <span class="t">Player</span>(<span class="s">"Ali"</span>));
-        players.add(<span class="k">new</span> <span class="t">Player</span>(<span class="s">"Hany"</span>));
+        players.<span class="f">add</span>(<span class="k">new</span> <span class="t">Player</span>(<span class="s">"Ali"</span>));
+        players.<span class="f">add</span>(<span class="k">new</span> <span class="t">Player</span>(<span class="s">"Hany"</span>));
         <span class="t">Team</span> team = <span class="k">new</span> <span class="t">Team</span>(<span class="s">"Ahly"</span>, players);
-        <span class="t">System</span>.out.println(<span class="k">new</span> <span class="t">Car</span>().start());
-        <span class="t">System</span>.out.println(team.name + <span class="s">" has "</span> + team.size() + <span class="s">" players"</span>);
-        team.disband();
-        <span class="t">System</span>.out.println(<span class="s">"after disbanding: "</span> + team.size() + <span class="s">" in team, "</span> + players.size() + <span class="s">" players still exist"</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="k">new</span> <span class="t">Car</span>().<span class="f">start</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(team.name + <span class="s">" has "</span> + team.<span class="f">size</span>() + <span class="s">" players"</span>);
+        team.<span class="f">disband</span>();
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"after disbanding: "</span> + team.<span class="f">size</span>() + <span class="s">" in team, "</span> + players.<span class="f">size</span>() + <span class="s">" players still exist"</span>);
     }
 }
 
 <span class="k">class</span> <span class="t">Engine</span> {
-    <span class="t">String</span> start() { <span class="k">return</span> <span class="s">"V6 engine started"</span>; }
+    <span class="t">String</span> <span class="f">start</span>() { <span class="kc">return</span> <span class="s">"V6 engine started"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Car</span> {
@@ -220,7 +221,7 @@ after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="
         <span class="k">this</span>.engine = <span class="k">new</span> <span class="t">Engine</span>(); <span class="c"><bdi>// composition: العربية بتعمل المحرك بنفسها</bdi></span>
     }
 
-    <span class="t">String</span> start() { <span class="k">return</span> engine.start(); }
+    <span class="t">String</span> <span class="f">start</span>() { <span class="kc">return</span> engine.<span class="f">start</span>(); }
 }
 
 <span class="k">class</span> <span class="t">Player</span> {
@@ -237,13 +238,13 @@ after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="
         <span class="k">this</span>.players = <span class="k">new</span> <span class="t">ArrayList</span>&lt;&gt;(players); <span class="c"><bdi>// aggregation: اللاعيبة جايين من برا</bdi></span>
     }
 
-    <span class="k">int</span> size() { <span class="k">return</span> players.size(); }
-    <span class="k">void</span> disband() { players.clear(); }
+    <span class="k">int</span> <span class="f">size</span>() { <span class="kc">return</span> players.<span class="f">size</span>(); }
+    <span class="k">void</span> <span class="f">disband</span>() { players.<span class="f">clear</span>(); }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>V6 engine started
 Ahly has 2 players
-after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
+after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -260,7 +261,7 @@ after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="
 
 <span class="k">class</span> <span class="t">Engine</span>
 {
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Start</span>() { <span class="k">return</span> <span class="s">"V6 engine started"</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Start</span>() { <span class="kc">return</span> <span class="s">"V6 engine started"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Car</span>
@@ -272,7 +273,7 @@ after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="
         engine = <span class="k">new</span> <span class="t">Engine</span>(); <span class="c"><bdi>// composition: العربية بتعمل المحرك بنفسها</bdi></span>
     }
 
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Start</span>() { <span class="k">return</span> engine.<span class="t">Start</span>(); }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Start</span>() { <span class="kc">return</span> engine.<span class="t">Start</span>(); }
 }
 
 <span class="k">class</span> <span class="t">Player</span>
@@ -292,7 +293,7 @@ after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="
         <span class="k">this</span>.players = <span class="k">new</span> <span class="t">List</span>&lt;<span class="t">Player</span>&gt;(players); <span class="c"><bdi>// aggregation: اللاعيبة جايين من برا</bdi></span>
     }
 
-    <span class="k">public</span> <span class="k">int</span> <span class="t">Size</span>() { <span class="k">return</span> players.<span class="t">Count</span>; }
+    <span class="k">public</span> <span class="k">int</span> <span class="t">Size</span>() { <span class="kc">return</span> players.<span class="t">Count</span>; }
     <span class="k">public</span> <span class="k">void</span> <span class="t">Disband</span>() { players.<span class="t">Clear</span>(); }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>V6 engine started
@@ -303,20 +304,20 @@ after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="
 
 <span class="k">class</span> <span class="t">Engine</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string start() <span class="k">const</span> { <span class="k">return</span> <span class="s">"V6 engine started"</span>; }
+    <span class="k">std</span>::string <span class="f">start</span>() <span class="k">const</span> { <span class="kc">return</span> <span class="s">"V6 engine started"</span>; }
 };
 
 <span class="k">class</span> <span class="t">Car</span> {
     <span class="t">Engine</span> engine_; <span class="c"><bdi>// composition: العربية بتعمل المحرك بنفسها (جواها)</bdi></span>
 
 <span class="k">public</span>:
-    <span class="k">std</span>::string start() <span class="k">const</span> { <span class="k">return</span> engine_.start(); }
+    <span class="k">std</span>::string <span class="f">start</span>() <span class="k">const</span> { <span class="kc">return</span> engine_.<span class="f">start</span>(); }
 };
 
 <span class="k">class</span> <span class="t">Player</span> {
 <span class="k">public</span>:
     <span class="k">std</span>::string name;
-    <span class="k">explicit</span> <span class="t">Player</span>(<span class="k">std</span>::string name) : name(name) {}
+    <span class="k">explicit</span> <span class="t">Player</span>(<span class="k">std</span>::string name) : <span class="f">name</span>(name) {}
 };
 
 <span class="k">class</span> <span class="t">Team</span> {
@@ -326,19 +327,19 @@ after disbanding: 0 in team, 2 players still exist</code></pre></div><div role="
     <span class="k">std</span>::string name;
 
     <span class="t">Team</span>(<span class="k">std</span>::string name, <span class="k">const</span> <span class="k">std</span>::vector&lt;<span class="t">Player</span>&gt;&amp; players)
-        : players_(players), name(name) {} <span class="c"><bdi>// aggregation: اللاعيبة جايين من برا</bdi></span>
+        : <span class="f">players_</span>(players), <span class="f">name</span>(name) {} <span class="c"><bdi>// aggregation: اللاعيبة جايين من برا</bdi></span>
 
-    <span class="k">int</span> size() <span class="k">const</span> { <span class="k">return</span> static_cast&lt;<span class="k">int</span>&gt;(players_.size()); }
-    <span class="k">void</span> disband() { players_.clear(); }
+    <span class="k">int</span> <span class="f">size</span>() <span class="k">const</span> { <span class="kc">return</span> static_cast&lt;<span class="k">int</span>&gt;(players_.<span class="f">size</span>()); }
+    <span class="k">void</span> <span class="f">disband</span>() { players_.<span class="f">clear</span>(); }
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="k">std</span>::vector&lt;<span class="t">Player</span>&gt; players = {<span class="t">Player</span>(<span class="s">"Ali"</span>), <span class="t">Player</span>(<span class="s">"Hany"</span>)};
-    <span class="t">Team</span> team(<span class="s">"Ahly"</span>, players);
-    <span class="k">std</span>::cout &lt;&lt; <span class="t">Car</span>().start() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; team.name &lt;&lt; <span class="s">" has "</span> &lt;&lt; team.size() &lt;&lt; <span class="s">" players\n"</span>;
-    team.disband();
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"after disbanding: "</span> &lt;&lt; team.size() &lt;&lt; <span class="s">" in team, "</span> &lt;&lt; players.size() &lt;&lt; <span class="s">" players still exist\n"</span>;
+    <span class="t">Team</span> <span class="f">team</span>(<span class="s">"Ahly"</span>, players);
+    <span class="k">std</span>::cout &lt;&lt; <span class="t">Car</span>().<span class="f">start</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; team.name &lt;&lt; <span class="s">" has "</span> &lt;&lt; team.<span class="f">size</span>() &lt;&lt; <span class="s">" players\n"</span>;
+    team.<span class="f">disband</span>();
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"after disbanding: "</span> &lt;&lt; team.<span class="f">size</span>() &lt;&lt; <span class="s">" in team, "</span> &lt;&lt; players.<span class="f">size</span>() &lt;&lt; <span class="s">" players still exist\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>V6 engine started
 Ahly has 2 players

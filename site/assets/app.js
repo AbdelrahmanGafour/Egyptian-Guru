@@ -233,6 +233,7 @@
   }
   $$('.sqlbox').forEach(function (box) {
     var ta = $('textarea', box), out = $('.sqlout', box), original = ta.value;
+    kodHL.attach(ta, function () { return 'sql'; });
     function say(cls, text) { var p = document.createElement('p'); p.className = cls; p.textContent = text; p.dir = 'ltr'; return p; }
     $('.go', box).addEventListener('click', function () {
       out.textContent = 'بيشتغل…';

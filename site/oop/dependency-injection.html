@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/dependency-injection">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -38,113 +39,113 @@
 <h3>تطبقها إزاي</h3><ol class="points steps"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg></span><span>حدد الأجزاء اللي الـ class بيعملها بـ <code dir="ltr">new</code> جواه.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M8 14h10c-3-10 14-10 11 0h11v10c10-3 10 14 0 11v8H8z"/></svg></span><span>اعمل interface لكل جزء.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M5 42V22l12 8v-8l12 8v-8h6V8h8v34z"/><rect class="w" x="11" y="34" width="6" height="5" rx="1"/><rect class="w" x="23" y="34" width="6" height="5" rx="1"/></svg></span><span>خلّي الـ constructor ياخد الـ interface.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="w" d="M19 5h10v13l11 21c1 3-1 5-4 5H12c-3 0-5-2-4-5l11-21z"/><path class="f" d="M14 30h20l6 11H8z"/><path class="l" d="M16 5h16"/></svg></span><span>ركّب الأجزاء الحقيقية في <code dir="ltr">main</code>، والوهمية في الـ tests.</span></li></ol></section>
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">interface</span> <span class="t">Notifier</span> {
-    <span class="k">public</span> <span class="k">function</span> send(<span class="k">string</span> <span class="v">$msg</span>): <span class="k">string</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">send</span>(<span class="k">string</span> <span class="v">$msg</span>): <span class="k">string</span>;
 }
 
 <span class="k">class</span> <span class="t">EmailNotifier</span> <span class="k">implements</span> <span class="t">Notifier</span> {
-    <span class="k">public</span> <span class="k">function</span> send(<span class="k">string</span> <span class="v">$msg</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Email: $msg"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">send</span>(<span class="k">string</span> <span class="v">$msg</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Email: $msg"</span>; }
 }
 
 <span class="k">class</span> <span class="t">SmsNotifier</span> <span class="k">implements</span> <span class="t">Notifier</span> {
-    <span class="k">public</span> <span class="k">function</span> send(<span class="k">string</span> <span class="v">$msg</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"SMS: $msg"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">send</span>(<span class="k">string</span> <span class="v">$msg</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"SMS: $msg"</span>; }
 }
 
 <span class="c"><bdi>// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت</bdi></span>
 <span class="k">class</span> <span class="t">FakeNotifier</span> <span class="k">implements</span> <span class="t">Notifier</span> {
     <span class="k">public</span> <span class="k">array</span> <span class="v">$sent</span> = [];
-    <span class="k">public</span> <span class="k">function</span> send(<span class="k">string</span> <span class="v">$msg</span>): <span class="k">string</span> { <span class="v">$this</span>-&gt;sent[] = <span class="v">$msg</span>; <span class="k">return</span> <span class="s">"fake got: $msg"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">send</span>(<span class="k">string</span> <span class="v">$msg</span>): <span class="k">string</span> { <span class="v">$this</span>-&gt;sent[] = <span class="v">$msg</span>; <span class="kc">return</span> <span class="s">"fake got: $msg"</span>; }
 }
 
 <span class="k">class</span> <span class="t">OrderService</span> {
     <span class="c"><bdi>// الـ dependency بتيجي من برا (constructor injection)</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="t">Notifier</span> <span class="v">$notifier</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="t">Notifier</span> <span class="v">$notifier</span>) {}
 
-    <span class="k">public</span> <span class="k">function</span> confirm(<span class="k">int</span> <span class="v">$id</span>): <span class="k">string</span> {
-        <span class="k">return</span> <span class="v">$this</span>-&gt;notifier-&gt;send(<span class="s">"order $id confirmed"</span>);
+    <span class="k">public</span> <span class="k">function</span> <span class="f">confirm</span>(<span class="k">int</span> <span class="v">$id</span>): <span class="k">string</span> {
+        <span class="kc">return</span> <span class="v">$this</span>-&gt;notifier-&gt;<span class="f">send</span>(<span class="s">"order $id confirmed"</span>);
     }
 }
 
-<span class="k">echo</span> (<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">EmailNotifier</span>()))-&gt;confirm(<span class="n">7</span>), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> (<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">SmsNotifier</span>()))-&gt;confirm(<span class="n">8</span>), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> (<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">FakeNotifier</span>()))-&gt;confirm(<span class="n">9</span>), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> (<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">EmailNotifier</span>()))-&gt;<span class="f">confirm</span>(<span class="n">7</span>), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> (<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">SmsNotifier</span>()))-&gt;<span class="f">confirm</span>(<span class="n">8</span>), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> (<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">FakeNotifier</span>()))-&gt;<span class="f">confirm</span>(<span class="n">9</span>), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Email: order 7 confirmed
 SMS: order 8 confirmed
 fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">EmailNotifier</span>:
-    <span class="k">def</span> send(<span class="k">self</span>, msg):
-        <span class="k">return</span> <span class="s">f"Email: {msg}"</span>
+    <span class="k">def</span> <span class="f">send</span>(<span class="k">self</span>, msg):
+        <span class="kc">return</span> <span class="s">f"Email: {msg}"</span>
 
 
 <span class="k">class</span> <span class="t">SmsNotifier</span>:
-    <span class="k">def</span> send(<span class="k">self</span>, msg):
-        <span class="k">return</span> <span class="s">f"SMS: {msg}"</span>
+    <span class="k">def</span> <span class="f">send</span>(<span class="k">self</span>, msg):
+        <span class="kc">return</span> <span class="s">f"SMS: {msg}"</span>
 
 
 <span class="c"><bdi># نسخة وهمية للاختبار: بتسجّل بدل ما تبعت</bdi></span>
 <span class="k">class</span> <span class="t">FakeNotifier</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>):
         <span class="k">self</span>.sent = []
 
-    <span class="k">def</span> send(<span class="k">self</span>, msg):
-        <span class="k">self</span>.sent.append(msg)
-        <span class="k">return</span> <span class="s">f"fake got: {msg}"</span>
+    <span class="k">def</span> <span class="f">send</span>(<span class="k">self</span>, msg):
+        <span class="k">self</span>.sent.<span class="f">append</span>(msg)
+        <span class="kc">return</span> <span class="s">f"fake got: {msg}"</span>
 
 
 <span class="k">class</span> <span class="t">OrderService</span>:
     <span class="c"><bdi># الـ dependency بتيجي من برا (constructor injection)</bdi></span>
-    <span class="k">def</span> __init__(<span class="k">self</span>, notifier):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, notifier):
         <span class="k">self</span>.notifier = notifier
 
-    <span class="k">def</span> confirm(<span class="k">self</span>, order_id):
-        <span class="k">return</span> <span class="k">self</span>.notifier.send(<span class="s">f"order {order_id} confirmed"</span>)
+    <span class="k">def</span> <span class="f">confirm</span>(<span class="k">self</span>, order_id):
+        <span class="kc">return</span> <span class="k">self</span>.notifier.<span class="f">send</span>(<span class="s">f"order {order_id} confirmed"</span>)
 
 
-<span class="k">print</span>(<span class="t">OrderService</span>(<span class="t">EmailNotifier</span>()).confirm(<span class="n">7</span>))
-<span class="k">print</span>(<span class="t">OrderService</span>(<span class="t">SmsNotifier</span>()).confirm(<span class="n">8</span>))
-<span class="k">print</span>(<span class="t">OrderService</span>(<span class="t">FakeNotifier</span>()).confirm(<span class="n">9</span>))
+<span class="k">print</span>(<span class="t">OrderService</span>(<span class="t">EmailNotifier</span>()).<span class="f">confirm</span>(<span class="n">7</span>))
+<span class="k">print</span>(<span class="t">OrderService</span>(<span class="t">SmsNotifier</span>()).<span class="f">confirm</span>(<span class="n">8</span>))
+<span class="k">print</span>(<span class="t">OrderService</span>(<span class="t">FakeNotifier</span>()).<span class="f">confirm</span>(<span class="n">9</span>))
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Email: order 7 confirmed
 SMS: order 8 confirmed
 fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">EmailNotifier</span> {
-  send(msg) { <span class="k">return</span> <span class="s">`Email: ${msg}`</span>; }
+  <span class="f">send</span>(msg) { <span class="kc">return</span> <span class="s">`Email: ${msg}`</span>; }
 }
 
 <span class="k">class</span> <span class="t">SmsNotifier</span> {
-  send(msg) { <span class="k">return</span> <span class="s">`SMS: ${msg}`</span>; }
+  <span class="f">send</span>(msg) { <span class="kc">return</span> <span class="s">`SMS: ${msg}`</span>; }
 }
 
 <span class="c"><bdi>// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت</bdi></span>
 <span class="k">class</span> <span class="t">FakeNotifier</span> {
   sent = [];
-  send(msg) { <span class="k">this</span>.sent.push(msg); <span class="k">return</span> <span class="s">`fake got: ${msg}`</span>; }
+  <span class="f">send</span>(msg) { <span class="k">this</span>.sent.<span class="f">push</span>(msg); <span class="kc">return</span> <span class="s">`fake got: ${msg}`</span>; }
 }
 
 <span class="k">class</span> <span class="t">OrderService</span> {
   <span class="c"><bdi>// الـ dependency بتيجي من برا (constructor injection)</bdi></span>
   <span class="k">constructor</span>(notifier) { <span class="k">this</span>.notifier = notifier; }
 
-  confirm(id) { <span class="k">return</span> <span class="k">this</span>.notifier.send(<span class="s">`order ${id} confirmed`</span>); }
+  <span class="f">confirm</span>(id) { <span class="kc">return</span> <span class="k">this</span>.notifier.<span class="f">send</span>(<span class="s">`order ${id} confirmed`</span>); }
 }
 
-console.log(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">EmailNotifier</span>()).confirm(<span class="n">7</span>));
-console.log(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">SmsNotifier</span>()).confirm(<span class="n">8</span>));
-console.log(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">FakeNotifier</span>()).confirm(<span class="n">9</span>));
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">EmailNotifier</span>()).<span class="f">confirm</span>(<span class="n">7</span>));
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">SmsNotifier</span>()).<span class="f">confirm</span>(<span class="n">8</span>));
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">FakeNotifier</span>()).<span class="f">confirm</span>(<span class="n">9</span>));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Email: order 7 confirmed
 SMS: order 8 confirmed
 fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">interface</span> <span class="t">Notifier</span> {
-  send(msg: <span class="k">string</span>): <span class="k">string</span>;
+  <span class="f">send</span>(msg: <span class="k">string</span>): <span class="k">string</span>;
 }
 
 <span class="k">class</span> <span class="t">EmailNotifier</span> <span class="k">implements</span> <span class="t">Notifier</span> {
-  send(msg: <span class="k">string</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">`Email: ${msg}`</span>; }
+  <span class="f">send</span>(msg: <span class="k">string</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">`Email: ${msg}`</span>; }
 }
 
 <span class="k">class</span> <span class="t">SmsNotifier</span> <span class="k">implements</span> <span class="t">Notifier</span> {
-  send(msg: <span class="k">string</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">`SMS: ${msg}`</span>; }
+  <span class="f">send</span>(msg: <span class="k">string</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">`SMS: ${msg}`</span>; }
 }
 
 <span class="c"><bdi>// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت</bdi></span>
 <span class="k">class</span> <span class="t">FakeNotifier</span> <span class="k">implements</span> <span class="t">Notifier</span> {
   sent: <span class="k">string</span>[] = [];
-  send(msg: <span class="k">string</span>): <span class="k">string</span> { <span class="k">this</span>.sent.push(msg); <span class="k">return</span> <span class="s">`fake got: ${msg}`</span>; }
+  <span class="f">send</span>(msg: <span class="k">string</span>): <span class="k">string</span> { <span class="k">this</span>.sent.<span class="f">push</span>(msg); <span class="kc">return</span> <span class="s">`fake got: ${msg}`</span>; }
 }
 
 <span class="k">class</span> <span class="t">OrderService</span> {
@@ -153,44 +154,44 @@ fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="ts
   <span class="c"><bdi>// الـ dependency بتيجي من برا (constructor injection)</bdi></span>
   <span class="k">constructor</span>(notifier: <span class="t">Notifier</span>) { <span class="k">this</span>.notifier = notifier; }
 
-  confirm(id: <span class="k">number</span>): <span class="k">string</span> { <span class="k">return</span> <span class="k">this</span>.notifier.send(<span class="s">`order ${id} confirmed`</span>); }
+  <span class="f">confirm</span>(id: <span class="k">number</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="k">this</span>.notifier.<span class="f">send</span>(<span class="s">`order ${id} confirmed`</span>); }
 }
 
-console.log(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">EmailNotifier</span>()).confirm(<span class="n">7</span>));
-console.log(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">SmsNotifier</span>()).confirm(<span class="n">8</span>));
-console.log(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">FakeNotifier</span>()).confirm(<span class="n">9</span>));
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">EmailNotifier</span>()).<span class="f">confirm</span>(<span class="n">7</span>));
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">SmsNotifier</span>()).<span class="f">confirm</span>(<span class="n">8</span>));
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">FakeNotifier</span>()).<span class="f">confirm</span>(<span class="n">9</span>));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Email: order 7 confirmed
 SMS: order 8 confirmed
-fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> java.util.<span class="t">ArrayList</span>;
-<span class="k">import</span> java.util.<span class="t">List</span>;
+fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> java.util.<span class="t">ArrayList</span>;
+<span class="kc">import</span> java.util.<span class="t">List</span>;
 
 <span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
-        <span class="t">System</span>.out.println(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">EmailNotifier</span>()).confirm(<span class="n">7</span>));
-        <span class="t">System</span>.out.println(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">SmsNotifier</span>()).confirm(<span class="n">8</span>));
-        <span class="t">System</span>.out.println(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">FakeNotifier</span>()).confirm(<span class="n">9</span>));
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">EmailNotifier</span>()).<span class="f">confirm</span>(<span class="n">7</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">SmsNotifier</span>()).<span class="f">confirm</span>(<span class="n">8</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="k">new</span> <span class="t">OrderService</span>(<span class="k">new</span> <span class="t">FakeNotifier</span>()).<span class="f">confirm</span>(<span class="n">9</span>));
     }
 }
 
 <span class="k">interface</span> <span class="t">Notifier</span> {
-    <span class="t">String</span> send(<span class="t">String</span> msg);
+    <span class="t">String</span> <span class="f">send</span>(<span class="t">String</span> msg);
 }
 
 <span class="k">class</span> <span class="t">EmailNotifier</span> <span class="k">implements</span> <span class="t">Notifier</span> {
-    <span class="k">public</span> <span class="t">String</span> send(<span class="t">String</span> msg) { <span class="k">return</span> <span class="s">"Email: "</span> + msg; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">send</span>(<span class="t">String</span> msg) { <span class="kc">return</span> <span class="s">"Email: "</span> + msg; }
 }
 
 <span class="k">class</span> <span class="t">SmsNotifier</span> <span class="k">implements</span> <span class="t">Notifier</span> {
-    <span class="k">public</span> <span class="t">String</span> send(<span class="t">String</span> msg) { <span class="k">return</span> <span class="s">"SMS: "</span> + msg; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">send</span>(<span class="t">String</span> msg) { <span class="kc">return</span> <span class="s">"SMS: "</span> + msg; }
 }
 
 <span class="c"><bdi>// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت</bdi></span>
 <span class="k">class</span> <span class="t">FakeNotifier</span> <span class="k">implements</span> <span class="t">Notifier</span> {
     <span class="t">List</span>&lt;<span class="t">String</span>&gt; sent = <span class="k">new</span> <span class="t">ArrayList</span>&lt;&gt;();
 
-    <span class="k">public</span> <span class="t">String</span> send(<span class="t">String</span> msg) {
-        sent.add(msg);
-        <span class="k">return</span> <span class="s">"fake got: "</span> + msg;
+    <span class="k">public</span> <span class="t">String</span> <span class="f">send</span>(<span class="t">String</span> msg) {
+        sent.<span class="f">add</span>(msg);
+        <span class="kc">return</span> <span class="s">"fake got: "</span> + msg;
     }
 }
 
@@ -200,12 +201,12 @@ fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="ja
     <span class="c"><bdi>// الـ dependency بتيجي من برا (constructor injection)</bdi></span>
     <span class="t">OrderService</span>(<span class="t">Notifier</span> notifier) { <span class="k">this</span>.notifier = notifier; }
 
-    <span class="t">String</span> confirm(<span class="k">int</span> id) { <span class="k">return</span> notifier.send(<span class="s">"order "</span> + id + <span class="s">" confirmed"</span>); }
+    <span class="t">String</span> <span class="f">confirm</span>(<span class="k">int</span> id) { <span class="kc">return</span> notifier.<span class="f">send</span>(<span class="s">"order "</span> + id + <span class="s">" confirmed"</span>); }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Email: order 7 confirmed
 SMS: order 8 confirmed
-fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
+fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -224,12 +225,12 @@ fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="cs
 
 <span class="k">class</span> <span class="t">EmailNotifier</span> : <span class="t">INotifier</span>
 {
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Send</span>(<span class="k">string</span> msg) { <span class="k">return</span> <span class="s">"Email: "</span> + msg; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Send</span>(<span class="k">string</span> msg) { <span class="kc">return</span> <span class="s">"Email: "</span> + msg; }
 }
 
 <span class="k">class</span> <span class="t">SmsNotifier</span> : <span class="t">INotifier</span>
 {
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Send</span>(<span class="k">string</span> msg) { <span class="k">return</span> <span class="s">"SMS: "</span> + msg; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Send</span>(<span class="k">string</span> msg) { <span class="kc">return</span> <span class="s">"SMS: "</span> + msg; }
 }
 
 <span class="c"><bdi>// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت</bdi></span>
@@ -240,7 +241,7 @@ fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="cs
     <span class="k">public</span> <span class="k">string</span> <span class="t">Send</span>(<span class="k">string</span> msg)
     {
         <span class="t">Sent</span>.<span class="t">Add</span>(msg);
-        <span class="k">return</span> <span class="s">"fake got: "</span> + msg;
+        <span class="kc">return</span> <span class="s">"fake got: "</span> + msg;
     }
 }
 
@@ -251,7 +252,7 @@ fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="cs
     <span class="c"><bdi>// الـ dependency بتيجي من برا (constructor injection)</bdi></span>
     <span class="k">public</span> <span class="t">OrderService</span>(<span class="t">INotifier</span> notifier) { <span class="k">this</span>.notifier = notifier; }
 
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Confirm</span>(<span class="k">int</span> id) { <span class="k">return</span> notifier.<span class="t">Send</span>(<span class="s">"order "</span> + id + <span class="s">" confirmed"</span>); }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Confirm</span>(<span class="k">int</span> id) { <span class="kc">return</span> notifier.<span class="t">Send</span>(<span class="s">"order "</span> + id + <span class="s">" confirmed"</span>); }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Email: order 7 confirmed
 SMS: order 8 confirmed
@@ -261,18 +262,18 @@ fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="cp
 
 <span class="k">class</span> <span class="t">Notifier</span> {
 <span class="k">public</span>:
-    <span class="k">virtual</span> ~<span class="t">Notifier</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string send(<span class="k">const</span> <span class="k">std</span>::string&amp; msg) = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">Notifier</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">send</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; msg) = <span class="n">0</span>;
 };
 
 <span class="k">class</span> <span class="t">EmailNotifier</span> : <span class="k">public</span> <span class="t">Notifier</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string send(<span class="k">const</span> <span class="k">std</span>::string&amp; msg) <span class="k">override</span> { <span class="k">return</span> <span class="s">"Email: "</span> + msg; }
+    <span class="k">std</span>::string <span class="f">send</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; msg) <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Email: "</span> + msg; }
 };
 
 <span class="k">class</span> <span class="t">SmsNotifier</span> : <span class="k">public</span> <span class="t">Notifier</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string send(<span class="k">const</span> <span class="k">std</span>::string&amp; msg) <span class="k">override</span> { <span class="k">return</span> <span class="s">"SMS: "</span> + msg; }
+    <span class="k">std</span>::string <span class="f">send</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; msg) <span class="k">override</span> { <span class="kc">return</span> <span class="s">"SMS: "</span> + msg; }
 };
 
 <span class="c"><bdi>// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت</bdi></span>
@@ -280,9 +281,9 @@ fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="cp
 <span class="k">public</span>:
     <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; sent;
 
-    <span class="k">std</span>::string send(<span class="k">const</span> <span class="k">std</span>::string&amp; msg) <span class="k">override</span> {
-        sent.push_back(msg);
-        <span class="k">return</span> <span class="s">"fake got: "</span> + msg;
+    <span class="k">std</span>::string <span class="f">send</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; msg) <span class="k">override</span> {
+        sent.<span class="f">push_back</span>(msg);
+        <span class="kc">return</span> <span class="s">"fake got: "</span> + msg;
     }
 };
 
@@ -291,18 +292,18 @@ fake got: order 9 confirmed</code></pre></div><div role="tabpanel" data-lang="cp
 
 <span class="k">public</span>:
     <span class="c"><bdi>// الـ dependency بتيجي من برا (constructor injection)</bdi></span>
-    <span class="k">explicit</span> <span class="t">OrderService</span>(<span class="t">Notifier</span>&amp; notifier) : notifier_(notifier) {}
+    <span class="k">explicit</span> <span class="t">OrderService</span>(<span class="t">Notifier</span>&amp; notifier) : <span class="f">notifier_</span>(notifier) {}
 
-    <span class="k">std</span>::string confirm(<span class="k">int</span> id) { <span class="k">return</span> notifier_.send(<span class="s">"order "</span> + <span class="k">std</span>::to_string(id) + <span class="s">" confirmed"</span>); }
+    <span class="k">std</span>::string <span class="f">confirm</span>(<span class="k">int</span> id) { <span class="kc">return</span> notifier_.<span class="f">send</span>(<span class="s">"order "</span> + <span class="k">std</span>::<span class="f">to_string</span>(id) + <span class="s">" confirmed"</span>); }
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="t">EmailNotifier</span> email;
     <span class="t">SmsNotifier</span> sms;
     <span class="t">FakeNotifier</span> fake;
-    <span class="k">std</span>::cout &lt;&lt; <span class="t">OrderService</span>(email).confirm(<span class="n">7</span>) &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="t">OrderService</span>(sms).confirm(<span class="n">8</span>) &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="t">OrderService</span>(fake).confirm(<span class="n">9</span>) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="t">OrderService</span>(email).<span class="f">confirm</span>(<span class="n">7</span>) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="t">OrderService</span>(sms).<span class="f">confirm</span>(<span class="n">8</span>) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="t">OrderService</span>(fake).<span class="f">confirm</span>(<span class="n">9</span>) &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Email: order 7 confirmed
 SMS: order 8 confirmed

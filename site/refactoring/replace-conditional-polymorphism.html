@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-refactoring" data-base="../" data-page="refactoring/replace-conditional-polymorphism">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -34,125 +35,125 @@
 <section id="solution"><h2>الحل</h2><figure class="scene k-s"><figcaption><b>الحل في صورة</b><button class="play">شغّلها خطوة خطوة</button></figcaption><div class="stage" dir="rtl" tabindex="0"><svg viewBox="0 0 348 370" style="max-width:348px" role="img" aria-label="كل class بيحسب بنفسه"><g class="link" data-n="0" data-to="1"><path d="M240.0 144.4L109.8 66.6"/><polygon points="108.0,65.6 121.4,66.6 115.3,76.9"/></g><g class="link" data-n="1" data-to="2"><path d="M234.0 166.0L116.0 166.0"/><polygon points="114.0,166.0 126.0,160.0 126.0,172.0"/></g><g class="link" data-n="2" data-to="3"><path d="M240.0 187.6L109.8 265.4"/><polygon points="108.0,266.4 115.3,255.1 121.4,265.4"/></g><g class="node" data-i="0"><circle cx="276.0" cy="166.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="253.0" y="143.0" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg><text x="276.0" y="220.0" direction="ltr">Shipping</text></g><g class="node" data-i="1"><circle cx="72.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="21.0" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg><text x="72.0" y="98.0" direction="ltr">Standard</text></g><g class="node" data-i="2"><circle cx="72.0" cy="166.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="143.0" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg><text x="72.0" y="220.0" direction="ltr">Express</text></g><g class="node" data-i="3"><circle cx="72.0" cy="288.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="265.0" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg><text x="72.0" y="342.0" direction="ltr">Pickup</text></g></svg></div><p>كل ⁦class⁩ بيحسب بنفسه</p></figure><p>اعمل interface <code dir="ltr">Shipping</code> فيها <code dir="ltr">cost()</code> و <code dir="ltr">days()</code>، وكل نوع class بيطبقها. بدل الـ <code dir="ltr">switch</code> بتنادي <code dir="ltr">$shipping-&gt;cost($kg)</code> والـ PHP أو Python هي اللي تختار الـ method الصح.</p><p>نوع جديد (موتوسيكل) = class جديد، ومفيش حاجة قديمة بتتلمس.</p>
 <aside><figure class="scene k-a"><figcaption><b>من حياتنا</b><button class="play">شغّلها خطوة خطوة</button></figcaption><div class="stage" dir="rtl" tabindex="0"><svg viewBox="0 0 552 126" style="max-width:552px" role="img" aria-label="كل فرع يتصرف لوحده"><g class="link" data-n="0" data-to="1"><path d="M438.0 44.0L320.0 44.0"/><polygon points="318.0,44.0 330.0,38.0 330.0,50.0"/></g><g class="link" data-n="1" data-to="2"><path d="M234.0 44.0L116.0 44.0"/><polygon points="114.0,44.0 126.0,38.0 126.0,50.0"/></g><g class="node" data-i="0"><circle cx="480.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="457.0" y="21.0" aria-hidden="true"><circle class="f" cx="17" cy="17" r="7"/><path class="f" d="M4 40c0-9 6-14 13-14s13 5 13 14z"/><circle class="w" cx="33" cy="14" r="6"/><path class="w" d="M30 25c8-2 14 4 14 12H34"/></svg><text x="480.0" y="98.0" direction="rtl">3 فروع</text></g><g class="node" data-i="1"><circle cx="276.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="253.0" y="21.0" aria-hidden="true"><rect class="w" x="6" y="6" width="36" height="36" rx="5"/><circle class="d" cx="14" cy="15" r="2.5"/><path class="l" d="M21 15h14"/><circle class="d" cx="14" cy="24" r="2.5"/><path class="l" d="M21 24h14"/><circle class="d" cx="14" cy="33" r="2.5"/><path class="l" d="M21 33h14"/></svg><text x="276.0" y="98.0" direction="rtl">قائمة</text></g><g class="node" data-i="2"><circle cx="72.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="21.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M24 14v20M14 24h20"/></svg><text x="72.0" y="98.0" direction="rtl">فرع جديد</text></g><g class="tag"><rect x="348.2" y="33.0" width="61.6" height="22" rx="11"/><text x="379.0" y="48.5" direction="rtl">بتنادي</text></g></svg></div><p>كل فرع يتصرف لوحده</p></figure><p>زي مدير بيقول "اشحن الطلب" لكل فرع، وكل فرع عارف إزاي يشحن. المدير مش لازم يعرف التفاصيل.</p></aside></section>
 <section id="code"><h2>قبل وبعد</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" data-lang="php" aria-selected="true">PHP</button><button role="tab" data-lang="python" aria-selected="false">Python</button></div><div role="tabpanel" data-lang="php"><div class="pane before"><p class="plabel"><b>قبل</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code>&lt;?php
-<span class="k">function</span> shipping(<span class="k">string</span> <span class="v">$type</span>, <span class="k">float</span> <span class="v">$kg</span>): <span class="k">string</span> {
+<span class="k">function</span> <span class="f">shipping</span>(<span class="k">string</span> <span class="v">$type</span>, <span class="k">float</span> <span class="v">$kg</span>): <span class="k">string</span> {
     switch (<span class="v">$type</span>) {
         case <span class="s">'standard'</span>:
             <span class="v">$cost</span> = <span class="n">30</span> + <span class="n">5</span> * <span class="v">$kg</span>;
             <span class="v">$days</span> = <span class="n">4</span>;
-            <span class="k">break</span>;
+            <span class="kc">break</span>;
         case <span class="s">'express'</span>:
             <span class="v">$cost</span> = <span class="n">60</span> + <span class="n">9</span> * <span class="v">$kg</span>;
             <span class="v">$days</span> = <span class="n">1</span>;
-            <span class="k">break</span>;
+            <span class="kc">break</span>;
         case <span class="s">'pickup'</span>:
             <span class="v">$cost</span> = <span class="n">0</span>;
             <span class="v">$days</span> = <span class="n">0</span>;
-            <span class="k">break</span>;
-        <span class="k">default</span>:
-            <span class="k">throw</span> <span class="k">new</span> <span class="t">InvalidArgumentException</span>(<span class="s">"unknown type $type"</span>);
+            <span class="kc">break</span>;
+        <span class="kc">default</span>:
+            <span class="kc">throw</span> <span class="k">new</span> <span class="t">InvalidArgumentException</span>(<span class="s">"unknown type $type"</span>);
     }
-    <span class="k">return</span> sprintf(<span class="s">"%s: %.2f EGP, %d days"</span>, <span class="v">$type</span>, <span class="v">$cost</span>, <span class="v">$days</span>);
+    <span class="kc">return</span> <span class="f">sprintf</span>(<span class="s">"%s: %.2f EGP, %d days"</span>, <span class="v">$type</span>, <span class="v">$cost</span>, <span class="v">$days</span>);
 }
 
-<span class="k">foreach</span> ([<span class="s">'standard'</span>, <span class="s">'express'</span>, <span class="s">'pickup'</span>] <span class="k">as</span> <span class="v">$type</span>) {
-    <span class="k">echo</span> shipping(<span class="v">$type</span>, <span class="n">2</span>), <span class="s">"\n"</span>;
+<span class="kc">foreach</span> ([<span class="s">'standard'</span>, <span class="s">'express'</span>, <span class="s">'pickup'</span>] <span class="k">as</span> <span class="v">$type</span>) {
+    <span class="k">echo</span> <span class="f">shipping</span>(<span class="v">$type</span>, <span class="n">2</span>), <span class="s">"\n"</span>;
 }
 </code></pre></div><p class="step-arrow"><span>بعد التنضيف</span></p><div class="pane after"><p class="plabel"><b>بعد</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">interface</span> <span class="t">Shipping</span> {
-    <span class="k">public</span> <span class="k">function</span> cost(<span class="k">float</span> <span class="v">$kg</span>): <span class="k">float</span>;
-    <span class="k">public</span> <span class="k">function</span> days(): <span class="k">int</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">cost</span>(<span class="k">float</span> <span class="v">$kg</span>): <span class="k">float</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">days</span>(): <span class="k">int</span>;
 }
 
 <span class="k">final</span> <span class="k">class</span> <span class="t">Standard</span> <span class="k">implements</span> <span class="t">Shipping</span> {
-    <span class="k">public</span> <span class="k">function</span> cost(<span class="k">float</span> <span class="v">$kg</span>): <span class="k">float</span> { <span class="k">return</span> <span class="n">30</span> + <span class="n">5</span> * <span class="v">$kg</span>; }
-    <span class="k">public</span> <span class="k">function</span> days(): <span class="k">int</span> { <span class="k">return</span> <span class="n">4</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">cost</span>(<span class="k">float</span> <span class="v">$kg</span>): <span class="k">float</span> { <span class="kc">return</span> <span class="n">30</span> + <span class="n">5</span> * <span class="v">$kg</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">days</span>(): <span class="k">int</span> { <span class="kc">return</span> <span class="n">4</span>; }
 }
 
 <span class="k">final</span> <span class="k">class</span> <span class="t">Express</span> <span class="k">implements</span> <span class="t">Shipping</span> {
-    <span class="k">public</span> <span class="k">function</span> cost(<span class="k">float</span> <span class="v">$kg</span>): <span class="k">float</span> { <span class="k">return</span> <span class="n">60</span> + <span class="n">9</span> * <span class="v">$kg</span>; }
-    <span class="k">public</span> <span class="k">function</span> days(): <span class="k">int</span> { <span class="k">return</span> <span class="n">1</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">cost</span>(<span class="k">float</span> <span class="v">$kg</span>): <span class="k">float</span> { <span class="kc">return</span> <span class="n">60</span> + <span class="n">9</span> * <span class="v">$kg</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">days</span>(): <span class="k">int</span> { <span class="kc">return</span> <span class="n">1</span>; }
 }
 
 <span class="k">final</span> <span class="k">class</span> <span class="t">Pickup</span> <span class="k">implements</span> <span class="t">Shipping</span> {
-    <span class="k">public</span> <span class="k">function</span> cost(<span class="k">float</span> <span class="v">$kg</span>): <span class="k">float</span> { <span class="k">return</span> <span class="n">0</span>; }
-    <span class="k">public</span> <span class="k">function</span> days(): <span class="k">int</span> { <span class="k">return</span> <span class="n">0</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">cost</span>(<span class="k">float</span> <span class="v">$kg</span>): <span class="k">float</span> { <span class="kc">return</span> <span class="n">0</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">days</span>(): <span class="k">int</span> { <span class="kc">return</span> <span class="n">0</span>; }
 }
 
 <span class="c"><bdi>// الـ switch الوحيد: بيختار الـ class مرة واحدة</bdi></span>
-<span class="k">function</span> makeShipping(<span class="k">string</span> <span class="v">$type</span>): <span class="t">Shipping</span> {
-    <span class="k">return</span> <span class="k">match</span> (<span class="v">$type</span>) {
+<span class="k">function</span> <span class="f">makeShipping</span>(<span class="k">string</span> <span class="v">$type</span>): <span class="t">Shipping</span> {
+    <span class="kc">return</span> <span class="k">match</span> (<span class="v">$type</span>) {
         <span class="s">'standard'</span> =&gt; <span class="k">new</span> <span class="t">Standard</span>(),
         <span class="s">'express'</span> =&gt; <span class="k">new</span> <span class="t">Express</span>(),
         <span class="s">'pickup'</span> =&gt; <span class="k">new</span> <span class="t">Pickup</span>(),
-        <span class="k">default</span> =&gt; <span class="k">throw</span> <span class="k">new</span> <span class="t">InvalidArgumentException</span>(<span class="s">"unknown type $type"</span>),
+        <span class="kc">default</span> =&gt; <span class="kc">throw</span> <span class="k">new</span> <span class="t">InvalidArgumentException</span>(<span class="s">"unknown type $type"</span>),
     };
 }
 
-<span class="k">function</span> shipping(<span class="k">string</span> <span class="v">$type</span>, <span class="k">float</span> <span class="v">$kg</span>): <span class="k">string</span> {
-    <span class="v">$s</span> = makeShipping(<span class="v">$type</span>);
-    <span class="k">return</span> sprintf(<span class="s">"%s: %.2f EGP, %d days"</span>, <span class="v">$type</span>, <span class="v">$s</span>-&gt;cost(<span class="v">$kg</span>), <span class="v">$s</span>-&gt;days());
+<span class="k">function</span> <span class="f">shipping</span>(<span class="k">string</span> <span class="v">$type</span>, <span class="k">float</span> <span class="v">$kg</span>): <span class="k">string</span> {
+    <span class="v">$s</span> = <span class="f">makeShipping</span>(<span class="v">$type</span>);
+    <span class="kc">return</span> <span class="f">sprintf</span>(<span class="s">"%s: %.2f EGP, %d days"</span>, <span class="v">$type</span>, <span class="v">$s</span>-&gt;<span class="f">cost</span>(<span class="v">$kg</span>), <span class="v">$s</span>-&gt;<span class="f">days</span>());
 }
 
-<span class="k">foreach</span> ([<span class="s">'standard'</span>, <span class="s">'express'</span>, <span class="s">'pickup'</span>] <span class="k">as</span> <span class="v">$type</span>) {
-    <span class="k">echo</span> shipping(<span class="v">$type</span>, <span class="n">2</span>), <span class="s">"\n"</span>;
+<span class="kc">foreach</span> ([<span class="s">'standard'</span>, <span class="s">'express'</span>, <span class="s">'pickup'</span>] <span class="k">as</span> <span class="v">$type</span>) {
+    <span class="k">echo</span> <span class="f">shipping</span>(<span class="v">$type</span>, <span class="n">2</span>), <span class="s">"\n"</span>;
 }
-</code></pre></div></div><div role="tabpanel" data-lang="python" hidden><div class="pane before"><p class="plabel"><b>قبل</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="k">def</span> shipping(type_, kg):
-    <span class="k">if</span> type_ == <span class="s">"standard"</span>:
+</code></pre></div></div><div role="tabpanel" data-lang="python" hidden><div class="pane before"><p class="plabel"><b>قبل</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="k">def</span> <span class="f">shipping</span>(type_, kg):
+    <span class="kc">if</span> type_ == <span class="s">"standard"</span>:
         cost, days = <span class="n">30</span> + <span class="n">5</span> * kg, <span class="n">4</span>
-    <span class="k">elif</span> type_ == <span class="s">"express"</span>:
+    <span class="kc">elif</span> type_ == <span class="s">"express"</span>:
         cost, days = <span class="n">60</span> + <span class="n">9</span> * kg, <span class="n">1</span>
-    <span class="k">elif</span> type_ == <span class="s">"pickup"</span>:
+    <span class="kc">elif</span> type_ == <span class="s">"pickup"</span>:
         cost, days = <span class="n">0</span>, <span class="n">0</span>
-    <span class="k">else</span>:
-        <span class="k">raise</span> <span class="t">ValueError</span>(<span class="s">f"unknown type {type_}"</span>)
-    <span class="k">return</span> <span class="s">f"{type_}: {cost:.2f} EGP, {days} days"</span>
+    <span class="kc">else</span>:
+        <span class="kc">raise</span> <span class="t">ValueError</span>(<span class="s">f"unknown type {type_}"</span>)
+    <span class="kc">return</span> <span class="s">f"{type_}: {cost:.2f} EGP, {days} days"</span>
 
 
-<span class="k">for</span> t <span class="k">in</span> [<span class="s">"standard"</span>, <span class="s">"express"</span>, <span class="s">"pickup"</span>]:
-    <span class="k">print</span>(shipping(t, <span class="n">2</span>))
-</code></pre></div><p class="step-arrow"><span>بعد التنضيف</span></p><div class="pane after"><p class="plabel"><b>بعد</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="k">from</span> abc <span class="k">import</span> <span class="t">ABC</span>, abstractmethod
+<span class="kc">for</span> t <span class="k">in</span> [<span class="s">"standard"</span>, <span class="s">"express"</span>, <span class="s">"pickup"</span>]:
+    <span class="k">print</span>(<span class="f">shipping</span>(t, <span class="n">2</span>))
+</code></pre></div><p class="step-arrow"><span>بعد التنضيف</span></p><div class="pane after"><p class="plabel"><b>بعد</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> abc <span class="kc">import</span> <span class="t">ABC</span>, abstractmethod
 
 
 <span class="k">class</span> <span class="t">Shipping</span>(<span class="t">ABC</span>):
     @abstractmethod
-    <span class="k">def</span> cost(<span class="k">self</span>, kg): ...
+    <span class="k">def</span> <span class="f">cost</span>(<span class="k">self</span>, kg): ...
 
     @abstractmethod
-    <span class="k">def</span> days(<span class="k">self</span>): ...
+    <span class="k">def</span> <span class="f">days</span>(<span class="k">self</span>): ...
 
 
 <span class="k">class</span> <span class="t">Standard</span>(<span class="t">Shipping</span>):
-    <span class="k">def</span> cost(<span class="k">self</span>, kg): <span class="k">return</span> <span class="n">30</span> + <span class="n">5</span> * kg
-    <span class="k">def</span> days(<span class="k">self</span>): <span class="k">return</span> <span class="n">4</span>
+    <span class="k">def</span> <span class="f">cost</span>(<span class="k">self</span>, kg): <span class="kc">return</span> <span class="n">30</span> + <span class="n">5</span> * kg
+    <span class="k">def</span> <span class="f">days</span>(<span class="k">self</span>): <span class="kc">return</span> <span class="n">4</span>
 
 
 <span class="k">class</span> <span class="t">Express</span>(<span class="t">Shipping</span>):
-    <span class="k">def</span> cost(<span class="k">self</span>, kg): <span class="k">return</span> <span class="n">60</span> + <span class="n">9</span> * kg
-    <span class="k">def</span> days(<span class="k">self</span>): <span class="k">return</span> <span class="n">1</span>
+    <span class="k">def</span> <span class="f">cost</span>(<span class="k">self</span>, kg): <span class="kc">return</span> <span class="n">60</span> + <span class="n">9</span> * kg
+    <span class="k">def</span> <span class="f">days</span>(<span class="k">self</span>): <span class="kc">return</span> <span class="n">1</span>
 
 
 <span class="k">class</span> <span class="t">Pickup</span>(<span class="t">Shipping</span>):
-    <span class="k">def</span> cost(<span class="k">self</span>, kg): <span class="k">return</span> <span class="n">0</span>
-    <span class="k">def</span> days(<span class="k">self</span>): <span class="k">return</span> <span class="n">0</span>
+    <span class="k">def</span> <span class="f">cost</span>(<span class="k">self</span>, kg): <span class="kc">return</span> <span class="n">0</span>
+    <span class="k">def</span> <span class="f">days</span>(<span class="k">self</span>): <span class="kc">return</span> <span class="n">0</span>
 
 
 <span class="c"><bdi># المكان الوحيد اللي بيختار الـ class</bdi></span>
 <span class="t">TYPES</span> = {<span class="s">"standard"</span>: <span class="t">Standard</span>, <span class="s">"express"</span>: <span class="t">Express</span>, <span class="s">"pickup"</span>: <span class="t">Pickup</span>}
 
 
-<span class="k">def</span> make_shipping(type_):
-    <span class="k">if</span> type_ <span class="k">not</span> <span class="k">in</span> <span class="t">TYPES</span>:
-        <span class="k">raise</span> <span class="t">ValueError</span>(<span class="s">f"unknown type {type_}"</span>)
-    <span class="k">return</span> <span class="t">TYPES</span>[type_]()
+<span class="k">def</span> <span class="f">make_shipping</span>(type_):
+    <span class="kc">if</span> type_ <span class="k">not</span> <span class="k">in</span> <span class="t">TYPES</span>:
+        <span class="kc">raise</span> <span class="t">ValueError</span>(<span class="s">f"unknown type {type_}"</span>)
+    <span class="kc">return</span> <span class="t">TYPES</span>[type_]()
 
 
-<span class="k">def</span> shipping(type_, kg):
-    s = make_shipping(type_)
-    <span class="k">return</span> <span class="s">f"{type_}: {s.cost(kg):.2f} EGP, {s.days()} days"</span>
+<span class="k">def</span> <span class="f">shipping</span>(type_, kg):
+    s = <span class="f">make_shipping</span>(type_)
+    <span class="kc">return</span> <span class="s">f"{type_}: {s.cost(kg):.2f} EGP, {s.days()} days"</span>
 
 
-<span class="k">for</span> t <span class="k">in</span> [<span class="s">"standard"</span>, <span class="s">"express"</span>, <span class="s">"pickup"</span>]:
-    <span class="k">print</span>(shipping(t, <span class="n">2</span>))
+<span class="kc">for</span> t <span class="k">in</span> [<span class="s">"standard"</span>, <span class="s">"express"</span>, <span class="s">"pickup"</span>]:
+    <span class="k">print</span>(<span class="f">shipping</span>(t, <span class="n">2</span>))
 </code></pre></div></div><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>standard: 40.00 EGP, 4 days
 express: 78.00 EGP, 1 days
 pickup: 0.00 EGP, 0 days</code></pre><p class="same">✓ شغّلنا الأربع نسخ (PHP و Python، قبل وبعد) والـ output واحد بالظبط</p></div>

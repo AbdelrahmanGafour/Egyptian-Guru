@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/access-modifiers">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -40,61 +41,61 @@
 <span class="k">class</span> <span class="t">BankAccount</span> {
     <span class="k">private</span> <span class="k">int</span> <span class="v">$balance</span>; <span class="c"><bdi>// private: الـ class بس يشوفها</bdi></span>
 
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">int</span> <span class="v">$opening</span>) {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">int</span> <span class="v">$opening</span>) {
         <span class="v">$this</span>-&gt;balance = <span class="v">$opening</span>;
     }
 
-    <span class="k">public</span> <span class="k">function</span> deposit(<span class="k">int</span> <span class="v">$n</span>): <span class="k">int</span> {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">deposit</span>(<span class="k">int</span> <span class="v">$n</span>): <span class="k">int</span> {
         <span class="v">$this</span>-&gt;balance += <span class="v">$n</span>;
-        <span class="k">return</span> <span class="v">$this</span>-&gt;balance;
+        <span class="kc">return</span> <span class="v">$this</span>-&gt;balance;
     }
 
-    <span class="k">public</span> <span class="k">function</span> withdraw(<span class="k">int</span> <span class="v">$n</span>): <span class="k">bool</span> {
-        <span class="k">if</span> (<span class="v">$n</span> &gt; <span class="v">$this</span>-&gt;balance) {
-            <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">withdraw</span>(<span class="k">int</span> <span class="v">$n</span>): <span class="k">bool</span> {
+        <span class="kc">if</span> (<span class="v">$n</span> &gt; <span class="v">$this</span>-&gt;balance) {
+            <span class="kc">return</span> <span class="k">false</span>;
         }
         <span class="v">$this</span>-&gt;balance -= <span class="v">$n</span>;
-        <span class="k">return</span> <span class="k">true</span>;
+        <span class="kc">return</span> <span class="k">true</span>;
     }
 
-    <span class="k">public</span> <span class="k">function</span> balance(): <span class="k">int</span> {
-        <span class="k">return</span> <span class="v">$this</span>-&gt;balance;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">balance</span>(): <span class="k">int</span> {
+        <span class="kc">return</span> <span class="v">$this</span>-&gt;balance;
     }
 }
 
 <span class="v">$acc</span> = <span class="k">new</span> <span class="t">BankAccount</span>(<span class="n">1000</span>);
 <span class="c"><bdi>// $acc-&gt;balance = -500;  // Error: الخاصية private</bdi></span>
-<span class="k">echo</span> <span class="s">"deposit 500: "</span>, <span class="v">$acc</span>-&gt;deposit(<span class="n">500</span>), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="s">"withdraw 300: "</span>, <span class="v">$acc</span>-&gt;withdraw(<span class="n">300</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>, <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="s">"withdraw 5000: "</span>, <span class="v">$acc</span>-&gt;withdraw(<span class="n">5000</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>, <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="s">"balance: "</span>, <span class="v">$acc</span>-&gt;balance(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"deposit 500: "</span>, <span class="v">$acc</span>-&gt;<span class="f">deposit</span>(<span class="n">500</span>), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"withdraw 300: "</span>, <span class="v">$acc</span>-&gt;<span class="f">withdraw</span>(<span class="n">300</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>, <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"withdraw 5000: "</span>, <span class="v">$acc</span>-&gt;<span class="f">withdraw</span>(<span class="n">5000</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>, <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"balance: "</span>, <span class="v">$acc</span>-&gt;<span class="f">balance</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>deposit 500: 1500
 withdraw 300: ok
 withdraw 5000: rejected
 balance: 1200</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">BankAccount</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, opening):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, opening):
         <span class="k">self</span>.__balance = opening  <span class="c"><bdi># __ قبل الاسم: private (الاسم بيتبدّل جوه)</bdi></span>
 
-    <span class="k">def</span> deposit(<span class="k">self</span>, n):
+    <span class="k">def</span> <span class="f">deposit</span>(<span class="k">self</span>, n):
         <span class="k">self</span>.__balance += n
-        <span class="k">return</span> <span class="k">self</span>.__balance
+        <span class="kc">return</span> <span class="k">self</span>.__balance
 
-    <span class="k">def</span> withdraw(<span class="k">self</span>, n):
-        <span class="k">if</span> n &gt; <span class="k">self</span>.__balance:
-            <span class="k">return</span> <span class="k">False</span>
+    <span class="k">def</span> <span class="f">withdraw</span>(<span class="k">self</span>, n):
+        <span class="kc">if</span> n &gt; <span class="k">self</span>.__balance:
+            <span class="kc">return</span> <span class="k">False</span>
         <span class="k">self</span>.__balance -= n
-        <span class="k">return</span> <span class="k">True</span>
+        <span class="kc">return</span> <span class="k">True</span>
 
-    <span class="k">def</span> balance(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.__balance
+    <span class="k">def</span> <span class="f">balance</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.__balance
 
 
 acc = <span class="t">BankAccount</span>(<span class="n">1000</span>)
 <span class="c"><bdi># acc.__balance = -500  # مش هيغيّر الرصيد: الاسم اتبدّل جوه الـ class</bdi></span>
-<span class="k">print</span>(<span class="s">"deposit 500:"</span>, acc.deposit(<span class="n">500</span>))
-<span class="k">print</span>(<span class="s">"withdraw 300:"</span>, <span class="s">"ok"</span> <span class="k">if</span> acc.withdraw(<span class="n">300</span>) <span class="k">else</span> <span class="s">"rejected"</span>)
-<span class="k">print</span>(<span class="s">"withdraw 5000:"</span>, <span class="s">"ok"</span> <span class="k">if</span> acc.withdraw(<span class="n">5000</span>) <span class="k">else</span> <span class="s">"rejected"</span>)
-<span class="k">print</span>(<span class="s">"balance:"</span>, acc.balance())
+<span class="k">print</span>(<span class="s">"deposit 500:"</span>, acc.<span class="f">deposit</span>(<span class="n">500</span>))
+<span class="k">print</span>(<span class="s">"withdraw 300:"</span>, <span class="s">"ok"</span> <span class="kc">if</span> acc.<span class="f">withdraw</span>(<span class="n">300</span>) <span class="kc">else</span> <span class="s">"rejected"</span>)
+<span class="k">print</span>(<span class="s">"withdraw 5000:"</span>, <span class="s">"ok"</span> <span class="kc">if</span> acc.<span class="f">withdraw</span>(<span class="n">5000</span>) <span class="kc">else</span> <span class="s">"rejected"</span>)
+<span class="k">print</span>(<span class="s">"balance:"</span>, acc.<span class="f">balance</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>deposit 500: 1500
 withdraw 300: ok
 withdraw 5000: rejected
@@ -105,30 +106,30 @@ balance: 1200</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre 
     <span class="k">this</span>.#balance = opening;
   }
 
-  deposit(n) {
+  <span class="f">deposit</span>(n) {
     <span class="k">this</span>.#balance += n;
-    <span class="k">return</span> <span class="k">this</span>.#balance;
+    <span class="kc">return</span> <span class="k">this</span>.#balance;
   }
 
-  withdraw(n) {
-    <span class="k">if</span> (n &gt; <span class="k">this</span>.#balance) {
-      <span class="k">return</span> <span class="k">false</span>;
+  <span class="f">withdraw</span>(n) {
+    <span class="kc">if</span> (n &gt; <span class="k">this</span>.#balance) {
+      <span class="kc">return</span> <span class="k">false</span>;
     }
     <span class="k">this</span>.#balance -= n;
-    <span class="k">return</span> <span class="k">true</span>;
+    <span class="kc">return</span> <span class="k">true</span>;
   }
 
-  balance() {
-    <span class="k">return</span> <span class="k">this</span>.#balance;
+  <span class="f">balance</span>() {
+    <span class="kc">return</span> <span class="k">this</span>.#balance;
   }
 }
 
 <span class="k">const</span> acc = <span class="k">new</span> <span class="t">BankAccount</span>(<span class="n">1000</span>);
 <span class="c"><bdi>// acc.#balance = -500;  // SyntaxError: الخاصية private</bdi></span>
-console.log(<span class="s">"deposit 500: "</span> + acc.deposit(<span class="n">500</span>));
-console.log(<span class="s">"withdraw 300: "</span> + (acc.withdraw(<span class="n">300</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>));
-console.log(<span class="s">"withdraw 5000: "</span> + (acc.withdraw(<span class="n">5000</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>));
-console.log(<span class="s">"balance: "</span> + acc.balance());
+console.<span class="f">log</span>(<span class="s">"deposit 500: "</span> + acc.<span class="f">deposit</span>(<span class="n">500</span>));
+console.<span class="f">log</span>(<span class="s">"withdraw 300: "</span> + (acc.<span class="f">withdraw</span>(<span class="n">300</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>));
+console.<span class="f">log</span>(<span class="s">"withdraw 5000: "</span> + (acc.<span class="f">withdraw</span>(<span class="n">5000</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>));
+console.<span class="f">log</span>(<span class="s">"balance: "</span> + acc.<span class="f">balance</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>deposit 500: 1500
 withdraw 300: ok
 withdraw 5000: rejected
@@ -139,41 +140,41 @@ balance: 1200</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre 
     <span class="k">this</span>.balanceValue = opening;
   }
 
-  deposit(n: <span class="k">number</span>): <span class="k">number</span> {
+  <span class="f">deposit</span>(n: <span class="k">number</span>): <span class="k">number</span> {
     <span class="k">this</span>.balanceValue += n;
-    <span class="k">return</span> <span class="k">this</span>.balanceValue;
+    <span class="kc">return</span> <span class="k">this</span>.balanceValue;
   }
 
-  withdraw(n: <span class="k">number</span>): <span class="k">boolean</span> {
-    <span class="k">if</span> (n &gt; <span class="k">this</span>.balanceValue) {
-      <span class="k">return</span> <span class="k">false</span>;
+  <span class="f">withdraw</span>(n: <span class="k">number</span>): <span class="k">boolean</span> {
+    <span class="kc">if</span> (n &gt; <span class="k">this</span>.balanceValue) {
+      <span class="kc">return</span> <span class="k">false</span>;
     }
     <span class="k">this</span>.balanceValue -= n;
-    <span class="k">return</span> <span class="k">true</span>;
+    <span class="kc">return</span> <span class="k">true</span>;
   }
 
-  balance(): <span class="k">number</span> {
-    <span class="k">return</span> <span class="k">this</span>.balanceValue;
+  <span class="f">balance</span>(): <span class="k">number</span> {
+    <span class="kc">return</span> <span class="k">this</span>.balanceValue;
   }
 }
 
 <span class="k">const</span> acc = <span class="k">new</span> <span class="t">BankAccount</span>(<span class="n">1000</span>);
 <span class="c"><bdi>// acc.balanceValue = -500;  // Error: Property is private</bdi></span>
-console.log(<span class="s">"deposit 500: "</span> + acc.deposit(<span class="n">500</span>));
-console.log(<span class="s">"withdraw 300: "</span> + (acc.withdraw(<span class="n">300</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>));
-console.log(<span class="s">"withdraw 5000: "</span> + (acc.withdraw(<span class="n">5000</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>));
-console.log(<span class="s">"balance: "</span> + acc.balance());
+console.<span class="f">log</span>(<span class="s">"deposit 500: "</span> + acc.<span class="f">deposit</span>(<span class="n">500</span>));
+console.<span class="f">log</span>(<span class="s">"withdraw 300: "</span> + (acc.<span class="f">withdraw</span>(<span class="n">300</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>));
+console.<span class="f">log</span>(<span class="s">"withdraw 5000: "</span> + (acc.<span class="f">withdraw</span>(<span class="n">5000</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>));
+console.<span class="f">log</span>(<span class="s">"balance: "</span> + acc.<span class="f">balance</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>deposit 500: 1500
 withdraw 300: ok
 withdraw 5000: rejected
 balance: 1200</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">BankAccount</span> acc = <span class="k">new</span> <span class="t">BankAccount</span>(<span class="n">1000</span>);
         <span class="c"><bdi>// acc.balance = -500;  // Error: الخاصية private</bdi></span>
-        <span class="t">System</span>.out.println(<span class="s">"deposit 500: "</span> + acc.deposit(<span class="n">500</span>));
-        <span class="t">System</span>.out.println(<span class="s">"withdraw 300: "</span> + (acc.withdraw(<span class="n">300</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>));
-        <span class="t">System</span>.out.println(<span class="s">"withdraw 5000: "</span> + (acc.withdraw(<span class="n">5000</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>));
-        <span class="t">System</span>.out.println(<span class="s">"balance: "</span> + acc.balance());
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"deposit 500: "</span> + acc.<span class="f">deposit</span>(<span class="n">500</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"withdraw 300: "</span> + (acc.<span class="f">withdraw</span>(<span class="n">300</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"withdraw 5000: "</span> + (acc.<span class="f">withdraw</span>(<span class="n">5000</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"balance: "</span> + acc.<span class="f">balance</span>());
     }
 }
 
@@ -184,27 +185,27 @@ balance: 1200</code></pre></div><div role="tabpanel" data-lang="java" hidden><pr
         <span class="k">this</span>.balance = opening;
     }
 
-    <span class="k">int</span> deposit(<span class="k">int</span> n) {
+    <span class="k">int</span> <span class="f">deposit</span>(<span class="k">int</span> n) {
         balance += n;
-        <span class="k">return</span> balance;
+        <span class="kc">return</span> balance;
     }
 
-    <span class="k">boolean</span> withdraw(<span class="k">int</span> n) {
-        <span class="k">if</span> (n &gt; balance) {
-            <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">boolean</span> <span class="f">withdraw</span>(<span class="k">int</span> n) {
+        <span class="kc">if</span> (n &gt; balance) {
+            <span class="kc">return</span> <span class="k">false</span>;
         }
         balance -= n;
-        <span class="k">return</span> <span class="k">true</span>;
+        <span class="kc">return</span> <span class="k">true</span>;
     }
 
-    <span class="k">int</span> balance() {
-        <span class="k">return</span> balance;
+    <span class="k">int</span> <span class="f">balance</span>() {
+        <span class="kc">return</span> balance;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>deposit 500: 1500
 withdraw 300: ok
 withdraw 5000: rejected
-balance: 1200</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+balance: 1200</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -231,22 +232,22 @@ balance: 1200</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre 
     <span class="k">public</span> <span class="k">int</span> <span class="t">Deposit</span>(<span class="k">int</span> n)
     {
         balance += n;
-        <span class="k">return</span> balance;
+        <span class="kc">return</span> balance;
     }
 
     <span class="k">public</span> <span class="k">bool</span> <span class="t">Withdraw</span>(<span class="k">int</span> n)
     {
-        <span class="k">if</span> (n &gt; balance)
+        <span class="kc">if</span> (n &gt; balance)
         {
-            <span class="k">return</span> <span class="k">false</span>;
+            <span class="kc">return</span> <span class="k">false</span>;
         }
         balance -= n;
-        <span class="k">return</span> <span class="k">true</span>;
+        <span class="kc">return</span> <span class="k">true</span>;
     }
 
     <span class="k">public</span> <span class="k">int</span> <span class="t">Balance</span>()
     {
-        <span class="k">return</span> balance;
+        <span class="kc">return</span> balance;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>deposit 500: 1500
@@ -258,31 +259,31 @@ balance: 1200</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre
     <span class="k">int</span> balance_; <span class="c"><bdi>// private: الـ class بس يشوفها (الافتراضي في class)</bdi></span>
 
 <span class="k">public</span>:
-    <span class="t">BankAccount</span>(<span class="k">int</span> opening) : balance_(opening) {}
+    <span class="t">BankAccount</span>(<span class="k">int</span> opening) : <span class="f">balance_</span>(opening) {}
 
-    <span class="k">int</span> deposit(<span class="k">int</span> n) {
+    <span class="k">int</span> <span class="f">deposit</span>(<span class="k">int</span> n) {
         balance_ += n;
-        <span class="k">return</span> balance_;
+        <span class="kc">return</span> balance_;
     }
 
-    <span class="k">bool</span> withdraw(<span class="k">int</span> n) {
-        <span class="k">if</span> (n &gt; balance_) {
-            <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">bool</span> <span class="f">withdraw</span>(<span class="k">int</span> n) {
+        <span class="kc">if</span> (n &gt; balance_) {
+            <span class="kc">return</span> <span class="k">false</span>;
         }
         balance_ -= n;
-        <span class="k">return</span> <span class="k">true</span>;
+        <span class="kc">return</span> <span class="k">true</span>;
     }
 
-    <span class="k">int</span> balance() <span class="k">const</span> { <span class="k">return</span> balance_; }
+    <span class="k">int</span> <span class="f">balance</span>() <span class="k">const</span> { <span class="kc">return</span> balance_; }
 };
 
-<span class="k">int</span> main() {
-    <span class="t">BankAccount</span> acc(<span class="n">1000</span>);
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">BankAccount</span> <span class="f">acc</span>(<span class="n">1000</span>);
     <span class="c"><bdi>// acc.balance_ = -500;  // Error: الخاصية private</bdi></span>
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"deposit 500: "</span> &lt;&lt; acc.deposit(<span class="n">500</span>) &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"withdraw 300: "</span> &lt;&lt; (acc.withdraw(<span class="n">300</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>) &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"withdraw 5000: "</span> &lt;&lt; (acc.withdraw(<span class="n">5000</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>) &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"balance: "</span> &lt;&lt; acc.balance() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"deposit 500: "</span> &lt;&lt; acc.<span class="f">deposit</span>(<span class="n">500</span>) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"withdraw 300: "</span> &lt;&lt; (acc.<span class="f">withdraw</span>(<span class="n">300</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"withdraw 5000: "</span> &lt;&lt; (acc.<span class="f">withdraw</span>(<span class="n">5000</span>) ? <span class="s">"ok"</span> : <span class="s">"rejected"</span>) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"balance: "</span> &lt;&lt; acc.<span class="f">balance</span>() &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>deposit 500: 1500
 withdraw 300: ok

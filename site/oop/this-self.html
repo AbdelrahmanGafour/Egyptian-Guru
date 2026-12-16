@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/this-self">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -38,34 +39,34 @@
 <h3>تطبقها إزاي</h3><ol class="points steps"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect class="w" x="5" y="9" width="38" height="30" rx="4"/><rect class="f" x="5" y="9" width="38" height="9" rx="4"/><path class="l" d="M5 28h38M18 18v21M31 18v21"/></svg></span><span>اكتب <code dir="ltr">this.</code> (أو <code dir="ltr">self.</code>) قبل أي خاصية تعدّلها أو تقراها.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg></span><span>استخدمها وقت ما يكون اسم الـ parameter زي اسم الخاصية.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 4a14 14 0 019 25c-3 3-3 5-3 7H18c0-2 0-4-3-7a14 14 0 019-25z"/><path class="l" d="M19 41h10M21 45h6"/></svg></span><span>لو عايز chaining، ارجع <code dir="ltr">this</code> من الدالة بدل ما ترجع void.</span></li></ol></section>
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">class</span> <span class="t">Counter</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">public</span> <span class="k">int</span> <span class="v">$total</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">public</span> <span class="k">int</span> <span class="v">$total</span>) {}
 
-    <span class="k">public</span> <span class="k">function</span> add(<span class="k">int</span> <span class="v">$n</span>): <span class="k">static</span> {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">add</span>(<span class="k">int</span> <span class="v">$n</span>): <span class="k">static</span> {
         <span class="v">$this</span>-&gt;total += <span class="v">$n</span>; <span class="c"><bdi>// $this-&gt;total الخاصية، و $n الـ parameter</bdi></span>
-        <span class="k">return</span> <span class="v">$this</span>;       <span class="c"><bdi>// بنرجّع الـ object نفسه</bdi></span>
+        <span class="kc">return</span> <span class="v">$this</span>;       <span class="c"><bdi>// بنرجّع الـ object نفسه</bdi></span>
     }
 }
 
 <span class="v">$a</span> = <span class="k">new</span> <span class="t">Counter</span>(<span class="n">0</span>);
 <span class="v">$b</span> = <span class="k">new</span> <span class="t">Counter</span>(<span class="n">0</span>);
-<span class="v">$a</span>-&gt;add(<span class="n">2</span>)-&gt;add(<span class="n">3</span>); <span class="c"><bdi>// chaining</bdi></span>
-<span class="v">$b</span>-&gt;add(<span class="n">3</span>);
+<span class="v">$a</span>-&gt;<span class="f">add</span>(<span class="n">2</span>)-&gt;<span class="f">add</span>(<span class="n">3</span>); <span class="c"><bdi>// chaining</bdi></span>
+<span class="v">$b</span>-&gt;<span class="f">add</span>(<span class="n">3</span>);
 <span class="k">echo</span> <span class="v">$a</span>-&gt;total, <span class="t">PHP_EOL</span>;
 <span class="k">echo</span> <span class="v">$b</span>-&gt;total, <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>5
 3</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Counter</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, total):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, total):
         <span class="k">self</span>.total = total  <span class="c"><bdi># self.total الخاصية، و total الـ parameter</bdi></span>
 
-    <span class="k">def</span> add(<span class="k">self</span>, n):
+    <span class="k">def</span> <span class="f">add</span>(<span class="k">self</span>, n):
         <span class="k">self</span>.total += n
-        <span class="k">return</span> <span class="k">self</span>  <span class="c"><bdi># بنرجّع الـ object نفسه</bdi></span>
+        <span class="kc">return</span> <span class="k">self</span>  <span class="c"><bdi># بنرجّع الـ object نفسه</bdi></span>
 
 
 a = <span class="t">Counter</span>(<span class="n">0</span>)
 b = <span class="t">Counter</span>(<span class="n">0</span>)
-a.add(<span class="n">2</span>).add(<span class="n">3</span>)  <span class="c"><bdi># chaining</bdi></span>
-b.add(<span class="n">3</span>)
+a.<span class="f">add</span>(<span class="n">2</span>).<span class="f">add</span>(<span class="n">3</span>)  <span class="c"><bdi># chaining</bdi></span>
+b.<span class="f">add</span>(<span class="n">3</span>)
 <span class="k">print</span>(a.total)
 <span class="k">print</span>(b.total)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>5
@@ -74,18 +75,18 @@ b.add(<span class="n">3</span>)
     <span class="k">this</span>.total = total; <span class="c"><bdi>// this.total الخاصية، و total الـ parameter</bdi></span>
   }
 
-  add(n) {
+  <span class="f">add</span>(n) {
     <span class="k">this</span>.total += n;
-    <span class="k">return</span> <span class="k">this</span>; <span class="c"><bdi>// بنرجّع الـ object نفسه</bdi></span>
+    <span class="kc">return</span> <span class="k">this</span>; <span class="c"><bdi>// بنرجّع الـ object نفسه</bdi></span>
   }
 }
 
 <span class="k">const</span> a = <span class="k">new</span> <span class="t">Counter</span>(<span class="n">0</span>);
 <span class="k">const</span> b = <span class="k">new</span> <span class="t">Counter</span>(<span class="n">0</span>);
-a.add(<span class="n">2</span>).add(<span class="n">3</span>); <span class="c"><bdi>// chaining</bdi></span>
-b.add(<span class="n">3</span>);
-console.log(a.total);
-console.log(b.total);
+a.<span class="f">add</span>(<span class="n">2</span>).<span class="f">add</span>(<span class="n">3</span>); <span class="c"><bdi>// chaining</bdi></span>
+b.<span class="f">add</span>(<span class="n">3</span>);
+console.<span class="f">log</span>(a.total);
+console.<span class="f">log</span>(b.total);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>5
 3</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Counter</span> {
   total: <span class="k">number</span>;
@@ -94,27 +95,27 @@ console.log(b.total);
     <span class="k">this</span>.total = total; <span class="c"><bdi>// this.total الخاصية، و total الـ parameter</bdi></span>
   }
 
-  add(n: <span class="k">number</span>): <span class="k">this</span> {
+  <span class="f">add</span>(n: <span class="k">number</span>): <span class="k">this</span> {
     <span class="k">this</span>.total += n;
-    <span class="k">return</span> <span class="k">this</span>; <span class="c"><bdi>// بنرجّع الـ object نفسه</bdi></span>
+    <span class="kc">return</span> <span class="k">this</span>; <span class="c"><bdi>// بنرجّع الـ object نفسه</bdi></span>
   }
 }
 
 <span class="k">const</span> a = <span class="k">new</span> <span class="t">Counter</span>(<span class="n">0</span>);
 <span class="k">const</span> b = <span class="k">new</span> <span class="t">Counter</span>(<span class="n">0</span>);
-a.add(<span class="n">2</span>).add(<span class="n">3</span>); <span class="c"><bdi>// chaining</bdi></span>
-b.add(<span class="n">3</span>);
-console.log(a.total);
-console.log(b.total);
+a.<span class="f">add</span>(<span class="n">2</span>).<span class="f">add</span>(<span class="n">3</span>); <span class="c"><bdi>// chaining</bdi></span>
+b.<span class="f">add</span>(<span class="n">3</span>);
+console.<span class="f">log</span>(a.total);
+console.<span class="f">log</span>(b.total);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>5
 3</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Counter</span> a = <span class="k">new</span> <span class="t">Counter</span>(<span class="n">0</span>);
         <span class="t">Counter</span> b = <span class="k">new</span> <span class="t">Counter</span>(<span class="n">0</span>);
-        a.add(<span class="n">2</span>).add(<span class="n">3</span>); <span class="c"><bdi>// chaining</bdi></span>
-        b.add(<span class="n">3</span>);
-        <span class="t">System</span>.out.println(a.total);
-        <span class="t">System</span>.out.println(b.total);
+        a.<span class="f">add</span>(<span class="n">2</span>).<span class="f">add</span>(<span class="n">3</span>); <span class="c"><bdi>// chaining</bdi></span>
+        b.<span class="f">add</span>(<span class="n">3</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(a.total);
+        <span class="t">System</span>.out.<span class="f">println</span>(b.total);
     }
 }
 
@@ -125,13 +126,13 @@ console.log(b.total);
         <span class="k">this</span>.total = total; <span class="c"><bdi>// this.total الخاصية، و total الـ parameter</bdi></span>
     }
 
-    <span class="t">Counter</span> add(<span class="k">int</span> n) {
+    <span class="t">Counter</span> <span class="f">add</span>(<span class="k">int</span> n) {
         <span class="k">this</span>.total += n;
-        <span class="k">return</span> <span class="k">this</span>; <span class="c"><bdi>// بنرجّع الـ object نفسه</bdi></span>
+        <span class="kc">return</span> <span class="k">this</span>; <span class="c"><bdi>// بنرجّع الـ object نفسه</bdi></span>
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>5
-3</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+3</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -158,7 +159,7 @@ console.log(b.total);
     <span class="k">public</span> <span class="t">Counter</span> <span class="t">Add</span>(<span class="k">int</span> n)
     {
         <span class="k">this</span>.<span class="t">Total</span> += n;
-        <span class="k">return</span> <span class="k">this</span>; <span class="c"><bdi>// بنرجّع الـ object نفسه</bdi></span>
+        <span class="kc">return</span> <span class="k">this</span>; <span class="c"><bdi>// بنرجّع الـ object نفسه</bdi></span>
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>5
@@ -168,19 +169,19 @@ console.log(b.total);
 <span class="k">public</span>:
     <span class="k">int</span> total;
 
-    <span class="t">Counter</span>(<span class="k">int</span> total) : total(total) {}
+    <span class="t">Counter</span>(<span class="k">int</span> total) : <span class="f">total</span>(total) {}
 
-    <span class="t">Counter</span>&amp; add(<span class="k">int</span> n) {
+    <span class="t">Counter</span>&amp; <span class="f">add</span>(<span class="k">int</span> n) {
         <span class="k">this</span>-&gt;total += n;
-        <span class="k">return</span> *<span class="k">this</span>; <span class="c"><bdi>// بنرجّع الـ object نفسه</bdi></span>
+        <span class="kc">return</span> *<span class="k">this</span>; <span class="c"><bdi>// بنرجّع الـ object نفسه</bdi></span>
     }
 };
 
-<span class="k">int</span> main() {
-    <span class="t">Counter</span> a(<span class="n">0</span>);
-    <span class="t">Counter</span> b(<span class="n">0</span>);
-    a.add(<span class="n">2</span>).add(<span class="n">3</span>); <span class="c"><bdi>// chaining</bdi></span>
-    b.add(<span class="n">3</span>);
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">Counter</span> <span class="f">a</span>(<span class="n">0</span>);
+    <span class="t">Counter</span> <span class="f">b</span>(<span class="n">0</span>);
+    a.<span class="f">add</span>(<span class="n">2</span>).<span class="f">add</span>(<span class="n">3</span>); <span class="c"><bdi>// chaining</bdi></span>
+    b.<span class="f">add</span>(<span class="n">3</span>);
     <span class="k">std</span>::cout &lt;&lt; a.total &lt;&lt; <span class="s">"\n"</span>;
     <span class="k">std</span>::cout &lt;&lt; b.total &lt;&lt; <span class="s">"\n"</span>;
 }

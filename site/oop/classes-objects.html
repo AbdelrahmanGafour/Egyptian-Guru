@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/classes-objects">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -38,40 +39,40 @@
 <h3>تطبقها إزاي</h3><ol class="points steps"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg></span><span>سمّي الـ class باسم بيوصف الحاجة (<code dir="ltr">Student</code> مش <code dir="ltr">Data</code>).</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg></span><span>حدد الخصائص اللي كل object لازم يكون عنده.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 4a14 14 0 019 25c-3 3-3 5-3 7H18c0-2 0-4-3-7a14 14 0 019-25z"/><path class="l" d="M19 41h10M21 45h6"/></svg></span><span>اكتب الدوال اللي بتشتغل على الخصائص دي.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg></span><span>اعمل objects بـ <code dir="ltr">new</code> (في Python بتنده على اسم الـ class).</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect class="w" x="5" y="9" width="38" height="30" rx="4"/><rect class="f" x="5" y="9" width="38" height="9" rx="4"/><path class="l" d="M5 28h38M18 18v21M31 18v21"/></svg></span><span>نادي الدوال على كل object، وغيّر بياناته براحتك.</span></li></ol></section>
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">class</span> <span class="t">Student</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">public</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">public</span> <span class="k">int</span> <span class="v">$grade</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">public</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">public</span> <span class="k">int</span> <span class="v">$grade</span>) {}
 
-    <span class="k">public</span> <span class="k">function</span> describe(): <span class="k">string</span> {
-        <span class="k">return</span> <span class="s">"{$this-&gt;name} is in grade {$this-&gt;grade}"</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">describe</span>(): <span class="k">string</span> {
+        <span class="kc">return</span> <span class="s">"{$this-&gt;name} is in grade {$this-&gt;grade}"</span>;
     }
 }
 
 <span class="v">$mona</span> = <span class="k">new</span> <span class="t">Student</span>(<span class="s">"Mona"</span>, <span class="n">3</span>);
 <span class="v">$omar</span> = <span class="k">new</span> <span class="t">Student</span>(<span class="s">"Omar"</span>, <span class="n">5</span>);
-<span class="k">echo</span> <span class="v">$mona</span>-&gt;describe(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$omar</span>-&gt;describe(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$mona</span>-&gt;<span class="f">describe</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$omar</span>-&gt;<span class="f">describe</span>(), <span class="t">PHP_EOL</span>;
 
 <span class="v">$omar</span>-&gt;grade = <span class="n">6</span>; <span class="c"><bdi>// بيغيّر omar بس</bdi></span>
-<span class="k">echo</span> <span class="v">$omar</span>-&gt;describe(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$omar</span>-&gt;<span class="f">describe</span>(), <span class="t">PHP_EOL</span>;
 <span class="k">echo</span> <span class="v">$mona</span>-&gt;grade, <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona is in grade 3
 Omar is in grade 5
 Omar is in grade 6
 3</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Student</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, name, grade):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, name, grade):
         <span class="k">self</span>.name = name
         <span class="k">self</span>.grade = grade
 
-    <span class="k">def</span> describe(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">f"{self.name} is in grade {self.grade}"</span>
+    <span class="k">def</span> <span class="f">describe</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">f"{self.name} is in grade {self.grade}"</span>
 
 
 mona = <span class="t">Student</span>(<span class="s">"Mona"</span>, <span class="n">3</span>)
 omar = <span class="t">Student</span>(<span class="s">"Omar"</span>, <span class="n">5</span>)
-<span class="k">print</span>(mona.describe())
-<span class="k">print</span>(omar.describe())
+<span class="k">print</span>(mona.<span class="f">describe</span>())
+<span class="k">print</span>(omar.<span class="f">describe</span>())
 
 omar.grade = <span class="n">6</span>  <span class="c"><bdi># بيغيّر omar بس</bdi></span>
-<span class="k">print</span>(omar.describe())
+<span class="k">print</span>(omar.<span class="f">describe</span>())
 <span class="k">print</span>(mona.grade)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona is in grade 3
 Omar is in grade 5
@@ -82,19 +83,19 @@ Omar is in grade 6
     <span class="k">this</span>.grade = grade;
   }
 
-  describe() {
-    <span class="k">return</span> <span class="s">`${this.name} is in grade ${this.grade}`</span>;
+  <span class="f">describe</span>() {
+    <span class="kc">return</span> <span class="s">`${this.name} is in grade ${this.grade}`</span>;
   }
 }
 
 <span class="k">const</span> mona = <span class="k">new</span> <span class="t">Student</span>(<span class="s">"Mona"</span>, <span class="n">3</span>);
 <span class="k">const</span> omar = <span class="k">new</span> <span class="t">Student</span>(<span class="s">"Omar"</span>, <span class="n">5</span>);
-console.log(mona.describe());
-console.log(omar.describe());
+console.<span class="f">log</span>(mona.<span class="f">describe</span>());
+console.<span class="f">log</span>(omar.<span class="f">describe</span>());
 
 omar.grade = <span class="n">6</span>; <span class="c"><bdi>// بيغيّر omar بس</bdi></span>
-console.log(omar.describe());
-console.log(mona.grade);
+console.<span class="f">log</span>(omar.<span class="f">describe</span>());
+console.<span class="f">log</span>(mona.grade);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona is in grade 3
 Omar is in grade 5
 Omar is in grade 6
@@ -107,32 +108,32 @@ Omar is in grade 6
     <span class="k">this</span>.grade = grade;
   }
 
-  describe(): <span class="k">string</span> {
-    <span class="k">return</span> <span class="s">`${this.name} is in grade ${this.grade}`</span>;
+  <span class="f">describe</span>(): <span class="k">string</span> {
+    <span class="kc">return</span> <span class="s">`${this.name} is in grade ${this.grade}`</span>;
   }
 }
 
 <span class="k">const</span> mona = <span class="k">new</span> <span class="t">Student</span>(<span class="s">"Mona"</span>, <span class="n">3</span>);
 <span class="k">const</span> omar = <span class="k">new</span> <span class="t">Student</span>(<span class="s">"Omar"</span>, <span class="n">5</span>);
-console.log(mona.describe());
-console.log(omar.describe());
+console.<span class="f">log</span>(mona.<span class="f">describe</span>());
+console.<span class="f">log</span>(omar.<span class="f">describe</span>());
 
 omar.grade = <span class="n">6</span>; <span class="c"><bdi>// بيغيّر omar بس</bdi></span>
-console.log(omar.describe());
-console.log(mona.grade);
+console.<span class="f">log</span>(omar.<span class="f">describe</span>());
+console.<span class="f">log</span>(mona.grade);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona is in grade 3
 Omar is in grade 5
 Omar is in grade 6
 3</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Student</span> mona = <span class="k">new</span> <span class="t">Student</span>(<span class="s">"Mona"</span>, <span class="n">3</span>);
         <span class="t">Student</span> omar = <span class="k">new</span> <span class="t">Student</span>(<span class="s">"Omar"</span>, <span class="n">5</span>);
-        <span class="t">System</span>.out.println(mona.describe());
-        <span class="t">System</span>.out.println(omar.describe());
+        <span class="t">System</span>.out.<span class="f">println</span>(mona.<span class="f">describe</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(omar.<span class="f">describe</span>());
 
         omar.grade = <span class="n">6</span>; <span class="c"><bdi>// بيغيّر omar بس</bdi></span>
-        <span class="t">System</span>.out.println(omar.describe());
-        <span class="t">System</span>.out.println(mona.grade);
+        <span class="t">System</span>.out.<span class="f">println</span>(omar.<span class="f">describe</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(mona.grade);
     }
 }
 
@@ -145,14 +146,14 @@ Omar is in grade 6
         <span class="k">this</span>.grade = grade;
     }
 
-    <span class="t">String</span> describe() {
-        <span class="k">return</span> name + <span class="s">" is in grade "</span> + grade;
+    <span class="t">String</span> <span class="f">describe</span>() {
+        <span class="kc">return</span> name + <span class="s">" is in grade "</span> + grade;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona is in grade 3
 Omar is in grade 5
 Omar is in grade 6
-3</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+3</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -182,7 +183,7 @@ Omar is in grade 6
 
     <span class="k">public</span> <span class="k">string</span> <span class="t">Describe</span>()
     {
-        <span class="k">return</span> <span class="t">Name</span> + <span class="s">" is in grade "</span> + <span class="t">Grade</span>;
+        <span class="kc">return</span> <span class="t">Name</span> + <span class="s">" is in grade "</span> + <span class="t">Grade</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona is in grade 3
@@ -196,21 +197,21 @@ Omar is in grade 6
     <span class="k">std</span>::string name;
     <span class="k">int</span> grade;
 
-    <span class="t">Student</span>(<span class="k">std</span>::string name, <span class="k">int</span> grade) : name(name), grade(grade) {}
+    <span class="t">Student</span>(<span class="k">std</span>::string name, <span class="k">int</span> grade) : <span class="f">name</span>(name), <span class="f">grade</span>(grade) {}
 
-    <span class="k">std</span>::string describe() <span class="k">const</span> {
-        <span class="k">return</span> name + <span class="s">" is in grade "</span> + <span class="k">std</span>::to_string(grade);
+    <span class="k">std</span>::string <span class="f">describe</span>() <span class="k">const</span> {
+        <span class="kc">return</span> name + <span class="s">" is in grade "</span> + <span class="k">std</span>::<span class="f">to_string</span>(grade);
     }
 };
 
-<span class="k">int</span> main() {
-    <span class="t">Student</span> mona(<span class="s">"Mona"</span>, <span class="n">3</span>);
-    <span class="t">Student</span> omar(<span class="s">"Omar"</span>, <span class="n">5</span>);
-    <span class="k">std</span>::cout &lt;&lt; mona.describe() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; omar.describe() &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">Student</span> <span class="f">mona</span>(<span class="s">"Mona"</span>, <span class="n">3</span>);
+    <span class="t">Student</span> <span class="f">omar</span>(<span class="s">"Omar"</span>, <span class="n">5</span>);
+    <span class="k">std</span>::cout &lt;&lt; mona.<span class="f">describe</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; omar.<span class="f">describe</span>() &lt;&lt; <span class="s">"\n"</span>;
 
     omar.grade = <span class="n">6</span>; <span class="c"><bdi>// بيغيّر omar بس</bdi></span>
-    <span class="k">std</span>::cout &lt;&lt; omar.describe() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; omar.<span class="f">describe</span>() &lt;&lt; <span class="s">"\n"</span>;
     <span class="k">std</span>::cout &lt;&lt; mona.grade &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona is in grade 3

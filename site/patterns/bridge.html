@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="pattern c-patterns" data-base="../" data-page="patterns/bridge">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,108 +40,108 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="c"><bdi>// الناحية الأولى: الـ output هيطلع إزاي</bdi></span>
 <span class="k">interface</span> <span class="t">Renderer</span> {
-    <span class="k">public</span> <span class="k">function</span> render(<span class="k">string</span> <span class="v">$title</span>, <span class="k">array</span> <span class="v">$rows</span>): <span class="k">string</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">render</span>(<span class="k">string</span> <span class="v">$title</span>, <span class="k">array</span> <span class="v">$rows</span>): <span class="k">string</span>;
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">TextRenderer</span> <span class="k">implements</span> <span class="t">Renderer</span> {
-    <span class="k">public</span> <span class="k">function</span> render(<span class="k">string</span> <span class="v">$title</span>, <span class="k">array</span> <span class="v">$rows</span>): <span class="k">string</span> {
-        <span class="k">return</span> <span class="s">"$title: "</span> . implode(<span class="s">' | '</span>, <span class="v">$rows</span>);
+    <span class="k">public</span> <span class="k">function</span> <span class="f">render</span>(<span class="k">string</span> <span class="v">$title</span>, <span class="k">array</span> <span class="v">$rows</span>): <span class="k">string</span> {
+        <span class="kc">return</span> <span class="s">"$title: "</span> . <span class="f">implode</span>(<span class="s">' | '</span>, <span class="v">$rows</span>);
     }
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">HtmlRenderer</span> <span class="k">implements</span> <span class="t">Renderer</span> {
-    <span class="k">public</span> <span class="k">function</span> render(<span class="k">string</span> <span class="v">$title</span>, <span class="k">array</span> <span class="v">$rows</span>): <span class="k">string</span> {
-        <span class="k">return</span> <span class="s">"&lt;h1&gt;$title&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;"</span> . implode(<span class="s">'&lt;/li&gt;&lt;li&gt;'</span>, <span class="v">$rows</span>) . <span class="s">'&lt;/li&gt;&lt;/ul&gt;'</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">render</span>(<span class="k">string</span> <span class="v">$title</span>, <span class="k">array</span> <span class="v">$rows</span>): <span class="k">string</span> {
+        <span class="kc">return</span> <span class="s">"&lt;h1&gt;$title&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;"</span> . <span class="f">implode</span>(<span class="s">'&lt;/li&gt;&lt;li&gt;'</span>, <span class="v">$rows</span>) . <span class="s">'&lt;/li&gt;&lt;/ul&gt;'</span>;
     }
 }
 
 <span class="c"><bdi>// الناحية التانية: نوع الـ report، وشايل reference (الـ bridge) للـ renderer</bdi></span>
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">Report</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">protected</span> <span class="t">Renderer</span> <span class="v">$renderer</span>) {}
-    <span class="k">abstract</span> <span class="k">public</span> <span class="k">function</span> show(): <span class="k">string</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">protected</span> <span class="t">Renderer</span> <span class="v">$renderer</span>) {}
+    <span class="k">abstract</span> <span class="k">public</span> <span class="k">function</span> <span class="f">show</span>(): <span class="k">string</span>;
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">SalesReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-    <span class="k">public</span> <span class="k">function</span> show(): <span class="k">string</span> { <span class="k">return</span> <span class="v">$this</span>-&gt;renderer-&gt;render(<span class="s">'Sales'</span>, [<span class="s">'Jan 40'</span>, <span class="s">'Feb 55'</span>]); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">show</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="v">$this</span>-&gt;renderer-&gt;<span class="f">render</span>(<span class="s">'Sales'</span>, [<span class="s">'Jan 40'</span>, <span class="s">'Feb 55'</span>]); }
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">LeadsReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-    <span class="k">public</span> <span class="k">function</span> show(): <span class="k">string</span> { <span class="k">return</span> <span class="v">$this</span>-&gt;renderer-&gt;render(<span class="s">'Leads'</span>, [<span class="s">'Web 12'</span>, <span class="s">'Ads 30'</span>]); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">show</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="v">$this</span>-&gt;renderer-&gt;<span class="f">render</span>(<span class="s">'Leads'</span>, [<span class="s">'Web 12'</span>, <span class="s">'Ads 30'</span>]); }
 }
 
-<span class="k">echo</span> (<span class="k">new</span> <span class="t">SalesReport</span>(<span class="k">new</span> <span class="t">TextRenderer</span>()))-&gt;show(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> (<span class="k">new</span> <span class="t">LeadsReport</span>(<span class="k">new</span> <span class="t">HtmlRenderer</span>()))-&gt;show(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> (<span class="k">new</span> <span class="t">SalesReport</span>(<span class="k">new</span> <span class="t">TextRenderer</span>()))-&gt;<span class="f">show</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> (<span class="k">new</span> <span class="t">LeadsReport</span>(<span class="k">new</span> <span class="t">HtmlRenderer</span>()))-&gt;<span class="f">show</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sales: Jan 40 | Feb 55
-&lt;h1&gt;Leads&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;Web 12&lt;/li&gt;&lt;li&gt;Ads 30&lt;/li&gt;&lt;/ul&gt;</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">from</span> abc <span class="k">import</span> <span class="t">ABC</span>, abstractmethod
+&lt;h1&gt;Leads&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;Web 12&lt;/li&gt;&lt;li&gt;Ads 30&lt;/li&gt;&lt;/ul&gt;</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> abc <span class="kc">import</span> <span class="t">ABC</span>, abstractmethod
 
 
 <span class="c"><bdi># الناحية الأولى: الـ output هيطلع إزاي</bdi></span>
 <span class="k">class</span> <span class="t">TextRenderer</span>:
-    <span class="k">def</span> render(<span class="k">self</span>, title, rows):
-        <span class="k">return</span> <span class="s">f"{title}: "</span> + <span class="s">" | "</span>.join(rows)
+    <span class="k">def</span> <span class="f">render</span>(<span class="k">self</span>, title, rows):
+        <span class="kc">return</span> <span class="s">f"{title}: "</span> + <span class="s">" | "</span>.<span class="f">join</span>(rows)
 
 
 <span class="k">class</span> <span class="t">HtmlRenderer</span>:
-    <span class="k">def</span> render(<span class="k">self</span>, title, rows):
-        items = <span class="s">""</span>.join(<span class="s">f"&lt;li&gt;{row}&lt;/li&gt;"</span> <span class="k">for</span> row <span class="k">in</span> rows)
-        <span class="k">return</span> <span class="s">f"&lt;h1&gt;{title}&lt;/h1&gt;&lt;ul&gt;{items}&lt;/ul&gt;"</span>
+    <span class="k">def</span> <span class="f">render</span>(<span class="k">self</span>, title, rows):
+        items = <span class="s">""</span>.<span class="f">join</span>(<span class="s">f"&lt;li&gt;{row}&lt;/li&gt;"</span> <span class="kc">for</span> row <span class="k">in</span> rows)
+        <span class="kc">return</span> <span class="s">f"&lt;h1&gt;{title}&lt;/h1&gt;&lt;ul&gt;{items}&lt;/ul&gt;"</span>
 
 
 <span class="c"><bdi># الناحية التانية: نوع الـ report، وشايل reference (الـ bridge) للـ renderer</bdi></span>
 <span class="k">class</span> <span class="t">Report</span>(<span class="t">ABC</span>):
-    <span class="k">def</span> __init__(<span class="k">self</span>, renderer):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, renderer):
         <span class="k">self</span>.renderer = renderer
 
     @abstractmethod
-    <span class="k">def</span> show(<span class="k">self</span>) -&gt; str: ...
+    <span class="k">def</span> <span class="f">show</span>(<span class="k">self</span>) -&gt; str: ...
 
 
 <span class="k">class</span> <span class="t">SalesReport</span>(<span class="t">Report</span>):
-    <span class="k">def</span> show(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.renderer.render(<span class="s">"Sales"</span>, [<span class="s">"Jan 40"</span>, <span class="s">"Feb 55"</span>])
+    <span class="k">def</span> <span class="f">show</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.renderer.<span class="f">render</span>(<span class="s">"Sales"</span>, [<span class="s">"Jan 40"</span>, <span class="s">"Feb 55"</span>])
 
 
 <span class="k">class</span> <span class="t">LeadsReport</span>(<span class="t">Report</span>):
-    <span class="k">def</span> show(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.renderer.render(<span class="s">"Leads"</span>, [<span class="s">"Web 12"</span>, <span class="s">"Ads 30"</span>])
+    <span class="k">def</span> <span class="f">show</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.renderer.<span class="f">render</span>(<span class="s">"Leads"</span>, [<span class="s">"Web 12"</span>, <span class="s">"Ads 30"</span>])
 
 
-<span class="k">print</span>(<span class="t">SalesReport</span>(<span class="t">TextRenderer</span>()).show())
-<span class="k">print</span>(<span class="t">LeadsReport</span>(<span class="t">HtmlRenderer</span>()).show())
+<span class="k">print</span>(<span class="t">SalesReport</span>(<span class="t">TextRenderer</span>()).<span class="f">show</span>())
+<span class="k">print</span>(<span class="t">LeadsReport</span>(<span class="t">HtmlRenderer</span>()).<span class="f">show</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sales: Jan 40 | Feb 55
 &lt;h1&gt;Leads&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;Web 12&lt;/li&gt;&lt;li&gt;Ads 30&lt;/li&gt;&lt;/ul&gt;</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// الناحية الأولى: الـ output هيطلع إزاي</bdi></span>
 <span class="k">class</span> <span class="t">TextRenderer</span> {
-  render(title, rows) { <span class="k">return</span> <span class="s">`${title}: `</span> + rows.join(<span class="s">" | "</span>); }
+  <span class="f">render</span>(title, rows) { <span class="kc">return</span> <span class="s">`${title}: `</span> + rows.<span class="f">join</span>(<span class="s">" | "</span>); }
 }
 <span class="k">class</span> <span class="t">HtmlRenderer</span> {
-  render(title, rows) {
-    <span class="k">const</span> items = rows.map((row) =&gt; <span class="s">`&lt;li&gt;${row}&lt;/li&gt;`</span>).join(<span class="s">""</span>);
-    <span class="k">return</span> <span class="s">`&lt;h1&gt;${title}&lt;/h1&gt;&lt;ul&gt;${items}&lt;/ul&gt;`</span>;
+  <span class="f">render</span>(title, rows) {
+    <span class="k">const</span> items = rows.<span class="f">map</span>((row) =&gt; <span class="s">`&lt;li&gt;${row}&lt;/li&gt;`</span>).<span class="f">join</span>(<span class="s">""</span>);
+    <span class="kc">return</span> <span class="s">`&lt;h1&gt;${title}&lt;/h1&gt;&lt;ul&gt;${items}&lt;/ul&gt;`</span>;
   }
 }
 
 <span class="c"><bdi>// الناحية التانية: نوع الـ report، وشايل reference (الـ bridge) للـ renderer</bdi></span>
 <span class="k">class</span> <span class="t">Report</span> {
   <span class="k">constructor</span>(renderer) { <span class="k">this</span>.renderer = renderer; }
-  show() { <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"subclass must implement"</span>); }
+  <span class="f">show</span>() { <span class="kc">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"subclass must implement"</span>); }
 }
 <span class="k">class</span> <span class="t">SalesReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-  show() { <span class="k">return</span> <span class="k">this</span>.renderer.render(<span class="s">"Sales"</span>, [<span class="s">"Jan 40"</span>, <span class="s">"Feb 55"</span>]); }
+  <span class="f">show</span>() { <span class="kc">return</span> <span class="k">this</span>.renderer.<span class="f">render</span>(<span class="s">"Sales"</span>, [<span class="s">"Jan 40"</span>, <span class="s">"Feb 55"</span>]); }
 }
 <span class="k">class</span> <span class="t">LeadsReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-  show() { <span class="k">return</span> <span class="k">this</span>.renderer.render(<span class="s">"Leads"</span>, [<span class="s">"Web 12"</span>, <span class="s">"Ads 30"</span>]); }
+  <span class="f">show</span>() { <span class="kc">return</span> <span class="k">this</span>.renderer.<span class="f">render</span>(<span class="s">"Leads"</span>, [<span class="s">"Web 12"</span>, <span class="s">"Ads 30"</span>]); }
 }
 
-console.log(<span class="k">new</span> <span class="t">SalesReport</span>(<span class="k">new</span> <span class="t">TextRenderer</span>()).show());
-console.log(<span class="k">new</span> <span class="t">LeadsReport</span>(<span class="k">new</span> <span class="t">HtmlRenderer</span>()).show());
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">SalesReport</span>(<span class="k">new</span> <span class="t">TextRenderer</span>()).<span class="f">show</span>());
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">LeadsReport</span>(<span class="k">new</span> <span class="t">HtmlRenderer</span>()).<span class="f">show</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sales: Jan 40 | Feb 55
 &lt;h1&gt;Leads&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;Web 12&lt;/li&gt;&lt;li&gt;Ads 30&lt;/li&gt;&lt;/ul&gt;</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// الناحية الأولى: الـ output هيطلع إزاي</bdi></span>
 <span class="k">interface</span> <span class="t">Renderer</span> {
-  render(title: <span class="k">string</span>, rows: <span class="k">string</span>[]): <span class="k">string</span>;
+  <span class="f">render</span>(title: <span class="k">string</span>, rows: <span class="k">string</span>[]): <span class="k">string</span>;
 }
 <span class="k">class</span> <span class="t">TextRenderer</span> <span class="k">implements</span> <span class="t">Renderer</span> {
-  render(title: <span class="k">string</span>, rows: <span class="k">string</span>[]): <span class="k">string</span> { <span class="k">return</span> <span class="s">`${title}: `</span> + rows.join(<span class="s">" | "</span>); }
+  <span class="f">render</span>(title: <span class="k">string</span>, rows: <span class="k">string</span>[]): <span class="k">string</span> { <span class="kc">return</span> <span class="s">`${title}: `</span> + rows.<span class="f">join</span>(<span class="s">" | "</span>); }
 }
 <span class="k">class</span> <span class="t">HtmlRenderer</span> <span class="k">implements</span> <span class="t">Renderer</span> {
-  render(title: <span class="k">string</span>, rows: <span class="k">string</span>[]): <span class="k">string</span> {
-    <span class="k">const</span> items = rows.map((row) =&gt; <span class="s">`&lt;li&gt;${row}&lt;/li&gt;`</span>).join(<span class="s">""</span>);
-    <span class="k">return</span> <span class="s">`&lt;h1&gt;${title}&lt;/h1&gt;&lt;ul&gt;${items}&lt;/ul&gt;`</span>;
+  <span class="f">render</span>(title: <span class="k">string</span>, rows: <span class="k">string</span>[]): <span class="k">string</span> {
+    <span class="k">const</span> items = rows.<span class="f">map</span>((row) =&gt; <span class="s">`&lt;li&gt;${row}&lt;/li&gt;`</span>).<span class="f">join</span>(<span class="s">""</span>);
+    <span class="kc">return</span> <span class="s">`&lt;h1&gt;${title}&lt;/h1&gt;&lt;ul&gt;${items}&lt;/ul&gt;`</span>;
   }
 }
 
@@ -148,43 +149,43 @@ console.log(<span class="k">new</span> <span class="t">LeadsReport</span>(<span 
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">Report</span> {
   <span class="k">protected</span> renderer: <span class="t">Renderer</span>;
   <span class="k">constructor</span>(renderer: <span class="t">Renderer</span>) { <span class="k">this</span>.renderer = renderer; }
-  <span class="k">abstract</span> show(): <span class="k">string</span>;
+  <span class="k">abstract</span> <span class="f">show</span>(): <span class="k">string</span>;
 }
 <span class="k">class</span> <span class="t">SalesReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-  show(): <span class="k">string</span> { <span class="k">return</span> <span class="k">this</span>.renderer.render(<span class="s">"Sales"</span>, [<span class="s">"Jan 40"</span>, <span class="s">"Feb 55"</span>]); }
+  <span class="f">show</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="k">this</span>.renderer.<span class="f">render</span>(<span class="s">"Sales"</span>, [<span class="s">"Jan 40"</span>, <span class="s">"Feb 55"</span>]); }
 }
 <span class="k">class</span> <span class="t">LeadsReport</span> <span class="k">extends</span> <span class="t">Report</span> {
-  show(): <span class="k">string</span> { <span class="k">return</span> <span class="k">this</span>.renderer.render(<span class="s">"Leads"</span>, [<span class="s">"Web 12"</span>, <span class="s">"Ads 30"</span>]); }
+  <span class="f">show</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="k">this</span>.renderer.<span class="f">render</span>(<span class="s">"Leads"</span>, [<span class="s">"Web 12"</span>, <span class="s">"Ads 30"</span>]); }
 }
 
-console.log(<span class="k">new</span> <span class="t">SalesReport</span>(<span class="k">new</span> <span class="t">TextRenderer</span>()).show());
-console.log(<span class="k">new</span> <span class="t">LeadsReport</span>(<span class="k">new</span> <span class="t">HtmlRenderer</span>()).show());
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">SalesReport</span>(<span class="k">new</span> <span class="t">TextRenderer</span>()).<span class="f">show</span>());
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">LeadsReport</span>(<span class="k">new</span> <span class="t">HtmlRenderer</span>()).<span class="f">show</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sales: Jan 40 | Feb 55
-&lt;h1&gt;Leads&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;Web 12&lt;/li&gt;&lt;li&gt;Ads 30&lt;/li&gt;&lt;/ul&gt;</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> java.util.<span class="t">List</span>;
+&lt;h1&gt;Leads&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;Web 12&lt;/li&gt;&lt;li&gt;Ads 30&lt;/li&gt;&lt;/ul&gt;</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> java.util.<span class="t">List</span>;
 
 <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
-        <span class="t">System</span>.out.println(<span class="k">new</span> <span class="t">SalesReport</span>(<span class="k">new</span> <span class="t">TextRenderer</span>()).show());
-        <span class="t">System</span>.out.println(<span class="k">new</span> <span class="t">LeadsReport</span>(<span class="k">new</span> <span class="t">HtmlRenderer</span>()).show());
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="k">new</span> <span class="t">SalesReport</span>(<span class="k">new</span> <span class="t">TextRenderer</span>()).<span class="f">show</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="k">new</span> <span class="t">LeadsReport</span>(<span class="k">new</span> <span class="t">HtmlRenderer</span>()).<span class="f">show</span>());
     }
 }
 
 <span class="c"><bdi>// الناحية الأولى: الـ output هيطلع إزاي</bdi></span>
 <span class="k">interface</span> <span class="t">Renderer</span> {
-    <span class="t">String</span> render(<span class="t">String</span> title, <span class="t">List</span>&lt;<span class="t">String</span>&gt; rows);
+    <span class="t">String</span> <span class="f">render</span>(<span class="t">String</span> title, <span class="t">List</span>&lt;<span class="t">String</span>&gt; rows);
 }
 
 <span class="k">class</span> <span class="t">TextRenderer</span> <span class="k">implements</span> <span class="t">Renderer</span> {
-    <span class="k">public</span> <span class="t">String</span> render(<span class="t">String</span> title, <span class="t">List</span>&lt;<span class="t">String</span>&gt; rows) {
-        <span class="k">return</span> title + <span class="s">": "</span> + <span class="t">String</span>.join(<span class="s">" | "</span>, rows);
+    <span class="k">public</span> <span class="t">String</span> <span class="f">render</span>(<span class="t">String</span> title, <span class="t">List</span>&lt;<span class="t">String</span>&gt; rows) {
+        <span class="kc">return</span> title + <span class="s">": "</span> + <span class="t">String</span>.<span class="f">join</span>(<span class="s">" | "</span>, rows);
     }
 }
 
 <span class="k">class</span> <span class="t">HtmlRenderer</span> <span class="k">implements</span> <span class="t">Renderer</span> {
-    <span class="k">public</span> <span class="t">String</span> render(<span class="t">String</span> title, <span class="t">List</span>&lt;<span class="t">String</span>&gt; rows) {
+    <span class="k">public</span> <span class="t">String</span> <span class="f">render</span>(<span class="t">String</span> title, <span class="t">List</span>&lt;<span class="t">String</span>&gt; rows) {
         <span class="t">StringBuilder</span> items = <span class="k">new</span> <span class="t">StringBuilder</span>();
-        <span class="k">for</span> (<span class="t">String</span> row : rows) items.append(<span class="s">"&lt;li&gt;"</span>).append(row).append(<span class="s">"&lt;/li&gt;"</span>);
-        <span class="k">return</span> <span class="s">"&lt;h1&gt;"</span> + title + <span class="s">"&lt;/h1&gt;&lt;ul&gt;"</span> + items + <span class="s">"&lt;/ul&gt;"</span>;
+        <span class="kc">for</span> (<span class="t">String</span> row : rows) items.<span class="f">append</span>(<span class="s">"&lt;li&gt;"</span>).<span class="f">append</span>(row).<span class="f">append</span>(<span class="s">"&lt;/li&gt;"</span>);
+        <span class="kc">return</span> <span class="s">"&lt;h1&gt;"</span> + title + <span class="s">"&lt;/h1&gt;&lt;ul&gt;"</span> + items + <span class="s">"&lt;/ul&gt;"</span>;
     }
 }
 
@@ -194,24 +195,24 @@ console.log(<span class="k">new</span> <span class="t">LeadsReport</span>(<span 
 
     <span class="t">Report</span>(<span class="t">Renderer</span> renderer) { <span class="k">this</span>.renderer = renderer; }
 
-    <span class="k">abstract</span> <span class="t">String</span> show();
+    <span class="k">abstract</span> <span class="t">String</span> <span class="f">show</span>();
 }
 
 <span class="k">class</span> <span class="t">SalesReport</span> <span class="k">extends</span> <span class="t">Report</span> {
     <span class="t">SalesReport</span>(<span class="t">Renderer</span> renderer) { <span class="k">super</span>(renderer); }
 
-    <span class="t">String</span> show() { <span class="k">return</span> renderer.render(<span class="s">"Sales"</span>, <span class="t">List</span>.of(<span class="s">"Jan 40"</span>, <span class="s">"Feb 55"</span>)); }
+    <span class="t">String</span> <span class="f">show</span>() { <span class="kc">return</span> renderer.<span class="f">render</span>(<span class="s">"Sales"</span>, <span class="t">List</span>.<span class="f">of</span>(<span class="s">"Jan 40"</span>, <span class="s">"Feb 55"</span>)); }
 }
 
 <span class="k">class</span> <span class="t">LeadsReport</span> <span class="k">extends</span> <span class="t">Report</span> {
     <span class="t">LeadsReport</span>(<span class="t">Renderer</span> renderer) { <span class="k">super</span>(renderer); }
 
-    <span class="t">String</span> show() { <span class="k">return</span> renderer.render(<span class="s">"Leads"</span>, <span class="t">List</span>.of(<span class="s">"Web 12"</span>, <span class="s">"Ads 30"</span>)); }
+    <span class="t">String</span> <span class="f">show</span>() { <span class="kc">return</span> renderer.<span class="f">render</span>(<span class="s">"Leads"</span>, <span class="t">List</span>.<span class="f">of</span>(<span class="s">"Web 12"</span>, <span class="s">"Ads 30"</span>)); }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sales: Jan 40 | Feb 55
-&lt;h1&gt;Leads&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;Web 12&lt;/li&gt;&lt;li&gt;Ads 30&lt;/li&gt;&lt;/ul&gt;</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Linq</span>;
+&lt;h1&gt;Leads&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;Web 12&lt;/li&gt;&lt;li&gt;Ads 30&lt;/li&gt;&lt;/ul&gt;</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Linq</span>;
 
 <span class="t">Console</span>.<span class="t">WriteLine</span>(<span class="k">new</span> <span class="t">SalesReport</span>(<span class="k">new</span> <span class="t">TextRenderer</span>()).<span class="t">Show</span>());
 <span class="t">Console</span>.<span class="t">WriteLine</span>(<span class="k">new</span> <span class="t">LeadsReport</span>(<span class="k">new</span> <span class="t">HtmlRenderer</span>()).<span class="t">Show</span>());
@@ -232,7 +233,7 @@ console.log(<span class="k">new</span> <span class="t">LeadsReport</span>(<span 
     <span class="k">public</span> <span class="k">string</span> <span class="t">Render</span>(<span class="k">string</span> title, <span class="t">IEnumerable</span>&lt;<span class="k">string</span>&gt; rows)
     {
         <span class="k">string</span> items = <span class="k">string</span>.<span class="t">Concat</span>(rows.<span class="t">Select</span>(row =&gt; $<span class="s">"&lt;li&gt;{row}&lt;/li&gt;"</span>));
-        <span class="k">return</span> $<span class="s">"&lt;h1&gt;{title}&lt;/h1&gt;&lt;ul&gt;{items}&lt;/ul&gt;"</span>;
+        <span class="kc">return</span> $<span class="s">"&lt;h1&gt;{title}&lt;/h1&gt;&lt;ul&gt;{items}&lt;/ul&gt;"</span>;
     }
 }
 
@@ -248,14 +249,14 @@ console.log(<span class="k">new</span> <span class="t">LeadsReport</span>(<span 
 
 <span class="k">class</span> <span class="t">SalesReport</span> : <span class="t">Report</span>
 {
-    <span class="k">public</span> <span class="t">SalesReport</span>(<span class="t">IRenderer</span> renderer) : base(renderer) { }
+    <span class="k">public</span> <span class="t">SalesReport</span>(<span class="t">IRenderer</span> renderer) : <span class="f">base</span>(renderer) { }
 
     <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Show</span>() =&gt; <span class="t">Renderer</span>.<span class="t">Render</span>(<span class="s">"Sales"</span>, <span class="k">new</span>[] { <span class="s">"Jan 40"</span>, <span class="s">"Feb 55"</span> });
 }
 
 <span class="k">class</span> <span class="t">LeadsReport</span> : <span class="t">Report</span>
 {
-    <span class="k">public</span> <span class="t">LeadsReport</span>(<span class="t">IRenderer</span> renderer) : base(renderer) { }
+    <span class="k">public</span> <span class="t">LeadsReport</span>(<span class="t">IRenderer</span> renderer) : <span class="f">base</span>(renderer) { }
 
     <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Show</span>() =&gt; <span class="t">Renderer</span>.<span class="t">Render</span>(<span class="s">"Leads"</span>, <span class="k">new</span>[] { <span class="s">"Web 12"</span>, <span class="s">"Ads 30"</span> });
 }
@@ -267,50 +268,50 @@ console.log(<span class="k">new</span> <span class="t">LeadsReport</span>(<span 
 
 <span class="c"><bdi>// الناحية الأولى: الـ output هيطلع إزاي</bdi></span>
 <span class="k">struct</span> <span class="t">Renderer</span> {
-    <span class="k">virtual</span> ~<span class="t">Renderer</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string render(<span class="k">const</span> <span class="k">std</span>::string&amp; title, <span class="k">const</span> <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt;&amp; rows) <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">Renderer</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">render</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; title, <span class="k">const</span> <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt;&amp; rows) <span class="k">const</span> = <span class="n">0</span>;
 };
 
 <span class="k">struct</span> <span class="t">TextRenderer</span> : <span class="t">Renderer</span> {
-    <span class="k">std</span>::string render(<span class="k">const</span> <span class="k">std</span>::string&amp; title, <span class="k">const</span> <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt;&amp; rows) <span class="k">const</span> <span class="k">override</span> {
+    <span class="k">std</span>::string <span class="f">render</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; title, <span class="k">const</span> <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt;&amp; rows) <span class="k">const</span> <span class="k">override</span> {
         <span class="k">std</span>::string out = title + <span class="s">": "</span>;
-        <span class="k">for</span> (<span class="k">std</span>::size_t i = <span class="n">0</span>; i &lt; rows.size(); ++i) out += (i ? <span class="s">" | "</span> : <span class="s">""</span>) + rows[i];
-        <span class="k">return</span> out;
+        <span class="kc">for</span> (<span class="k">std</span>::size_t i = <span class="n">0</span>; i &lt; rows.<span class="f">size</span>(); ++i) out += (i ? <span class="s">" | "</span> : <span class="s">""</span>) + rows[i];
+        <span class="kc">return</span> out;
     }
 };
 
 <span class="k">struct</span> <span class="t">HtmlRenderer</span> : <span class="t">Renderer</span> {
-    <span class="k">std</span>::string render(<span class="k">const</span> <span class="k">std</span>::string&amp; title, <span class="k">const</span> <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt;&amp; rows) <span class="k">const</span> <span class="k">override</span> {
+    <span class="k">std</span>::string <span class="f">render</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; title, <span class="k">const</span> <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt;&amp; rows) <span class="k">const</span> <span class="k">override</span> {
         <span class="k">std</span>::string items;
-        <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; row : rows) items += <span class="s">"&lt;li&gt;"</span> + row + <span class="s">"&lt;/li&gt;"</span>;
-        <span class="k">return</span> <span class="s">"&lt;h1&gt;"</span> + title + <span class="s">"&lt;/h1&gt;&lt;ul&gt;"</span> + items + <span class="s">"&lt;/ul&gt;"</span>;
+        <span class="kc">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; row : rows) items += <span class="s">"&lt;li&gt;"</span> + row + <span class="s">"&lt;/li&gt;"</span>;
+        <span class="kc">return</span> <span class="s">"&lt;h1&gt;"</span> + title + <span class="s">"&lt;/h1&gt;&lt;ul&gt;"</span> + items + <span class="s">"&lt;/ul&gt;"</span>;
     }
 };
 
 <span class="c"><bdi>// الناحية التانية: نوع الـ report، وشايل reference (الـ bridge) للـ renderer</bdi></span>
 <span class="k">class</span> <span class="t">Report</span> {
 <span class="k">public</span>:
-    <span class="k">explicit</span> <span class="t">Report</span>(<span class="k">std</span>::unique_ptr&lt;<span class="t">Renderer</span>&gt; renderer) : renderer_(<span class="k">std</span>::move(renderer)) {}
-    <span class="k">virtual</span> ~<span class="t">Report</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string show() <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">explicit</span> <span class="t">Report</span>(<span class="k">std</span>::unique_ptr&lt;<span class="t">Renderer</span>&gt; renderer) : <span class="f">renderer_</span>(<span class="k">std</span>::<span class="f">move</span>(renderer)) {}
+    <span class="k">virtual</span> ~<span class="t">Report</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">show</span>() <span class="k">const</span> = <span class="n">0</span>;
 
 <span class="k">protected</span>:
     <span class="k">std</span>::unique_ptr&lt;<span class="t">Renderer</span>&gt; renderer_;
 };
 
 <span class="k">struct</span> <span class="t">SalesReport</span> : <span class="t">Report</span> {
-    <span class="k">using</span> <span class="t">Report</span>::<span class="t">Report</span>;
-    <span class="k">std</span>::string show() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> renderer_-&gt;render(<span class="s">"Sales"</span>, {<span class="s">"Jan 40"</span>, <span class="s">"Feb 55"</span>}); }
+    <span class="kc">using</span> <span class="t">Report</span>::<span class="t">Report</span>;
+    <span class="k">std</span>::string <span class="f">show</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> renderer_-&gt;<span class="f">render</span>(<span class="s">"Sales"</span>, {<span class="s">"Jan 40"</span>, <span class="s">"Feb 55"</span>}); }
 };
 
 <span class="k">struct</span> <span class="t">LeadsReport</span> : <span class="t">Report</span> {
-    <span class="k">using</span> <span class="t">Report</span>::<span class="t">Report</span>;
-    <span class="k">std</span>::string show() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> renderer_-&gt;render(<span class="s">"Leads"</span>, {<span class="s">"Web 12"</span>, <span class="s">"Ads 30"</span>}); }
+    <span class="kc">using</span> <span class="t">Report</span>::<span class="t">Report</span>;
+    <span class="k">std</span>::string <span class="f">show</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> renderer_-&gt;<span class="f">render</span>(<span class="s">"Leads"</span>, {<span class="s">"Web 12"</span>, <span class="s">"Ads 30"</span>}); }
 };
 
-<span class="k">int</span> main() {
-    <span class="k">std</span>::cout &lt;&lt; <span class="t">SalesReport</span>(<span class="k">std</span>::make_unique&lt;<span class="t">TextRenderer</span>&gt;()).show() &lt;&lt; <span class="s">'\n'</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="t">LeadsReport</span>(<span class="k">std</span>::make_unique&lt;<span class="t">HtmlRenderer</span>&gt;()).show() &lt;&lt; <span class="s">'\n'</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="k">std</span>::cout &lt;&lt; <span class="t">SalesReport</span>(<span class="k">std</span>::make_unique&lt;<span class="t">TextRenderer</span>&gt;()).<span class="f">show</span>() &lt;&lt; <span class="s">'\n'</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="t">LeadsReport</span>(<span class="k">std</span>::make_unique&lt;<span class="t">HtmlRenderer</span>&gt;()).<span class="f">show</span>() &lt;&lt; <span class="s">'\n'</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sales: Jan 40 | Feb 55
 &lt;h1&gt;Leads&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;Web 12&lt;/li&gt;&lt;li&gt;Ads 30&lt;/li&gt;&lt;/ul&gt;</code></pre></div></div><h3>الكود شغال إزاي</h3><ol class="points walk"><li><span class="pa"><svg viewBox="0 0 238 71" width="238" height="71" aria-hidden="true"><g class="a"><path d="M154.0 26H140.0"/><path d="M145.0 21l-5 5 5 5"/></g><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="196.8" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="182.8" y="12.0" aria-hidden="true"><path class="l" d="M6 6v36h36"/><rect class="f" x="11" y="26" width="7" height="16" rx="1"/><rect class="d" x="21" y="18" width="7" height="24" rx="1"/><rect class="f" x="31" y="10" width="7" height="32" rx="1"/></svg><text x="196.8" y="63" direction="ltr">SalesReport</text></g><g class="n"><circle cx="108.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="94.0" y="12.0" aria-hidden="true"><path class="f" d="M9 11v26c0 4 7 6 15 6s15-2 15-6V11z"/><ellipse class="w" cx="24" cy="11" rx="15" ry="6"/><path class="l" d="M9 24c0 4 7 6 15 6s15-2 15-6"/></svg><text x="108.0" y="63" direction="rtl">بيانات</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M18 19c0-9 13-8 12 0 0 5-6 5-6 11"/><circle class="d" cx="24" cy="36" r="2"/></svg><text x="30.0" y="63" direction="rtl">شكل؟</text></g></svg></span><span><code dir="ltr">SalesReport</code> عنده البيانات، بس مش عارف هتطلع بأي شكل.</span></li><li><span class="pa"><svg viewBox="0 0 225 71" width="225" height="71" aria-hidden="true"><g class="a"><path d="M159.1 26H145.1"/><path d="M150.1 21l-5 5 5 5"/></g><g class="a"><path d="M81.1 26H67.1"/><path d="M72.1 21l-5 5 5 5"/></g><g class="n"><circle cx="192.9" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="178.9" y="12.0" aria-hidden="true"><rect class="w" x="4" y="7" width="40" height="28" rx="4"/><rect class="f" x="9" y="12" width="30" height="7" rx="2"/><path class="l" d="M9 26h18M16 43h16M24 35v8"/></svg><text x="192.9" y="63" direction="ltr">Renderer</text></g><g class="n"><circle cx="113.1" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="99.1" y="12.0" aria-hidden="true"><path class="f" d="M3 24C9 14 16 10 24 10s15 4 21 14c-6 10-13 14-21 14S9 34 3 24z"/><circle class="w" cx="24" cy="24" r="8"/><circle class="d" cx="24" cy="24" r="3.5"/></svg><text x="113.1" y="63" direction="rtl">شكل</text></g><g class="n"><circle cx="32.5" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="18.5" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M18 19c0-9 13-8 12 0 0 5-6 5-6 11"/><circle class="d" cx="24" cy="36" r="2"/></svg><text x="32.5" y="63" direction="rtl">بيانات؟</text></g></svg></span><span>الـ Renderer عارف الشكل، بس مش عارف البيانات جاية منين.</span></li><li><span class="pa"><svg viewBox="0 0 340 71" width="340" height="71" aria-hidden="true"><g class="a"><path d="M216.0 26H202.0"/><path d="M207.0 21l-5 5 5 5"/></g><g class="a"><path d="M138.0 26H124.0"/><path d="M129.0 21l-5 5 5 5"/></g><g class="n"><circle cx="310.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="296.0" y="12.0" aria-hidden="true"><path class="l" d="M6 6v36h36"/><rect class="f" x="11" y="26" width="7" height="16" rx="1"/><rect class="d" x="21" y="18" width="7" height="24" rx="1"/><rect class="f" x="31" y="10" width="7" height="32" rx="1"/></svg><text x="310.0" y="63" direction="ltr">sales</text></g><g class="n"><circle cx="248.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="234.0" y="12.0" aria-hidden="true"><circle class="f" cx="17" cy="17" r="7"/><path class="f" d="M4 40c0-9 6-14 13-14s13 5 13 14z"/><circle class="w" cx="33" cy="14" r="6"/><path class="w" d="M30 25c8-2 14 4 14 12H34"/></svg><text x="248.0" y="63" direction="ltr">leads</text></g><g class="n"><circle cx="170.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="156.0" y="12.0" aria-hidden="true"><rect class="f" x="4" y="17" width="24" height="14" rx="7"/><rect class="w" x="20" y="17" width="24" height="14" rx="7"/><path class="l" d="M17 24h14"/></svg><text x="170.0" y="63" direction="rtl">ركّب</text></g><g class="n"><circle cx="92.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="78.0" y="12.0" aria-hidden="true"><path class="f" d="M11 4h18l10 10v30H11z"/><path class="w" d="M29 4v10h10"/><path class="l" d="M17 24h16M17 31h16"/></svg><text x="92.0" y="63" direction="ltr">text</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M5 24h38M24 5c-13 12-13 26 0 38 13-12 13-26 0-38"/></svg><text x="30.0" y="63" direction="ltr">HTML</text></g></svg></span><span>بنركبهم وقت ما نعمل الـ object: sales مع text، و leads مع HTML.</span></li></ol></section>

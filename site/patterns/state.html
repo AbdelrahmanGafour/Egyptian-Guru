@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="pattern c-patterns" data-base="../" data-page="patterns/state">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -38,190 +39,190 @@
 <h3>تطبقه إزاي</h3><ol class="points steps"><li><span class="pa"><svg viewBox="0 0 216 71" width="216" height="71" aria-hidden="true"><g class="a"><path d="M154.0 26H140.0"/><path d="M145.0 21l-5 5 5 5"/></g><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="186.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="172.0" y="12.0" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg><text x="186.0" y="63" direction="ltr">Fresh</text></g><g class="n"><circle cx="108.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="94.0" y="12.0" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg><text x="108.0" y="63" direction="ltr">Paid</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><rect class="f" x="3" y="13" width="26" height="21" rx="3"/><path class="f" d="M29 20h9l7 8v6H29z"/><circle class="w" cx="12" cy="36" r="5"/><circle class="w" cx="36" cy="36" r="5"/></svg><text x="30.0" y="63" direction="ltr">Shipped</text></g></svg></span><span>ارسم الـ state diagram والـ transitions الأول.</span></li><li><span class="pa"><svg viewBox="0 0 147 84" width="147" height="84" aria-hidden="true"><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="112.5" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="98.5" y="12.0" aria-hidden="true"><path class="f" d="M8 14h10c-3-10 14-10 11 0h11v10c10-3 10 14 0 11v8H8z"/></svg><text x="112.5" y="63" direction="ltr">interface</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg><text x="30.0" y="63" direction="rtl">عمليات</text><text x="30.0" y="76" direction="rtl">متأثرة</text></g></svg></span><span>اكتب interface بالعمليات المتأثرة.</span></li><li><span class="pa"><svg viewBox="0 0 159 71" width="159" height="71" aria-hidden="true"><g class="a"><path d="M91.0 26H77.0"/><path d="M82.0 21l-5 5 5 5"/></g><g class="n"><circle cx="125.9" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="111.9" y="12.0" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg><text x="125.9" y="63" direction="rtl">كل ⁦state⁩</text></g><g class="n"><circle cx="37.5" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="23.5" y="12.0" aria-hidden="true"><rect class="f" x="4" y="17" width="24" height="14" rx="7"/><rect class="w" x="20" y="17" width="24" height="14" rx="7"/><path class="l" d="M17 24h14"/></svg><text x="37.5" y="63" direction="ltr">transition</text></g></svg></span><span>class لكل state، وحدد فيه الـ transition.</span></li><li><span class="pa"><svg viewBox="0 0 235 71" width="235" height="71" aria-hidden="true"><g class="a"><path d="M172.8 26H158.8"/><path d="M163.8 21l-5 5 5 5"/></g><g class="a"><path d="M91.6 26H77.6"/><path d="M82.6 21l-5 5 5 5"/></g><g class="n"><circle cx="204.8" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="190.8" y="12.0" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg><text x="204.8" y="63" direction="ltr">Context</text></g><g class="n"><circle cx="125.2" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="111.2" y="12.0" aria-hidden="true"><rect class="f" x="4" y="17" width="24" height="14" rx="7"/><rect class="w" x="20" y="17" width="24" height="14" rx="7"/><path class="l" d="M17 24h14"/></svg><text x="125.2" y="63" direction="ltr">delegate</text></g><g class="n"><circle cx="37.8" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="23.8" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M16 16l16 16M32 16L16 32"/></svg><text x="37.8" y="63" direction="rtl">من غير ⁦if⁩</text></g></svg></span><span>خلّي الـ Context يـ delegate من غير ما يعمل check.</span></li></ol></section>
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">interface</span> <span class="t">OrderState</span> {
-    <span class="k">public</span> <span class="k">function</span> pay(<span class="t">Order</span> <span class="v">$order</span>): <span class="k">string</span>;
-    <span class="k">public</span> <span class="k">function</span> ship(<span class="t">Order</span> <span class="v">$order</span>): <span class="k">string</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">pay</span>(<span class="t">Order</span> <span class="v">$order</span>): <span class="k">string</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">ship</span>(<span class="t">Order</span> <span class="v">$order</span>): <span class="k">string</span>;
 }
 
 <span class="k">final</span> <span class="k">class</span> <span class="t">Order</span> {
     <span class="k">public</span> <span class="t">OrderState</span> <span class="v">$state</span>;
-    <span class="k">public</span> <span class="k">function</span> __construct() { <span class="v">$this</span>-&gt;state = <span class="k">new</span> <span class="t">Fresh</span>(); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>() { <span class="v">$this</span>-&gt;state = <span class="k">new</span> <span class="t">Fresh</span>(); }
 
     <span class="c"><bdi>// الـ order بيـ delegate للـ state الحالية</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> pay(): <span class="k">string</span> { <span class="k">return</span> <span class="v">$this</span>-&gt;state-&gt;pay(<span class="v">$this</span>); }
-    <span class="k">public</span> <span class="k">function</span> ship(): <span class="k">string</span> { <span class="k">return</span> <span class="v">$this</span>-&gt;state-&gt;ship(<span class="v">$this</span>); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">pay</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="v">$this</span>-&gt;state-&gt;<span class="f">pay</span>(<span class="v">$this</span>); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">ship</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="v">$this</span>-&gt;state-&gt;<span class="f">ship</span>(<span class="v">$this</span>); }
 }
 
 <span class="k">final</span> <span class="k">class</span> <span class="t">Fresh</span> <span class="k">implements</span> <span class="t">OrderState</span> {
-    <span class="k">public</span> <span class="k">function</span> pay(<span class="t">Order</span> <span class="v">$o</span>): <span class="k">string</span> { <span class="v">$o</span>-&gt;state = <span class="k">new</span> <span class="t">Paid</span>(); <span class="k">return</span> <span class="s">'payment received'</span>; }
-    <span class="k">public</span> <span class="k">function</span> ship(<span class="t">Order</span> <span class="v">$o</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">'cannot ship before payment'</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">pay</span>(<span class="t">Order</span> <span class="v">$o</span>): <span class="k">string</span> { <span class="v">$o</span>-&gt;state = <span class="k">new</span> <span class="t">Paid</span>(); <span class="kc">return</span> <span class="s">'payment received'</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">ship</span>(<span class="t">Order</span> <span class="v">$o</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">'cannot ship before payment'</span>; }
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">Paid</span> <span class="k">implements</span> <span class="t">OrderState</span> {
-    <span class="k">public</span> <span class="k">function</span> pay(<span class="t">Order</span> <span class="v">$o</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">'already paid'</span>; }
-    <span class="k">public</span> <span class="k">function</span> ship(<span class="t">Order</span> <span class="v">$o</span>): <span class="k">string</span> { <span class="v">$o</span>-&gt;state = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="k">return</span> <span class="s">'shipped'</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">pay</span>(<span class="t">Order</span> <span class="v">$o</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">'already paid'</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">ship</span>(<span class="t">Order</span> <span class="v">$o</span>): <span class="k">string</span> { <span class="v">$o</span>-&gt;state = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="kc">return</span> <span class="s">'shipped'</span>; }
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">Shipped</span> <span class="k">implements</span> <span class="t">OrderState</span> {
-    <span class="k">public</span> <span class="k">function</span> pay(<span class="t">Order</span> <span class="v">$o</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">'already paid'</span>; }
-    <span class="k">public</span> <span class="k">function</span> ship(<span class="t">Order</span> <span class="v">$o</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">'already shipped'</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">pay</span>(<span class="t">Order</span> <span class="v">$o</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">'already paid'</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">ship</span>(<span class="t">Order</span> <span class="v">$o</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">'already shipped'</span>; }
 }
 
 <span class="v">$order</span> = <span class="k">new</span> <span class="t">Order</span>();
-<span class="k">echo</span> <span class="v">$order</span>-&gt;ship(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$order</span>-&gt;pay(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$order</span>-&gt;ship(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$order</span>-&gt;pay(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$order</span>-&gt;<span class="f">ship</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$order</span>-&gt;<span class="f">pay</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$order</span>-&gt;<span class="f">ship</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$order</span>-&gt;<span class="f">pay</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>cannot ship before payment
 payment received
 shipped
 already paid</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Fresh</span>:
-    <span class="k">def</span> pay(<span class="k">self</span>, order):
+    <span class="k">def</span> <span class="f">pay</span>(<span class="k">self</span>, order):
         order.state = <span class="t">Paid</span>()
-        <span class="k">return</span> <span class="s">"payment received"</span>
+        <span class="kc">return</span> <span class="s">"payment received"</span>
 
-    <span class="k">def</span> ship(<span class="k">self</span>, order):
-        <span class="k">return</span> <span class="s">"cannot ship before payment"</span>
+    <span class="k">def</span> <span class="f">ship</span>(<span class="k">self</span>, order):
+        <span class="kc">return</span> <span class="s">"cannot ship before payment"</span>
 
 
 <span class="k">class</span> <span class="t">Paid</span>:
-    <span class="k">def</span> pay(<span class="k">self</span>, order):
-        <span class="k">return</span> <span class="s">"already paid"</span>
+    <span class="k">def</span> <span class="f">pay</span>(<span class="k">self</span>, order):
+        <span class="kc">return</span> <span class="s">"already paid"</span>
 
-    <span class="k">def</span> ship(<span class="k">self</span>, order):
+    <span class="k">def</span> <span class="f">ship</span>(<span class="k">self</span>, order):
         order.state = <span class="t">Shipped</span>()
-        <span class="k">return</span> <span class="s">"shipped"</span>
+        <span class="kc">return</span> <span class="s">"shipped"</span>
 
 
 <span class="k">class</span> <span class="t">Shipped</span>:
-    <span class="k">def</span> pay(<span class="k">self</span>, order):
-        <span class="k">return</span> <span class="s">"already paid"</span>
+    <span class="k">def</span> <span class="f">pay</span>(<span class="k">self</span>, order):
+        <span class="kc">return</span> <span class="s">"already paid"</span>
 
-    <span class="k">def</span> ship(<span class="k">self</span>, order):
-        <span class="k">return</span> <span class="s">"already shipped"</span>
+    <span class="k">def</span> <span class="f">ship</span>(<span class="k">self</span>, order):
+        <span class="kc">return</span> <span class="s">"already shipped"</span>
 
 
 <span class="k">class</span> <span class="t">Order</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>):
         <span class="k">self</span>.state = <span class="t">Fresh</span>()
 
     <span class="c"><bdi># الـ order بيـ delegate للـ state الحالية</bdi></span>
-    <span class="k">def</span> pay(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.state.pay(<span class="k">self</span>)
+    <span class="k">def</span> <span class="f">pay</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.state.<span class="f">pay</span>(<span class="k">self</span>)
 
-    <span class="k">def</span> ship(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.state.ship(<span class="k">self</span>)
+    <span class="k">def</span> <span class="f">ship</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.state.<span class="f">ship</span>(<span class="k">self</span>)
 
 
 order = <span class="t">Order</span>()
-<span class="k">print</span>(order.ship())
-<span class="k">print</span>(order.pay())
-<span class="k">print</span>(order.ship())
-<span class="k">print</span>(order.pay())
+<span class="k">print</span>(order.<span class="f">ship</span>())
+<span class="k">print</span>(order.<span class="f">pay</span>())
+<span class="k">print</span>(order.<span class="f">ship</span>())
+<span class="k">print</span>(order.<span class="f">pay</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>cannot ship before payment
 payment received
 shipped
 already paid</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Fresh</span> {
-  pay(order) { order.state = <span class="k">new</span> <span class="t">Paid</span>(); <span class="k">return</span> <span class="s">"payment received"</span>; }
-  ship() { <span class="k">return</span> <span class="s">"cannot ship before payment"</span>; }
+  <span class="f">pay</span>(order) { order.state = <span class="k">new</span> <span class="t">Paid</span>(); <span class="kc">return</span> <span class="s">"payment received"</span>; }
+  <span class="f">ship</span>() { <span class="kc">return</span> <span class="s">"cannot ship before payment"</span>; }
 }
 <span class="k">class</span> <span class="t">Paid</span> {
-  pay() { <span class="k">return</span> <span class="s">"already paid"</span>; }
-  ship(order) { order.state = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="k">return</span> <span class="s">"shipped"</span>; }
+  <span class="f">pay</span>() { <span class="kc">return</span> <span class="s">"already paid"</span>; }
+  <span class="f">ship</span>(order) { order.state = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="kc">return</span> <span class="s">"shipped"</span>; }
 }
 <span class="k">class</span> <span class="t">Shipped</span> {
-  pay() { <span class="k">return</span> <span class="s">"already paid"</span>; }
-  ship() { <span class="k">return</span> <span class="s">"already shipped"</span>; }
+  <span class="f">pay</span>() { <span class="kc">return</span> <span class="s">"already paid"</span>; }
+  <span class="f">ship</span>() { <span class="kc">return</span> <span class="s">"already shipped"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Order</span> {
   state = <span class="k">new</span> <span class="t">Fresh</span>();
 
   <span class="c"><bdi>// الـ order بيـ delegate للـ state الحالية</bdi></span>
-  pay() { <span class="k">return</span> <span class="k">this</span>.state.pay(<span class="k">this</span>); }
-  ship() { <span class="k">return</span> <span class="k">this</span>.state.ship(<span class="k">this</span>); }
+  <span class="f">pay</span>() { <span class="kc">return</span> <span class="k">this</span>.state.<span class="f">pay</span>(<span class="k">this</span>); }
+  <span class="f">ship</span>() { <span class="kc">return</span> <span class="k">this</span>.state.<span class="f">ship</span>(<span class="k">this</span>); }
 }
 
 <span class="k">const</span> order = <span class="k">new</span> <span class="t">Order</span>();
-console.log(order.ship());
-console.log(order.pay());
-console.log(order.ship());
-console.log(order.pay());
+console.<span class="f">log</span>(order.<span class="f">ship</span>());
+console.<span class="f">log</span>(order.<span class="f">pay</span>());
+console.<span class="f">log</span>(order.<span class="f">ship</span>());
+console.<span class="f">log</span>(order.<span class="f">pay</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>cannot ship before payment
 payment received
 shipped
 already paid</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">interface</span> <span class="t">State</span> {
-  pay(order: <span class="t">Order</span>): <span class="k">string</span>;
-  ship(order: <span class="t">Order</span>): <span class="k">string</span>;
+  <span class="f">pay</span>(order: <span class="t">Order</span>): <span class="k">string</span>;
+  <span class="f">ship</span>(order: <span class="t">Order</span>): <span class="k">string</span>;
 }
 
 <span class="k">class</span> <span class="t">Fresh</span> <span class="k">implements</span> <span class="t">State</span> {
-  pay(order: <span class="t">Order</span>): <span class="k">string</span> { order.state = <span class="k">new</span> <span class="t">Paid</span>(); <span class="k">return</span> <span class="s">"payment received"</span>; }
-  ship(_order: <span class="t">Order</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"cannot ship before payment"</span>; }
+  <span class="f">pay</span>(order: <span class="t">Order</span>): <span class="k">string</span> { order.state = <span class="k">new</span> <span class="t">Paid</span>(); <span class="kc">return</span> <span class="s">"payment received"</span>; }
+  <span class="f">ship</span>(_order: <span class="t">Order</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"cannot ship before payment"</span>; }
 }
 <span class="k">class</span> <span class="t">Paid</span> <span class="k">implements</span> <span class="t">State</span> {
-  pay(_order: <span class="t">Order</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"already paid"</span>; }
-  ship(order: <span class="t">Order</span>): <span class="k">string</span> { order.state = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="k">return</span> <span class="s">"shipped"</span>; }
+  <span class="f">pay</span>(_order: <span class="t">Order</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"already paid"</span>; }
+  <span class="f">ship</span>(order: <span class="t">Order</span>): <span class="k">string</span> { order.state = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="kc">return</span> <span class="s">"shipped"</span>; }
 }
 <span class="k">class</span> <span class="t">Shipped</span> <span class="k">implements</span> <span class="t">State</span> {
-  pay(_order: <span class="t">Order</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"already paid"</span>; }
-  ship(_order: <span class="t">Order</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"already shipped"</span>; }
+  <span class="f">pay</span>(_order: <span class="t">Order</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"already paid"</span>; }
+  <span class="f">ship</span>(_order: <span class="t">Order</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"already shipped"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Order</span> {
   state: <span class="t">State</span> = <span class="k">new</span> <span class="t">Fresh</span>();
 
   <span class="c"><bdi>// الـ order بيـ delegate للـ state الحالية</bdi></span>
-  pay(): <span class="k">string</span> { <span class="k">return</span> <span class="k">this</span>.state.pay(<span class="k">this</span>); }
-  ship(): <span class="k">string</span> { <span class="k">return</span> <span class="k">this</span>.state.ship(<span class="k">this</span>); }
+  <span class="f">pay</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="k">this</span>.state.<span class="f">pay</span>(<span class="k">this</span>); }
+  <span class="f">ship</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="k">this</span>.state.<span class="f">ship</span>(<span class="k">this</span>); }
 }
 
 <span class="k">const</span> order = <span class="k">new</span> <span class="t">Order</span>();
-console.log(order.ship());
-console.log(order.pay());
-console.log(order.ship());
-console.log(order.pay());
+console.<span class="f">log</span>(order.<span class="f">ship</span>());
+console.<span class="f">log</span>(order.<span class="f">pay</span>());
+console.<span class="f">log</span>(order.<span class="f">ship</span>());
+console.<span class="f">log</span>(order.<span class="f">pay</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>cannot ship before payment
 payment received
 shipped
 already paid</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Order</span> order = <span class="k">new</span> <span class="t">Order</span>();
-        <span class="t">System</span>.out.println(order.ship());
-        <span class="t">System</span>.out.println(order.pay());
-        <span class="t">System</span>.out.println(order.ship());
-        <span class="t">System</span>.out.println(order.pay());
+        <span class="t">System</span>.out.<span class="f">println</span>(order.<span class="f">ship</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(order.<span class="f">pay</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(order.<span class="f">ship</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(order.<span class="f">pay</span>());
     }
 }
 
 <span class="k">interface</span> <span class="t">State</span> {
-    <span class="t">String</span> pay(<span class="t">Order</span> order);
-    <span class="t">String</span> ship(<span class="t">Order</span> order);
+    <span class="t">String</span> <span class="f">pay</span>(<span class="t">Order</span> order);
+    <span class="t">String</span> <span class="f">ship</span>(<span class="t">Order</span> order);
 }
 
 <span class="k">class</span> <span class="t">Fresh</span> <span class="k">implements</span> <span class="t">State</span> {
-    <span class="k">public</span> <span class="t">String</span> pay(<span class="t">Order</span> order) { order.state = <span class="k">new</span> <span class="t">Paid</span>(); <span class="k">return</span> <span class="s">"payment received"</span>; }
-    <span class="k">public</span> <span class="t">String</span> ship(<span class="t">Order</span> order) { <span class="k">return</span> <span class="s">"cannot ship before payment"</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">pay</span>(<span class="t">Order</span> order) { order.state = <span class="k">new</span> <span class="t">Paid</span>(); <span class="kc">return</span> <span class="s">"payment received"</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">ship</span>(<span class="t">Order</span> order) { <span class="kc">return</span> <span class="s">"cannot ship before payment"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Paid</span> <span class="k">implements</span> <span class="t">State</span> {
-    <span class="k">public</span> <span class="t">String</span> pay(<span class="t">Order</span> order) { <span class="k">return</span> <span class="s">"already paid"</span>; }
-    <span class="k">public</span> <span class="t">String</span> ship(<span class="t">Order</span> order) { order.state = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="k">return</span> <span class="s">"shipped"</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">pay</span>(<span class="t">Order</span> order) { <span class="kc">return</span> <span class="s">"already paid"</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">ship</span>(<span class="t">Order</span> order) { order.state = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="kc">return</span> <span class="s">"shipped"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Shipped</span> <span class="k">implements</span> <span class="t">State</span> {
-    <span class="k">public</span> <span class="t">String</span> pay(<span class="t">Order</span> order) { <span class="k">return</span> <span class="s">"already paid"</span>; }
-    <span class="k">public</span> <span class="t">String</span> ship(<span class="t">Order</span> order) { <span class="k">return</span> <span class="s">"already shipped"</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">pay</span>(<span class="t">Order</span> order) { <span class="kc">return</span> <span class="s">"already paid"</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">ship</span>(<span class="t">Order</span> order) { <span class="kc">return</span> <span class="s">"already shipped"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Order</span> {
     <span class="t">State</span> state = <span class="k">new</span> <span class="t">Fresh</span>();
 
     <span class="c"><bdi>// الـ order بيـ delegate للـ state الحالية</bdi></span>
-    <span class="t">String</span> pay() { <span class="k">return</span> state.pay(<span class="k">this</span>); }
-    <span class="t">String</span> ship() { <span class="k">return</span> state.ship(<span class="k">this</span>); }
+    <span class="t">String</span> <span class="f">pay</span>() { <span class="kc">return</span> state.<span class="f">pay</span>(<span class="k">this</span>); }
+    <span class="t">String</span> <span class="f">ship</span>() { <span class="kc">return</span> state.<span class="f">ship</span>(<span class="k">this</span>); }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>cannot ship before payment
 payment received
 shipped
-already paid</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+already paid</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">var</span> order = <span class="k">new</span> <span class="t">Order</span>();
 <span class="t">Console</span>.<span class="t">WriteLine</span>(order.<span class="t">Ship</span>());
@@ -237,14 +238,14 @@ already paid</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre d
 
 <span class="k">class</span> <span class="t">Fresh</span> : <span class="t">IState</span>
 {
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Pay</span>(<span class="t">Order</span> order) { order.<span class="t">State</span> = <span class="k">new</span> <span class="t">Paid</span>(); <span class="k">return</span> <span class="s">"payment received"</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Pay</span>(<span class="t">Order</span> order) { order.<span class="t">State</span> = <span class="k">new</span> <span class="t">Paid</span>(); <span class="kc">return</span> <span class="s">"payment received"</span>; }
     <span class="k">public</span> <span class="k">string</span> <span class="t">Ship</span>(<span class="t">Order</span> order) =&gt; <span class="s">"cannot ship before payment"</span>;
 }
 
 <span class="k">class</span> <span class="t">Paid</span> : <span class="t">IState</span>
 {
     <span class="k">public</span> <span class="k">string</span> <span class="t">Pay</span>(<span class="t">Order</span> order) =&gt; <span class="s">"already paid"</span>;
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Ship</span>(<span class="t">Order</span> order) { order.<span class="t">State</span> = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="k">return</span> <span class="s">"shipped"</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Ship</span>(<span class="t">Order</span> order) { order.<span class="t">State</span> = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="kc">return</span> <span class="s">"shipped"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Shipped</span> : <span class="t">IState</span>
@@ -271,9 +272,9 @@ already paid</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre 
 <span class="k">class</span> <span class="t">Order</span>;
 
 <span class="k">struct</span> <span class="t">State</span> {
-    <span class="k">virtual</span> ~<span class="t">State</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string pay(<span class="t">Order</span>&amp; order) = <span class="n">0</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string ship(<span class="t">Order</span>&amp; order) = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">State</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">pay</span>(<span class="t">Order</span>&amp; order) = <span class="n">0</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">ship</span>(<span class="t">Order</span>&amp; order) = <span class="n">0</span>;
 };
 
 <span class="k">class</span> <span class="t">Order</span> {
@@ -281,46 +282,46 @@ already paid</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre 
     <span class="t">Order</span>();
 
     <span class="c"><bdi>// الـ order بيـ delegate للـ state الحالية</bdi></span>
-    <span class="k">std</span>::string pay() { <span class="k">return</span> state_-&gt;pay(*<span class="k">this</span>); }
-    <span class="k">std</span>::string ship() { <span class="k">return</span> state_-&gt;ship(*<span class="k">this</span>); }
+    <span class="k">std</span>::string <span class="f">pay</span>() { <span class="kc">return</span> state_-&gt;<span class="f">pay</span>(*<span class="k">this</span>); }
+    <span class="k">std</span>::string <span class="f">ship</span>() { <span class="kc">return</span> state_-&gt;<span class="f">ship</span>(*<span class="k">this</span>); }
 
-    <span class="k">void</span> setState(<span class="k">std</span>::unique_ptr&lt;<span class="t">State</span>&gt; state) { state_ = <span class="k">std</span>::move(state); }
+    <span class="k">void</span> <span class="f">setState</span>(<span class="k">std</span>::unique_ptr&lt;<span class="t">State</span>&gt; state) { state_ = <span class="k">std</span>::<span class="f">move</span>(state); }
 
 <span class="k">private</span>:
     <span class="k">std</span>::unique_ptr&lt;<span class="t">State</span>&gt; state_;
 };
 
 <span class="k">struct</span> <span class="t">Shipped</span> : <span class="t">State</span> {
-    <span class="k">std</span>::string pay(<span class="t">Order</span>&amp;) <span class="k">override</span> { <span class="k">return</span> <span class="s">"already paid"</span>; }
-    <span class="k">std</span>::string ship(<span class="t">Order</span>&amp;) <span class="k">override</span> { <span class="k">return</span> <span class="s">"already shipped"</span>; }
+    <span class="k">std</span>::string <span class="f">pay</span>(<span class="t">Order</span>&amp;) <span class="k">override</span> { <span class="kc">return</span> <span class="s">"already paid"</span>; }
+    <span class="k">std</span>::string <span class="f">ship</span>(<span class="t">Order</span>&amp;) <span class="k">override</span> { <span class="kc">return</span> <span class="s">"already shipped"</span>; }
 };
 
 <span class="k">struct</span> <span class="t">Paid</span> : <span class="t">State</span> {
-    <span class="k">std</span>::string pay(<span class="t">Order</span>&amp;) <span class="k">override</span> { <span class="k">return</span> <span class="s">"already paid"</span>; }
-    <span class="k">std</span>::string ship(<span class="t">Order</span>&amp; order) <span class="k">override</span> {
+    <span class="k">std</span>::string <span class="f">pay</span>(<span class="t">Order</span>&amp;) <span class="k">override</span> { <span class="kc">return</span> <span class="s">"already paid"</span>; }
+    <span class="k">std</span>::string <span class="f">ship</span>(<span class="t">Order</span>&amp; order) <span class="k">override</span> {
         <span class="k">std</span>::string result = <span class="s">"shipped"</span>;
-        order.setState(<span class="k">std</span>::make_unique&lt;<span class="t">Shipped</span>&gt;());  <span class="c"><bdi>// آخر سطر: الـ state الحالية بتتشال هنا</bdi></span>
-        <span class="k">return</span> result;
+        order.<span class="f">setState</span>(<span class="k">std</span>::make_unique&lt;<span class="t">Shipped</span>&gt;());  <span class="c"><bdi>// آخر سطر: الـ state الحالية بتتشال هنا</bdi></span>
+        <span class="kc">return</span> result;
     }
 };
 
 <span class="k">struct</span> <span class="t">Fresh</span> : <span class="t">State</span> {
-    <span class="k">std</span>::string pay(<span class="t">Order</span>&amp; order) <span class="k">override</span> {
+    <span class="k">std</span>::string <span class="f">pay</span>(<span class="t">Order</span>&amp; order) <span class="k">override</span> {
         <span class="k">std</span>::string result = <span class="s">"payment received"</span>;
-        order.setState(<span class="k">std</span>::make_unique&lt;<span class="t">Paid</span>&gt;());
-        <span class="k">return</span> result;
+        order.<span class="f">setState</span>(<span class="k">std</span>::make_unique&lt;<span class="t">Paid</span>&gt;());
+        <span class="kc">return</span> result;
     }
-    <span class="k">std</span>::string ship(<span class="t">Order</span>&amp;) <span class="k">override</span> { <span class="k">return</span> <span class="s">"cannot ship before payment"</span>; }
+    <span class="k">std</span>::string <span class="f">ship</span>(<span class="t">Order</span>&amp;) <span class="k">override</span> { <span class="kc">return</span> <span class="s">"cannot ship before payment"</span>; }
 };
 
-<span class="t">Order</span>::<span class="t">Order</span>() : state_(<span class="k">std</span>::make_unique&lt;<span class="t">Fresh</span>&gt;()) {}
+<span class="t">Order</span>::<span class="t">Order</span>() : <span class="f">state_</span>(<span class="k">std</span>::make_unique&lt;<span class="t">Fresh</span>&gt;()) {}
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="t">Order</span> order;
-    <span class="k">std</span>::cout &lt;&lt; order.ship() &lt;&lt; <span class="s">'\n'</span>;
-    <span class="k">std</span>::cout &lt;&lt; order.pay() &lt;&lt; <span class="s">'\n'</span>;
-    <span class="k">std</span>::cout &lt;&lt; order.ship() &lt;&lt; <span class="s">'\n'</span>;
-    <span class="k">std</span>::cout &lt;&lt; order.pay() &lt;&lt; <span class="s">'\n'</span>;
+    <span class="k">std</span>::cout &lt;&lt; order.<span class="f">ship</span>() &lt;&lt; <span class="s">'\n'</span>;
+    <span class="k">std</span>::cout &lt;&lt; order.<span class="f">pay</span>() &lt;&lt; <span class="s">'\n'</span>;
+    <span class="k">std</span>::cout &lt;&lt; order.<span class="f">ship</span>() &lt;&lt; <span class="s">'\n'</span>;
+    <span class="k">std</span>::cout &lt;&lt; order.<span class="f">pay</span>() &lt;&lt; <span class="s">'\n'</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>cannot ship before payment
 payment received

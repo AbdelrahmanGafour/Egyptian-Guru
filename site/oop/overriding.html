@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/overriding">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -38,59 +39,59 @@
 <h3>تطبقها إزاي</h3><ol class="points steps"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg></span><span>حدد الدالة اللي عايز تغيّرها في الأب.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="l" d="M24 14v10M10 34V24h28v10"/><rect class="f" x="17" y="4" width="14" height="11" rx="3"/><rect class="w" x="3" y="32" width="14" height="11" rx="3"/><rect class="w" x="31" y="32" width="14" height="11" rx="3"/></svg></span><span>اكتبها بنفس الاسم والـ parameters في الـ subclass.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 4a14 14 0 019 25c-3 3-3 5-3 7H18c0-2 0-4-3-7a14 14 0 019-25z"/><path class="l" d="M19 41h10M21 45h6"/></svg></span><span>لو محتاج سلوك الأب، ندهه بـ <code dir="ltr">super</code>.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg></span><span>اتأكد إن نتيجتها متوافقة مع اللي المتوقع من الأب (مبدأ LSP).</span></li></ol></section>
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">class</span> <span class="t">Employee</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">protected</span> <span class="k">int</span> <span class="v">$salary</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">protected</span> <span class="k">int</span> <span class="v">$salary</span>) {}
 
-    <span class="k">public</span> <span class="k">function</span> bonus(): <span class="k">int</span> {
-        <span class="k">return</span> intdiv(<span class="v">$this</span>-&gt;salary, <span class="n">10</span>); <span class="c"><bdi>// 10% من المرتب</bdi></span>
+    <span class="k">public</span> <span class="k">function</span> <span class="f">bonus</span>(): <span class="k">int</span> {
+        <span class="kc">return</span> <span class="f">intdiv</span>(<span class="v">$this</span>-&gt;salary, <span class="n">10</span>); <span class="c"><bdi>// 10% من المرتب</bdi></span>
     }
 }
 
 <span class="k">class</span> <span class="t">Manager</span> <span class="k">extends</span> <span class="t">Employee</span> {
     <span class="c"><bdi>// override: نفس الاسم، ونسخة الـ Manager هي اللي بتتنده</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> bonus(): <span class="k">int</span> {
-        <span class="k">return</span> parent::bonus() * <span class="n">2</span> + <span class="n">500</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">bonus</span>(): <span class="k">int</span> {
+        <span class="kc">return</span> parent::<span class="f">bonus</span>() * <span class="n">2</span> + <span class="n">500</span>;
     }
 }
 
-<span class="k">echo</span> <span class="s">"Employee bonus: "</span>, (<span class="k">new</span> <span class="t">Employee</span>(<span class="n">5000</span>))-&gt;bonus(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="s">"Manager bonus: "</span>, (<span class="k">new</span> <span class="t">Manager</span>(<span class="n">10000</span>))-&gt;bonus(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"Employee bonus: "</span>, (<span class="k">new</span> <span class="t">Employee</span>(<span class="n">5000</span>))-&gt;<span class="f">bonus</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"Manager bonus: "</span>, (<span class="k">new</span> <span class="t">Manager</span>(<span class="n">10000</span>))-&gt;<span class="f">bonus</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Employee bonus: 500
 Manager bonus: 2500</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Employee</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, salary):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, salary):
         <span class="k">self</span>.salary = salary
 
-    <span class="k">def</span> bonus(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.salary // <span class="n">10</span>  <span class="c"><bdi># 10% من المرتب</bdi></span>
+    <span class="k">def</span> <span class="f">bonus</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.salary // <span class="n">10</span>  <span class="c"><bdi># 10% من المرتب</bdi></span>
 
 
 <span class="k">class</span> <span class="t">Manager</span>(<span class="t">Employee</span>):
     <span class="c"><bdi># override: نفس الاسم، ونسخة الـ Manager هي اللي بتتنده</bdi></span>
-    <span class="k">def</span> bonus(<span class="k">self</span>):
-        <span class="k">return</span> super().bonus() * <span class="n">2</span> + <span class="n">500</span>
+    <span class="k">def</span> <span class="f">bonus</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="f">super</span>().<span class="f">bonus</span>() * <span class="n">2</span> + <span class="n">500</span>
 
 
-<span class="k">print</span>(<span class="s">"Employee bonus:"</span>, <span class="t">Employee</span>(<span class="n">5000</span>).bonus())
-<span class="k">print</span>(<span class="s">"Manager bonus:"</span>, <span class="t">Manager</span>(<span class="n">10000</span>).bonus())
+<span class="k">print</span>(<span class="s">"Employee bonus:"</span>, <span class="t">Employee</span>(<span class="n">5000</span>).<span class="f">bonus</span>())
+<span class="k">print</span>(<span class="s">"Manager bonus:"</span>, <span class="t">Manager</span>(<span class="n">10000</span>).<span class="f">bonus</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Employee bonus: 500
 Manager bonus: 2500</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Employee</span> {
   <span class="k">constructor</span>(salary) {
     <span class="k">this</span>.salary = salary;
   }
 
-  bonus() {
-    <span class="k">return</span> <span class="t">Math</span>.floor(<span class="k">this</span>.salary / <span class="n">10</span>); <span class="c"><bdi>// 10% من المرتب</bdi></span>
+  <span class="f">bonus</span>() {
+    <span class="kc">return</span> <span class="t">Math</span>.<span class="f">floor</span>(<span class="k">this</span>.salary / <span class="n">10</span>); <span class="c"><bdi>// 10% من المرتب</bdi></span>
   }
 }
 
 <span class="k">class</span> <span class="t">Manager</span> <span class="k">extends</span> <span class="t">Employee</span> {
   <span class="c"><bdi>// override: نفس الاسم، ونسخة الـ Manager هي اللي بتتنده</bdi></span>
-  bonus() {
-    <span class="k">return</span> <span class="k">super</span>.bonus() * <span class="n">2</span> + <span class="n">500</span>;
+  <span class="f">bonus</span>() {
+    <span class="kc">return</span> <span class="k">super</span>.<span class="f">bonus</span>() * <span class="n">2</span> + <span class="n">500</span>;
   }
 }
 
-console.log(<span class="s">"Employee bonus: "</span> + <span class="k">new</span> <span class="t">Employee</span>(<span class="n">5000</span>).bonus());
-console.log(<span class="s">"Manager bonus: "</span> + <span class="k">new</span> <span class="t">Manager</span>(<span class="n">10000</span>).bonus());
+console.<span class="f">log</span>(<span class="s">"Employee bonus: "</span> + <span class="k">new</span> <span class="t">Employee</span>(<span class="n">5000</span>).<span class="f">bonus</span>());
+console.<span class="f">log</span>(<span class="s">"Manager bonus: "</span> + <span class="k">new</span> <span class="t">Manager</span>(<span class="n">10000</span>).<span class="f">bonus</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Employee bonus: 500
 Manager bonus: 2500</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Employee</span> {
   salary: <span class="k">number</span>;
@@ -99,25 +100,25 @@ Manager bonus: 2500</code></pre></div><div role="tabpanel" data-lang="ts" hidden
     <span class="k">this</span>.salary = salary;
   }
 
-  bonus(): <span class="k">number</span> {
-    <span class="k">return</span> <span class="t">Math</span>.floor(<span class="k">this</span>.salary / <span class="n">10</span>); <span class="c"><bdi>// 10% من المرتب</bdi></span>
+  <span class="f">bonus</span>(): <span class="k">number</span> {
+    <span class="kc">return</span> <span class="t">Math</span>.<span class="f">floor</span>(<span class="k">this</span>.salary / <span class="n">10</span>); <span class="c"><bdi>// 10% من المرتب</bdi></span>
   }
 }
 
 <span class="k">class</span> <span class="t">Manager</span> <span class="k">extends</span> <span class="t">Employee</span> {
   <span class="c"><bdi>// override: نفس الاسم، ونسخة الـ Manager هي اللي بتتنده</bdi></span>
-  bonus(): <span class="k">number</span> {
-    <span class="k">return</span> <span class="k">super</span>.bonus() * <span class="n">2</span> + <span class="n">500</span>;
+  <span class="f">bonus</span>(): <span class="k">number</span> {
+    <span class="kc">return</span> <span class="k">super</span>.<span class="f">bonus</span>() * <span class="n">2</span> + <span class="n">500</span>;
   }
 }
 
-console.log(<span class="s">"Employee bonus: "</span> + <span class="k">new</span> <span class="t">Employee</span>(<span class="n">5000</span>).bonus());
-console.log(<span class="s">"Manager bonus: "</span> + <span class="k">new</span> <span class="t">Manager</span>(<span class="n">10000</span>).bonus());
+console.<span class="f">log</span>(<span class="s">"Employee bonus: "</span> + <span class="k">new</span> <span class="t">Employee</span>(<span class="n">5000</span>).<span class="f">bonus</span>());
+console.<span class="f">log</span>(<span class="s">"Manager bonus: "</span> + <span class="k">new</span> <span class="t">Manager</span>(<span class="n">10000</span>).<span class="f">bonus</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Employee bonus: 500
 Manager bonus: 2500</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
-        <span class="t">System</span>.out.println(<span class="s">"Employee bonus: "</span> + <span class="k">new</span> <span class="t">Employee</span>(<span class="n">5000</span>).bonus());
-        <span class="t">System</span>.out.println(<span class="s">"Manager bonus: "</span> + <span class="k">new</span> <span class="t">Manager</span>(<span class="n">10000</span>).bonus());
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"Employee bonus: "</span> + <span class="k">new</span> <span class="t">Employee</span>(<span class="n">5000</span>).<span class="f">bonus</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"Manager bonus: "</span> + <span class="k">new</span> <span class="t">Manager</span>(<span class="n">10000</span>).<span class="f">bonus</span>());
     }
 }
 
@@ -128,8 +129,8 @@ Manager bonus: 2500</code></pre></div><div role="tabpanel" data-lang="java" hidd
         <span class="k">this</span>.salary = salary;
     }
 
-    <span class="k">int</span> bonus() {
-        <span class="k">return</span> salary / <span class="n">10</span>; <span class="c"><bdi>// 10% من المرتب</bdi></span>
+    <span class="k">int</span> <span class="f">bonus</span>() {
+        <span class="kc">return</span> salary / <span class="n">10</span>; <span class="c"><bdi>// 10% من المرتب</bdi></span>
     }
 }
 
@@ -140,12 +141,12 @@ Manager bonus: 2500</code></pre></div><div role="tabpanel" data-lang="java" hidd
 
     <span class="c"><bdi>// override: @Override بتخلي المترجم يتأكد إنك فعلًا بتعمل override</bdi></span>
     @<span class="t">Override</span>
-    <span class="k">int</span> bonus() {
-        <span class="k">return</span> <span class="k">super</span>.bonus() * <span class="n">2</span> + <span class="n">500</span>;
+    <span class="k">int</span> <span class="f">bonus</span>() {
+        <span class="kc">return</span> <span class="k">super</span>.<span class="f">bonus</span>() * <span class="n">2</span> + <span class="n">500</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Employee bonus: 500
-Manager bonus: 2500</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+Manager bonus: 2500</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -168,17 +169,17 @@ Manager bonus: 2500</code></pre></div><div role="tabpanel" data-lang="cs" hidden
     <span class="c"><bdi>// virtual: مسموح للأبناء يعملوا override</bdi></span>
     <span class="k">public</span> <span class="k">virtual</span> <span class="k">int</span> <span class="t">Bonus</span>()
     {
-        <span class="k">return</span> salary / <span class="n">10</span>; <span class="c"><bdi>// 10% من المرتب</bdi></span>
+        <span class="kc">return</span> salary / <span class="n">10</span>; <span class="c"><bdi>// 10% من المرتب</bdi></span>
     }
 }
 
 <span class="k">class</span> <span class="t">Manager</span> : <span class="t">Employee</span>
 {
-    <span class="k">public</span> <span class="t">Manager</span>(<span class="k">int</span> salary) : base(salary) { }
+    <span class="k">public</span> <span class="t">Manager</span>(<span class="k">int</span> salary) : <span class="f">base</span>(salary) { }
 
     <span class="k">public</span> <span class="k">override</span> <span class="k">int</span> <span class="t">Bonus</span>()
     {
-        <span class="k">return</span> base.<span class="t">Bonus</span>() * <span class="n">2</span> + <span class="n">500</span>;
+        <span class="kc">return</span> base.<span class="t">Bonus</span>() * <span class="n">2</span> + <span class="n">500</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Employee bonus: 500
@@ -189,12 +190,12 @@ Manager bonus: 2500</code></pre></div><div role="tabpanel" data-lang="cpp" hidde
     <span class="k">int</span> salary;
 
 <span class="k">public</span>:
-    <span class="k">explicit</span> <span class="t">Employee</span>(<span class="k">int</span> salary) : salary(salary) {}
-    <span class="k">virtual</span> ~<span class="t">Employee</span>() = <span class="k">default</span>;
+    <span class="k">explicit</span> <span class="t">Employee</span>(<span class="k">int</span> salary) : <span class="f">salary</span>(salary) {}
+    <span class="k">virtual</span> ~<span class="t">Employee</span>() = <span class="kc">default</span>;
 
     <span class="c"><bdi>// virtual: مسموح للأبناء يعملوا override</bdi></span>
-    <span class="k">virtual</span> <span class="k">int</span> bonus() <span class="k">const</span> {
-        <span class="k">return</span> salary / <span class="n">10</span>; <span class="c"><bdi>// 10% من المرتب</bdi></span>
+    <span class="k">virtual</span> <span class="k">int</span> <span class="f">bonus</span>() <span class="k">const</span> {
+        <span class="kc">return</span> salary / <span class="n">10</span>; <span class="c"><bdi>// 10% من المرتب</bdi></span>
     }
 };
 
@@ -202,14 +203,14 @@ Manager bonus: 2500</code></pre></div><div role="tabpanel" data-lang="cpp" hidde
 <span class="k">public</span>:
     <span class="k">explicit</span> <span class="t">Manager</span>(<span class="k">int</span> salary) : <span class="t">Employee</span>(salary) {}
 
-    <span class="k">int</span> bonus() <span class="k">const</span> <span class="k">override</span> {
-        <span class="k">return</span> <span class="t">Employee</span>::bonus() * <span class="n">2</span> + <span class="n">500</span>;
+    <span class="k">int</span> <span class="f">bonus</span>() <span class="k">const</span> <span class="k">override</span> {
+        <span class="kc">return</span> <span class="t">Employee</span>::<span class="f">bonus</span>() * <span class="n">2</span> + <span class="n">500</span>;
     }
 };
 
-<span class="k">int</span> main() {
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"Employee bonus: "</span> &lt;&lt; <span class="t">Employee</span>(<span class="n">5000</span>).bonus() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"Manager bonus: "</span> &lt;&lt; <span class="t">Manager</span>(<span class="n">10000</span>).bonus() &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"Employee bonus: "</span> &lt;&lt; <span class="t">Employee</span>(<span class="n">5000</span>).<span class="f">bonus</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"Manager bonus: "</span> &lt;&lt; <span class="t">Manager</span>(<span class="n">10000</span>).<span class="f">bonus</span>() &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Employee bonus: 500
 Manager bonus: 2500</code></pre></div></div><details class="try"><summary>▶ جرّب الكود بنفسك: عدّل وشغّل</summary><div class="cbox" data-mode="example"></div></details><h3>الكود شغال إزاي</h3><ol class="points walk"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M3 24C9 14 16 10 24 10s15 4 21 14c-6 10-13 14-21 14S9 34 3 24z"/><circle class="w" cx="24" cy="24" r="8"/><circle class="d" cx="24" cy="24" r="3.5"/></svg></span><span><code dir="ltr">Employee.bonus()</code> بترجّع 10% من 5000 يعني 500.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 4a14 14 0 019 25c-3 3-3 5-3 7H18c0-2 0-4-3-7a14 14 0 019-25z"/><path class="l" d="M19 41h10M21 45h6"/></svg></span><span><code dir="ltr">Manager</code> بتنده <code dir="ltr">super.bonus()</code> (1000) وتضربه في 2 وتزود 500.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg></span><span>فالمدير بيرجّع 2500.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><circle class="f" cx="15" cy="24" r="10"/><circle class="w" cx="15" cy="24" r="3"/><path class="l" d="M25 24h19M37 24v9M44 24v6"/></svg></span><span>الاتنين بيتنده عليهم بنفس الاسم.</span></li></ol></section>

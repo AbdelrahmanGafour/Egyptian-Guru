@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="pattern c-patterns" data-base="../" data-page="patterns/command">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -42,41 +43,41 @@
 }
 
 <span class="k">interface</span> <span class="t">Command</span> {
-    <span class="k">public</span> <span class="k">function</span> execute(): <span class="k">void</span>;
-    <span class="k">public</span> <span class="k">function</span> undo(): <span class="k">void</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">execute</span>(): <span class="k">void</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">undo</span>(): <span class="k">void</span>;
 }
 
 <span class="c"><bdi>// الطلب نفسه بقى object عارف ينفذ ويعمل undo</bdi></span>
 <span class="k">final</span> <span class="k">class</span> <span class="t">ChangeStatus</span> <span class="k">implements</span> <span class="t">Command</span> {
     <span class="k">private</span> <span class="k">string</span> <span class="v">$previous</span> = <span class="s">''</span>;
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="t">Lead</span> <span class="v">$lead</span>, <span class="k">private</span> <span class="k">string</span> <span class="v">$status</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="t">Lead</span> <span class="v">$lead</span>, <span class="k">private</span> <span class="k">string</span> <span class="v">$status</span>) {}
 
-    <span class="k">public</span> <span class="k">function</span> execute(): <span class="k">void</span> {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">execute</span>(): <span class="k">void</span> {
         <span class="v">$this</span>-&gt;previous = <span class="v">$this</span>-&gt;lead-&gt;status;
         <span class="v">$this</span>-&gt;lead-&gt;status = <span class="v">$this</span>-&gt;status;
     }
-    <span class="k">public</span> <span class="k">function</span> undo(): <span class="k">void</span> { <span class="v">$this</span>-&gt;lead-&gt;status = <span class="v">$this</span>-&gt;previous; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">undo</span>(): <span class="k">void</span> { <span class="v">$this</span>-&gt;lead-&gt;status = <span class="v">$this</span>-&gt;previous; }
 }
 
 <span class="k">final</span> <span class="k">class</span> <span class="t">History</span> {
     /** @var <span class="t">Command</span>[] */
     <span class="k">private</span> <span class="k">array</span> <span class="v">$done</span> = [];
 
-    <span class="k">public</span> <span class="k">function</span> run(<span class="t">Command</span> <span class="v">$command</span>): <span class="k">void</span> {
-        <span class="v">$command</span>-&gt;execute();
+    <span class="k">public</span> <span class="k">function</span> <span class="f">run</span>(<span class="t">Command</span> <span class="v">$command</span>): <span class="k">void</span> {
+        <span class="v">$command</span>-&gt;<span class="f">execute</span>();
         <span class="v">$this</span>-&gt;done[] = <span class="v">$command</span>;
     }
-    <span class="k">public</span> <span class="k">function</span> undo(): <span class="k">void</span> { array_pop(<span class="v">$this</span>-&gt;done)?-&gt;undo(); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">undo</span>(): <span class="k">void</span> { <span class="f">array_pop</span>(<span class="v">$this</span>-&gt;done)?-&gt;<span class="f">undo</span>(); }
 }
 
 <span class="v">$lead</span> = <span class="k">new</span> <span class="t">Lead</span>();
 <span class="v">$history</span> = <span class="k">new</span> <span class="t">History</span>();
 
-<span class="v">$history</span>-&gt;run(<span class="k">new</span> <span class="t">ChangeStatus</span>(<span class="v">$lead</span>, <span class="s">'Contacted'</span>));
-<span class="v">$history</span>-&gt;run(<span class="k">new</span> <span class="t">ChangeStatus</span>(<span class="v">$lead</span>, <span class="s">'Won'</span>));
+<span class="v">$history</span>-&gt;<span class="f">run</span>(<span class="k">new</span> <span class="t">ChangeStatus</span>(<span class="v">$lead</span>, <span class="s">'Contacted'</span>));
+<span class="v">$history</span>-&gt;<span class="f">run</span>(<span class="k">new</span> <span class="t">ChangeStatus</span>(<span class="v">$lead</span>, <span class="s">'Won'</span>));
 <span class="k">echo</span> <span class="v">$lead</span>-&gt;status, <span class="t">PHP_EOL</span>;
 
-<span class="v">$history</span>-&gt;undo();
+<span class="v">$history</span>-&gt;<span class="f">undo</span>();
 <span class="k">echo</span> <span class="v">$lead</span>-&gt;status, <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Won
 Contacted</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Lead</span>:
@@ -85,38 +86,38 @@ Contacted</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre 
 
 <span class="c"><bdi># الطلب نفسه بقى object عارف ينفذ ويعمل undo</bdi></span>
 <span class="k">class</span> <span class="t">ChangeStatus</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, lead, status):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, lead, status):
         <span class="k">self</span>.lead, <span class="k">self</span>.status = lead, status
         <span class="k">self</span>.previous = <span class="k">None</span>
 
-    <span class="k">def</span> execute(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">execute</span>(<span class="k">self</span>):
         <span class="k">self</span>.previous = <span class="k">self</span>.lead.status
         <span class="k">self</span>.lead.status = <span class="k">self</span>.status
 
-    <span class="k">def</span> undo(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">undo</span>(<span class="k">self</span>):
         <span class="k">self</span>.lead.status = <span class="k">self</span>.previous
 
 
 <span class="k">class</span> <span class="t">History</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>):
         <span class="k">self</span>.done = []
 
-    <span class="k">def</span> run(<span class="k">self</span>, command):
-        command.execute()
-        <span class="k">self</span>.done.append(command)
+    <span class="k">def</span> <span class="f">run</span>(<span class="k">self</span>, command):
+        command.<span class="f">execute</span>()
+        <span class="k">self</span>.done.<span class="f">append</span>(command)
 
-    <span class="k">def</span> undo(<span class="k">self</span>):
-        <span class="k">if</span> <span class="k">self</span>.done:
-            <span class="k">self</span>.done.pop().undo()
+    <span class="k">def</span> <span class="f">undo</span>(<span class="k">self</span>):
+        <span class="kc">if</span> <span class="k">self</span>.done:
+            <span class="k">self</span>.done.<span class="f">pop</span>().<span class="f">undo</span>()
 
 
 lead, history = <span class="t">Lead</span>(), <span class="t">History</span>()
 
-history.run(<span class="t">ChangeStatus</span>(lead, <span class="s">"Contacted"</span>))
-history.run(<span class="t">ChangeStatus</span>(lead, <span class="s">"Won"</span>))
+history.<span class="f">run</span>(<span class="t">ChangeStatus</span>(lead, <span class="s">"Contacted"</span>))
+history.<span class="f">run</span>(<span class="t">ChangeStatus</span>(lead, <span class="s">"Won"</span>))
 <span class="k">print</span>(lead.status)
 
-history.undo()
+history.<span class="f">undo</span>()
 <span class="k">print</span>(lead.status)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Won
 Contacted</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Lead</span> {
@@ -131,12 +132,12 @@ Contacted</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir=
     <span class="k">this</span>.previous = <span class="k">null</span>;
   }
 
-  execute() {
+  <span class="f">execute</span>() {
     <span class="k">this</span>.previous = <span class="k">this</span>.lead.status;
     <span class="k">this</span>.lead.status = <span class="k">this</span>.status;
   }
 
-  undo() {
+  <span class="f">undo</span>() {
     <span class="k">this</span>.lead.status = <span class="k">this</span>.previous;
   }
 }
@@ -144,25 +145,25 @@ Contacted</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir=
 <span class="k">class</span> <span class="t">History</span> {
   #done = [];
 
-  run(command) {
-    command.execute();
-    <span class="k">this</span>.#done.push(command);
+  <span class="f">run</span>(command) {
+    command.<span class="f">execute</span>();
+    <span class="k">this</span>.#done.<span class="f">push</span>(command);
   }
 
-  undo() {
-    <span class="k">this</span>.#done.pop()?.undo();
+  <span class="f">undo</span>() {
+    <span class="k">this</span>.#done.<span class="f">pop</span>()?.<span class="f">undo</span>();
   }
 }
 
 <span class="k">const</span> lead = <span class="k">new</span> <span class="t">Lead</span>();
 <span class="k">const</span> history = <span class="k">new</span> <span class="t">History</span>();
 
-history.run(<span class="k">new</span> <span class="t">ChangeStatus</span>(lead, <span class="s">"Contacted"</span>));
-history.run(<span class="k">new</span> <span class="t">ChangeStatus</span>(lead, <span class="s">"Won"</span>));
-console.log(lead.status);
+history.<span class="f">run</span>(<span class="k">new</span> <span class="t">ChangeStatus</span>(lead, <span class="s">"Contacted"</span>));
+history.<span class="f">run</span>(<span class="k">new</span> <span class="t">ChangeStatus</span>(lead, <span class="s">"Won"</span>));
+console.<span class="f">log</span>(lead.status);
 
-history.undo();
-console.log(lead.status);
+history.<span class="f">undo</span>();
+console.<span class="f">log</span>(lead.status);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Won
 Contacted</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Lead</span> {
   status = <span class="s">"New"</span>;
@@ -170,8 +171,8 @@ Contacted</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir=
 
 <span class="c"><bdi>// الطلب نفسه بقى object عارف ينفذ ويعمل undo</bdi></span>
 <span class="k">interface</span> <span class="t">Command</span> {
-  execute(): <span class="k">void</span>;
-  undo(): <span class="k">void</span>;
+  <span class="f">execute</span>(): <span class="k">void</span>;
+  <span class="f">undo</span>(): <span class="k">void</span>;
 }
 
 <span class="k">class</span> <span class="t">ChangeStatus</span> <span class="k">implements</span> <span class="t">Command</span> {
@@ -184,12 +185,12 @@ Contacted</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir=
     <span class="k">this</span>.status = status;
   }
 
-  execute(): <span class="k">void</span> {
+  <span class="f">execute</span>(): <span class="k">void</span> {
     <span class="k">this</span>.previous = <span class="k">this</span>.lead.status;
     <span class="k">this</span>.lead.status = <span class="k">this</span>.status;
   }
 
-  undo(): <span class="k">void</span> {
+  <span class="f">undo</span>(): <span class="k">void</span> {
     <span class="k">this</span>.lead.status = <span class="k">this</span>.previous;
   }
 }
@@ -197,40 +198,40 @@ Contacted</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir=
 <span class="k">class</span> <span class="t">History</span> {
   <span class="k">private</span> done: <span class="t">Command</span>[] = [];
 
-  run(command: <span class="t">Command</span>): <span class="k">void</span> {
-    command.execute();
-    <span class="k">this</span>.done.push(command);
+  <span class="f">run</span>(command: <span class="t">Command</span>): <span class="k">void</span> {
+    command.<span class="f">execute</span>();
+    <span class="k">this</span>.done.<span class="f">push</span>(command);
   }
 
-  undo(): <span class="k">void</span> {
-    <span class="k">this</span>.done.pop()?.undo();
+  <span class="f">undo</span>(): <span class="k">void</span> {
+    <span class="k">this</span>.done.<span class="f">pop</span>()?.<span class="f">undo</span>();
   }
 }
 
 <span class="k">const</span> lead = <span class="k">new</span> <span class="t">Lead</span>();
 <span class="k">const</span> history = <span class="k">new</span> <span class="t">History</span>();
 
-history.run(<span class="k">new</span> <span class="t">ChangeStatus</span>(lead, <span class="s">"Contacted"</span>));
-history.run(<span class="k">new</span> <span class="t">ChangeStatus</span>(lead, <span class="s">"Won"</span>));
-console.log(lead.status);
+history.<span class="f">run</span>(<span class="k">new</span> <span class="t">ChangeStatus</span>(lead, <span class="s">"Contacted"</span>));
+history.<span class="f">run</span>(<span class="k">new</span> <span class="t">ChangeStatus</span>(lead, <span class="s">"Won"</span>));
+console.<span class="f">log</span>(lead.status);
 
-history.undo();
-console.log(lead.status);
+history.<span class="f">undo</span>();
+console.<span class="f">log</span>(lead.status);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Won
-Contacted</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> java.util.<span class="t">ArrayDeque</span>;
-<span class="k">import</span> java.util.<span class="t">Deque</span>;
+Contacted</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> java.util.<span class="t">ArrayDeque</span>;
+<span class="kc">import</span> java.util.<span class="t">Deque</span>;
 
 <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Lead</span> lead = <span class="k">new</span> <span class="t">Lead</span>();
         <span class="t">History</span> history = <span class="k">new</span> <span class="t">History</span>();
 
-        history.run(<span class="k">new</span> <span class="t">ChangeStatus</span>(lead, <span class="s">"Contacted"</span>));
-        history.run(<span class="k">new</span> <span class="t">ChangeStatus</span>(lead, <span class="s">"Won"</span>));
-        <span class="t">System</span>.out.println(lead.status);
+        history.<span class="f">run</span>(<span class="k">new</span> <span class="t">ChangeStatus</span>(lead, <span class="s">"Contacted"</span>));
+        history.<span class="f">run</span>(<span class="k">new</span> <span class="t">ChangeStatus</span>(lead, <span class="s">"Won"</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(lead.status);
 
-        history.undo();
-        <span class="t">System</span>.out.println(lead.status);
+        history.<span class="f">undo</span>();
+        <span class="t">System</span>.out.<span class="f">println</span>(lead.status);
     }
 }
 
@@ -240,8 +241,8 @@ Contacted</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre di
 
 <span class="c"><bdi>// الطلب نفسه بقى object عارف ينفذ ويعمل undo</bdi></span>
 <span class="k">interface</span> <span class="t">Command</span> {
-    <span class="k">void</span> execute();
-    <span class="k">void</span> undo();
+    <span class="k">void</span> <span class="f">execute</span>();
+    <span class="k">void</span> <span class="f">undo</span>();
 }
 
 <span class="k">class</span> <span class="t">ChangeStatus</span> <span class="k">implements</span> <span class="t">Command</span> {
@@ -254,12 +255,12 @@ Contacted</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre di
         <span class="k">this</span>.status = status;
     }
 
-    <span class="k">public</span> <span class="k">void</span> execute() {
+    <span class="k">public</span> <span class="k">void</span> <span class="f">execute</span>() {
         previous = lead.status;
         lead.status = status;
     }
 
-    <span class="k">public</span> <span class="k">void</span> undo() {
+    <span class="k">public</span> <span class="k">void</span> <span class="f">undo</span>() {
         lead.status = previous;
     }
 }
@@ -267,18 +268,18 @@ Contacted</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre di
 <span class="k">class</span> <span class="t">History</span> {
     <span class="k">private</span> <span class="k">final</span> <span class="t">Deque</span>&lt;<span class="t">Command</span>&gt; done = <span class="k">new</span> <span class="t">ArrayDeque</span>&lt;&gt;();
 
-    <span class="k">void</span> run(<span class="t">Command</span> command) {
-        command.execute();
-        done.push(command);
+    <span class="k">void</span> <span class="f">run</span>(<span class="t">Command</span> command) {
+        command.<span class="f">execute</span>();
+        done.<span class="f">push</span>(command);
     }
 
-    <span class="k">void</span> undo() {
-        <span class="k">if</span> (!done.isEmpty()) done.pop().undo();
+    <span class="k">void</span> <span class="f">undo</span>() {
+        <span class="kc">if</span> (!done.<span class="f">isEmpty</span>()) done.<span class="f">pop</span>().<span class="f">undo</span>();
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Won
-Contacted</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
+Contacted</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
 
 <span class="k">var</span> lead = <span class="k">new</span> <span class="t">Lead</span>();
 <span class="k">var</span> history = <span class="k">new</span> <span class="t">History</span>();
@@ -335,7 +336,7 @@ history.<span class="t">Undo</span>();
 
     <span class="k">public</span> <span class="k">void</span> <span class="t">Undo</span>()
     {
-        <span class="k">if</span> (_done.<span class="t">Count</span> &gt; <span class="n">0</span>) _done.<span class="t">Pop</span>().<span class="t">Undo</span>();
+        <span class="kc">if</span> (_done.<span class="t">Count</span> &gt; <span class="n">0</span>) _done.<span class="t">Pop</span>().<span class="t">Undo</span>();
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Won
@@ -350,21 +351,21 @@ Contacted</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir
 
 <span class="c"><bdi>// الطلب نفسه بقى object عارف ينفذ ويعمل undo</bdi></span>
 <span class="k">struct</span> <span class="t">Command</span> {
-    <span class="k">virtual</span> ~<span class="t">Command</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">void</span> execute() = <span class="n">0</span>;
-    <span class="k">virtual</span> <span class="k">void</span> undo() = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">Command</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">void</span> <span class="f">execute</span>() = <span class="n">0</span>;
+    <span class="k">virtual</span> <span class="k">void</span> <span class="f">undo</span>() = <span class="n">0</span>;
 };
 
 <span class="k">class</span> <span class="t">ChangeStatus</span> : <span class="k">public</span> <span class="t">Command</span> {
 <span class="k">public</span>:
-    <span class="t">ChangeStatus</span>(<span class="t">Lead</span>&amp; lead, <span class="k">std</span>::string status) : lead_(lead), status_(<span class="k">std</span>::move(status)) {}
+    <span class="t">ChangeStatus</span>(<span class="t">Lead</span>&amp; lead, <span class="k">std</span>::string status) : <span class="f">lead_</span>(lead), <span class="f">status_</span>(<span class="k">std</span>::<span class="f">move</span>(status)) {}
 
-    <span class="k">void</span> execute() <span class="k">override</span> {
+    <span class="k">void</span> <span class="f">execute</span>() <span class="k">override</span> {
         previous_ = lead_.status;
         lead_.status = status_;
     }
 
-    <span class="k">void</span> undo() <span class="k">override</span> { lead_.status = previous_; }
+    <span class="k">void</span> <span class="f">undo</span>() <span class="k">override</span> { lead_.status = previous_; }
 
 <span class="k">private</span>:
     <span class="t">Lead</span>&amp; lead_;
@@ -374,30 +375,30 @@ Contacted</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir
 
 <span class="k">class</span> <span class="t">History</span> {
 <span class="k">public</span>:
-    <span class="k">void</span> run(<span class="k">std</span>::unique_ptr&lt;<span class="t">Command</span>&gt; command) {
-        command-&gt;execute();
-        done_.push_back(<span class="k">std</span>::move(command));
+    <span class="k">void</span> <span class="f">run</span>(<span class="k">std</span>::unique_ptr&lt;<span class="t">Command</span>&gt; command) {
+        command-&gt;<span class="f">execute</span>();
+        done_.<span class="f">push_back</span>(<span class="k">std</span>::<span class="f">move</span>(command));
     }
 
-    <span class="k">void</span> undo() {
-        <span class="k">if</span> (done_.empty()) <span class="k">return</span>;
-        done_.back()-&gt;undo();
-        done_.pop_back();
+    <span class="k">void</span> <span class="f">undo</span>() {
+        <span class="kc">if</span> (done_.<span class="f">empty</span>()) <span class="kc">return</span>;
+        done_.<span class="f">back</span>()-&gt;<span class="f">undo</span>();
+        done_.<span class="f">pop_back</span>();
     }
 
 <span class="k">private</span>:
     <span class="k">std</span>::vector&lt;<span class="k">std</span>::unique_ptr&lt;<span class="t">Command</span>&gt;&gt; done_;
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="t">Lead</span> lead;
     <span class="t">History</span> history;
 
-    history.run(<span class="k">std</span>::make_unique&lt;<span class="t">ChangeStatus</span>&gt;(lead, <span class="s">"Contacted"</span>));
-    history.run(<span class="k">std</span>::make_unique&lt;<span class="t">ChangeStatus</span>&gt;(lead, <span class="s">"Won"</span>));
+    history.<span class="f">run</span>(<span class="k">std</span>::make_unique&lt;<span class="t">ChangeStatus</span>&gt;(lead, <span class="s">"Contacted"</span>));
+    history.<span class="f">run</span>(<span class="k">std</span>::make_unique&lt;<span class="t">ChangeStatus</span>&gt;(lead, <span class="s">"Won"</span>));
     <span class="k">std</span>::cout &lt;&lt; lead.status &lt;&lt; <span class="s">'\n'</span>;
 
-    history.undo();
+    history.<span class="f">undo</span>();
     <span class="k">std</span>::cout &lt;&lt; lead.status &lt;&lt; <span class="s">'\n'</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Won

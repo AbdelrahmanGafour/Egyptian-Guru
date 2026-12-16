@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="pattern c-patterns" data-base="../" data-page="patterns/chain-of-responsibility">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -40,36 +41,36 @@
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">SupportLevel</span> {
     <span class="k">private</span> ?<span class="t">SupportLevel</span> <span class="v">$next</span> = <span class="k">null</span>;
 
-    <span class="k">public</span> <span class="k">function</span> then(<span class="t">SupportLevel</span> <span class="v">$next</span>): <span class="t">SupportLevel</span> {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">then</span>(<span class="t">SupportLevel</span> <span class="v">$next</span>): <span class="t">SupportLevel</span> {
         <span class="v">$this</span>-&gt;next = <span class="v">$next</span>;
-        <span class="k">return</span> <span class="v">$next</span>;
+        <span class="kc">return</span> <span class="v">$next</span>;
     }
 
     <span class="c"><bdi>// يا أحل الـ request يا أعدّيه للي بعدي</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> handle(<span class="k">int</span> <span class="v">$severity</span>): <span class="k">string</span> {
-        <span class="k">if</span> (<span class="v">$this</span>-&gt;canHandle(<span class="v">$severity</span>)) {
-            <span class="k">return</span> <span class="k">static</span>::<span class="k">class</span> . <span class="s">" solved severity $severity"</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">handle</span>(<span class="k">int</span> <span class="v">$severity</span>): <span class="k">string</span> {
+        <span class="kc">if</span> (<span class="v">$this</span>-&gt;<span class="f">canHandle</span>(<span class="v">$severity</span>)) {
+            <span class="kc">return</span> <span class="k">static</span>::<span class="k">class</span> . <span class="s">" solved severity $severity"</span>;
         }
-        <span class="k">return</span> <span class="v">$this</span>-&gt;next?-&gt;handle(<span class="v">$severity</span>) ?? <span class="s">"no one can handle $severity"</span>;
+        <span class="kc">return</span> <span class="v">$this</span>-&gt;next?-&gt;<span class="f">handle</span>(<span class="v">$severity</span>) ?? <span class="s">"no one can handle $severity"</span>;
     }
 
-    <span class="k">abstract</span> <span class="k">protected</span> <span class="k">function</span> canHandle(<span class="k">int</span> <span class="v">$severity</span>): <span class="k">bool</span>;
+    <span class="k">abstract</span> <span class="k">protected</span> <span class="k">function</span> <span class="f">canHandle</span>(<span class="k">int</span> <span class="v">$severity</span>): <span class="k">bool</span>;
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">Bot</span> <span class="k">extends</span> <span class="t">SupportLevel</span> {
-    <span class="k">protected</span> <span class="k">function</span> canHandle(<span class="k">int</span> <span class="v">$severity</span>): <span class="k">bool</span> { <span class="k">return</span> <span class="v">$severity</span> &lt;= <span class="n">1</span>; }
+    <span class="k">protected</span> <span class="k">function</span> <span class="f">canHandle</span>(<span class="k">int</span> <span class="v">$severity</span>): <span class="k">bool</span> { <span class="kc">return</span> <span class="v">$severity</span> &lt;= <span class="n">1</span>; }
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">Agent</span> <span class="k">extends</span> <span class="t">SupportLevel</span> {
-    <span class="k">protected</span> <span class="k">function</span> canHandle(<span class="k">int</span> <span class="v">$severity</span>): <span class="k">bool</span> { <span class="k">return</span> <span class="v">$severity</span> &lt;= <span class="n">3</span>; }
+    <span class="k">protected</span> <span class="k">function</span> <span class="f">canHandle</span>(<span class="k">int</span> <span class="v">$severity</span>): <span class="k">bool</span> { <span class="kc">return</span> <span class="v">$severity</span> &lt;= <span class="n">3</span>; }
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">Engineer</span> <span class="k">extends</span> <span class="t">SupportLevel</span> {
-    <span class="k">protected</span> <span class="k">function</span> canHandle(<span class="k">int</span> <span class="v">$severity</span>): <span class="k">bool</span> { <span class="k">return</span> <span class="v">$severity</span> &lt;= <span class="n">5</span>; }
+    <span class="k">protected</span> <span class="k">function</span> <span class="f">canHandle</span>(<span class="k">int</span> <span class="v">$severity</span>): <span class="k">bool</span> { <span class="kc">return</span> <span class="v">$severity</span> &lt;= <span class="n">5</span>; }
 }
 
 <span class="v">$first</span> = <span class="k">new</span> <span class="t">Bot</span>();
-<span class="v">$first</span>-&gt;then(<span class="k">new</span> <span class="t">Agent</span>())-&gt;then(<span class="k">new</span> <span class="t">Engineer</span>());
+<span class="v">$first</span>-&gt;<span class="f">then</span>(<span class="k">new</span> <span class="t">Agent</span>())-&gt;<span class="f">then</span>(<span class="k">new</span> <span class="t">Engineer</span>());
 
-<span class="k">foreach</span> ([<span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span>] <span class="k">as</span> <span class="v">$severity</span>) {
-    <span class="k">echo</span> <span class="v">$first</span>-&gt;handle(<span class="v">$severity</span>), <span class="t">PHP_EOL</span>;
+<span class="kc">foreach</span> ([<span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span>] <span class="k">as</span> <span class="v">$severity</span>) {
+    <span class="k">echo</span> <span class="v">$first</span>-&gt;<span class="f">handle</span>(<span class="v">$severity</span>), <span class="t">PHP_EOL</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bot solved severity 1
 Agent solved severity 3
@@ -77,16 +78,16 @@ Engineer solved severity 5
 no one can handle 9</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">SupportLevel</span>:
     max_severity = <span class="n">0</span>
 
-    <span class="k">def</span> __init__(<span class="k">self</span>, next_level=<span class="k">None</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, next_level=<span class="k">None</span>):
         <span class="k">self</span>.next_level = next_level
 
     <span class="c"><bdi># يا أحل الـ request يا أعدّيه للي بعدي</bdi></span>
-    <span class="k">def</span> handle(<span class="k">self</span>, severity: int) -&gt; str:
-        <span class="k">if</span> severity &lt;= <span class="k">self</span>.max_severity:
-            <span class="k">return</span> <span class="s">f"{type(self).__name__} solved severity {severity}"</span>
-        <span class="k">if</span> <span class="k">self</span>.next_level:
-            <span class="k">return</span> <span class="k">self</span>.next_level.handle(severity)
-        <span class="k">return</span> <span class="s">f"no one can handle {severity}"</span>
+    <span class="k">def</span> <span class="f">handle</span>(<span class="k">self</span>, severity: int) -&gt; str:
+        <span class="kc">if</span> severity &lt;= <span class="k">self</span>.max_severity:
+            <span class="kc">return</span> <span class="s">f"{type(self).__name__} solved severity {severity}"</span>
+        <span class="kc">if</span> <span class="k">self</span>.next_level:
+            <span class="kc">return</span> <span class="k">self</span>.next_level.<span class="f">handle</span>(severity)
+        <span class="kc">return</span> <span class="s">f"no one can handle {severity}"</span>
 
 
 <span class="k">class</span> <span class="t">Bot</span>(<span class="t">SupportLevel</span>):
@@ -103,8 +104,8 @@ no one can handle 9</code></pre></div><div role="tabpanel" data-lang="python" hi
 
 first = <span class="t">Bot</span>(<span class="t">Agent</span>(<span class="t">Engineer</span>()))
 
-<span class="k">for</span> severity <span class="k">in</span> (<span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span>):
-    <span class="k">print</span>(first.handle(severity))
+<span class="kc">for</span> severity <span class="k">in</span> (<span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span>):
+    <span class="k">print</span>(first.<span class="f">handle</span>(severity))
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bot solved severity 1
 Agent solved severity 3
 Engineer solved severity 5
@@ -114,12 +115,12 @@ no one can handle 9</code></pre></div><div role="tabpanel" data-lang="js" hidden
   <span class="k">constructor</span>(nextLevel = <span class="k">null</span>) { <span class="k">this</span>.nextLevel = nextLevel; }
 
   <span class="c"><bdi>// يا أحل الـ request يا أعدّيه للي بعدي</bdi></span>
-  handle(severity) {
-    <span class="k">if</span> (severity &lt;= <span class="k">this</span>.maxSeverity) {
-      <span class="k">return</span> <span class="s">`${this.constructor.name} solved severity ${severity}`</span>;
+  <span class="f">handle</span>(severity) {
+    <span class="kc">if</span> (severity &lt;= <span class="k">this</span>.maxSeverity) {
+      <span class="kc">return</span> <span class="s">`${this.constructor.name} solved severity ${severity}`</span>;
     }
-    <span class="k">if</span> (<span class="k">this</span>.nextLevel) <span class="k">return</span> <span class="k">this</span>.nextLevel.handle(severity);
-    <span class="k">return</span> <span class="s">`no one can handle ${severity}`</span>;
+    <span class="kc">if</span> (<span class="k">this</span>.nextLevel) <span class="kc">return</span> <span class="k">this</span>.nextLevel.<span class="f">handle</span>(severity);
+    <span class="kc">return</span> <span class="s">`no one can handle ${severity}`</span>;
   }
 }
 
@@ -129,8 +130,8 @@ no one can handle 9</code></pre></div><div role="tabpanel" data-lang="js" hidden
 
 <span class="k">const</span> first = <span class="k">new</span> <span class="t">Bot</span>(<span class="k">new</span> <span class="t">Agent</span>(<span class="k">new</span> <span class="t">Engineer</span>()));
 
-<span class="k">for</span> (<span class="k">const</span> severity <span class="k">of</span> [<span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span>]) {
-  console.log(first.handle(severity));
+<span class="kc">for</span> (<span class="k">const</span> severity <span class="k">of</span> [<span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span>]) {
+  console.<span class="f">log</span>(first.<span class="f">handle</span>(severity));
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bot solved severity 1
 Agent solved severity 3
@@ -143,12 +144,12 @@ no one can handle 9</code></pre></div><div role="tabpanel" data-lang="ts" hidden
   <span class="k">constructor</span>(nextLevel: <span class="t">SupportLevel</span> | <span class="k">null</span> = <span class="k">null</span>) { <span class="k">this</span>.nextLevel = nextLevel; }
 
   <span class="c"><bdi>// يا أحل الـ request يا أعدّيه للي بعدي</bdi></span>
-  handle(severity: <span class="k">number</span>): <span class="k">string</span> {
-    <span class="k">if</span> (severity &lt;= <span class="k">this</span>.maxSeverity) {
-      <span class="k">return</span> <span class="s">`${this.constructor.name} solved severity ${severity}`</span>;
+  <span class="f">handle</span>(severity: <span class="k">number</span>): <span class="k">string</span> {
+    <span class="kc">if</span> (severity &lt;= <span class="k">this</span>.maxSeverity) {
+      <span class="kc">return</span> <span class="s">`${this.constructor.name} solved severity ${severity}`</span>;
     }
-    <span class="k">if</span> (<span class="k">this</span>.nextLevel) <span class="k">return</span> <span class="k">this</span>.nextLevel.handle(severity);
-    <span class="k">return</span> <span class="s">`no one can handle ${severity}`</span>;
+    <span class="kc">if</span> (<span class="k">this</span>.nextLevel) <span class="kc">return</span> <span class="k">this</span>.nextLevel.<span class="f">handle</span>(severity);
+    <span class="kc">return</span> <span class="s">`no one can handle ${severity}`</span>;
   }
 }
 
@@ -158,18 +159,18 @@ no one can handle 9</code></pre></div><div role="tabpanel" data-lang="ts" hidden
 
 <span class="k">const</span> first = <span class="k">new</span> <span class="t">Bot</span>(<span class="k">new</span> <span class="t">Agent</span>(<span class="k">new</span> <span class="t">Engineer</span>()));
 
-<span class="k">for</span> (<span class="k">const</span> severity <span class="k">of</span> [<span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span>]) {
-  console.log(first.handle(severity));
+<span class="kc">for</span> (<span class="k">const</span> severity <span class="k">of</span> [<span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span>]) {
+  console.<span class="f">log</span>(first.<span class="f">handle</span>(severity));
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bot solved severity 1
 Agent solved severity 3
 Engineer solved severity 5
 no one can handle 9</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">SupportLevel</span> first = <span class="k">new</span> <span class="t">Bot</span>(<span class="k">new</span> <span class="t">Agent</span>(<span class="k">new</span> <span class="t">Engineer</span>(<span class="k">null</span>)));
 
-        <span class="k">for</span> (<span class="k">int</span> severity : <span class="k">new</span> <span class="k">int</span>[]{<span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span>}) {
-            <span class="t">System</span>.out.println(first.handle(severity));
+        <span class="kc">for</span> (<span class="k">int</span> severity : <span class="k">new</span> <span class="k">int</span>[]{<span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span>}) {
+            <span class="t">System</span>.out.<span class="f">println</span>(first.<span class="f">handle</span>(severity));
         }
     }
 }
@@ -179,40 +180,40 @@ no one can handle 9</code></pre></div><div role="tabpanel" data-lang="java" hidd
 
     <span class="t">SupportLevel</span>(<span class="t">SupportLevel</span> next) { <span class="k">this</span>.next = next; }
 
-    <span class="k">abstract</span> <span class="k">int</span> maxSeverity();
+    <span class="k">abstract</span> <span class="k">int</span> <span class="f">maxSeverity</span>();
 
     <span class="c"><bdi>// يا أحل الـ request يا أعدّيه للي بعدي</bdi></span>
-    <span class="t">String</span> handle(<span class="k">int</span> severity) {
-        <span class="k">if</span> (severity &lt;= maxSeverity()) {
-            <span class="k">return</span> getClass().getSimpleName() + <span class="s">" solved severity "</span> + severity;
+    <span class="t">String</span> <span class="f">handle</span>(<span class="k">int</span> severity) {
+        <span class="kc">if</span> (severity &lt;= <span class="f">maxSeverity</span>()) {
+            <span class="kc">return</span> <span class="f">getClass</span>().<span class="f">getSimpleName</span>() + <span class="s">" solved severity "</span> + severity;
         }
-        <span class="k">if</span> (next != <span class="k">null</span>) <span class="k">return</span> next.handle(severity);
-        <span class="k">return</span> <span class="s">"no one can handle "</span> + severity;
+        <span class="kc">if</span> (next != <span class="k">null</span>) <span class="kc">return</span> next.<span class="f">handle</span>(severity);
+        <span class="kc">return</span> <span class="s">"no one can handle "</span> + severity;
     }
 }
 
 <span class="k">class</span> <span class="t">Bot</span> <span class="k">extends</span> <span class="t">SupportLevel</span> {
     <span class="t">Bot</span>(<span class="t">SupportLevel</span> next) { <span class="k">super</span>(next); }
-    <span class="k">int</span> maxSeverity() { <span class="k">return</span> <span class="n">1</span>; }
+    <span class="k">int</span> <span class="f">maxSeverity</span>() { <span class="kc">return</span> <span class="n">1</span>; }
 }
 
 <span class="k">class</span> <span class="t">Agent</span> <span class="k">extends</span> <span class="t">SupportLevel</span> {
     <span class="t">Agent</span>(<span class="t">SupportLevel</span> next) { <span class="k">super</span>(next); }
-    <span class="k">int</span> maxSeverity() { <span class="k">return</span> <span class="n">3</span>; }
+    <span class="k">int</span> <span class="f">maxSeverity</span>() { <span class="kc">return</span> <span class="n">3</span>; }
 }
 
 <span class="k">class</span> <span class="t">Engineer</span> <span class="k">extends</span> <span class="t">SupportLevel</span> {
     <span class="t">Engineer</span>(<span class="t">SupportLevel</span> next) { <span class="k">super</span>(next); }
-    <span class="k">int</span> maxSeverity() { <span class="k">return</span> <span class="n">5</span>; }
+    <span class="k">int</span> <span class="f">maxSeverity</span>() { <span class="kc">return</span> <span class="n">5</span>; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bot solved severity 1
 Agent solved severity 3
 Engineer solved severity 5
-no one can handle 9</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+no one can handle 9</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">var</span> first = <span class="k">new</span> <span class="t">Bot</span>(<span class="k">new</span> <span class="t">Agent</span>(<span class="k">new</span> <span class="t">Engineer</span>()));
 
-<span class="k">foreach</span> (<span class="k">int</span> severity <span class="k">in</span> <span class="k">new</span>[] { <span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span> })
+<span class="kc">foreach</span> (<span class="k">int</span> severity <span class="k">in</span> <span class="k">new</span>[] { <span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span> })
 {
     <span class="t">Console</span>.<span class="t">WriteLine</span>(first.<span class="t">Handle</span>(severity));
 }
@@ -228,27 +229,27 @@ no one can handle 9</code></pre></div><div role="tabpanel" data-lang="cs" hidden
     <span class="c"><bdi>// يا أحل الـ request يا أعدّيه للي بعدي</bdi></span>
     <span class="k">public</span> <span class="k">string</span> <span class="t">Handle</span>(<span class="k">int</span> severity)
     {
-        <span class="k">if</span> (severity &lt;= <span class="t">MaxSeverity</span>) <span class="k">return</span> $<span class="s">"{GetType().Name} solved severity {severity}"</span>;
-        <span class="k">if</span> (_next != <span class="k">null</span>) <span class="k">return</span> _next.<span class="t">Handle</span>(severity);
-        <span class="k">return</span> $<span class="s">"no one can handle {severity}"</span>;
+        <span class="kc">if</span> (severity &lt;= <span class="t">MaxSeverity</span>) <span class="kc">return</span> $<span class="s">"{GetType().Name} solved severity {severity}"</span>;
+        <span class="kc">if</span> (_next != <span class="k">null</span>) <span class="kc">return</span> _next.<span class="t">Handle</span>(severity);
+        <span class="kc">return</span> $<span class="s">"no one can handle {severity}"</span>;
     }
 }
 
 <span class="k">class</span> <span class="t">Bot</span> : <span class="t">SupportLevel</span>
 {
-    <span class="k">public</span> <span class="t">Bot</span>(<span class="t">SupportLevel</span> next = <span class="k">null</span>) : base(next) { }
+    <span class="k">public</span> <span class="t">Bot</span>(<span class="t">SupportLevel</span> next = <span class="k">null</span>) : <span class="f">base</span>(next) { }
     <span class="k">protected</span> <span class="k">override</span> <span class="k">int</span> <span class="t">MaxSeverity</span> =&gt; <span class="n">1</span>;
 }
 
 <span class="k">class</span> <span class="t">Agent</span> : <span class="t">SupportLevel</span>
 {
-    <span class="k">public</span> <span class="t">Agent</span>(<span class="t">SupportLevel</span> next = <span class="k">null</span>) : base(next) { }
+    <span class="k">public</span> <span class="t">Agent</span>(<span class="t">SupportLevel</span> next = <span class="k">null</span>) : <span class="f">base</span>(next) { }
     <span class="k">protected</span> <span class="k">override</span> <span class="k">int</span> <span class="t">MaxSeverity</span> =&gt; <span class="n">3</span>;
 }
 
 <span class="k">class</span> <span class="t">Engineer</span> : <span class="t">SupportLevel</span>
 {
-    <span class="k">public</span> <span class="t">Engineer</span>(<span class="t">SupportLevel</span> next = <span class="k">null</span>) : base(next) { }
+    <span class="k">public</span> <span class="t">Engineer</span>(<span class="t">SupportLevel</span> next = <span class="k">null</span>) : <span class="f">base</span>(next) { }
     <span class="k">protected</span> <span class="k">override</span> <span class="k">int</span> <span class="t">MaxSeverity</span> =&gt; <span class="n">5</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bot solved severity 1
@@ -260,47 +261,47 @@ no one can handle 9</code></pre></div><div role="tabpanel" data-lang="cpp" hidde
 
 <span class="k">class</span> <span class="t">SupportLevel</span> {
 <span class="k">public</span>:
-    <span class="k">explicit</span> <span class="t">SupportLevel</span>(<span class="k">std</span>::unique_ptr&lt;<span class="t">SupportLevel</span>&gt; next = <span class="k">nullptr</span>) : next_(<span class="k">std</span>::move(next)) {}
-    <span class="k">virtual</span> ~<span class="t">SupportLevel</span>() = <span class="k">default</span>;
+    <span class="k">explicit</span> <span class="t">SupportLevel</span>(<span class="k">std</span>::unique_ptr&lt;<span class="t">SupportLevel</span>&gt; next = <span class="k">nullptr</span>) : <span class="f">next_</span>(<span class="k">std</span>::<span class="f">move</span>(next)) {}
+    <span class="k">virtual</span> ~<span class="t">SupportLevel</span>() = <span class="kc">default</span>;
 
     <span class="c"><bdi>// يا أحل الـ request يا أعدّيه للي بعدي</bdi></span>
-    <span class="k">std</span>::string handle(<span class="k">int</span> severity) <span class="k">const</span> {
-        <span class="k">if</span> (severity &lt;= maxSeverity()) <span class="k">return</span> name() + <span class="s">" solved severity "</span> + <span class="k">std</span>::to_string(severity);
-        <span class="k">if</span> (next_) <span class="k">return</span> next_-&gt;handle(severity);
-        <span class="k">return</span> <span class="s">"no one can handle "</span> + <span class="k">std</span>::to_string(severity);
+    <span class="k">std</span>::string <span class="f">handle</span>(<span class="k">int</span> severity) <span class="k">const</span> {
+        <span class="kc">if</span> (severity &lt;= <span class="f">maxSeverity</span>()) <span class="kc">return</span> <span class="f">name</span>() + <span class="s">" solved severity "</span> + <span class="k">std</span>::<span class="f">to_string</span>(severity);
+        <span class="kc">if</span> (next_) <span class="kc">return</span> next_-&gt;<span class="f">handle</span>(severity);
+        <span class="kc">return</span> <span class="s">"no one can handle "</span> + <span class="k">std</span>::<span class="f">to_string</span>(severity);
     }
 
 <span class="k">protected</span>:
-    <span class="k">virtual</span> <span class="k">int</span> maxSeverity() <span class="k">const</span> = <span class="n">0</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string name() <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> <span class="k">int</span> <span class="f">maxSeverity</span>() <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> = <span class="n">0</span>;
 
 <span class="k">private</span>:
     <span class="k">std</span>::unique_ptr&lt;<span class="t">SupportLevel</span>&gt; next_;
 };
 
 <span class="k">struct</span> <span class="t">Bot</span> : <span class="t">SupportLevel</span> {
-    <span class="k">using</span> <span class="t">SupportLevel</span>::<span class="t">SupportLevel</span>;
-    <span class="k">int</span> maxSeverity() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="n">1</span>; }
-    <span class="k">std</span>::string name() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Bot"</span>; }
+    <span class="kc">using</span> <span class="t">SupportLevel</span>::<span class="t">SupportLevel</span>;
+    <span class="k">int</span> <span class="f">maxSeverity</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="n">1</span>; }
+    <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Bot"</span>; }
 };
 
 <span class="k">struct</span> <span class="t">Agent</span> : <span class="t">SupportLevel</span> {
-    <span class="k">using</span> <span class="t">SupportLevel</span>::<span class="t">SupportLevel</span>;
-    <span class="k">int</span> maxSeverity() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="n">3</span>; }
-    <span class="k">std</span>::string name() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Agent"</span>; }
+    <span class="kc">using</span> <span class="t">SupportLevel</span>::<span class="t">SupportLevel</span>;
+    <span class="k">int</span> <span class="f">maxSeverity</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="n">3</span>; }
+    <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Agent"</span>; }
 };
 
 <span class="k">struct</span> <span class="t">Engineer</span> : <span class="t">SupportLevel</span> {
-    <span class="k">using</span> <span class="t">SupportLevel</span>::<span class="t">SupportLevel</span>;
-    <span class="k">int</span> maxSeverity() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="n">5</span>; }
-    <span class="k">std</span>::string name() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Engineer"</span>; }
+    <span class="kc">using</span> <span class="t">SupportLevel</span>::<span class="t">SupportLevel</span>;
+    <span class="k">int</span> <span class="f">maxSeverity</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="n">5</span>; }
+    <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Engineer"</span>; }
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="k">auto</span> first = <span class="k">std</span>::make_unique&lt;<span class="t">Bot</span>&gt;(<span class="k">std</span>::make_unique&lt;<span class="t">Agent</span>&gt;(<span class="k">std</span>::make_unique&lt;<span class="t">Engineer</span>&gt;()));
 
-    <span class="k">for</span> (<span class="k">int</span> severity : {<span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span>}) {
-        <span class="k">std</span>::cout &lt;&lt; first-&gt;handle(severity) &lt;&lt; <span class="s">'\n'</span>;
+    <span class="kc">for</span> (<span class="k">int</span> severity : {<span class="n">1</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">9</span>}) {
+        <span class="k">std</span>::cout &lt;&lt; first-&gt;<span class="f">handle</span>(severity) &lt;&lt; <span class="s">'\n'</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bot solved severity 1

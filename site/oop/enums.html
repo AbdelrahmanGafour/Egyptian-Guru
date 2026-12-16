@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/enums">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -43,8 +44,8 @@ enum <span class="t">OrderStatus</span>: <span class="k">string</span> {
     case <span class="t">Shipped</span> = <span class="s">"SHIPPED"</span>;
 
     <span class="c"><bdi>// الـ enum ممكن يحمل سلوك</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> next(): <span class="t">OrderStatus</span> {
-        <span class="k">return</span> <span class="k">match</span> (<span class="v">$this</span>) {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">next</span>(): <span class="t">OrderStatus</span> {
+        <span class="kc">return</span> <span class="k">match</span> (<span class="v">$this</span>) {
             <span class="t">OrderStatus</span>::<span class="t">New</span> =&gt; <span class="t">OrderStatus</span>::<span class="t">Paid</span>,
             <span class="t">OrderStatus</span>::<span class="t">Paid</span> =&gt; <span class="t">OrderStatus</span>::<span class="t">Shipped</span>,
             <span class="t">OrderStatus</span>::<span class="t">Shipped</span> =&gt; <span class="t">OrderStatus</span>::<span class="t">Shipped</span>,
@@ -52,12 +53,12 @@ enum <span class="t">OrderStatus</span>: <span class="k">string</span> {
     }
 }
 
-<span class="k">foreach</span> ([<span class="t">OrderStatus</span>::<span class="t">New</span>, <span class="t">OrderStatus</span>::<span class="t">Paid</span>, <span class="t">OrderStatus</span>::<span class="t">Shipped</span>] <span class="k">as</span> <span class="v">$s</span>) {
-    <span class="k">echo</span> <span class="v">$s</span>-&gt;value, <span class="s">" -&gt; "</span>, <span class="v">$s</span>-&gt;next()-&gt;value, <span class="t">PHP_EOL</span>;
+<span class="kc">foreach</span> ([<span class="t">OrderStatus</span>::<span class="t">New</span>, <span class="t">OrderStatus</span>::<span class="t">Paid</span>, <span class="t">OrderStatus</span>::<span class="t">Shipped</span>] <span class="k">as</span> <span class="v">$s</span>) {
+    <span class="k">echo</span> <span class="v">$s</span>-&gt;value, <span class="s">" -&gt; "</span>, <span class="v">$s</span>-&gt;<span class="f">next</span>()-&gt;value, <span class="t">PHP_EOL</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>NEW -&gt; PAID
 PAID -&gt; SHIPPED
-SHIPPED -&gt; SHIPPED</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">from</span> enum <span class="k">import</span> <span class="t">Enum</span>
+SHIPPED -&gt; SHIPPED</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> enum <span class="kc">import</span> <span class="t">Enum</span>
 
 
 <span class="k">class</span> <span class="t">OrderStatus</span>(<span class="t">Enum</span>):
@@ -66,13 +67,13 @@ SHIPPED -&gt; SHIPPED</code></pre></div><div role="tabpanel" data-lang="python" 
     <span class="t">SHIPPED</span> = <span class="s">"SHIPPED"</span>
 
     <span class="c"><bdi># الـ enum ممكن يحمل سلوك</bdi></span>
-    <span class="k">def</span> next(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">next</span>(<span class="k">self</span>):
         order = [<span class="t">OrderStatus</span>.<span class="t">NEW</span>, <span class="t">OrderStatus</span>.<span class="t">PAID</span>, <span class="t">OrderStatus</span>.<span class="t">SHIPPED</span>]
-        i = order.index(<span class="k">self</span>)
-        <span class="k">return</span> order[min(i + <span class="n">1</span>, len(order) - <span class="n">1</span>)]
+        i = order.<span class="f">index</span>(<span class="k">self</span>)
+        <span class="kc">return</span> order[<span class="f">min</span>(i + <span class="n">1</span>, <span class="f">len</span>(order) - <span class="n">1</span>)]
 
 
-<span class="k">for</span> s <span class="k">in</span> <span class="t">OrderStatus</span>:
+<span class="kc">for</span> s <span class="k">in</span> <span class="t">OrderStatus</span>:
     <span class="k">print</span>(<span class="s">f"{s.value} -&gt; {s.next().value}"</span>)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>NEW -&gt; PAID
 PAID -&gt; SHIPPED
@@ -84,18 +85,18 @@ SHIPPED -&gt; SHIPPED</code></pre></div><div role="tabpanel" data-lang="js" hidd
 
   <span class="k">constructor</span>(name) {
     <span class="k">this</span>.name = name;
-    <span class="t">Object</span>.freeze(<span class="k">this</span>);
+    <span class="t">Object</span>.<span class="f">freeze</span>(<span class="k">this</span>);
   }
 
   <span class="c"><bdi>// الـ enum ممكن يحمل سلوك</bdi></span>
-  next() {
-    <span class="k">if</span> (<span class="k">this</span> === <span class="t">OrderStatus</span>.<span class="t">NEW</span>) <span class="k">return</span> <span class="t">OrderStatus</span>.<span class="t">PAID</span>;
-    <span class="k">return</span> <span class="t">OrderStatus</span>.<span class="t">SHIPPED</span>;
+  <span class="f">next</span>() {
+    <span class="kc">if</span> (<span class="k">this</span> === <span class="t">OrderStatus</span>.<span class="t">NEW</span>) <span class="kc">return</span> <span class="t">OrderStatus</span>.<span class="t">PAID</span>;
+    <span class="kc">return</span> <span class="t">OrderStatus</span>.<span class="t">SHIPPED</span>;
   }
 }
 
-<span class="k">for</span> (<span class="k">const</span> s <span class="k">of</span> [<span class="t">OrderStatus</span>.<span class="t">NEW</span>, <span class="t">OrderStatus</span>.<span class="t">PAID</span>, <span class="t">OrderStatus</span>.<span class="t">SHIPPED</span>]) {
-  console.log(<span class="s">`${s.name} -&gt; ${s.next().name}`</span>);
+<span class="kc">for</span> (<span class="k">const</span> s <span class="k">of</span> [<span class="t">OrderStatus</span>.<span class="t">NEW</span>, <span class="t">OrderStatus</span>.<span class="t">PAID</span>, <span class="t">OrderStatus</span>.<span class="t">SHIPPED</span>]) {
+  console.<span class="f">log</span>(<span class="s">`${s.name} -&gt; ${s.next().name}`</span>);
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>NEW -&gt; PAID
 PAID -&gt; SHIPPED
@@ -109,24 +110,24 @@ SHIPPED -&gt; SHIPPED</code></pre></div><div role="tabpanel" data-lang="ts" hidd
 <span class="k">type</span> <span class="t">OrderStatus</span> = (<span class="k">typeof</span> <span class="t">OrderStatus</span>)[<span class="k">keyof</span> <span class="k">typeof</span> <span class="t">OrderStatus</span>];
 
 <span class="c"><bdi>// الـ سلوك: function بتاخد الحالة وترجّع اللي بعدها</bdi></span>
-<span class="k">function</span> next(s: <span class="t">OrderStatus</span>): <span class="t">OrderStatus</span> {
-  <span class="k">switch</span> (s) {
-    <span class="k">case</span> <span class="t">OrderStatus</span>.<span class="t">New</span>: <span class="k">return</span> <span class="t">OrderStatus</span>.<span class="t">Paid</span>;
-    <span class="k">case</span> <span class="t">OrderStatus</span>.<span class="t">Paid</span>: <span class="k">return</span> <span class="t">OrderStatus</span>.<span class="t">Shipped</span>;
-    <span class="k">default</span>: <span class="k">return</span> <span class="t">OrderStatus</span>.<span class="t">Shipped</span>;
+<span class="k">function</span> <span class="f">next</span>(s: <span class="t">OrderStatus</span>): <span class="t">OrderStatus</span> {
+  <span class="kc">switch</span> (s) {
+    <span class="kc">case</span> <span class="t">OrderStatus</span>.<span class="t">New</span>: <span class="kc">return</span> <span class="t">OrderStatus</span>.<span class="t">Paid</span>;
+    <span class="kc">case</span> <span class="t">OrderStatus</span>.<span class="t">Paid</span>: <span class="kc">return</span> <span class="t">OrderStatus</span>.<span class="t">Shipped</span>;
+    <span class="kc">default</span>: <span class="kc">return</span> <span class="t">OrderStatus</span>.<span class="t">Shipped</span>;
   }
 }
 
 <span class="k">const</span> all: <span class="t">OrderStatus</span>[] = [<span class="t">OrderStatus</span>.<span class="t">New</span>, <span class="t">OrderStatus</span>.<span class="t">Paid</span>, <span class="t">OrderStatus</span>.<span class="t">Shipped</span>];
-<span class="k">for</span> (<span class="k">const</span> s <span class="k">of</span> all) {
-  console.log(<span class="s">`${s} -&gt; ${next(s)}`</span>);
+<span class="kc">for</span> (<span class="k">const</span> s <span class="k">of</span> all) {
+  console.<span class="f">log</span>(<span class="s">`${s} -&gt; ${next(s)}`</span>);
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>NEW -&gt; PAID
 PAID -&gt; SHIPPED
 SHIPPED -&gt; SHIPPED</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
-        <span class="k">for</span> (<span class="t">OrderStatus</span> s : <span class="t">OrderStatus</span>.values()) {
-            <span class="t">System</span>.out.println(s + <span class="s">" -&gt; "</span> + s.next());
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+        <span class="kc">for</span> (<span class="t">OrderStatus</span> s : <span class="t">OrderStatus</span>.<span class="f">values</span>()) {
+            <span class="t">System</span>.out.<span class="f">println</span>(s + <span class="s">" -&gt; "</span> + s.<span class="f">next</span>());
         }
     }
 }
@@ -135,23 +136,23 @@ SHIPPED -&gt; SHIPPED</code></pre></div><div role="tabpanel" data-lang="java" hi
     <span class="t">NEW</span>, <span class="t">PAID</span>, <span class="t">SHIPPED</span>;
 
     <span class="c"><bdi>// الـ enum ممكن يحمل سلوك</bdi></span>
-    <span class="t">OrderStatus</span> next() {
-        <span class="k">switch</span> (<span class="k">this</span>) {
-            <span class="k">case</span> <span class="t">NEW</span>: <span class="k">return</span> <span class="t">PAID</span>;
-            <span class="k">case</span> <span class="t">PAID</span>: <span class="k">return</span> <span class="t">SHIPPED</span>;
-            <span class="k">default</span>: <span class="k">return</span> <span class="t">SHIPPED</span>;
+    <span class="t">OrderStatus</span> <span class="f">next</span>() {
+        <span class="kc">switch</span> (<span class="k">this</span>) {
+            <span class="kc">case</span> <span class="t">NEW</span>: <span class="kc">return</span> <span class="t">PAID</span>;
+            <span class="kc">case</span> <span class="t">PAID</span>: <span class="kc">return</span> <span class="t">SHIPPED</span>;
+            <span class="kc">default</span>: <span class="kc">return</span> <span class="t">SHIPPED</span>;
         }
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>NEW -&gt; PAID
 PAID -&gt; SHIPPED
-SHIPPED -&gt; SHIPPED</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+SHIPPED -&gt; SHIPPED</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
     <span class="k">static</span> <span class="k">void</span> <span class="t">Main</span>()
     {
-        <span class="k">foreach</span> (<span class="t">OrderStatus</span> s <span class="k">in</span> <span class="t">Enum</span>.<span class="t">GetValues</span>(typeof(<span class="t">OrderStatus</span>)))
+        <span class="kc">foreach</span> (<span class="t">OrderStatus</span> s <span class="k">in</span> <span class="t">Enum</span>.<span class="t">GetValues</span>(<span class="f">typeof</span>(<span class="t">OrderStatus</span>)))
         {
             <span class="t">Console</span>.<span class="t">WriteLine</span>(s.<span class="t">ToString</span>().<span class="t">ToUpper</span>() + <span class="s">" -&gt; "</span> + s.<span class="t">Next</span>().<span class="t">ToString</span>().<span class="t">ToUpper</span>());
         }
@@ -165,11 +166,11 @@ SHIPPED -&gt; SHIPPED</code></pre></div><div role="tabpanel" data-lang="cs" hidd
 {
     <span class="k">public</span> <span class="k">static</span> <span class="t">OrderStatus</span> <span class="t">Next</span>(<span class="k">this</span> <span class="t">OrderStatus</span> s)
     {
-        <span class="k">switch</span> (s)
+        <span class="kc">switch</span> (s)
         {
-            <span class="k">case</span> <span class="t">OrderStatus</span>.<span class="t">New</span>: <span class="k">return</span> <span class="t">OrderStatus</span>.<span class="t">Paid</span>;
-            <span class="k">case</span> <span class="t">OrderStatus</span>.<span class="t">Paid</span>: <span class="k">return</span> <span class="t">OrderStatus</span>.<span class="t">Shipped</span>;
-            <span class="k">default</span>: <span class="k">return</span> <span class="t">OrderStatus</span>.<span class="t">Shipped</span>;
+            <span class="kc">case</span> <span class="t">OrderStatus</span>.<span class="t">New</span>: <span class="kc">return</span> <span class="t">OrderStatus</span>.<span class="t">Paid</span>;
+            <span class="kc">case</span> <span class="t">OrderStatus</span>.<span class="t">Paid</span>: <span class="kc">return</span> <span class="t">OrderStatus</span>.<span class="t">Shipped</span>;
+            <span class="kc">default</span>: <span class="kc">return</span> <span class="t">OrderStatus</span>.<span class="t">Shipped</span>;
         }
     }
 }
@@ -182,27 +183,27 @@ SHIPPED -&gt; SHIPPED</code></pre></div><div role="tabpanel" data-lang="cpp" hid
 <span class="k">enum</span> <span class="k">class</span> <span class="t">OrderStatus</span> { <span class="t">New</span>, <span class="t">Paid</span>, <span class="t">Shipped</span> };
 
 <span class="c"><bdi>// السلوك: function بتاخد الحالة وترجّع اللي بعدها</bdi></span>
-<span class="t">OrderStatus</span> next(<span class="t">OrderStatus</span> s) {
-    <span class="k">switch</span> (s) {
-        <span class="k">case</span> <span class="t">OrderStatus</span>::<span class="t">New</span>: <span class="k">return</span> <span class="t">OrderStatus</span>::<span class="t">Paid</span>;
-        <span class="k">case</span> <span class="t">OrderStatus</span>::<span class="t">Paid</span>: <span class="k">return</span> <span class="t">OrderStatus</span>::<span class="t">Shipped</span>;
-        <span class="k">case</span> <span class="t">OrderStatus</span>::<span class="t">Shipped</span>: <span class="k">break</span>;
+<span class="t">OrderStatus</span> <span class="f">next</span>(<span class="t">OrderStatus</span> s) {
+    <span class="kc">switch</span> (s) {
+        <span class="kc">case</span> <span class="t">OrderStatus</span>::<span class="t">New</span>: <span class="kc">return</span> <span class="t">OrderStatus</span>::<span class="t">Paid</span>;
+        <span class="kc">case</span> <span class="t">OrderStatus</span>::<span class="t">Paid</span>: <span class="kc">return</span> <span class="t">OrderStatus</span>::<span class="t">Shipped</span>;
+        <span class="kc">case</span> <span class="t">OrderStatus</span>::<span class="t">Shipped</span>: <span class="kc">break</span>;
     }
-    <span class="k">return</span> <span class="t">OrderStatus</span>::<span class="t">Shipped</span>;
+    <span class="kc">return</span> <span class="t">OrderStatus</span>::<span class="t">Shipped</span>;
 }
 
-<span class="k">std</span>::string name(<span class="t">OrderStatus</span> s) {
-    <span class="k">switch</span> (s) {
-        <span class="k">case</span> <span class="t">OrderStatus</span>::<span class="t">New</span>: <span class="k">return</span> <span class="s">"NEW"</span>;
-        <span class="k">case</span> <span class="t">OrderStatus</span>::<span class="t">Paid</span>: <span class="k">return</span> <span class="s">"PAID"</span>;
-        <span class="k">case</span> <span class="t">OrderStatus</span>::<span class="t">Shipped</span>: <span class="k">break</span>;
+<span class="k">std</span>::string <span class="f">name</span>(<span class="t">OrderStatus</span> s) {
+    <span class="kc">switch</span> (s) {
+        <span class="kc">case</span> <span class="t">OrderStatus</span>::<span class="t">New</span>: <span class="kc">return</span> <span class="s">"NEW"</span>;
+        <span class="kc">case</span> <span class="t">OrderStatus</span>::<span class="t">Paid</span>: <span class="kc">return</span> <span class="s">"PAID"</span>;
+        <span class="kc">case</span> <span class="t">OrderStatus</span>::<span class="t">Shipped</span>: <span class="kc">break</span>;
     }
-    <span class="k">return</span> <span class="s">"SHIPPED"</span>;
+    <span class="kc">return</span> <span class="s">"SHIPPED"</span>;
 }
 
-<span class="k">int</span> main() {
-    <span class="k">for</span> (<span class="t">OrderStatus</span> s : {<span class="t">OrderStatus</span>::<span class="t">New</span>, <span class="t">OrderStatus</span>::<span class="t">Paid</span>, <span class="t">OrderStatus</span>::<span class="t">Shipped</span>}) {
-        <span class="k">std</span>::cout &lt;&lt; name(s) &lt;&lt; <span class="s">" -&gt; "</span> &lt;&lt; name(next(s)) &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="kc">for</span> (<span class="t">OrderStatus</span> s : {<span class="t">OrderStatus</span>::<span class="t">New</span>, <span class="t">OrderStatus</span>::<span class="t">Paid</span>, <span class="t">OrderStatus</span>::<span class="t">Shipped</span>}) {
+        <span class="k">std</span>::cout &lt;&lt; <span class="f">name</span>(s) &lt;&lt; <span class="s">" -&gt; "</span> &lt;&lt; <span class="f">name</span>(<span class="f">next</span>(s)) &lt;&lt; <span class="s">"\n"</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>NEW -&gt; PAID

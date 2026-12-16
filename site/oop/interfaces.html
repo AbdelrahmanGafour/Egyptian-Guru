@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/interfaces">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -38,114 +39,114 @@
 <h3>تطبقها إزاي</h3><ol class="points steps"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect class="w" x="5" y="9" width="38" height="30" rx="4"/><path class="l" d="M5 17H43"/><path class="l" d="M18 23l-6 5 6 5M30 23l6 5-6 5M26 22l-4 12"/></svg></span><span>حدد الدوال اللي الكود اللي بيستخدم محتاجها.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M8 14h10c-3-10 14-10 11 0h11v10c10-3 10 14 0 11v8H8z"/></svg></span><span>اكتبها في interface باسم بيعبر عن الدور.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg></span><span>خلّي كل class بيقدم الدور يطبّق الـ interface.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg></span><span>اكتب الكود الأساسي بحيث ياخد الـ interface مش الـ class.</span></li></ol></section>
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">interface</span> <span class="t">PaymentMethod</span> {
-    <span class="k">public</span> <span class="k">function</span> pay(<span class="k">int</span> <span class="v">$amount</span>): <span class="k">string</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">pay</span>(<span class="k">int</span> <span class="v">$amount</span>): <span class="k">string</span>;
 }
 
 <span class="k">class</span> <span class="t">CardPayment</span> <span class="k">implements</span> <span class="t">PaymentMethod</span> {
-    <span class="k">public</span> <span class="k">function</span> pay(<span class="k">int</span> <span class="v">$amount</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"card paid $amount"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">pay</span>(<span class="k">int</span> <span class="v">$amount</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"card paid $amount"</span>; }
 }
 
 <span class="k">class</span> <span class="t">WalletPayment</span> <span class="k">implements</span> <span class="t">PaymentMethod</span> {
-    <span class="k">public</span> <span class="k">function</span> pay(<span class="k">int</span> <span class="v">$amount</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"wallet paid $amount"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">pay</span>(<span class="k">int</span> <span class="v">$amount</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"wallet paid $amount"</span>; }
 }
 
 <span class="c"><bdi>// checkout بتتعامل مع العقد (interface) مش مع الـ class</bdi></span>
-<span class="k">function</span> checkout(<span class="t">PaymentMethod</span> <span class="v">$method</span>, <span class="k">int</span> <span class="v">$amount</span>): <span class="k">void</span> {
-    <span class="k">echo</span> <span class="v">$method</span>-&gt;pay(<span class="v">$amount</span>), <span class="t">PHP_EOL</span>;
+<span class="k">function</span> <span class="f">checkout</span>(<span class="t">PaymentMethod</span> <span class="v">$method</span>, <span class="k">int</span> <span class="v">$amount</span>): <span class="k">void</span> {
+    <span class="k">echo</span> <span class="v">$method</span>-&gt;<span class="f">pay</span>(<span class="v">$amount</span>), <span class="t">PHP_EOL</span>;
 }
 
-checkout(<span class="k">new</span> <span class="t">CardPayment</span>(), <span class="n">500</span>);
-checkout(<span class="k">new</span> <span class="t">WalletPayment</span>(), <span class="n">500</span>);
+<span class="f">checkout</span>(<span class="k">new</span> <span class="t">CardPayment</span>(), <span class="n">500</span>);
+<span class="f">checkout</span>(<span class="k">new</span> <span class="t">WalletPayment</span>(), <span class="n">500</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>card paid 500
-wallet paid 500</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">from</span> abc <span class="k">import</span> <span class="t">ABC</span>, abstractmethod
+wallet paid 500</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> abc <span class="kc">import</span> <span class="t">ABC</span>, abstractmethod
 
 
 <span class="k">class</span> <span class="t">PaymentMethod</span>(<span class="t">ABC</span>):  <span class="c"><bdi># interface: دوال من غير تنفيذ</bdi></span>
     @abstractmethod
-    <span class="k">def</span> pay(<span class="k">self</span>, amount):
+    <span class="k">def</span> <span class="f">pay</span>(<span class="k">self</span>, amount):
         ...
 
 
 <span class="k">class</span> <span class="t">CardPayment</span>(<span class="t">PaymentMethod</span>):
-    <span class="k">def</span> pay(<span class="k">self</span>, amount):
-        <span class="k">return</span> <span class="s">f"card paid {amount}"</span>
+    <span class="k">def</span> <span class="f">pay</span>(<span class="k">self</span>, amount):
+        <span class="kc">return</span> <span class="s">f"card paid {amount}"</span>
 
 
 <span class="k">class</span> <span class="t">WalletPayment</span>(<span class="t">PaymentMethod</span>):
-    <span class="k">def</span> pay(<span class="k">self</span>, amount):
-        <span class="k">return</span> <span class="s">f"wallet paid {amount}"</span>
+    <span class="k">def</span> <span class="f">pay</span>(<span class="k">self</span>, amount):
+        <span class="kc">return</span> <span class="s">f"wallet paid {amount}"</span>
 
 
 <span class="c"><bdi># checkout بتتعامل مع العقد (interface) مش مع الـ class</bdi></span>
-<span class="k">def</span> checkout(method, amount):
-    <span class="k">print</span>(method.pay(amount))
+<span class="k">def</span> <span class="f">checkout</span>(method, amount):
+    <span class="k">print</span>(method.<span class="f">pay</span>(amount))
 
 
-checkout(<span class="t">CardPayment</span>(), <span class="n">500</span>)
-checkout(<span class="t">WalletPayment</span>(), <span class="n">500</span>)
+<span class="f">checkout</span>(<span class="t">CardPayment</span>(), <span class="n">500</span>)
+<span class="f">checkout</span>(<span class="t">WalletPayment</span>(), <span class="n">500</span>)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>card paid 500
 wallet paid 500</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// JavaScript مفيهوش interface: العقد بالاتفاق (أي object فيه pay() بيشتغل)</bdi></span>
 <span class="k">class</span> <span class="t">CardPayment</span> {
-  pay(amount) { <span class="k">return</span> <span class="s">`card paid ${amount}`</span>; }
+  <span class="f">pay</span>(amount) { <span class="kc">return</span> <span class="s">`card paid ${amount}`</span>; }
 }
 
 <span class="k">class</span> <span class="t">WalletPayment</span> {
-  pay(amount) { <span class="k">return</span> <span class="s">`wallet paid ${amount}`</span>; }
+  <span class="f">pay</span>(amount) { <span class="kc">return</span> <span class="s">`wallet paid ${amount}`</span>; }
 }
 
 <span class="c"><bdi>// checkout بتتعامل مع العقد (pay) مش مع الـ class</bdi></span>
-<span class="k">function</span> checkout(method, amount) {
-  console.log(method.pay(amount));
+<span class="k">function</span> <span class="f">checkout</span>(method, amount) {
+  console.<span class="f">log</span>(method.<span class="f">pay</span>(amount));
 }
 
-checkout(<span class="k">new</span> <span class="t">CardPayment</span>(), <span class="n">500</span>);
-checkout(<span class="k">new</span> <span class="t">WalletPayment</span>(), <span class="n">500</span>);
+<span class="f">checkout</span>(<span class="k">new</span> <span class="t">CardPayment</span>(), <span class="n">500</span>);
+<span class="f">checkout</span>(<span class="k">new</span> <span class="t">WalletPayment</span>(), <span class="n">500</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>card paid 500
 wallet paid 500</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">interface</span> <span class="t">PaymentMethod</span> {
-  pay(amount: <span class="k">number</span>): <span class="k">string</span>;
+  <span class="f">pay</span>(amount: <span class="k">number</span>): <span class="k">string</span>;
 }
 
 <span class="k">class</span> <span class="t">CardPayment</span> <span class="k">implements</span> <span class="t">PaymentMethod</span> {
-  pay(amount: <span class="k">number</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">`card paid ${amount}`</span>; }
+  <span class="f">pay</span>(amount: <span class="k">number</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">`card paid ${amount}`</span>; }
 }
 
 <span class="k">class</span> <span class="t">WalletPayment</span> <span class="k">implements</span> <span class="t">PaymentMethod</span> {
-  pay(amount: <span class="k">number</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">`wallet paid ${amount}`</span>; }
+  <span class="f">pay</span>(amount: <span class="k">number</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">`wallet paid ${amount}`</span>; }
 }
 
 <span class="c"><bdi>// checkout بتتعامل مع العقد (interface) مش مع الـ class</bdi></span>
-<span class="k">function</span> checkout(method: <span class="t">PaymentMethod</span>, amount: <span class="k">number</span>): <span class="k">void</span> {
-  console.log(method.pay(amount));
+<span class="k">function</span> <span class="f">checkout</span>(method: <span class="t">PaymentMethod</span>, amount: <span class="k">number</span>): <span class="k">void</span> {
+  console.<span class="f">log</span>(method.<span class="f">pay</span>(amount));
 }
 
-checkout(<span class="k">new</span> <span class="t">CardPayment</span>(), <span class="n">500</span>);
-checkout(<span class="k">new</span> <span class="t">WalletPayment</span>(), <span class="n">500</span>);
+<span class="f">checkout</span>(<span class="k">new</span> <span class="t">CardPayment</span>(), <span class="n">500</span>);
+<span class="f">checkout</span>(<span class="k">new</span> <span class="t">WalletPayment</span>(), <span class="n">500</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>card paid 500
 wallet paid 500</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
     <span class="c"><bdi>// checkout بتتعامل مع العقد (interface) مش مع الـ class</bdi></span>
-    <span class="k">static</span> <span class="k">void</span> checkout(<span class="t">PaymentMethod</span> method, <span class="k">int</span> amount) {
-        <span class="t">System</span>.out.println(method.pay(amount));
+    <span class="k">static</span> <span class="k">void</span> <span class="f">checkout</span>(<span class="t">PaymentMethod</span> method, <span class="k">int</span> amount) {
+        <span class="t">System</span>.out.<span class="f">println</span>(method.<span class="f">pay</span>(amount));
     }
 
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
-        checkout(<span class="k">new</span> <span class="t">CardPayment</span>(), <span class="n">500</span>);
-        checkout(<span class="k">new</span> <span class="t">WalletPayment</span>(), <span class="n">500</span>);
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+        <span class="f">checkout</span>(<span class="k">new</span> <span class="t">CardPayment</span>(), <span class="n">500</span>);
+        <span class="f">checkout</span>(<span class="k">new</span> <span class="t">WalletPayment</span>(), <span class="n">500</span>);
     }
 }
 
 <span class="k">interface</span> <span class="t">PaymentMethod</span> {
-    <span class="t">String</span> pay(<span class="k">int</span> amount);
+    <span class="t">String</span> <span class="f">pay</span>(<span class="k">int</span> amount);
 }
 
 <span class="k">class</span> <span class="t">CardPayment</span> <span class="k">implements</span> <span class="t">PaymentMethod</span> {
-    <span class="k">public</span> <span class="t">String</span> pay(<span class="k">int</span> amount) { <span class="k">return</span> <span class="s">"card paid "</span> + amount; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">pay</span>(<span class="k">int</span> amount) { <span class="kc">return</span> <span class="s">"card paid "</span> + amount; }
 }
 
 <span class="k">class</span> <span class="t">WalletPayment</span> <span class="k">implements</span> <span class="t">PaymentMethod</span> {
-    <span class="k">public</span> <span class="t">String</span> pay(<span class="k">int</span> amount) { <span class="k">return</span> <span class="s">"wallet paid "</span> + amount; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">pay</span>(<span class="k">int</span> amount) { <span class="kc">return</span> <span class="s">"wallet paid "</span> + amount; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>card paid 500
-wallet paid 500</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+wallet paid 500</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -169,12 +170,12 @@ wallet paid 500</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pr
 
 <span class="k">class</span> <span class="t">CardPayment</span> : <span class="t">IPaymentMethod</span>
 {
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Pay</span>(<span class="k">int</span> amount) { <span class="k">return</span> <span class="s">"card paid "</span> + amount; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Pay</span>(<span class="k">int</span> amount) { <span class="kc">return</span> <span class="s">"card paid "</span> + amount; }
 }
 
 <span class="k">class</span> <span class="t">WalletPayment</span> : <span class="t">IPaymentMethod</span>
 {
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Pay</span>(<span class="k">int</span> amount) { <span class="k">return</span> <span class="s">"wallet paid "</span> + amount; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Pay</span>(<span class="k">int</span> amount) { <span class="kc">return</span> <span class="s">"wallet paid "</span> + amount; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>card paid 500
 wallet paid 500</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir="ltr" tabindex="0"><code>#<span class="k">include</span> &lt;iostream&gt;
@@ -183,28 +184,28 @@ wallet paid 500</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><p
 <span class="c"><bdi>// C++ مفيهوش كلمة interface: class كل دواله pure virtual</bdi></span>
 <span class="k">class</span> <span class="t">PaymentMethod</span> {
 <span class="k">public</span>:
-    <span class="k">virtual</span> ~<span class="t">PaymentMethod</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string pay(<span class="k">int</span> amount) <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">PaymentMethod</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">pay</span>(<span class="k">int</span> amount) <span class="k">const</span> = <span class="n">0</span>;
 };
 
 <span class="k">class</span> <span class="t">CardPayment</span> : <span class="k">public</span> <span class="t">PaymentMethod</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string pay(<span class="k">int</span> amount) <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"card paid "</span> + <span class="k">std</span>::to_string(amount); }
+    <span class="k">std</span>::string <span class="f">pay</span>(<span class="k">int</span> amount) <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"card paid "</span> + <span class="k">std</span>::<span class="f">to_string</span>(amount); }
 };
 
 <span class="k">class</span> <span class="t">WalletPayment</span> : <span class="k">public</span> <span class="t">PaymentMethod</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string pay(<span class="k">int</span> amount) <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"wallet paid "</span> + <span class="k">std</span>::to_string(amount); }
+    <span class="k">std</span>::string <span class="f">pay</span>(<span class="k">int</span> amount) <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"wallet paid "</span> + <span class="k">std</span>::<span class="f">to_string</span>(amount); }
 };
 
 <span class="c"><bdi>// checkout بتتعامل مع العقد مش مع الـ class</bdi></span>
-<span class="k">void</span> checkout(<span class="k">const</span> <span class="t">PaymentMethod</span>&amp; method, <span class="k">int</span> amount) {
-    <span class="k">std</span>::cout &lt;&lt; method.pay(amount) &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">void</span> <span class="f">checkout</span>(<span class="k">const</span> <span class="t">PaymentMethod</span>&amp; method, <span class="k">int</span> amount) {
+    <span class="k">std</span>::cout &lt;&lt; method.<span class="f">pay</span>(amount) &lt;&lt; <span class="s">"\n"</span>;
 }
 
-<span class="k">int</span> main() {
-    checkout(<span class="t">CardPayment</span>(), <span class="n">500</span>);
-    checkout(<span class="t">WalletPayment</span>(), <span class="n">500</span>);
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="f">checkout</span>(<span class="t">CardPayment</span>(), <span class="n">500</span>);
+    <span class="f">checkout</span>(<span class="t">WalletPayment</span>(), <span class="n">500</span>);
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>card paid 500
 wallet paid 500</code></pre></div></div><details class="try"><summary>▶ جرّب الكود بنفسك: عدّل وشغّل</summary><div class="cbox" data-mode="example"></div></details><h3>الكود شغال إزاي</h3><ol class="points walk"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg></span><span><code dir="ltr">PaymentMethod</code> فيها دالة <code dir="ltr">pay(amount)</code> بس.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M3 24C9 14 16 10 24 10s15 4 21 14c-6 10-13 14-21 14S9 34 3 24z"/><circle class="w" cx="24" cy="24" r="8"/><circle class="d" cx="24" cy="24" r="3.5"/></svg></span><span><code dir="ltr">CardPayment</code> و<code dir="ltr">WalletPayment</code> بيطبقوها بطريقتهم.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 4a14 14 0 019 25c-3 3-3 5-3 7H18c0-2 0-4-3-7a14 14 0 019-25z"/><path class="l" d="M19 41h10M21 45h6"/></svg></span><span><code dir="ltr">checkout</code> بتاخد أي <code dir="ltr">PaymentMethod</code> وبتنده <code dir="ltr">pay</code>.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg></span><span>إضافة Fawry = class جديد، ومفيش تعديل في الباقي.</span></li></ol></section>

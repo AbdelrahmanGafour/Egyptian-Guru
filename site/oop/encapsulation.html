@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/encapsulation">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -40,51 +41,51 @@
 <span class="k">class</span> <span class="t">Cart</span> {
     <span class="k">private</span> <span class="k">array</span> <span class="v">$prices</span> = []; <span class="c"><bdi>// مقفولة: محدش برا يلمسها</bdi></span>
 
-    <span class="k">public</span> <span class="k">function</span> add(<span class="k">int</span> <span class="v">$price</span>): <span class="k">bool</span> {
-        <span class="k">if</span> (<span class="v">$price</span> &lt;= <span class="n">0</span>) {
-            <span class="k">return</span> <span class="k">false</span>; <span class="c"><bdi>// القاعدة في مكان واحد</bdi></span>
+    <span class="k">public</span> <span class="k">function</span> <span class="f">add</span>(<span class="k">int</span> <span class="v">$price</span>): <span class="k">bool</span> {
+        <span class="kc">if</span> (<span class="v">$price</span> &lt;= <span class="n">0</span>) {
+            <span class="kc">return</span> <span class="k">false</span>; <span class="c"><bdi>// القاعدة في مكان واحد</bdi></span>
         }
         <span class="v">$this</span>-&gt;prices[] = <span class="v">$price</span>;
-        <span class="k">return</span> <span class="k">true</span>;
+        <span class="kc">return</span> <span class="k">true</span>;
     }
 
-    <span class="k">public</span> <span class="k">function</span> total(): <span class="k">int</span> {
-        <span class="k">return</span> array_sum(<span class="v">$this</span>-&gt;prices);
+    <span class="k">public</span> <span class="k">function</span> <span class="f">total</span>(): <span class="k">int</span> {
+        <span class="kc">return</span> <span class="f">array_sum</span>(<span class="v">$this</span>-&gt;prices);
     }
 
-    <span class="k">public</span> <span class="k">function</span> count(): <span class="k">int</span> {
-        <span class="k">return</span> count(<span class="v">$this</span>-&gt;prices);
+    <span class="k">public</span> <span class="k">function</span> <span class="f">count</span>(): <span class="k">int</span> {
+        <span class="kc">return</span> <span class="f">count</span>(<span class="v">$this</span>-&gt;prices);
     }
 }
 
 <span class="v">$cart</span> = <span class="k">new</span> <span class="t">Cart</span>();
-<span class="k">foreach</span> ([<span class="n">120</span>, -<span class="n">5</span>, <span class="n">80</span>] <span class="k">as</span> <span class="v">$price</span>) {
-    <span class="k">echo</span> <span class="v">$cart</span>-&gt;add(<span class="v">$price</span>) ? <span class="s">"added $price"</span> : <span class="s">"rejected $price"</span>, <span class="t">PHP_EOL</span>;
+<span class="kc">foreach</span> ([<span class="n">120</span>, -<span class="n">5</span>, <span class="n">80</span>] <span class="k">as</span> <span class="v">$price</span>) {
+    <span class="k">echo</span> <span class="v">$cart</span>-&gt;<span class="f">add</span>(<span class="v">$price</span>) ? <span class="s">"added $price"</span> : <span class="s">"rejected $price"</span>, <span class="t">PHP_EOL</span>;
 }
-<span class="k">echo</span> <span class="v">$cart</span>-&gt;count(), <span class="s">" items, total "</span>, <span class="v">$cart</span>-&gt;total(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$cart</span>-&gt;<span class="f">count</span>(), <span class="s">" items, total "</span>, <span class="v">$cart</span>-&gt;<span class="f">total</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>added 120
 rejected -5
 added 80
 2 items, total 200</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Cart</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>):
         <span class="k">self</span>.__prices = []  <span class="c"><bdi># مقفولة: محدش برا يلمسها</bdi></span>
 
-    <span class="k">def</span> add(<span class="k">self</span>, price):
-        <span class="k">if</span> price &lt;= <span class="n">0</span>:
-            <span class="k">return</span> <span class="k">False</span>  <span class="c"><bdi># القاعدة في مكان واحد</bdi></span>
-        <span class="k">self</span>.__prices.append(price)
-        <span class="k">return</span> <span class="k">True</span>
+    <span class="k">def</span> <span class="f">add</span>(<span class="k">self</span>, price):
+        <span class="kc">if</span> price &lt;= <span class="n">0</span>:
+            <span class="kc">return</span> <span class="k">False</span>  <span class="c"><bdi># القاعدة في مكان واحد</bdi></span>
+        <span class="k">self</span>.__prices.<span class="f">append</span>(price)
+        <span class="kc">return</span> <span class="k">True</span>
 
-    <span class="k">def</span> total(<span class="k">self</span>):
-        <span class="k">return</span> sum(<span class="k">self</span>.__prices)
+    <span class="k">def</span> <span class="f">total</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="f">sum</span>(<span class="k">self</span>.__prices)
 
-    <span class="k">def</span> count(<span class="k">self</span>):
-        <span class="k">return</span> len(<span class="k">self</span>.__prices)
+    <span class="k">def</span> <span class="f">count</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="f">len</span>(<span class="k">self</span>.__prices)
 
 
 cart = <span class="t">Cart</span>()
-<span class="k">for</span> price <span class="k">in</span> (<span class="n">120</span>, -<span class="n">5</span>, <span class="n">80</span>):
-    <span class="k">print</span>(<span class="s">f"added {price}"</span> <span class="k">if</span> cart.add(price) <span class="k">else</span> <span class="s">f"rejected {price}"</span>)
+<span class="kc">for</span> price <span class="k">in</span> (<span class="n">120</span>, -<span class="n">5</span>, <span class="n">80</span>):
+    <span class="k">print</span>(<span class="s">f"added {price}"</span> <span class="kc">if</span> cart.<span class="f">add</span>(price) <span class="kc">else</span> <span class="s">f"rejected {price}"</span>)
 <span class="k">print</span>(<span class="s">f"{cart.count()} items, total {cart.total()}"</span>)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>added 120
 rejected -5
@@ -92,101 +93,101 @@ added 80
 2 items, total 200</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Cart</span> {
   #prices = []; <span class="c"><bdi>// مقفولة: محدش برا يلمسها</bdi></span>
 
-  add(price) {
-    <span class="k">if</span> (price &lt;= <span class="n">0</span>) {
-      <span class="k">return</span> <span class="k">false</span>; <span class="c"><bdi>// القاعدة في مكان واحد</bdi></span>
+  <span class="f">add</span>(price) {
+    <span class="kc">if</span> (price &lt;= <span class="n">0</span>) {
+      <span class="kc">return</span> <span class="k">false</span>; <span class="c"><bdi>// القاعدة في مكان واحد</bdi></span>
     }
-    <span class="k">this</span>.#prices.push(price);
-    <span class="k">return</span> <span class="k">true</span>;
+    <span class="k">this</span>.#prices.<span class="f">push</span>(price);
+    <span class="kc">return</span> <span class="k">true</span>;
   }
 
-  total() {
-    <span class="k">return</span> <span class="k">this</span>.#prices.reduce((sum, p) =&gt; sum + p, <span class="n">0</span>);
+  <span class="f">total</span>() {
+    <span class="kc">return</span> <span class="k">this</span>.#prices.<span class="f">reduce</span>((sum, p) =&gt; sum + p, <span class="n">0</span>);
   }
 
-  count() {
-    <span class="k">return</span> <span class="k">this</span>.#prices.length;
+  <span class="f">count</span>() {
+    <span class="kc">return</span> <span class="k">this</span>.#prices.length;
   }
 }
 
 <span class="k">const</span> cart = <span class="k">new</span> <span class="t">Cart</span>();
-<span class="k">for</span> (<span class="k">const</span> price <span class="k">of</span> [<span class="n">120</span>, -<span class="n">5</span>, <span class="n">80</span>]) {
-  console.log(cart.add(price) ? <span class="s">`added ${price}`</span> : <span class="s">`rejected ${price}`</span>);
+<span class="kc">for</span> (<span class="k">const</span> price <span class="k">of</span> [<span class="n">120</span>, -<span class="n">5</span>, <span class="n">80</span>]) {
+  console.<span class="f">log</span>(cart.<span class="f">add</span>(price) ? <span class="s">`added ${price}`</span> : <span class="s">`rejected ${price}`</span>);
 }
-console.log(<span class="s">`${cart.count()} items, total ${cart.total()}`</span>);
+console.<span class="f">log</span>(<span class="s">`${cart.count()} items, total ${cart.total()}`</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>added 120
 rejected -5
 added 80
 2 items, total 200</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Cart</span> {
   <span class="k">private</span> prices: <span class="k">number</span>[] = []; <span class="c"><bdi>// مقفولة: محدش برا يلمسها</bdi></span>
 
-  add(price: <span class="k">number</span>): <span class="k">boolean</span> {
-    <span class="k">if</span> (price &lt;= <span class="n">0</span>) {
-      <span class="k">return</span> <span class="k">false</span>; <span class="c"><bdi>// القاعدة في مكان واحد</bdi></span>
+  <span class="f">add</span>(price: <span class="k">number</span>): <span class="k">boolean</span> {
+    <span class="kc">if</span> (price &lt;= <span class="n">0</span>) {
+      <span class="kc">return</span> <span class="k">false</span>; <span class="c"><bdi>// القاعدة في مكان واحد</bdi></span>
     }
-    <span class="k">this</span>.prices.push(price);
-    <span class="k">return</span> <span class="k">true</span>;
+    <span class="k">this</span>.prices.<span class="f">push</span>(price);
+    <span class="kc">return</span> <span class="k">true</span>;
   }
 
-  total(): <span class="k">number</span> {
-    <span class="k">return</span> <span class="k">this</span>.prices.reduce((sum, p) =&gt; sum + p, <span class="n">0</span>);
+  <span class="f">total</span>(): <span class="k">number</span> {
+    <span class="kc">return</span> <span class="k">this</span>.prices.<span class="f">reduce</span>((sum, p) =&gt; sum + p, <span class="n">0</span>);
   }
 
-  count(): <span class="k">number</span> {
-    <span class="k">return</span> <span class="k">this</span>.prices.length;
+  <span class="f">count</span>(): <span class="k">number</span> {
+    <span class="kc">return</span> <span class="k">this</span>.prices.length;
   }
 }
 
 <span class="k">const</span> cart = <span class="k">new</span> <span class="t">Cart</span>();
-<span class="k">for</span> (<span class="k">const</span> price <span class="k">of</span> [<span class="n">120</span>, -<span class="n">5</span>, <span class="n">80</span>]) {
-  console.log(cart.add(price) ? <span class="s">`added ${price}`</span> : <span class="s">`rejected ${price}`</span>);
+<span class="kc">for</span> (<span class="k">const</span> price <span class="k">of</span> [<span class="n">120</span>, -<span class="n">5</span>, <span class="n">80</span>]) {
+  console.<span class="f">log</span>(cart.<span class="f">add</span>(price) ? <span class="s">`added ${price}`</span> : <span class="s">`rejected ${price}`</span>);
 }
-console.log(<span class="s">`${cart.count()} items, total ${cart.total()}`</span>);
+console.<span class="f">log</span>(<span class="s">`${cart.count()} items, total ${cart.total()}`</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>added 120
 rejected -5
 added 80
-2 items, total 200</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> java.util.<span class="t">ArrayList</span>;
-<span class="k">import</span> java.util.<span class="t">List</span>;
+2 items, total 200</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> java.util.<span class="t">ArrayList</span>;
+<span class="kc">import</span> java.util.<span class="t">List</span>;
 
 <span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Cart</span> cart = <span class="k">new</span> <span class="t">Cart</span>();
         <span class="k">int</span>[] prices = {<span class="n">120</span>, -<span class="n">5</span>, <span class="n">80</span>};
-        <span class="k">for</span> (<span class="k">int</span> price : prices) {
-            <span class="t">System</span>.out.println(cart.add(price) ? <span class="s">"added "</span> + price : <span class="s">"rejected "</span> + price);
+        <span class="kc">for</span> (<span class="k">int</span> price : prices) {
+            <span class="t">System</span>.out.<span class="f">println</span>(cart.<span class="f">add</span>(price) ? <span class="s">"added "</span> + price : <span class="s">"rejected "</span> + price);
         }
-        <span class="t">System</span>.out.println(cart.count() + <span class="s">" items, total "</span> + cart.total());
+        <span class="t">System</span>.out.<span class="f">println</span>(cart.<span class="f">count</span>() + <span class="s">" items, total "</span> + cart.<span class="f">total</span>());
     }
 }
 
 <span class="k">class</span> <span class="t">Cart</span> {
     <span class="k">private</span> <span class="k">final</span> <span class="t">List</span>&lt;<span class="t">Integer</span>&gt; prices = <span class="k">new</span> <span class="t">ArrayList</span>&lt;&gt;(); <span class="c"><bdi>// مقفولة: محدش برا يلمسها</bdi></span>
 
-    <span class="k">boolean</span> add(<span class="k">int</span> price) {
-        <span class="k">if</span> (price &lt;= <span class="n">0</span>) {
-            <span class="k">return</span> <span class="k">false</span>; <span class="c"><bdi>// القاعدة في مكان واحد</bdi></span>
+    <span class="k">boolean</span> <span class="f">add</span>(<span class="k">int</span> price) {
+        <span class="kc">if</span> (price &lt;= <span class="n">0</span>) {
+            <span class="kc">return</span> <span class="k">false</span>; <span class="c"><bdi>// القاعدة في مكان واحد</bdi></span>
         }
-        prices.add(price);
-        <span class="k">return</span> <span class="k">true</span>;
+        prices.<span class="f">add</span>(price);
+        <span class="kc">return</span> <span class="k">true</span>;
     }
 
-    <span class="k">int</span> total() {
+    <span class="k">int</span> <span class="f">total</span>() {
         <span class="k">int</span> sum = <span class="n">0</span>;
-        <span class="k">for</span> (<span class="k">int</span> p : prices) {
+        <span class="kc">for</span> (<span class="k">int</span> p : prices) {
             sum += p;
         }
-        <span class="k">return</span> sum;
+        <span class="kc">return</span> sum;
     }
 
-    <span class="k">int</span> count() {
-        <span class="k">return</span> prices.size();
+    <span class="k">int</span> <span class="f">count</span>() {
+        <span class="kc">return</span> prices.<span class="f">size</span>();
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>added 120
 rejected -5
 added 80
-2 items, total 200</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
+2 items, total 200</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -194,7 +195,7 @@ added 80
     {
         <span class="t">Cart</span> cart = <span class="k">new</span> <span class="t">Cart</span>();
         <span class="k">int</span>[] prices = { <span class="n">120</span>, -<span class="n">5</span>, <span class="n">80</span> };
-        <span class="k">foreach</span> (<span class="k">int</span> price <span class="k">in</span> prices)
+        <span class="kc">foreach</span> (<span class="k">int</span> price <span class="k">in</span> prices)
         {
             <span class="t">Console</span>.<span class="t">WriteLine</span>(cart.<span class="t">Add</span>(price) ? <span class="s">"added "</span> + price : <span class="s">"rejected "</span> + price);
         }
@@ -208,27 +209,27 @@ added 80
 
     <span class="k">public</span> <span class="k">bool</span> <span class="t">Add</span>(<span class="k">int</span> price)
     {
-        <span class="k">if</span> (price &lt;= <span class="n">0</span>)
+        <span class="kc">if</span> (price &lt;= <span class="n">0</span>)
         {
-            <span class="k">return</span> <span class="k">false</span>; <span class="c"><bdi>// القاعدة في مكان واحد</bdi></span>
+            <span class="kc">return</span> <span class="k">false</span>; <span class="c"><bdi>// القاعدة في مكان واحد</bdi></span>
         }
         prices.<span class="t">Add</span>(price);
-        <span class="k">return</span> <span class="k">true</span>;
+        <span class="kc">return</span> <span class="k">true</span>;
     }
 
     <span class="k">public</span> <span class="k">int</span> <span class="t">Total</span>()
     {
         <span class="k">int</span> sum = <span class="n">0</span>;
-        <span class="k">foreach</span> (<span class="k">int</span> p <span class="k">in</span> prices)
+        <span class="kc">foreach</span> (<span class="k">int</span> p <span class="k">in</span> prices)
         {
             sum += p;
         }
-        <span class="k">return</span> sum;
+        <span class="kc">return</span> sum;
     }
 
     <span class="k">public</span> <span class="k">int</span> <span class="t">Count</span>()
     {
-        <span class="k">return</span> prices.<span class="t">Count</span>;
+        <span class="kc">return</span> prices.<span class="t">Count</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>added 120
@@ -241,31 +242,31 @@ added 80
     <span class="k">std</span>::vector&lt;<span class="k">int</span>&gt; prices_; <span class="c"><bdi>// مقفولة: محدش برا يلمسها</bdi></span>
 
 <span class="k">public</span>:
-    <span class="k">bool</span> add(<span class="k">int</span> price) {
-        <span class="k">if</span> (price &lt;= <span class="n">0</span>) {
-            <span class="k">return</span> <span class="k">false</span>; <span class="c"><bdi>// القاعدة في مكان واحد</bdi></span>
+    <span class="k">bool</span> <span class="f">add</span>(<span class="k">int</span> price) {
+        <span class="kc">if</span> (price &lt;= <span class="n">0</span>) {
+            <span class="kc">return</span> <span class="k">false</span>; <span class="c"><bdi>// القاعدة في مكان واحد</bdi></span>
         }
-        prices_.push_back(price);
-        <span class="k">return</span> <span class="k">true</span>;
+        prices_.<span class="f">push_back</span>(price);
+        <span class="kc">return</span> <span class="k">true</span>;
     }
 
-    <span class="k">int</span> total() <span class="k">const</span> {
+    <span class="k">int</span> <span class="f">total</span>() <span class="k">const</span> {
         <span class="k">int</span> sum = <span class="n">0</span>;
-        <span class="k">for</span> (<span class="k">int</span> p : prices_) {
+        <span class="kc">for</span> (<span class="k">int</span> p : prices_) {
             sum += p;
         }
-        <span class="k">return</span> sum;
+        <span class="kc">return</span> sum;
     }
 
-    <span class="k">int</span> count() <span class="k">const</span> { <span class="k">return</span> static_cast&lt;<span class="k">int</span>&gt;(prices_.size()); }
+    <span class="k">int</span> <span class="f">count</span>() <span class="k">const</span> { <span class="kc">return</span> static_cast&lt;<span class="k">int</span>&gt;(prices_.<span class="f">size</span>()); }
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="t">Cart</span> cart;
-    <span class="k">for</span> (<span class="k">int</span> price : {<span class="n">120</span>, -<span class="n">5</span>, <span class="n">80</span>}) {
-        <span class="k">std</span>::cout &lt;&lt; (cart.add(price) ? <span class="s">"added "</span> : <span class="s">"rejected "</span>) &lt;&lt; price &lt;&lt; <span class="s">"\n"</span>;
+    <span class="kc">for</span> (<span class="k">int</span> price : {<span class="n">120</span>, -<span class="n">5</span>, <span class="n">80</span>}) {
+        <span class="k">std</span>::cout &lt;&lt; (cart.<span class="f">add</span>(price) ? <span class="s">"added "</span> : <span class="s">"rejected "</span>) &lt;&lt; price &lt;&lt; <span class="s">"\n"</span>;
     }
-    <span class="k">std</span>::cout &lt;&lt; cart.count() &lt;&lt; <span class="s">" items, total "</span> &lt;&lt; cart.total() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; cart.<span class="f">count</span>() &lt;&lt; <span class="s">" items, total "</span> &lt;&lt; cart.<span class="f">total</span>() &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>added 120
 rejected -5

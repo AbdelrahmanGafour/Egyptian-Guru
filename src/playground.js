@@ -150,6 +150,8 @@
     var ed = $('.cb-ed', box), out = $('.cb-out', box), status = $('.cb-status', box), verdict = $('.cb-verdict', box), engine = $('.cb-engine', box);
     var go = $('.cb-go', box), hintBox = $('.cb-hintbox', box);
 
+    kodHL.attach(ed, function () { return current; });
+
     function original(lang) {
       if (mode === 'challenge') return data.starter[lang] || '';
       if (mode === 'example') {

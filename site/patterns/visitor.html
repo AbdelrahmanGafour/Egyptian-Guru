@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="pattern c-patterns" data-base="../" data-page="patterns/visitor">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -38,40 +39,40 @@
 <h3>تطبقه إزاي</h3><ol class="points steps"><li><span class="pa"><svg viewBox="0 0 144 84" width="144" height="84" aria-hidden="true"><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="111.2" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="97.2" y="12.0" aria-hidden="true"><rect class="f" x="9" y="21" width="30" height="22" rx="4"/><path class="l" d="M15 21v-6a9 9 0 0118 0v6"/><circle class="d" cx="24" cy="31" r="3"/></svg><text x="111.2" y="63" direction="rtl">الأنواع</text><text x="111.2" y="76" direction="rtl">ثابتة</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M14 25l7 7 14-15"/></svg><text x="30.0" y="63" direction="rtl">اتأكد</text></g></svg></span><span>اتأكد إن أنواع العناصر ثابتة.</span></li><li><span class="pa"><svg viewBox="0 0 146 71" width="146" height="71" aria-hidden="true"><g class="a"><path d="M79.2 26H65.2"/><path d="M70.2 21l-5 5 5 5"/></g><g class="n"><circle cx="113.8" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="99.8" y="12.0" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg><text x="113.8" y="63" direction="rtl">كل عنصر</text></g><g class="n"><circle cx="31.6" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="17.6" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M24 14v20M14 24h20"/></svg><text x="31.6" y="63" direction="ltr">accept()</text></g></svg></span><span>ضيف <code dir="ltr">accept()</code> لكل عنصر.</span></li><li><span class="pa"><svg viewBox="0 0 143 84" width="143" height="84" aria-hidden="true"><g class="a"><path d="M81.1 26H67.1"/><path d="M72.1 21l-5 5 5 5"/></g><g class="n"><circle cx="113.1" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="99.1" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="15" r="8"/><path class="f" d="M8 42c0-10 7-16 16-16s16 6 16 16z"/></svg><text x="113.1" y="63" direction="ltr">Visitor</text></g><g class="n"><circle cx="32.5" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="18.5" y="12.0" aria-hidden="true"><rect class="w" x="6" y="6" width="36" height="36" rx="5"/><circle class="d" cx="14" cy="15" r="2.5"/><path class="l" d="M21 15h14"/><circle class="d" cx="14" cy="24" r="2.5"/><path class="l" d="M21 24h14"/><circle class="d" cx="14" cy="33" r="2.5"/><path class="l" d="M21 33h14"/></svg><text x="32.5" y="63" direction="ltr">method</text><text x="32.5" y="76" direction="rtl">لكل نوع</text></g></svg></span><span>اكتب interface الـ visitor بـ method لكل نوع.</span></li><li><span class="pa"><svg viewBox="0 0 138 84" width="138" height="84" aria-hidden="true"><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="108.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="94.0" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M24 14v20M14 24h20"/></svg><text x="108.0" y="63" direction="rtl">عملية</text><text x="108.0" y="76" direction="rtl">جديدة</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="15" r="8"/><path class="f" d="M8 42c0-10 7-16 16-16s16 6 16 16z"/></svg><text x="30.0" y="63" direction="ltr">visitor</text><text x="30.0" y="76" direction="rtl">جديد</text></g></svg></span><span>أي عملية جديدة = visitor جديد.</span></li></ol></section>
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">interface</span> <span class="t">Visitor</span> {
-    <span class="k">public</span> <span class="k">function</span> product(<span class="t">Product</span> <span class="v">$p</span>): <span class="k">float</span>;
-    <span class="k">public</span> <span class="k">function</span> service(<span class="t">Service</span> <span class="v">$s</span>): <span class="k">float</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">product</span>(<span class="t">Product</span> <span class="v">$p</span>): <span class="k">float</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">service</span>(<span class="t">Service</span> <span class="v">$s</span>): <span class="k">float</span>;
 }
 <span class="k">interface</span> <span class="t">Line</span> {
-    <span class="k">public</span> <span class="k">function</span> accept(<span class="t">Visitor</span> <span class="v">$v</span>): <span class="k">float</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">accept</span>(<span class="t">Visitor</span> <span class="v">$v</span>): <span class="k">float</span>;
 }
 
 <span class="k">final</span> <span class="k">class</span> <span class="t">Product</span> <span class="k">implements</span> <span class="t">Line</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">public</span> <span class="k">float</span> <span class="v">$price</span>, <span class="k">public</span> <span class="k">int</span> <span class="v">$qty</span>) {}
-    <span class="k">public</span> <span class="k">function</span> accept(<span class="t">Visitor</span> <span class="v">$v</span>): <span class="k">float</span> { <span class="k">return</span> <span class="v">$v</span>-&gt;product(<span class="v">$this</span>); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">public</span> <span class="k">float</span> <span class="v">$price</span>, <span class="k">public</span> <span class="k">int</span> <span class="v">$qty</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">accept</span>(<span class="t">Visitor</span> <span class="v">$v</span>): <span class="k">float</span> { <span class="kc">return</span> <span class="v">$v</span>-&gt;<span class="f">product</span>(<span class="v">$this</span>); }
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">Service</span> <span class="k">implements</span> <span class="t">Line</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">public</span> <span class="k">float</span> <span class="v">$hourly</span>, <span class="k">public</span> <span class="k">int</span> <span class="v">$hours</span>) {}
-    <span class="k">public</span> <span class="k">function</span> accept(<span class="t">Visitor</span> <span class="v">$v</span>): <span class="k">float</span> { <span class="k">return</span> <span class="v">$v</span>-&gt;service(<span class="v">$this</span>); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">public</span> <span class="k">float</span> <span class="v">$hourly</span>, <span class="k">public</span> <span class="k">int</span> <span class="v">$hours</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">accept</span>(<span class="t">Visitor</span> <span class="v">$v</span>): <span class="k">float</span> { <span class="kc">return</span> <span class="v">$v</span>-&gt;<span class="f">service</span>(<span class="v">$this</span>); }
 }
 
 <span class="c"><bdi>// عملية جديدة = visitor جديد، من غير ما نلمس classes البنود</bdi></span>
 <span class="k">final</span> <span class="k">class</span> <span class="t">Subtotal</span> <span class="k">implements</span> <span class="t">Visitor</span> {
-    <span class="k">public</span> <span class="k">function</span> product(<span class="t">Product</span> <span class="v">$p</span>): <span class="k">float</span> { <span class="k">return</span> <span class="v">$p</span>-&gt;price * <span class="v">$p</span>-&gt;qty; }
-    <span class="k">public</span> <span class="k">function</span> service(<span class="t">Service</span> <span class="v">$s</span>): <span class="k">float</span> { <span class="k">return</span> <span class="v">$s</span>-&gt;hourly * <span class="v">$s</span>-&gt;hours; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">product</span>(<span class="t">Product</span> <span class="v">$p</span>): <span class="k">float</span> { <span class="kc">return</span> <span class="v">$p</span>-&gt;price * <span class="v">$p</span>-&gt;qty; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">service</span>(<span class="t">Service</span> <span class="v">$s</span>): <span class="k">float</span> { <span class="kc">return</span> <span class="v">$s</span>-&gt;hourly * <span class="v">$s</span>-&gt;hours; }
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">Tax</span> <span class="k">implements</span> <span class="t">Visitor</span> {   <span class="c"><bdi>// نسب للتجربة بس</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> product(<span class="t">Product</span> <span class="v">$p</span>): <span class="k">float</span> { <span class="k">return</span> <span class="v">$p</span>-&gt;price * <span class="v">$p</span>-&gt;qty * <span class="n">0.14</span>; }
-    <span class="k">public</span> <span class="k">function</span> service(<span class="t">Service</span> <span class="v">$s</span>): <span class="k">float</span> { <span class="k">return</span> <span class="v">$s</span>-&gt;hourly * <span class="v">$s</span>-&gt;hours * <span class="n">0.10</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">product</span>(<span class="t">Product</span> <span class="v">$p</span>): <span class="k">float</span> { <span class="kc">return</span> <span class="v">$p</span>-&gt;price * <span class="v">$p</span>-&gt;qty * <span class="n">0.14</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">service</span>(<span class="t">Service</span> <span class="v">$s</span>): <span class="k">float</span> { <span class="kc">return</span> <span class="v">$s</span>-&gt;hourly * <span class="v">$s</span>-&gt;hours * <span class="n">0.10</span>; }
 }
 
 <span class="v">$lines</span> = [<span class="k">new</span> <span class="t">Product</span>(<span class="n">500</span>, <span class="n">2</span>), <span class="k">new</span> <span class="t">Service</span>(<span class="n">300</span>, <span class="n">5</span>)];
 
-<span class="k">foreach</span> ([<span class="k">new</span> <span class="t">Subtotal</span>(), <span class="k">new</span> <span class="t">Tax</span>()] <span class="k">as</span> <span class="v">$visitor</span>) {
-    <span class="v">$sum</span> = array_sum(array_map(<span class="k">fn</span> (<span class="t">Line</span> <span class="v">$l</span>) =&gt; <span class="v">$l</span>-&gt;accept(<span class="v">$visitor</span>), <span class="v">$lines</span>));
+<span class="kc">foreach</span> ([<span class="k">new</span> <span class="t">Subtotal</span>(), <span class="k">new</span> <span class="t">Tax</span>()] <span class="k">as</span> <span class="v">$visitor</span>) {
+    <span class="v">$sum</span> = <span class="f">array_sum</span>(<span class="f">array_map</span>(<span class="k">fn</span> (<span class="t">Line</span> <span class="v">$l</span>) =&gt; <span class="v">$l</span>-&gt;<span class="f">accept</span>(<span class="v">$visitor</span>), <span class="v">$lines</span>));
     <span class="k">echo</span> <span class="v">$visitor</span>::<span class="k">class</span>, <span class="s">': '</span>, <span class="v">$sum</span>, <span class="t">PHP_EOL</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Subtotal: 2500
-Tax: 290</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+Tax: 290</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> dataclasses <span class="kc">import</span> dataclass
 
 
 @dataclass
@@ -79,8 +80,8 @@ Tax: 290</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre d
     price: float
     qty: int
 
-    <span class="k">def</span> accept(<span class="k">self</span>, visitor):
-        <span class="k">return</span> visitor.product(<span class="k">self</span>)
+    <span class="k">def</span> <span class="f">accept</span>(<span class="k">self</span>, visitor):
+        <span class="kc">return</span> visitor.<span class="f">product</span>(<span class="k">self</span>)
 
 
 @dataclass
@@ -88,149 +89,149 @@ Tax: 290</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre d
     hourly: float
     hours: int
 
-    <span class="k">def</span> accept(<span class="k">self</span>, visitor):
-        <span class="k">return</span> visitor.service(<span class="k">self</span>)
+    <span class="k">def</span> <span class="f">accept</span>(<span class="k">self</span>, visitor):
+        <span class="kc">return</span> visitor.<span class="f">service</span>(<span class="k">self</span>)
 
 
 <span class="c"><bdi># عملية جديدة = visitor جديد، من غير ما نلمس classes البنود</bdi></span>
 <span class="k">class</span> <span class="t">Subtotal</span>:
-    <span class="k">def</span> product(<span class="k">self</span>, p):
-        <span class="k">return</span> p.price * p.qty
+    <span class="k">def</span> <span class="f">product</span>(<span class="k">self</span>, p):
+        <span class="kc">return</span> p.price * p.qty
 
-    <span class="k">def</span> service(<span class="k">self</span>, s):
-        <span class="k">return</span> s.hourly * s.hours
+    <span class="k">def</span> <span class="f">service</span>(<span class="k">self</span>, s):
+        <span class="kc">return</span> s.hourly * s.hours
 
 
 <span class="k">class</span> <span class="t">Tax</span>:  <span class="c"><bdi># نسب للتجربة بس</bdi></span>
-    <span class="k">def</span> product(<span class="k">self</span>, p):
-        <span class="k">return</span> p.price * p.qty * <span class="n">0.14</span>
+    <span class="k">def</span> <span class="f">product</span>(<span class="k">self</span>, p):
+        <span class="kc">return</span> p.price * p.qty * <span class="n">0.14</span>
 
-    <span class="k">def</span> service(<span class="k">self</span>, s):
-        <span class="k">return</span> s.hourly * s.hours * <span class="n">0.10</span>
+    <span class="k">def</span> <span class="f">service</span>(<span class="k">self</span>, s):
+        <span class="kc">return</span> s.hourly * s.hours * <span class="n">0.10</span>
 
 
 lines = [<span class="t">Product</span>(<span class="n">500</span>, <span class="n">2</span>), <span class="t">Service</span>(<span class="n">300</span>, <span class="n">5</span>)]
 
-<span class="k">for</span> visitor <span class="k">in</span> (<span class="t">Subtotal</span>(), <span class="t">Tax</span>()):
-    total = sum(line.accept(visitor) <span class="k">for</span> line <span class="k">in</span> lines)
+<span class="kc">for</span> visitor <span class="k">in</span> (<span class="t">Subtotal</span>(), <span class="t">Tax</span>()):
+    total = <span class="f">sum</span>(line.<span class="f">accept</span>(visitor) <span class="kc">for</span> line <span class="k">in</span> lines)
     <span class="k">print</span>(<span class="s">f"{type(visitor).__name__}: {total:.0f}"</span>)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Subtotal: 2500
 Tax: 290</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Product</span> {
   <span class="k">constructor</span>(price, qty) { <span class="k">this</span>.price = price; <span class="k">this</span>.qty = qty; }
-  accept(visitor) { <span class="k">return</span> visitor.product(<span class="k">this</span>); }
+  <span class="f">accept</span>(visitor) { <span class="kc">return</span> visitor.<span class="f">product</span>(<span class="k">this</span>); }
 }
 <span class="k">class</span> <span class="t">Service</span> {
   <span class="k">constructor</span>(hourly, hours) { <span class="k">this</span>.hourly = hourly; <span class="k">this</span>.hours = hours; }
-  accept(visitor) { <span class="k">return</span> visitor.service(<span class="k">this</span>); }
+  <span class="f">accept</span>(visitor) { <span class="kc">return</span> visitor.<span class="f">service</span>(<span class="k">this</span>); }
 }
 
 <span class="c"><bdi>// عملية جديدة = visitor جديد، من غير ما نلمس classes البنود</bdi></span>
 <span class="k">class</span> <span class="t">Subtotal</span> {
-  product(p) { <span class="k">return</span> p.price * p.qty; }
-  service(s) { <span class="k">return</span> s.hourly * s.hours; }
+  <span class="f">product</span>(p) { <span class="kc">return</span> p.price * p.qty; }
+  <span class="f">service</span>(s) { <span class="kc">return</span> s.hourly * s.hours; }
 }
 
 <span class="k">class</span> <span class="t">Tax</span> { <span class="c"><bdi>// نسب للتجربة بس</bdi></span>
-  product(p) { <span class="k">return</span> p.price * p.qty * <span class="n">0.14</span>; }
-  service(s) { <span class="k">return</span> s.hourly * s.hours * <span class="n">0.10</span>; }
+  <span class="f">product</span>(p) { <span class="kc">return</span> p.price * p.qty * <span class="n">0.14</span>; }
+  <span class="f">service</span>(s) { <span class="kc">return</span> s.hourly * s.hours * <span class="n">0.10</span>; }
 }
 
 <span class="k">const</span> lines = [<span class="k">new</span> <span class="t">Product</span>(<span class="n">500</span>, <span class="n">2</span>), <span class="k">new</span> <span class="t">Service</span>(<span class="n">300</span>, <span class="n">5</span>)];
 
-<span class="k">for</span> (<span class="k">const</span> visitor <span class="k">of</span> [<span class="k">new</span> <span class="t">Subtotal</span>(), <span class="k">new</span> <span class="t">Tax</span>()]) {
-  <span class="k">const</span> total = lines.reduce((sum, line) =&gt; sum + line.accept(visitor), <span class="n">0</span>);
-  console.log(<span class="s">`${visitor.constructor.name}: ${total.toFixed(0)}`</span>);
+<span class="kc">for</span> (<span class="k">const</span> visitor <span class="k">of</span> [<span class="k">new</span> <span class="t">Subtotal</span>(), <span class="k">new</span> <span class="t">Tax</span>()]) {
+  <span class="k">const</span> total = lines.<span class="f">reduce</span>((sum, line) =&gt; sum + line.<span class="f">accept</span>(visitor), <span class="n">0</span>);
+  console.<span class="f">log</span>(<span class="s">`${visitor.constructor.name}: ${total.toFixed(0)}`</span>);
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Subtotal: 2500
 Tax: 290</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">interface</span> <span class="t">Visitor</span> {
-  product(p: <span class="t">Product</span>): <span class="k">number</span>;
-  service(s: <span class="t">Service</span>): <span class="k">number</span>;
+  <span class="f">product</span>(p: <span class="t">Product</span>): <span class="k">number</span>;
+  <span class="f">service</span>(s: <span class="t">Service</span>): <span class="k">number</span>;
 }
 <span class="k">interface</span> <span class="t">Line</span> {
-  accept(visitor: <span class="t">Visitor</span>): <span class="k">number</span>;
+  <span class="f">accept</span>(visitor: <span class="t">Visitor</span>): <span class="k">number</span>;
 }
 
 <span class="k">class</span> <span class="t">Product</span> <span class="k">implements</span> <span class="t">Line</span> {
   price: <span class="k">number</span>;
   qty: <span class="k">number</span>;
   <span class="k">constructor</span>(price: <span class="k">number</span>, qty: <span class="k">number</span>) { <span class="k">this</span>.price = price; <span class="k">this</span>.qty = qty; }
-  accept(visitor: <span class="t">Visitor</span>): <span class="k">number</span> { <span class="k">return</span> visitor.product(<span class="k">this</span>); }
+  <span class="f">accept</span>(visitor: <span class="t">Visitor</span>): <span class="k">number</span> { <span class="kc">return</span> visitor.<span class="f">product</span>(<span class="k">this</span>); }
 }
 <span class="k">class</span> <span class="t">Service</span> <span class="k">implements</span> <span class="t">Line</span> {
   hourly: <span class="k">number</span>;
   hours: <span class="k">number</span>;
   <span class="k">constructor</span>(hourly: <span class="k">number</span>, hours: <span class="k">number</span>) { <span class="k">this</span>.hourly = hourly; <span class="k">this</span>.hours = hours; }
-  accept(visitor: <span class="t">Visitor</span>): <span class="k">number</span> { <span class="k">return</span> visitor.service(<span class="k">this</span>); }
+  <span class="f">accept</span>(visitor: <span class="t">Visitor</span>): <span class="k">number</span> { <span class="kc">return</span> visitor.<span class="f">service</span>(<span class="k">this</span>); }
 }
 
 <span class="c"><bdi>// عملية جديدة = visitor جديد، من غير ما نلمس classes البنود</bdi></span>
 <span class="k">class</span> <span class="t">Subtotal</span> <span class="k">implements</span> <span class="t">Visitor</span> {
-  product(p: <span class="t">Product</span>): <span class="k">number</span> { <span class="k">return</span> p.price * p.qty; }
-  service(s: <span class="t">Service</span>): <span class="k">number</span> { <span class="k">return</span> s.hourly * s.hours; }
+  <span class="f">product</span>(p: <span class="t">Product</span>): <span class="k">number</span> { <span class="kc">return</span> p.price * p.qty; }
+  <span class="f">service</span>(s: <span class="t">Service</span>): <span class="k">number</span> { <span class="kc">return</span> s.hourly * s.hours; }
 }
 
 <span class="k">class</span> <span class="t">Tax</span> <span class="k">implements</span> <span class="t">Visitor</span> { <span class="c"><bdi>// نسب للتجربة بس</bdi></span>
-  product(p: <span class="t">Product</span>): <span class="k">number</span> { <span class="k">return</span> p.price * p.qty * <span class="n">0.14</span>; }
-  service(s: <span class="t">Service</span>): <span class="k">number</span> { <span class="k">return</span> s.hourly * s.hours * <span class="n">0.10</span>; }
+  <span class="f">product</span>(p: <span class="t">Product</span>): <span class="k">number</span> { <span class="kc">return</span> p.price * p.qty * <span class="n">0.14</span>; }
+  <span class="f">service</span>(s: <span class="t">Service</span>): <span class="k">number</span> { <span class="kc">return</span> s.hourly * s.hours * <span class="n">0.10</span>; }
 }
 
 <span class="k">const</span> lines: <span class="t">Line</span>[] = [<span class="k">new</span> <span class="t">Product</span>(<span class="n">500</span>, <span class="n">2</span>), <span class="k">new</span> <span class="t">Service</span>(<span class="n">300</span>, <span class="n">5</span>)];
 
-<span class="k">for</span> (<span class="k">const</span> visitor <span class="k">of</span> [<span class="k">new</span> <span class="t">Subtotal</span>(), <span class="k">new</span> <span class="t">Tax</span>()]) {
-  <span class="k">const</span> total = lines.reduce((sum, line) =&gt; sum + line.accept(visitor), <span class="n">0</span>);
-  console.log(<span class="s">`${visitor.constructor.name}: ${total.toFixed(0)}`</span>);
+<span class="kc">for</span> (<span class="k">const</span> visitor <span class="k">of</span> [<span class="k">new</span> <span class="t">Subtotal</span>(), <span class="k">new</span> <span class="t">Tax</span>()]) {
+  <span class="k">const</span> total = lines.<span class="f">reduce</span>((sum, line) =&gt; sum + line.<span class="f">accept</span>(visitor), <span class="n">0</span>);
+  console.<span class="f">log</span>(<span class="s">`${visitor.constructor.name}: ${total.toFixed(0)}`</span>);
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Subtotal: 2500
-Tax: 290</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> java.util.<span class="t">List</span>;
+Tax: 290</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> java.util.<span class="t">List</span>;
 
 <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
-        <span class="t">List</span>&lt;<span class="t">Line</span>&gt; lines = <span class="t">List</span>.of(<span class="k">new</span> <span class="t">Product</span>(<span class="n">500</span>, <span class="n">2</span>), <span class="k">new</span> <span class="t">Service</span>(<span class="n">300</span>, <span class="n">5</span>));
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+        <span class="t">List</span>&lt;<span class="t">Line</span>&gt; lines = <span class="t">List</span>.<span class="f">of</span>(<span class="k">new</span> <span class="t">Product</span>(<span class="n">500</span>, <span class="n">2</span>), <span class="k">new</span> <span class="t">Service</span>(<span class="n">300</span>, <span class="n">5</span>));
 
-        <span class="k">for</span> (<span class="t">Visitor</span> visitor : <span class="k">new</span> <span class="t">Visitor</span>[]{<span class="k">new</span> <span class="t">Subtotal</span>(), <span class="k">new</span> <span class="t">Tax</span>()}) {
+        <span class="kc">for</span> (<span class="t">Visitor</span> visitor : <span class="k">new</span> <span class="t">Visitor</span>[]{<span class="k">new</span> <span class="t">Subtotal</span>(), <span class="k">new</span> <span class="t">Tax</span>()}) {
             <span class="k">double</span> total = <span class="n">0</span>;
-            <span class="k">for</span> (<span class="t">Line</span> line : lines) total += line.accept(visitor);
-            <span class="t">System</span>.out.println(visitor.getClass().getSimpleName() + <span class="s">": "</span> + <span class="t">String</span>.format(<span class="s">"%.0f"</span>, total));
+            <span class="kc">for</span> (<span class="t">Line</span> line : lines) total += line.<span class="f">accept</span>(visitor);
+            <span class="t">System</span>.out.<span class="f">println</span>(visitor.<span class="f">getClass</span>().<span class="f">getSimpleName</span>() + <span class="s">": "</span> + <span class="t">String</span>.<span class="f">format</span>(<span class="s">"%.0f"</span>, total));
         }
     }
 }
 
 <span class="k">interface</span> <span class="t">Visitor</span> {
-    <span class="k">double</span> product(<span class="t">Product</span> p);
-    <span class="k">double</span> service(<span class="t">Service</span> s);
+    <span class="k">double</span> <span class="f">product</span>(<span class="t">Product</span> p);
+    <span class="k">double</span> <span class="f">service</span>(<span class="t">Service</span> s);
 }
 
 <span class="k">interface</span> <span class="t">Line</span> {
-    <span class="k">double</span> accept(<span class="t">Visitor</span> visitor);
+    <span class="k">double</span> <span class="f">accept</span>(<span class="t">Visitor</span> visitor);
 }
 
 <span class="k">record</span> <span class="t">Product</span>(<span class="k">double</span> price, <span class="k">int</span> qty) <span class="k">implements</span> <span class="t">Line</span> {
-    <span class="k">public</span> <span class="k">double</span> accept(<span class="t">Visitor</span> visitor) { <span class="k">return</span> visitor.product(<span class="k">this</span>); }
+    <span class="k">public</span> <span class="k">double</span> <span class="f">accept</span>(<span class="t">Visitor</span> visitor) { <span class="kc">return</span> visitor.<span class="f">product</span>(<span class="k">this</span>); }
 }
 
 <span class="k">record</span> <span class="t">Service</span>(<span class="k">double</span> hourly, <span class="k">int</span> hours) <span class="k">implements</span> <span class="t">Line</span> {
-    <span class="k">public</span> <span class="k">double</span> accept(<span class="t">Visitor</span> visitor) { <span class="k">return</span> visitor.service(<span class="k">this</span>); }
+    <span class="k">public</span> <span class="k">double</span> <span class="f">accept</span>(<span class="t">Visitor</span> visitor) { <span class="kc">return</span> visitor.<span class="f">service</span>(<span class="k">this</span>); }
 }
 
 <span class="c"><bdi>// عملية جديدة = visitor جديد، من غير ما نلمس classes البنود</bdi></span>
 <span class="k">class</span> <span class="t">Subtotal</span> <span class="k">implements</span> <span class="t">Visitor</span> {
-    <span class="k">public</span> <span class="k">double</span> product(<span class="t">Product</span> p) { <span class="k">return</span> p.price() * p.qty(); }
-    <span class="k">public</span> <span class="k">double</span> service(<span class="t">Service</span> s) { <span class="k">return</span> s.hourly() * s.hours(); }
+    <span class="k">public</span> <span class="k">double</span> <span class="f">product</span>(<span class="t">Product</span> p) { <span class="kc">return</span> p.<span class="f">price</span>() * p.<span class="f">qty</span>(); }
+    <span class="k">public</span> <span class="k">double</span> <span class="f">service</span>(<span class="t">Service</span> s) { <span class="kc">return</span> s.<span class="f">hourly</span>() * s.<span class="f">hours</span>(); }
 }
 
 <span class="k">class</span> <span class="t">Tax</span> <span class="k">implements</span> <span class="t">Visitor</span> { <span class="c"><bdi>// نسب للتجربة بس</bdi></span>
-    <span class="k">public</span> <span class="k">double</span> product(<span class="t">Product</span> p) { <span class="k">return</span> p.price() * p.qty() * <span class="n">0.14</span>; }
-    <span class="k">public</span> <span class="k">double</span> service(<span class="t">Service</span> s) { <span class="k">return</span> s.hourly() * s.hours() * <span class="n">0.10</span>; }
+    <span class="k">public</span> <span class="k">double</span> <span class="f">product</span>(<span class="t">Product</span> p) { <span class="kc">return</span> p.<span class="f">price</span>() * p.<span class="f">qty</span>() * <span class="n">0.14</span>; }
+    <span class="k">public</span> <span class="k">double</span> <span class="f">service</span>(<span class="t">Service</span> s) { <span class="kc">return</span> s.<span class="f">hourly</span>() * s.<span class="f">hours</span>() * <span class="n">0.10</span>; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Subtotal: 2500
-Tax: 290</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+Tax: 290</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">var</span> lines = <span class="k">new</span> <span class="t">ILine</span>[] { <span class="k">new</span> <span class="t">Product</span>(<span class="n">500</span>, <span class="n">2</span>), <span class="k">new</span> <span class="t">Service</span>(<span class="n">300</span>, <span class="n">5</span>) };
 
-<span class="k">foreach</span> (<span class="t">IVisitor</span> visitor <span class="k">in</span> <span class="k">new</span> <span class="t">IVisitor</span>[] { <span class="k">new</span> <span class="t">Subtotal</span>(), <span class="k">new</span> <span class="t">Tax</span>() })
+<span class="kc">foreach</span> (<span class="t">IVisitor</span> visitor <span class="k">in</span> <span class="k">new</span> <span class="t">IVisitor</span>[] { <span class="k">new</span> <span class="t">Subtotal</span>(), <span class="k">new</span> <span class="t">Tax</span>() })
 {
     <span class="k">double</span> total = <span class="n">0</span>;
-    <span class="k">foreach</span> (<span class="t">ILine</span> line <span class="k">in</span> lines) total += line.<span class="t">Accept</span>(visitor);
+    <span class="kc">foreach</span> (<span class="t">ILine</span> line <span class="k">in</span> lines) total += line.<span class="t">Accept</span>(visitor);
     <span class="t">Console</span>.<span class="t">WriteLine</span>($<span class="s">"{visitor.GetType().Name}: {total:F0}"</span>);
 }
 
@@ -278,57 +279,57 @@ Tax: 290</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir=
 <span class="k">struct</span> <span class="t">Service</span>;
 
 <span class="k">struct</span> <span class="t">Visitor</span> {
-    <span class="k">virtual</span> ~<span class="t">Visitor</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">double</span> visitProduct(<span class="k">const</span> <span class="t">Product</span>&amp; p) <span class="k">const</span> = <span class="n">0</span>;
-    <span class="k">virtual</span> <span class="k">double</span> visitService(<span class="k">const</span> <span class="t">Service</span>&amp; s) <span class="k">const</span> = <span class="n">0</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string name() <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">Visitor</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">double</span> <span class="f">visitProduct</span>(<span class="k">const</span> <span class="t">Product</span>&amp; p) <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> <span class="k">double</span> <span class="f">visitService</span>(<span class="k">const</span> <span class="t">Service</span>&amp; s) <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> = <span class="n">0</span>;
 };
 
 <span class="k">struct</span> <span class="t">Line</span> {
-    <span class="k">virtual</span> ~<span class="t">Line</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">double</span> accept(<span class="k">const</span> <span class="t">Visitor</span>&amp; visitor) <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">Line</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">double</span> <span class="f">accept</span>(<span class="k">const</span> <span class="t">Visitor</span>&amp; visitor) <span class="k">const</span> = <span class="n">0</span>;
 };
 
 <span class="k">struct</span> <span class="t">Product</span> : <span class="t">Line</span> {
     <span class="k">double</span> price;
     <span class="k">int</span> qty;
-    <span class="t">Product</span>(<span class="k">double</span> price, <span class="k">int</span> qty) : price(price), qty(qty) {}
-    <span class="k">double</span> accept(<span class="k">const</span> <span class="t">Visitor</span>&amp; visitor) <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> visitor.visitProduct(*<span class="k">this</span>); }
+    <span class="t">Product</span>(<span class="k">double</span> price, <span class="k">int</span> qty) : <span class="f">price</span>(price), <span class="f">qty</span>(qty) {}
+    <span class="k">double</span> <span class="f">accept</span>(<span class="k">const</span> <span class="t">Visitor</span>&amp; visitor) <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> visitor.<span class="f">visitProduct</span>(*<span class="k">this</span>); }
 };
 
 <span class="k">struct</span> <span class="t">Service</span> : <span class="t">Line</span> {
     <span class="k">double</span> hourly;
     <span class="k">int</span> hours;
-    <span class="t">Service</span>(<span class="k">double</span> hourly, <span class="k">int</span> hours) : hourly(hourly), hours(hours) {}
-    <span class="k">double</span> accept(<span class="k">const</span> <span class="t">Visitor</span>&amp; visitor) <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> visitor.visitService(*<span class="k">this</span>); }
+    <span class="t">Service</span>(<span class="k">double</span> hourly, <span class="k">int</span> hours) : <span class="f">hourly</span>(hourly), <span class="f">hours</span>(hours) {}
+    <span class="k">double</span> <span class="f">accept</span>(<span class="k">const</span> <span class="t">Visitor</span>&amp; visitor) <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> visitor.<span class="f">visitService</span>(*<span class="k">this</span>); }
 };
 
 <span class="c"><bdi>// عملية جديدة = visitor جديد، من غير ما نلمس classes البنود</bdi></span>
 <span class="k">struct</span> <span class="t">Subtotal</span> : <span class="t">Visitor</span> {
-    <span class="k">double</span> visitProduct(<span class="k">const</span> <span class="t">Product</span>&amp; p) <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> p.price * p.qty; }
-    <span class="k">double</span> visitService(<span class="k">const</span> <span class="t">Service</span>&amp; s) <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> s.hourly * s.hours; }
-    <span class="k">std</span>::string name() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Subtotal"</span>; }
+    <span class="k">double</span> <span class="f">visitProduct</span>(<span class="k">const</span> <span class="t">Product</span>&amp; p) <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> p.price * p.qty; }
+    <span class="k">double</span> <span class="f">visitService</span>(<span class="k">const</span> <span class="t">Service</span>&amp; s) <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> s.hourly * s.hours; }
+    <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Subtotal"</span>; }
 };
 
 <span class="k">struct</span> <span class="t">Tax</span> : <span class="t">Visitor</span> {  <span class="c"><bdi>// نسب للتجربة بس</bdi></span>
-    <span class="k">double</span> visitProduct(<span class="k">const</span> <span class="t">Product</span>&amp; p) <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> p.price * p.qty * <span class="n">0.14</span>; }
-    <span class="k">double</span> visitService(<span class="k">const</span> <span class="t">Service</span>&amp; s) <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> s.hourly * s.hours * <span class="n">0.10</span>; }
-    <span class="k">std</span>::string name() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Tax"</span>; }
+    <span class="k">double</span> <span class="f">visitProduct</span>(<span class="k">const</span> <span class="t">Product</span>&amp; p) <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> p.price * p.qty * <span class="n">0.14</span>; }
+    <span class="k">double</span> <span class="f">visitService</span>(<span class="k">const</span> <span class="t">Service</span>&amp; s) <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> s.hourly * s.hours * <span class="n">0.10</span>; }
+    <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Tax"</span>; }
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="k">std</span>::vector&lt;<span class="k">std</span>::unique_ptr&lt;<span class="t">Line</span>&gt;&gt; lines;
-    lines.push_back(<span class="k">std</span>::make_unique&lt;<span class="t">Product</span>&gt;(<span class="n">500</span>, <span class="n">2</span>));
-    lines.push_back(<span class="k">std</span>::make_unique&lt;<span class="t">Service</span>&gt;(<span class="n">300</span>, <span class="n">5</span>));
+    lines.<span class="f">push_back</span>(<span class="k">std</span>::make_unique&lt;<span class="t">Product</span>&gt;(<span class="n">500</span>, <span class="n">2</span>));
+    lines.<span class="f">push_back</span>(<span class="k">std</span>::make_unique&lt;<span class="t">Service</span>&gt;(<span class="n">300</span>, <span class="n">5</span>));
 
     <span class="k">std</span>::vector&lt;<span class="k">std</span>::unique_ptr&lt;<span class="t">Visitor</span>&gt;&gt; visitors;
-    visitors.push_back(<span class="k">std</span>::make_unique&lt;<span class="t">Subtotal</span>&gt;());
-    visitors.push_back(<span class="k">std</span>::make_unique&lt;<span class="t">Tax</span>&gt;());
+    visitors.<span class="f">push_back</span>(<span class="k">std</span>::make_unique&lt;<span class="t">Subtotal</span>&gt;());
+    visitors.<span class="f">push_back</span>(<span class="k">std</span>::make_unique&lt;<span class="t">Tax</span>&gt;());
 
-    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; visitor : visitors) {
+    <span class="kc">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; visitor : visitors) {
         <span class="k">double</span> total = <span class="n">0</span>;
-        <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; line : lines) total += line-&gt;accept(*visitor);
-        <span class="k">std</span>::cout &lt;&lt; <span class="k">std</span>::format(<span class="s">"{}: {:.0f}"</span>, visitor-&gt;name(), total) &lt;&lt; <span class="s">'\n'</span>;
+        <span class="kc">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; line : lines) total += line-&gt;<span class="f">accept</span>(*visitor);
+        <span class="k">std</span>::cout &lt;&lt; <span class="k">std</span>::<span class="f">format</span>(<span class="s">"{}: {:.0f}"</span>, visitor-&gt;<span class="f">name</span>(), total) &lt;&lt; <span class="s">'\n'</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Subtotal: 2500

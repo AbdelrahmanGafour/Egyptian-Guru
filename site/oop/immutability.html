@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/immutability">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,69 +40,69 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">final</span> <span class="k">class</span> <span class="t">Money</span> {
     <span class="c"><bdi>// readonly: الخصائص مبتتغيرش بعد الـ constructor</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">public</span> <span class="k">readonly</span> <span class="k">int</span> <span class="v">$amount</span>, <span class="k">public</span> <span class="k">readonly</span> <span class="k">string</span> <span class="v">$currency</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">public</span> <span class="k">readonly</span> <span class="k">int</span> <span class="v">$amount</span>, <span class="k">public</span> <span class="k">readonly</span> <span class="k">string</span> <span class="v">$currency</span>) {}
 
     <span class="c"><bdi>// بترجّع Money جديد، والأصل زي ما هو</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> add(<span class="k">int</span> <span class="v">$n</span>): <span class="t">Money</span> {
-        <span class="k">return</span> <span class="k">new</span> <span class="t">Money</span>(<span class="v">$this</span>-&gt;amount + <span class="v">$n</span>, <span class="v">$this</span>-&gt;currency);
+    <span class="k">public</span> <span class="k">function</span> <span class="f">add</span>(<span class="k">int</span> <span class="v">$n</span>): <span class="t">Money</span> {
+        <span class="kc">return</span> <span class="k">new</span> <span class="t">Money</span>(<span class="v">$this</span>-&gt;amount + <span class="v">$n</span>, <span class="v">$this</span>-&gt;currency);
     }
 
-    <span class="k">public</span> <span class="k">function</span> describe(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"{$this-&gt;amount} {$this-&gt;currency}"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">describe</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"{$this-&gt;amount} {$this-&gt;currency}"</span>; }
 }
 
 <span class="v">$a</span> = <span class="k">new</span> <span class="t">Money</span>(<span class="n">100</span>, <span class="s">"EGP"</span>);
-<span class="v">$b</span> = <span class="v">$a</span>-&gt;add(<span class="n">50</span>);
+<span class="v">$b</span> = <span class="v">$a</span>-&gt;<span class="f">add</span>(<span class="n">50</span>);
 <span class="c"><bdi>// $a-&gt;amount = 5;  // Error: Cannot modify readonly property</bdi></span>
-<span class="k">echo</span> <span class="s">"a = "</span>, <span class="v">$a</span>-&gt;describe(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="s">"b = "</span>, <span class="v">$b</span>-&gt;describe(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="s">"a still = "</span>, <span class="v">$a</span>-&gt;describe(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"a = "</span>, <span class="v">$a</span>-&gt;<span class="f">describe</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"b = "</span>, <span class="v">$b</span>-&gt;<span class="f">describe</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"a still = "</span>, <span class="v">$a</span>-&gt;<span class="f">describe</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>a = 100 EGP
 b = 150 EGP
-a still = 100 EGP</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+a still = 100 EGP</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> dataclasses <span class="kc">import</span> dataclass
 
 
-@dataclass(frozen=<span class="k">True</span>)  <span class="c"><bdi># frozen: الخصائص مبتتغيرش بعد الإنشاء</bdi></span>
+@<span class="f">dataclass</span>(frozen=<span class="k">True</span>)  <span class="c"><bdi># frozen: الخصائص مبتتغيرش بعد الإنشاء</bdi></span>
 <span class="k">class</span> <span class="t">Money</span>:
     amount: int
     currency: str
 
     <span class="c"><bdi># بترجّع Money جديد، والأصل زي ما هو</bdi></span>
-    <span class="k">def</span> add(<span class="k">self</span>, n):
-        <span class="k">return</span> <span class="t">Money</span>(<span class="k">self</span>.amount + n, <span class="k">self</span>.currency)
+    <span class="k">def</span> <span class="f">add</span>(<span class="k">self</span>, n):
+        <span class="kc">return</span> <span class="t">Money</span>(<span class="k">self</span>.amount + n, <span class="k">self</span>.currency)
 
-    <span class="k">def</span> describe(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">f"{self.amount} {self.currency}"</span>
+    <span class="k">def</span> <span class="f">describe</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">f"{self.amount} {self.currency}"</span>
 
 
 a = <span class="t">Money</span>(<span class="n">100</span>, <span class="s">"EGP"</span>)
-b = a.add(<span class="n">50</span>)
+b = a.<span class="f">add</span>(<span class="n">50</span>)
 <span class="c"><bdi># a.amount = 5  # FrozenInstanceError</bdi></span>
-<span class="k">print</span>(<span class="s">"a ="</span>, a.describe())
-<span class="k">print</span>(<span class="s">"b ="</span>, b.describe())
-<span class="k">print</span>(<span class="s">"a still ="</span>, a.describe())
+<span class="k">print</span>(<span class="s">"a ="</span>, a.<span class="f">describe</span>())
+<span class="k">print</span>(<span class="s">"b ="</span>, b.<span class="f">describe</span>())
+<span class="k">print</span>(<span class="s">"a still ="</span>, a.<span class="f">describe</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>a = 100 EGP
 b = 150 EGP
 a still = 100 EGP</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Money</span> {
   <span class="k">constructor</span>(amount, currency) {
     <span class="k">this</span>.amount = amount;
     <span class="k">this</span>.currency = currency;
-    <span class="t">Object</span>.freeze(<span class="k">this</span>); <span class="c"><bdi>// الخصائص مبتتغيرش بعد كده</bdi></span>
+    <span class="t">Object</span>.<span class="f">freeze</span>(<span class="k">this</span>); <span class="c"><bdi>// الخصائص مبتتغيرش بعد كده</bdi></span>
   }
 
   <span class="c"><bdi>// بترجّع Money جديد، والأصل زي ما هو</bdi></span>
-  add(n) {
-    <span class="k">return</span> <span class="k">new</span> <span class="t">Money</span>(<span class="k">this</span>.amount + n, <span class="k">this</span>.currency);
+  <span class="f">add</span>(n) {
+    <span class="kc">return</span> <span class="k">new</span> <span class="t">Money</span>(<span class="k">this</span>.amount + n, <span class="k">this</span>.currency);
   }
 
-  describe() { <span class="k">return</span> <span class="s">`${this.amount} ${this.currency}`</span>; }
+  <span class="f">describe</span>() { <span class="kc">return</span> <span class="s">`${this.amount} ${this.currency}`</span>; }
 }
 
 <span class="k">const</span> a = <span class="k">new</span> <span class="t">Money</span>(<span class="n">100</span>, <span class="s">"EGP"</span>);
-<span class="k">const</span> b = a.add(<span class="n">50</span>);
+<span class="k">const</span> b = a.<span class="f">add</span>(<span class="n">50</span>);
 <span class="c"><bdi>// a.amount = 5;  // مش هيتغيّر (ويرمي error في strict mode)</bdi></span>
-console.log(<span class="s">"a = "</span> + a.describe());
-console.log(<span class="s">"b = "</span> + b.describe());
-console.log(<span class="s">"a still = "</span> + a.describe());
+console.<span class="f">log</span>(<span class="s">"a = "</span> + a.<span class="f">describe</span>());
+console.<span class="f">log</span>(<span class="s">"b = "</span> + b.<span class="f">describe</span>());
+console.<span class="f">log</span>(<span class="s">"a still = "</span> + a.<span class="f">describe</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>a = 100 EGP
 b = 150 EGP
 a still = 100 EGP</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Money</span> {
@@ -114,29 +115,29 @@ a still = 100 EGP</code></pre></div><div role="tabpanel" data-lang="ts" hidden><
   }
 
   <span class="c"><bdi>// بترجّع Money جديد، والأصل زي ما هو</bdi></span>
-  add(n: <span class="k">number</span>): <span class="t">Money</span> {
-    <span class="k">return</span> <span class="k">new</span> <span class="t">Money</span>(<span class="k">this</span>.amount + n, <span class="k">this</span>.currency);
+  <span class="f">add</span>(n: <span class="k">number</span>): <span class="t">Money</span> {
+    <span class="kc">return</span> <span class="k">new</span> <span class="t">Money</span>(<span class="k">this</span>.amount + n, <span class="k">this</span>.currency);
   }
 
-  describe(): <span class="k">string</span> { <span class="k">return</span> <span class="s">`${this.amount} ${this.currency}`</span>; }
+  <span class="f">describe</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">`${this.amount} ${this.currency}`</span>; }
 }
 
 <span class="k">const</span> a = <span class="k">new</span> <span class="t">Money</span>(<span class="n">100</span>, <span class="s">"EGP"</span>);
-<span class="k">const</span> b = a.add(<span class="n">50</span>);
+<span class="k">const</span> b = a.<span class="f">add</span>(<span class="n">50</span>);
 <span class="c"><bdi>// a.amount = 5;  // Error: Cannot assign to 'amount' because it is a read-only property</bdi></span>
-console.log(<span class="s">"a = "</span> + a.describe());
-console.log(<span class="s">"b = "</span> + b.describe());
-console.log(<span class="s">"a still = "</span> + a.describe());
+console.<span class="f">log</span>(<span class="s">"a = "</span> + a.<span class="f">describe</span>());
+console.<span class="f">log</span>(<span class="s">"b = "</span> + b.<span class="f">describe</span>());
+console.<span class="f">log</span>(<span class="s">"a still = "</span> + a.<span class="f">describe</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>a = 100 EGP
 b = 150 EGP
 a still = 100 EGP</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Money</span> a = <span class="k">new</span> <span class="t">Money</span>(<span class="n">100</span>, <span class="s">"EGP"</span>);
-        <span class="t">Money</span> b = a.add(<span class="n">50</span>);
+        <span class="t">Money</span> b = a.<span class="f">add</span>(<span class="n">50</span>);
         <span class="c"><bdi>// a.amount = 5;  // Error: cannot assign a value to final variable</bdi></span>
-        <span class="t">System</span>.out.println(<span class="s">"a = "</span> + a.describe());
-        <span class="t">System</span>.out.println(<span class="s">"b = "</span> + b.describe());
-        <span class="t">System</span>.out.println(<span class="s">"a still = "</span> + a.describe());
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"a = "</span> + a.<span class="f">describe</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"b = "</span> + b.<span class="f">describe</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"a still = "</span> + a.<span class="f">describe</span>());
     }
 }
 
@@ -150,15 +151,15 @@ a still = 100 EGP</code></pre></div><div role="tabpanel" data-lang="java" hidden
     }
 
     <span class="c"><bdi>// بترجّع Money جديد، والأصل زي ما هو</bdi></span>
-    <span class="t">Money</span> add(<span class="k">int</span> n) {
-        <span class="k">return</span> <span class="k">new</span> <span class="t">Money</span>(amount + n, currency);
+    <span class="t">Money</span> <span class="f">add</span>(<span class="k">int</span> n) {
+        <span class="kc">return</span> <span class="k">new</span> <span class="t">Money</span>(amount + n, currency);
     }
 
-    <span class="t">String</span> describe() { <span class="k">return</span> amount + <span class="s">" "</span> + currency; }
+    <span class="t">String</span> <span class="f">describe</span>() { <span class="kc">return</span> amount + <span class="s">" "</span> + currency; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>a = 100 EGP
 b = 150 EGP
-a still = 100 EGP</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+a still = 100 EGP</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -187,10 +188,10 @@ a still = 100 EGP</code></pre></div><div role="tabpanel" data-lang="cs" hidden><
     <span class="c"><bdi>// بترجّع Money جديد، والأصل زي ما هو</bdi></span>
     <span class="k">public</span> <span class="t">Money</span> <span class="t">Add</span>(<span class="k">int</span> n)
     {
-        <span class="k">return</span> <span class="k">new</span> <span class="t">Money</span>(<span class="t">Amount</span> + n, <span class="t">Currency</span>);
+        <span class="kc">return</span> <span class="k">new</span> <span class="t">Money</span>(<span class="t">Amount</span> + n, <span class="t">Currency</span>);
     }
 
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Describe</span>() { <span class="k">return</span> <span class="t">Amount</span> + <span class="s">" "</span> + <span class="t">Currency</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Describe</span>() { <span class="kc">return</span> <span class="t">Amount</span> + <span class="s">" "</span> + <span class="t">Currency</span>; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>a = 100 EGP
 b = 150 EGP
@@ -202,22 +203,22 @@ a still = 100 EGP</code></pre></div><div role="tabpanel" data-lang="cpp" hidden>
     <span class="k">const</span> <span class="k">std</span>::string currency_;
 
 <span class="k">public</span>:
-    <span class="t">Money</span>(<span class="k">int</span> amount, <span class="k">std</span>::string currency) : amount_(amount), currency_(currency) {}
+    <span class="t">Money</span>(<span class="k">int</span> amount, <span class="k">std</span>::string currency) : <span class="f">amount_</span>(amount), <span class="f">currency_</span>(currency) {}
 
     <span class="c"><bdi>// بترجّع Money جديد، والأصل زي ما هو</bdi></span>
-    <span class="t">Money</span> add(<span class="k">int</span> n) <span class="k">const</span> {
-        <span class="k">return</span> <span class="t">Money</span>(amount_ + n, currency_);
+    <span class="t">Money</span> <span class="f">add</span>(<span class="k">int</span> n) <span class="k">const</span> {
+        <span class="kc">return</span> <span class="t">Money</span>(amount_ + n, currency_);
     }
 
-    <span class="k">std</span>::string describe() <span class="k">const</span> { <span class="k">return</span> <span class="k">std</span>::to_string(amount_) + <span class="s">" "</span> + currency_; }
+    <span class="k">std</span>::string <span class="f">describe</span>() <span class="k">const</span> { <span class="kc">return</span> <span class="k">std</span>::<span class="f">to_string</span>(amount_) + <span class="s">" "</span> + currency_; }
 };
 
-<span class="k">int</span> main() {
-    <span class="t">Money</span> a(<span class="n">100</span>, <span class="s">"EGP"</span>);
-    <span class="t">Money</span> b = a.add(<span class="n">50</span>);
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"a = "</span> &lt;&lt; a.describe() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"b = "</span> &lt;&lt; b.describe() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"a still = "</span> &lt;&lt; a.describe() &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">Money</span> <span class="f">a</span>(<span class="n">100</span>, <span class="s">"EGP"</span>);
+    <span class="t">Money</span> b = a.<span class="f">add</span>(<span class="n">50</span>);
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"a = "</span> &lt;&lt; a.<span class="f">describe</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"b = "</span> &lt;&lt; b.<span class="f">describe</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"a still = "</span> &lt;&lt; a.<span class="f">describe</span>() &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>a = 100 EGP
 b = 150 EGP

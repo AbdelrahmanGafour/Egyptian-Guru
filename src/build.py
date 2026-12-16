@@ -84,6 +84,7 @@ def layout(cid, slug, title, main, cls="", desc=""):
 <link rel="icon" type="image/png" href="{base}assets/logo.png">
 <link rel="stylesheet" href="{base}assets/style.css">
 <script src="{base}assets/theme.js"></script>
+<script src="{base}assets/highlight.js"></script>
 </head>
 <body class="{cls} {'c-' + cid if cid else ''}" data-base="{base}" data-page="{page_id}">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -133,7 +134,7 @@ def assets():
     (a / "style.css").write_text("\n".join(faces) + "\n" + (SRC / "style.css").read_text())
     (a / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#132238"/>'
                                 '<path d="M12 9l-6 7 6 7M20 9l6 7-6 7" fill="none" stroke="#ffd45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    for f in ("theme.js", "app.js", "playground.js"):
+    for f in ("theme.js", "highlight.js", "app.js", "playground.js"):
         shutil.copy(SRC / f, a / f)
     for c in COURSES:
         if hasattr(c, "write_assets"):

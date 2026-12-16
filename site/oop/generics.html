@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/generics">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -44,39 +45,39 @@
  */
 <span class="k">class</span> <span class="t">Pair</span> {
     /** @param <span class="t">A</span> <span class="v">$first</span>  @param <span class="t">B</span> <span class="v">$second</span> */
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> mixed <span class="v">$first</span>, <span class="k">private</span> mixed <span class="v">$second</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> mixed <span class="v">$first</span>, <span class="k">private</span> mixed <span class="v">$second</span>) {}
 
-    /** @<span class="k">return</span> <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt; */
-    <span class="k">public</span> <span class="k">function</span> swap(): <span class="t">Pair</span> { <span class="k">return</span> <span class="k">new</span> <span class="t">Pair</span>(<span class="v">$this</span>-&gt;second, <span class="v">$this</span>-&gt;first); }
+    /** @<span class="kc">return</span> <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt; */
+    <span class="k">public</span> <span class="k">function</span> <span class="f">swap</span>(): <span class="t">Pair</span> { <span class="kc">return</span> <span class="k">new</span> <span class="t">Pair</span>(<span class="v">$this</span>-&gt;second, <span class="v">$this</span>-&gt;first); }
 
-    <span class="k">public</span> <span class="k">function</span> describe(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"{$this-&gt;first} -&gt; {$this-&gt;second}"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">describe</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"{$this-&gt;first} -&gt; {$this-&gt;second}"</span>; }
 }
 
 <span class="v">$pair</span> = <span class="k">new</span> <span class="t">Pair</span>(<span class="s">"Mona"</span>, <span class="n">3</span>);
-<span class="k">echo</span> <span class="v">$pair</span>-&gt;describe(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$pair</span>-&gt;swap()-&gt;describe(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$pair</span>-&gt;<span class="f">describe</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$pair</span>-&gt;<span class="f">swap</span>()-&gt;<span class="f">describe</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona -&gt; 3
-3 -&gt; Mona</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">from</span> typing <span class="k">import</span> <span class="t">Generic</span>, <span class="t">TypeVar</span>
+3 -&gt; Mona</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> typing <span class="kc">import</span> <span class="t">Generic</span>, <span class="t">TypeVar</span>
 
 <span class="t">A</span> = <span class="t">TypeVar</span>(<span class="s">"A"</span>)
 <span class="t">B</span> = <span class="t">TypeVar</span>(<span class="s">"B"</span>)
 
 
 <span class="k">class</span> <span class="t">Pair</span>(<span class="t">Generic</span>[<span class="t">A</span>, <span class="t">B</span>]):  <span class="c"><bdi># A و B: parameters للنوع</bdi></span>
-    <span class="k">def</span> __init__(<span class="k">self</span>, first: <span class="t">A</span>, second: <span class="t">B</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, first: <span class="t">A</span>, second: <span class="t">B</span>):
         <span class="k">self</span>.first = first
         <span class="k">self</span>.second = second
 
-    <span class="k">def</span> swap(<span class="k">self</span>) -&gt; <span class="s">"Pair[B, A]"</span>:
-        <span class="k">return</span> <span class="t">Pair</span>(<span class="k">self</span>.second, <span class="k">self</span>.first)
+    <span class="k">def</span> <span class="f">swap</span>(<span class="k">self</span>) -&gt; <span class="s">"Pair[B, A]"</span>:
+        <span class="kc">return</span> <span class="t">Pair</span>(<span class="k">self</span>.second, <span class="k">self</span>.first)
 
-    <span class="k">def</span> describe(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">f"{self.first} -&gt; {self.second}"</span>
+    <span class="k">def</span> <span class="f">describe</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">f"{self.first} -&gt; {self.second}"</span>
 
 
 pair = <span class="t">Pair</span>(<span class="s">"Mona"</span>, <span class="n">3</span>)
-<span class="k">print</span>(pair.describe())
-<span class="k">print</span>(pair.swap().describe())
+<span class="k">print</span>(pair.<span class="f">describe</span>())
+<span class="k">print</span>(pair.<span class="f">swap</span>().<span class="f">describe</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona -&gt; 3
 3 -&gt; Mona</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// JavaScript مفيهوش generics: النوع بيتحدد وقت التشغيل بالقيمة نفسها</bdi></span>
 <span class="k">class</span> <span class="t">Pair</span> {
@@ -85,14 +86,14 @@ pair = <span class="t">Pair</span>(<span class="s">"Mona"</span>, <span class="n
     <span class="k">this</span>.second = second;
   }
 
-  swap() { <span class="k">return</span> <span class="k">new</span> <span class="t">Pair</span>(<span class="k">this</span>.second, <span class="k">this</span>.first); }
+  <span class="f">swap</span>() { <span class="kc">return</span> <span class="k">new</span> <span class="t">Pair</span>(<span class="k">this</span>.second, <span class="k">this</span>.first); }
 
-  describe() { <span class="k">return</span> <span class="s">`${this.first} -&gt; ${this.second}`</span>; }
+  <span class="f">describe</span>() { <span class="kc">return</span> <span class="s">`${this.first} -&gt; ${this.second}`</span>; }
 }
 
 <span class="k">const</span> pair = <span class="k">new</span> <span class="t">Pair</span>(<span class="s">"Mona"</span>, <span class="n">3</span>);
-console.log(pair.describe());
-console.log(pair.swap().describe());
+console.<span class="f">log</span>(pair.<span class="f">describe</span>());
+console.<span class="f">log</span>(pair.<span class="f">swap</span>().<span class="f">describe</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona -&gt; 3
 3 -&gt; Mona</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Pair</span>&lt;<span class="t">A</span>, <span class="t">B</span>&gt; { <span class="c"><bdi>// A و B: parameters للنوع</bdi></span>
   first: <span class="t">A</span>;
@@ -103,20 +104,20 @@ console.log(pair.swap().describe());
     <span class="k">this</span>.second = second;
   }
 
-  swap(): <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt; { <span class="k">return</span> <span class="k">new</span> <span class="t">Pair</span>(<span class="k">this</span>.second, <span class="k">this</span>.first); }
+  <span class="f">swap</span>(): <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt; { <span class="kc">return</span> <span class="k">new</span> <span class="t">Pair</span>(<span class="k">this</span>.second, <span class="k">this</span>.first); }
 
-  describe(): <span class="k">string</span> { <span class="k">return</span> <span class="s">`${this.first} -&gt; ${this.second}`</span>; }
+  <span class="f">describe</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">`${this.first} -&gt; ${this.second}`</span>; }
 }
 
 <span class="k">const</span> pair = <span class="k">new</span> <span class="t">Pair</span>&lt;<span class="k">string</span>, <span class="k">number</span>&gt;(<span class="s">"Mona"</span>, <span class="n">3</span>);
-console.log(pair.describe());
-console.log(pair.swap().describe());
+console.<span class="f">log</span>(pair.<span class="f">describe</span>());
+console.<span class="f">log</span>(pair.<span class="f">swap</span>().<span class="f">describe</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona -&gt; 3
 3 -&gt; Mona</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Pair</span>&lt;<span class="t">String</span>, <span class="t">Integer</span>&gt; pair = <span class="k">new</span> <span class="t">Pair</span>&lt;&gt;(<span class="s">"Mona"</span>, <span class="n">3</span>);
-        <span class="t">System</span>.out.println(pair.describe());
-        <span class="t">System</span>.out.println(pair.swap().describe());
+        <span class="t">System</span>.out.<span class="f">println</span>(pair.<span class="f">describe</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(pair.<span class="f">swap</span>().<span class="f">describe</span>());
     }
 }
 
@@ -129,12 +130,12 @@ console.log(pair.swap().describe());
         <span class="k">this</span>.second = second;
     }
 
-    <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt; swap() { <span class="k">return</span> <span class="k">new</span> <span class="t">Pair</span>&lt;&gt;(second, first); }
+    <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt; <span class="f">swap</span>() { <span class="kc">return</span> <span class="k">new</span> <span class="t">Pair</span>&lt;&gt;(second, first); }
 
-    <span class="t">String</span> describe() { <span class="k">return</span> first + <span class="s">" -&gt; "</span> + second; }
+    <span class="t">String</span> <span class="f">describe</span>() { <span class="kc">return</span> first + <span class="s">" -&gt; "</span> + second; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona -&gt; 3
-3 -&gt; Mona</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+3 -&gt; Mona</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -157,9 +158,9 @@ console.log(pair.swap().describe());
         <span class="k">this</span>.second = second;
     }
 
-    <span class="k">public</span> <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt; <span class="t">Swap</span>() { <span class="k">return</span> <span class="k">new</span> <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt;(second, first); }
+    <span class="k">public</span> <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt; <span class="t">Swap</span>() { <span class="kc">return</span> <span class="k">new</span> <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt;(second, first); }
 
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Describe</span>() { <span class="k">return</span> first + <span class="s">" -&gt; "</span> + second; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Describe</span>() { <span class="kc">return</span> first + <span class="s">" -&gt; "</span> + second; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona -&gt; 3
 3 -&gt; Mona</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir="ltr" tabindex="0"><code>#<span class="k">include</span> &lt;iostream&gt;
@@ -172,21 +173,21 @@ console.log(pair.swap().describe());
     <span class="t">B</span> second_;
 
 <span class="k">public</span>:
-    <span class="t">Pair</span>(<span class="t">A</span> first, <span class="t">B</span> second) : first_(first), second_(second) {}
+    <span class="t">Pair</span>(<span class="t">A</span> first, <span class="t">B</span> second) : <span class="f">first_</span>(first), <span class="f">second_</span>(second) {}
 
-    <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt; swap() <span class="k">const</span> { <span class="k">return</span> <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt;(second_, first_); }
+    <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt; <span class="f">swap</span>() <span class="k">const</span> { <span class="kc">return</span> <span class="t">Pair</span>&lt;<span class="t">B</span>, <span class="t">A</span>&gt;(second_, first_); }
 
-    <span class="k">std</span>::string describe() <span class="k">const</span> {
+    <span class="k">std</span>::string <span class="f">describe</span>() <span class="k">const</span> {
         <span class="k">std</span>::ostringstream out;
         out &lt;&lt; first_ &lt;&lt; <span class="s">" -&gt; "</span> &lt;&lt; second_;
-        <span class="k">return</span> out.str();
+        <span class="kc">return</span> out.<span class="f">str</span>();
     }
 };
 
-<span class="k">int</span> main() {
-    <span class="t">Pair</span>&lt;<span class="k">std</span>::string, <span class="k">int</span>&gt; pair(<span class="s">"Mona"</span>, <span class="n">3</span>);
-    <span class="k">std</span>::cout &lt;&lt; pair.describe() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; pair.swap().describe() &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">Pair</span>&lt;<span class="k">std</span>::string, <span class="k">int</span>&gt; <span class="f">pair</span>(<span class="s">"Mona"</span>, <span class="n">3</span>);
+    <span class="k">std</span>::cout &lt;&lt; pair.<span class="f">describe</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; pair.<span class="f">swap</span>().<span class="f">describe</span>() &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona -&gt; 3
 3 -&gt; Mona</code></pre></div></div><details class="try"><summary>▶ جرّب الكود بنفسك: عدّل وشغّل</summary><div class="cbox" data-mode="example"></div></details><h3>الكود شغال إزاي</h3><ol class="points walk"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg></span><span><code dir="ltr">Box&lt;T&gt;</code> بتحتفظ بقيمة من النوع <code dir="ltr">T</code>.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect class="w" x="5" y="9" width="38" height="30" rx="4"/><path class="l" d="M5 17H43"/><path class="l" d="M18 23l-6 5 6 5M30 23l6 5-6 5M26 22l-4 12"/></svg></span><span><code dir="ltr">Box&lt;int&gt;(5)</code> و<code dir="ltr">Box&lt;string&gt;("hi")</code> بيستخدموا نفس الكود.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M3 24C9 14 16 10 24 10s15 4 21 14c-6 10-13 14-21 14S9 34 3 24z"/><circle class="w" cx="24" cy="24" r="8"/><circle class="d" cx="24" cy="24" r="3.5"/></svg></span><span>المترجم يمنع تحط نص في <code dir="ltr">Box&lt;int&gt;</code>.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 4a14 14 0 019 25c-3 3-3 5-3 7H18c0-2 0-4-3-7a14 14 0 019-25z"/><path class="l" d="M19 41h10M21 45h6"/></svg></span><span><code dir="ltr">describe</code> بتطبع القيمة جوه Box.</span></li></ol></section>

@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/ocp">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,103 +40,103 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="c"><bdi>// مفتوح للإضافة (shape جديد)، مقفول للتعديل (AreaCalculator مبيتغيرش)</bdi></span>
 <span class="k">interface</span> <span class="t">Shape</span> {
-    <span class="k">public</span> <span class="k">function</span> name(): <span class="k">string</span>;
-    <span class="k">public</span> <span class="k">function</span> area(): <span class="k">int</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">name</span>(): <span class="k">string</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">area</span>(): <span class="k">int</span>;
 }
 
 <span class="k">class</span> <span class="t">Rectangle</span> <span class="k">implements</span> <span class="t">Shape</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="k">int</span> <span class="v">$w</span>, <span class="k">private</span> <span class="k">int</span> <span class="v">$h</span>) {}
-    <span class="k">public</span> <span class="k">function</span> name(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Rectangle"</span>; }
-    <span class="k">public</span> <span class="k">function</span> area(): <span class="k">int</span> { <span class="k">return</span> <span class="v">$this</span>-&gt;w * <span class="v">$this</span>-&gt;h; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="k">int</span> <span class="v">$w</span>, <span class="k">private</span> <span class="k">int</span> <span class="v">$h</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">name</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Rectangle"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">area</span>(): <span class="k">int</span> { <span class="kc">return</span> <span class="v">$this</span>-&gt;w * <span class="v">$this</span>-&gt;h; }
 }
 
 <span class="k">class</span> <span class="t">Square</span> <span class="k">implements</span> <span class="t">Shape</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="k">int</span> <span class="v">$side</span>) {}
-    <span class="k">public</span> <span class="k">function</span> name(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Square"</span>; }
-    <span class="k">public</span> <span class="k">function</span> area(): <span class="k">int</span> { <span class="k">return</span> <span class="v">$this</span>-&gt;side * <span class="v">$this</span>-&gt;side; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="k">int</span> <span class="v">$side</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">name</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Square"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">area</span>(): <span class="k">int</span> { <span class="kc">return</span> <span class="v">$this</span>-&gt;side * <span class="v">$this</span>-&gt;side; }
 }
 
 <span class="c"><bdi>// أضفناه بعدين، من غير ما نلمس أي class تاني</bdi></span>
 <span class="k">class</span> <span class="t">Triangle</span> <span class="k">implements</span> <span class="t">Shape</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="k">int</span> <span class="v">$base</span>, <span class="k">private</span> <span class="k">int</span> <span class="v">$height</span>) {}
-    <span class="k">public</span> <span class="k">function</span> name(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Triangle"</span>; }
-    <span class="k">public</span> <span class="k">function</span> area(): <span class="k">int</span> { <span class="k">return</span> intdiv(<span class="v">$this</span>-&gt;base * <span class="v">$this</span>-&gt;height, <span class="n">2</span>); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="k">int</span> <span class="v">$base</span>, <span class="k">private</span> <span class="k">int</span> <span class="v">$height</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">name</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Triangle"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">area</span>(): <span class="k">int</span> { <span class="kc">return</span> <span class="f">intdiv</span>(<span class="v">$this</span>-&gt;base * <span class="v">$this</span>-&gt;height, <span class="n">2</span>); }
 }
 
 <span class="k">class</span> <span class="t">AreaCalculator</span> {
     /** @param <span class="t">Shape</span>[] <span class="v">$shapes</span> */
-    <span class="k">public</span> <span class="k">function</span> total(<span class="k">array</span> <span class="v">$shapes</span>): <span class="k">int</span> {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">total</span>(<span class="k">array</span> <span class="v">$shapes</span>): <span class="k">int</span> {
         <span class="v">$sum</span> = <span class="n">0</span>;
-        <span class="k">foreach</span> (<span class="v">$shapes</span> <span class="k">as</span> <span class="v">$s</span>) { <span class="v">$sum</span> += <span class="v">$s</span>-&gt;area(); }
-        <span class="k">return</span> <span class="v">$sum</span>;
+        <span class="kc">foreach</span> (<span class="v">$shapes</span> <span class="k">as</span> <span class="v">$s</span>) { <span class="v">$sum</span> += <span class="v">$s</span>-&gt;<span class="f">area</span>(); }
+        <span class="kc">return</span> <span class="v">$sum</span>;
     }
 }
 
 <span class="v">$shapes</span> = [<span class="k">new</span> <span class="t">Rectangle</span>(<span class="n">4</span>, <span class="n">5</span>), <span class="k">new</span> <span class="t">Square</span>(<span class="n">3</span>), <span class="k">new</span> <span class="t">Triangle</span>(<span class="n">6</span>, <span class="n">4</span>)];
-<span class="k">foreach</span> (<span class="v">$shapes</span> <span class="k">as</span> <span class="v">$s</span>) {
-    <span class="k">echo</span> <span class="v">$s</span>-&gt;name(), <span class="s">": "</span>, <span class="v">$s</span>-&gt;area(), <span class="t">PHP_EOL</span>;
+<span class="kc">foreach</span> (<span class="v">$shapes</span> <span class="k">as</span> <span class="v">$s</span>) {
+    <span class="k">echo</span> <span class="v">$s</span>-&gt;<span class="f">name</span>(), <span class="s">": "</span>, <span class="v">$s</span>-&gt;<span class="f">area</span>(), <span class="t">PHP_EOL</span>;
 }
-<span class="k">echo</span> <span class="s">"total: "</span>, (<span class="k">new</span> <span class="t">AreaCalculator</span>())-&gt;total(<span class="v">$shapes</span>), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"total: "</span>, (<span class="k">new</span> <span class="t">AreaCalculator</span>())-&gt;<span class="f">total</span>(<span class="v">$shapes</span>), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Rectangle: 20
 Square: 9
 Triangle: 12
-total: 41</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">from</span> abc <span class="k">import</span> <span class="t">ABC</span>, abstractmethod
+total: 41</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> abc <span class="kc">import</span> <span class="t">ABC</span>, abstractmethod
 
 
 <span class="c"><bdi># مفتوح للإضافة (shape جديد)، مقفول للتعديل (AreaCalculator مبيتغيرش)</bdi></span>
 <span class="k">class</span> <span class="t">Shape</span>(<span class="t">ABC</span>):
     @abstractmethod
-    <span class="k">def</span> name(<span class="k">self</span>): ...
+    <span class="k">def</span> <span class="f">name</span>(<span class="k">self</span>): ...
 
     @abstractmethod
-    <span class="k">def</span> area(<span class="k">self</span>): ...
+    <span class="k">def</span> <span class="f">area</span>(<span class="k">self</span>): ...
 
 
 <span class="k">class</span> <span class="t">Rectangle</span>(<span class="t">Shape</span>):
-    <span class="k">def</span> __init__(<span class="k">self</span>, w, h):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, w, h):
         <span class="k">self</span>.__w = w
         <span class="k">self</span>.__h = h
 
-    <span class="k">def</span> name(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"Rectangle"</span>
+    <span class="k">def</span> <span class="f">name</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"Rectangle"</span>
 
-    <span class="k">def</span> area(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.__w * <span class="k">self</span>.__h
+    <span class="k">def</span> <span class="f">area</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.__w * <span class="k">self</span>.__h
 
 
 <span class="k">class</span> <span class="t">Square</span>(<span class="t">Shape</span>):
-    <span class="k">def</span> __init__(<span class="k">self</span>, side):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, side):
         <span class="k">self</span>.__side = side
 
-    <span class="k">def</span> name(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"Square"</span>
+    <span class="k">def</span> <span class="f">name</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"Square"</span>
 
-    <span class="k">def</span> area(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.__side * <span class="k">self</span>.__side
+    <span class="k">def</span> <span class="f">area</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.__side * <span class="k">self</span>.__side
 
 
 <span class="c"><bdi># أضفناه بعدين، من غير ما نلمس أي class تاني</bdi></span>
 <span class="k">class</span> <span class="t">Triangle</span>(<span class="t">Shape</span>):
-    <span class="k">def</span> __init__(<span class="k">self</span>, base, height):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, base, height):
         <span class="k">self</span>.__base = base
         <span class="k">self</span>.__height = height
 
-    <span class="k">def</span> name(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"Triangle"</span>
+    <span class="k">def</span> <span class="f">name</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"Triangle"</span>
 
-    <span class="k">def</span> area(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.__base * <span class="k">self</span>.__height // <span class="n">2</span>
+    <span class="k">def</span> <span class="f">area</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.__base * <span class="k">self</span>.__height // <span class="n">2</span>
 
 
 <span class="k">class</span> <span class="t">AreaCalculator</span>:
-    <span class="k">def</span> total(<span class="k">self</span>, shapes):
-        <span class="k">return</span> sum(s.area() <span class="k">for</span> s <span class="k">in</span> shapes)
+    <span class="k">def</span> <span class="f">total</span>(<span class="k">self</span>, shapes):
+        <span class="kc">return</span> <span class="f">sum</span>(s.<span class="f">area</span>() <span class="kc">for</span> s <span class="k">in</span> shapes)
 
 
 shapes = [<span class="t">Rectangle</span>(<span class="n">4</span>, <span class="n">5</span>), <span class="t">Square</span>(<span class="n">3</span>), <span class="t">Triangle</span>(<span class="n">6</span>, <span class="n">4</span>)]
-<span class="k">for</span> s <span class="k">in</span> shapes:
+<span class="kc">for</span> s <span class="k">in</span> shapes:
     <span class="k">print</span>(<span class="s">f"{s.name()}: {s.area()}"</span>)
-<span class="k">print</span>(<span class="s">"total:"</span>, <span class="t">AreaCalculator</span>().total(shapes))
+<span class="k">print</span>(<span class="s">"total:"</span>, <span class="t">AreaCalculator</span>().<span class="f">total</span>(shapes))
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Rectangle: 20
 Square: 9
 Triangle: 12
@@ -143,60 +144,60 @@ total: 41</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir=
 <span class="k">class</span> <span class="t">Rectangle</span> {
   #w; #h;
   <span class="k">constructor</span>(w, h) { <span class="k">this</span>.#w = w; <span class="k">this</span>.#h = h; }
-  name() { <span class="k">return</span> <span class="s">"Rectangle"</span>; }
-  area() { <span class="k">return</span> <span class="k">this</span>.#w * <span class="k">this</span>.#h; }
+  <span class="f">name</span>() { <span class="kc">return</span> <span class="s">"Rectangle"</span>; }
+  <span class="f">area</span>() { <span class="kc">return</span> <span class="k">this</span>.#w * <span class="k">this</span>.#h; }
 }
 
 <span class="k">class</span> <span class="t">Square</span> {
   #side;
   <span class="k">constructor</span>(side) { <span class="k">this</span>.#side = side; }
-  name() { <span class="k">return</span> <span class="s">"Square"</span>; }
-  area() { <span class="k">return</span> <span class="k">this</span>.#side * <span class="k">this</span>.#side; }
+  <span class="f">name</span>() { <span class="kc">return</span> <span class="s">"Square"</span>; }
+  <span class="f">area</span>() { <span class="kc">return</span> <span class="k">this</span>.#side * <span class="k">this</span>.#side; }
 }
 
 <span class="c"><bdi>// أضفناه بعدين، من غير ما نلمس أي class تاني</bdi></span>
 <span class="k">class</span> <span class="t">Triangle</span> {
   #base; #height;
   <span class="k">constructor</span>(base, height) { <span class="k">this</span>.#base = base; <span class="k">this</span>.#height = height; }
-  name() { <span class="k">return</span> <span class="s">"Triangle"</span>; }
-  area() { <span class="k">return</span> <span class="t">Math</span>.floor((<span class="k">this</span>.#base * <span class="k">this</span>.#height) / <span class="n">2</span>); }
+  <span class="f">name</span>() { <span class="kc">return</span> <span class="s">"Triangle"</span>; }
+  <span class="f">area</span>() { <span class="kc">return</span> <span class="t">Math</span>.<span class="f">floor</span>((<span class="k">this</span>.#base * <span class="k">this</span>.#height) / <span class="n">2</span>); }
 }
 
 <span class="k">class</span> <span class="t">AreaCalculator</span> {
-  total(shapes) {
+  <span class="f">total</span>(shapes) {
     <span class="k">let</span> sum = <span class="n">0</span>;
-    <span class="k">for</span> (<span class="k">const</span> s <span class="k">of</span> shapes) { sum += s.area(); }
-    <span class="k">return</span> sum;
+    <span class="kc">for</span> (<span class="k">const</span> s <span class="k">of</span> shapes) { sum += s.<span class="f">area</span>(); }
+    <span class="kc">return</span> sum;
   }
 }
 
 <span class="k">const</span> shapes = [<span class="k">new</span> <span class="t">Rectangle</span>(<span class="n">4</span>, <span class="n">5</span>), <span class="k">new</span> <span class="t">Square</span>(<span class="n">3</span>), <span class="k">new</span> <span class="t">Triangle</span>(<span class="n">6</span>, <span class="n">4</span>)];
-<span class="k">for</span> (<span class="k">const</span> s <span class="k">of</span> shapes) {
-  console.log(<span class="s">`${s.name()}: ${s.area()}`</span>);
+<span class="kc">for</span> (<span class="k">const</span> s <span class="k">of</span> shapes) {
+  console.<span class="f">log</span>(<span class="s">`${s.name()}: ${s.area()}`</span>);
 }
-console.log(<span class="s">"total: "</span> + <span class="k">new</span> <span class="t">AreaCalculator</span>().total(shapes));
+console.<span class="f">log</span>(<span class="s">"total: "</span> + <span class="k">new</span> <span class="t">AreaCalculator</span>().<span class="f">total</span>(shapes));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Rectangle: 20
 Square: 9
 Triangle: 12
 total: 41</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// مفتوح للإضافة (shape جديد)، مقفول للتعديل (AreaCalculator مبيتغيرش)</bdi></span>
 <span class="k">interface</span> <span class="t">Shape</span> {
-  name(): <span class="k">string</span>;
-  area(): <span class="k">number</span>;
+  <span class="f">name</span>(): <span class="k">string</span>;
+  <span class="f">area</span>(): <span class="k">number</span>;
 }
 
 <span class="k">class</span> <span class="t">Rectangle</span> <span class="k">implements</span> <span class="t">Shape</span> {
   <span class="k">private</span> w: <span class="k">number</span>;
   <span class="k">private</span> h: <span class="k">number</span>;
   <span class="k">constructor</span>(w: <span class="k">number</span>, h: <span class="k">number</span>) { <span class="k">this</span>.w = w; <span class="k">this</span>.h = h; }
-  name(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Rectangle"</span>; }
-  area(): <span class="k">number</span> { <span class="k">return</span> <span class="k">this</span>.w * <span class="k">this</span>.h; }
+  <span class="f">name</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Rectangle"</span>; }
+  <span class="f">area</span>(): <span class="k">number</span> { <span class="kc">return</span> <span class="k">this</span>.w * <span class="k">this</span>.h; }
 }
 
 <span class="k">class</span> <span class="t">Square</span> <span class="k">implements</span> <span class="t">Shape</span> {
   <span class="k">private</span> side: <span class="k">number</span>;
   <span class="k">constructor</span>(side: <span class="k">number</span>) { <span class="k">this</span>.side = side; }
-  name(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Square"</span>; }
-  area(): <span class="k">number</span> { <span class="k">return</span> <span class="k">this</span>.side * <span class="k">this</span>.side; }
+  <span class="f">name</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Square"</span>; }
+  <span class="f">area</span>(): <span class="k">number</span> { <span class="kc">return</span> <span class="k">this</span>.side * <span class="k">this</span>.side; }
 }
 
 <span class="c"><bdi>// أضفناه بعدين، من غير ما نلمس أي class تاني</bdi></span>
@@ -204,82 +205,82 @@ total: 41</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir=
   <span class="k">private</span> base: <span class="k">number</span>;
   <span class="k">private</span> height: <span class="k">number</span>;
   <span class="k">constructor</span>(base: <span class="k">number</span>, height: <span class="k">number</span>) { <span class="k">this</span>.base = base; <span class="k">this</span>.height = height; }
-  name(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Triangle"</span>; }
-  area(): <span class="k">number</span> { <span class="k">return</span> <span class="t">Math</span>.floor((<span class="k">this</span>.base * <span class="k">this</span>.height) / <span class="n">2</span>); }
+  <span class="f">name</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Triangle"</span>; }
+  <span class="f">area</span>(): <span class="k">number</span> { <span class="kc">return</span> <span class="t">Math</span>.<span class="f">floor</span>((<span class="k">this</span>.base * <span class="k">this</span>.height) / <span class="n">2</span>); }
 }
 
 <span class="k">class</span> <span class="t">AreaCalculator</span> {
-  total(shapes: <span class="t">Shape</span>[]): <span class="k">number</span> {
+  <span class="f">total</span>(shapes: <span class="t">Shape</span>[]): <span class="k">number</span> {
     <span class="k">let</span> sum = <span class="n">0</span>;
-    <span class="k">for</span> (<span class="k">const</span> s <span class="k">of</span> shapes) { sum += s.area(); }
-    <span class="k">return</span> sum;
+    <span class="kc">for</span> (<span class="k">const</span> s <span class="k">of</span> shapes) { sum += s.<span class="f">area</span>(); }
+    <span class="kc">return</span> sum;
   }
 }
 
 <span class="k">const</span> shapes: <span class="t">Shape</span>[] = [<span class="k">new</span> <span class="t">Rectangle</span>(<span class="n">4</span>, <span class="n">5</span>), <span class="k">new</span> <span class="t">Square</span>(<span class="n">3</span>), <span class="k">new</span> <span class="t">Triangle</span>(<span class="n">6</span>, <span class="n">4</span>)];
-<span class="k">for</span> (<span class="k">const</span> s <span class="k">of</span> shapes) {
-  console.log(<span class="s">`${s.name()}: ${s.area()}`</span>);
+<span class="kc">for</span> (<span class="k">const</span> s <span class="k">of</span> shapes) {
+  console.<span class="f">log</span>(<span class="s">`${s.name()}: ${s.area()}`</span>);
 }
-console.log(<span class="s">"total: "</span> + <span class="k">new</span> <span class="t">AreaCalculator</span>().total(shapes));
+console.<span class="f">log</span>(<span class="s">"total: "</span> + <span class="k">new</span> <span class="t">AreaCalculator</span>().<span class="f">total</span>(shapes));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Rectangle: 20
 Square: 9
 Triangle: 12
 total: 41</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Shape</span>[] shapes = { <span class="k">new</span> <span class="t">Rectangle</span>(<span class="n">4</span>, <span class="n">5</span>), <span class="k">new</span> <span class="t">Square</span>(<span class="n">3</span>), <span class="k">new</span> <span class="t">Triangle</span>(<span class="n">6</span>, <span class="n">4</span>) };
-        <span class="k">for</span> (<span class="t">Shape</span> s : shapes) {
-            <span class="t">System</span>.out.println(s.name() + <span class="s">": "</span> + s.area());
+        <span class="kc">for</span> (<span class="t">Shape</span> s : shapes) {
+            <span class="t">System</span>.out.<span class="f">println</span>(s.<span class="f">name</span>() + <span class="s">": "</span> + s.<span class="f">area</span>());
         }
-        <span class="t">System</span>.out.println(<span class="s">"total: "</span> + <span class="k">new</span> <span class="t">AreaCalculator</span>().total(shapes));
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"total: "</span> + <span class="k">new</span> <span class="t">AreaCalculator</span>().<span class="f">total</span>(shapes));
     }
 }
 
 <span class="c"><bdi>// مفتوح للإضافة (shape جديد)، مقفول للتعديل (AreaCalculator مبيتغيرش)</bdi></span>
 <span class="k">interface</span> <span class="t">Shape</span> {
-    <span class="t">String</span> name();
-    <span class="k">int</span> area();
+    <span class="t">String</span> <span class="f">name</span>();
+    <span class="k">int</span> <span class="f">area</span>();
 }
 
 <span class="k">class</span> <span class="t">Rectangle</span> <span class="k">implements</span> <span class="t">Shape</span> {
     <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> w, h;
     <span class="t">Rectangle</span>(<span class="k">int</span> w, <span class="k">int</span> h) { <span class="k">this</span>.w = w; <span class="k">this</span>.h = h; }
-    <span class="k">public</span> <span class="t">String</span> name() { <span class="k">return</span> <span class="s">"Rectangle"</span>; }
-    <span class="k">public</span> <span class="k">int</span> area() { <span class="k">return</span> w * h; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">name</span>() { <span class="kc">return</span> <span class="s">"Rectangle"</span>; }
+    <span class="k">public</span> <span class="k">int</span> <span class="f">area</span>() { <span class="kc">return</span> w * h; }
 }
 
 <span class="k">class</span> <span class="t">Square</span> <span class="k">implements</span> <span class="t">Shape</span> {
     <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> side;
     <span class="t">Square</span>(<span class="k">int</span> side) { <span class="k">this</span>.side = side; }
-    <span class="k">public</span> <span class="t">String</span> name() { <span class="k">return</span> <span class="s">"Square"</span>; }
-    <span class="k">public</span> <span class="k">int</span> area() { <span class="k">return</span> side * side; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">name</span>() { <span class="kc">return</span> <span class="s">"Square"</span>; }
+    <span class="k">public</span> <span class="k">int</span> <span class="f">area</span>() { <span class="kc">return</span> side * side; }
 }
 
 <span class="c"><bdi>// أضفناه بعدين، من غير ما نلمس أي class تاني</bdi></span>
 <span class="k">class</span> <span class="t">Triangle</span> <span class="k">implements</span> <span class="t">Shape</span> {
     <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> base, height;
     <span class="t">Triangle</span>(<span class="k">int</span> base, <span class="k">int</span> height) { <span class="k">this</span>.base = base; <span class="k">this</span>.height = height; }
-    <span class="k">public</span> <span class="t">String</span> name() { <span class="k">return</span> <span class="s">"Triangle"</span>; }
-    <span class="k">public</span> <span class="k">int</span> area() { <span class="k">return</span> base * height / <span class="n">2</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">name</span>() { <span class="kc">return</span> <span class="s">"Triangle"</span>; }
+    <span class="k">public</span> <span class="k">int</span> <span class="f">area</span>() { <span class="kc">return</span> base * height / <span class="n">2</span>; }
 }
 
 <span class="k">class</span> <span class="t">AreaCalculator</span> {
-    <span class="k">int</span> total(<span class="t">Shape</span>[] shapes) {
+    <span class="k">int</span> <span class="f">total</span>(<span class="t">Shape</span>[] shapes) {
         <span class="k">int</span> sum = <span class="n">0</span>;
-        <span class="k">for</span> (<span class="t">Shape</span> s : shapes) { sum += s.area(); }
-        <span class="k">return</span> sum;
+        <span class="kc">for</span> (<span class="t">Shape</span> s : shapes) { sum += s.<span class="f">area</span>(); }
+        <span class="kc">return</span> sum;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Rectangle: 20
 Square: 9
 Triangle: 12
-total: 41</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+total: 41</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
     <span class="k">static</span> <span class="k">void</span> <span class="t">Main</span>()
     {
         <span class="t">Shape</span>[] shapes = { <span class="k">new</span> <span class="t">Rectangle</span>(<span class="n">4</span>, <span class="n">5</span>), <span class="k">new</span> <span class="t">Square</span>(<span class="n">3</span>), <span class="k">new</span> <span class="t">Triangle</span>(<span class="n">6</span>, <span class="n">4</span>) };
-        <span class="k">foreach</span> (<span class="t">Shape</span> s <span class="k">in</span> shapes)
+        <span class="kc">foreach</span> (<span class="t">Shape</span> s <span class="k">in</span> shapes)
         {
             <span class="t">Console</span>.<span class="t">WriteLine</span>(s.<span class="t">Name</span>() + <span class="s">": "</span> + s.<span class="t">Area</span>());
         }
@@ -298,16 +299,16 @@ total: 41</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir=
 {
     <span class="k">private</span> <span class="k">readonly</span> <span class="k">int</span> w, h;
     <span class="k">public</span> <span class="t">Rectangle</span>(<span class="k">int</span> w, <span class="k">int</span> h) { <span class="k">this</span>.w = w; <span class="k">this</span>.h = h; }
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Name</span>() { <span class="k">return</span> <span class="s">"Rectangle"</span>; }
-    <span class="k">public</span> <span class="k">int</span> <span class="t">Area</span>() { <span class="k">return</span> w * h; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Name</span>() { <span class="kc">return</span> <span class="s">"Rectangle"</span>; }
+    <span class="k">public</span> <span class="k">int</span> <span class="t">Area</span>() { <span class="kc">return</span> w * h; }
 }
 
 <span class="k">class</span> <span class="t">Square</span> : <span class="t">Shape</span>
 {
     <span class="k">private</span> <span class="k">readonly</span> <span class="k">int</span> side;
     <span class="k">public</span> <span class="t">Square</span>(<span class="k">int</span> side) { <span class="k">this</span>.side = side; }
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Name</span>() { <span class="k">return</span> <span class="s">"Square"</span>; }
-    <span class="k">public</span> <span class="k">int</span> <span class="t">Area</span>() { <span class="k">return</span> side * side; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Name</span>() { <span class="kc">return</span> <span class="s">"Square"</span>; }
+    <span class="k">public</span> <span class="k">int</span> <span class="t">Area</span>() { <span class="kc">return</span> side * side; }
 }
 
 <span class="c"><bdi>// أضفناه بعدين، من غير ما نلمس أي class تاني</bdi></span>
@@ -315,8 +316,8 @@ total: 41</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir=
 {
     <span class="k">private</span> <span class="k">readonly</span> <span class="k">int</span> baseLen, height;
     <span class="k">public</span> <span class="t">Triangle</span>(<span class="k">int</span> baseLen, <span class="k">int</span> height) { <span class="k">this</span>.baseLen = baseLen; <span class="k">this</span>.height = height; }
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Name</span>() { <span class="k">return</span> <span class="s">"Triangle"</span>; }
-    <span class="k">public</span> <span class="k">int</span> <span class="t">Area</span>() { <span class="k">return</span> baseLen * height / <span class="n">2</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Name</span>() { <span class="kc">return</span> <span class="s">"Triangle"</span>; }
+    <span class="k">public</span> <span class="k">int</span> <span class="t">Area</span>() { <span class="kc">return</span> baseLen * height / <span class="n">2</span>; }
 }
 
 <span class="k">class</span> <span class="t">AreaCalculator</span>
@@ -324,8 +325,8 @@ total: 41</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir=
     <span class="k">public</span> <span class="k">int</span> <span class="t">Total</span>(<span class="t">Shape</span>[] shapes)
     {
         <span class="k">int</span> sum = <span class="n">0</span>;
-        <span class="k">foreach</span> (<span class="t">Shape</span> s <span class="k">in</span> shapes) { sum += s.<span class="t">Area</span>(); }
-        <span class="k">return</span> sum;
+        <span class="kc">foreach</span> (<span class="t">Shape</span> s <span class="k">in</span> shapes) { sum += s.<span class="t">Area</span>(); }
+        <span class="kc">return</span> sum;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Rectangle: 20
@@ -339,27 +340,27 @@ total: 41</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir
 <span class="c"><bdi>// مفتوح للإضافة (shape جديد)، مقفول للتعديل (AreaCalculator مبيتغيرش)</bdi></span>
 <span class="k">class</span> <span class="t">Shape</span> {
 <span class="k">public</span>:
-    <span class="k">virtual</span> ~<span class="t">Shape</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string name() <span class="k">const</span> = <span class="n">0</span>;
-    <span class="k">virtual</span> <span class="k">int</span> area() <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">Shape</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> <span class="k">int</span> <span class="f">area</span>() <span class="k">const</span> = <span class="n">0</span>;
 };
 
 <span class="k">class</span> <span class="t">Rectangle</span> : <span class="k">public</span> <span class="t">Shape</span> {
     <span class="k">int</span> w_, h_;
 
 <span class="k">public</span>:
-    <span class="t">Rectangle</span>(<span class="k">int</span> w, <span class="k">int</span> h) : w_(w), h_(h) {}
-    <span class="k">std</span>::string name() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Rectangle"</span>; }
-    <span class="k">int</span> area() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> w_ * h_; }
+    <span class="t">Rectangle</span>(<span class="k">int</span> w, <span class="k">int</span> h) : <span class="f">w_</span>(w), <span class="f">h_</span>(h) {}
+    <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Rectangle"</span>; }
+    <span class="k">int</span> <span class="f">area</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> w_ * h_; }
 };
 
 <span class="k">class</span> <span class="t">Square</span> : <span class="k">public</span> <span class="t">Shape</span> {
     <span class="k">int</span> side_;
 
 <span class="k">public</span>:
-    <span class="k">explicit</span> <span class="t">Square</span>(<span class="k">int</span> side) : side_(side) {}
-    <span class="k">std</span>::string name() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Square"</span>; }
-    <span class="k">int</span> area() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> side_ * side_; }
+    <span class="k">explicit</span> <span class="t">Square</span>(<span class="k">int</span> side) : <span class="f">side_</span>(side) {}
+    <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Square"</span>; }
+    <span class="k">int</span> <span class="f">area</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> side_ * side_; }
 };
 
 <span class="c"><bdi>// أضفناه بعدين، من غير ما نلمس أي class تاني</bdi></span>
@@ -367,29 +368,29 @@ total: 41</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir
     <span class="k">int</span> base_, height_;
 
 <span class="k">public</span>:
-    <span class="t">Triangle</span>(<span class="k">int</span> base, <span class="k">int</span> height) : base_(base), height_(height) {}
-    <span class="k">std</span>::string name() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Triangle"</span>; }
-    <span class="k">int</span> area() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> base_ * height_ / <span class="n">2</span>; }
+    <span class="t">Triangle</span>(<span class="k">int</span> base, <span class="k">int</span> height) : <span class="f">base_</span>(base), <span class="f">height_</span>(height) {}
+    <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Triangle"</span>; }
+    <span class="k">int</span> <span class="f">area</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> base_ * height_ / <span class="n">2</span>; }
 };
 
 <span class="k">class</span> <span class="t">AreaCalculator</span> {
 <span class="k">public</span>:
-    <span class="k">int</span> total(<span class="k">const</span> <span class="k">std</span>::vector&lt;<span class="k">std</span>::unique_ptr&lt;<span class="t">Shape</span>&gt;&gt;&amp; shapes) <span class="k">const</span> {
+    <span class="k">int</span> <span class="f">total</span>(<span class="k">const</span> <span class="k">std</span>::vector&lt;<span class="k">std</span>::unique_ptr&lt;<span class="t">Shape</span>&gt;&gt;&amp; shapes) <span class="k">const</span> {
         <span class="k">int</span> sum = <span class="n">0</span>;
-        <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; s : shapes) { sum += s-&gt;area(); }
-        <span class="k">return</span> sum;
+        <span class="kc">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; s : shapes) { sum += s-&gt;<span class="f">area</span>(); }
+        <span class="kc">return</span> sum;
     }
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="k">std</span>::vector&lt;<span class="k">std</span>::unique_ptr&lt;<span class="t">Shape</span>&gt;&gt; shapes;
-    shapes.push_back(<span class="k">std</span>::unique_ptr&lt;<span class="t">Shape</span>&gt;(<span class="k">new</span> <span class="t">Rectangle</span>(<span class="n">4</span>, <span class="n">5</span>)));
-    shapes.push_back(<span class="k">std</span>::unique_ptr&lt;<span class="t">Shape</span>&gt;(<span class="k">new</span> <span class="t">Square</span>(<span class="n">3</span>)));
-    shapes.push_back(<span class="k">std</span>::unique_ptr&lt;<span class="t">Shape</span>&gt;(<span class="k">new</span> <span class="t">Triangle</span>(<span class="n">6</span>, <span class="n">4</span>)));
-    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; s : shapes) {
-        <span class="k">std</span>::cout &lt;&lt; s-&gt;name() &lt;&lt; <span class="s">": "</span> &lt;&lt; s-&gt;area() &lt;&lt; <span class="s">"\n"</span>;
+    shapes.<span class="f">push_back</span>(<span class="k">std</span>::unique_ptr&lt;<span class="t">Shape</span>&gt;(<span class="k">new</span> <span class="t">Rectangle</span>(<span class="n">4</span>, <span class="n">5</span>)));
+    shapes.<span class="f">push_back</span>(<span class="k">std</span>::unique_ptr&lt;<span class="t">Shape</span>&gt;(<span class="k">new</span> <span class="t">Square</span>(<span class="n">3</span>)));
+    shapes.<span class="f">push_back</span>(<span class="k">std</span>::unique_ptr&lt;<span class="t">Shape</span>&gt;(<span class="k">new</span> <span class="t">Triangle</span>(<span class="n">6</span>, <span class="n">4</span>)));
+    <span class="kc">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; s : shapes) {
+        <span class="k">std</span>::cout &lt;&lt; s-&gt;<span class="f">name</span>() &lt;&lt; <span class="s">": "</span> &lt;&lt; s-&gt;<span class="f">area</span>() &lt;&lt; <span class="s">"\n"</span>;
     }
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"total: "</span> &lt;&lt; <span class="t">AreaCalculator</span>().total(shapes) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"total: "</span> &lt;&lt; <span class="t">AreaCalculator</span>().<span class="f">total</span>(shapes) &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Rectangle: 20
 Square: 9

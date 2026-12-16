@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/value-objects">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,54 +40,54 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="c"><bdi>// Value Object: بيتقارن بالقيمة، مش بالـ identity</bdi></span>
 <span class="k">final</span> <span class="k">class</span> <span class="t">Email</span> {
-    <span class="k">private</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="k">string</span> <span class="v">$value</span>) {}
+    <span class="k">private</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="k">string</span> <span class="v">$value</span>) {}
 
-    <span class="k">public</span> <span class="k">static</span> <span class="k">function</span> tryCreate(<span class="k">string</span> <span class="v">$raw</span>): ?<span class="t">Email</span> {
-        <span class="k">return</span> str_contains(<span class="v">$raw</span>, <span class="s">"@"</span>) ? <span class="k">new</span> <span class="t">Email</span>(strtolower(<span class="v">$raw</span>)) : <span class="k">null</span>; <span class="c"><bdi>// بيتأكد من الصحة عند الإنشاء</bdi></span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">function</span> <span class="f">tryCreate</span>(<span class="k">string</span> <span class="v">$raw</span>): ?<span class="t">Email</span> {
+        <span class="kc">return</span> <span class="f">str_contains</span>(<span class="v">$raw</span>, <span class="s">"@"</span>) ? <span class="k">new</span> <span class="t">Email</span>(<span class="f">strtolower</span>(<span class="v">$raw</span>)) : <span class="k">null</span>; <span class="c"><bdi>// بيتأكد من الصحة عند الإنشاء</bdi></span>
     }
 
-    <span class="k">public</span> <span class="k">function</span> equals(<span class="t">Email</span> <span class="v">$other</span>): <span class="k">bool</span> { <span class="k">return</span> <span class="v">$this</span>-&gt;value === <span class="v">$other</span>-&gt;value; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">equals</span>(<span class="t">Email</span> <span class="v">$other</span>): <span class="k">bool</span> { <span class="kc">return</span> <span class="v">$this</span>-&gt;value === <span class="v">$other</span>-&gt;value; }
 
-    <span class="k">public</span> <span class="k">function</span> text(): <span class="k">string</span> { <span class="k">return</span> <span class="v">$this</span>-&gt;value; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">text</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="v">$this</span>-&gt;value; }
 }
 
-<span class="k">foreach</span> ([<span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span>] <span class="k">as</span> <span class="v">$raw</span>) {
-    <span class="v">$e</span> = <span class="t">Email</span>::tryCreate(<span class="v">$raw</span>);
+<span class="kc">foreach</span> ([<span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span>] <span class="k">as</span> <span class="v">$raw</span>) {
+    <span class="v">$e</span> = <span class="t">Email</span>::<span class="f">tryCreate</span>(<span class="v">$raw</span>);
     <span class="k">echo</span> <span class="v">$e</span> ? <span class="s">"{$e-&gt;text()} is valid"</span> : <span class="s">"$raw is invalid"</span>, <span class="t">PHP_EOL</span>;
 }
-<span class="v">$a</span> = <span class="t">Email</span>::tryCreate(<span class="s">"Mona@Mail.com"</span>);
-<span class="v">$b</span> = <span class="t">Email</span>::tryCreate(<span class="s">"mona@mail.com"</span>);
-<span class="v">$c</span> = <span class="t">Email</span>::tryCreate(<span class="s">"omar@mail.com"</span>);
-<span class="k">echo</span> <span class="s">"equal: "</span>, <span class="v">$a</span>-&gt;equals(<span class="v">$b</span>) ? <span class="s">"yes"</span> : <span class="s">"no"</span>, <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="s">"equal: "</span>, <span class="v">$a</span>-&gt;equals(<span class="v">$c</span>) ? <span class="s">"yes"</span> : <span class="s">"no"</span>, <span class="t">PHP_EOL</span>;
+<span class="v">$a</span> = <span class="t">Email</span>::<span class="f">tryCreate</span>(<span class="s">"Mona@Mail.com"</span>);
+<span class="v">$b</span> = <span class="t">Email</span>::<span class="f">tryCreate</span>(<span class="s">"mona@mail.com"</span>);
+<span class="v">$c</span> = <span class="t">Email</span>::<span class="f">tryCreate</span>(<span class="s">"omar@mail.com"</span>);
+<span class="k">echo</span> <span class="s">"equal: "</span>, <span class="v">$a</span>-&gt;<span class="f">equals</span>(<span class="v">$b</span>) ? <span class="s">"yes"</span> : <span class="s">"no"</span>, <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"equal: "</span>, <span class="v">$a</span>-&gt;<span class="f">equals</span>(<span class="v">$c</span>) ? <span class="s">"yes"</span> : <span class="s">"no"</span>, <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>mona@mail.com is valid
 oops is invalid
 equal: yes
 equal: no</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Email</span>:
     <span class="c"><bdi># Value Object: بيتقارن بالقيمة، مش بالـ identity</bdi></span>
-    <span class="k">def</span> __init__(<span class="k">self</span>, value):
-        <span class="k">self</span>.__value = value.lower()
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, value):
+        <span class="k">self</span>.__value = value.<span class="f">lower</span>()
 
     @staticmethod
-    <span class="k">def</span> try_create(raw):
-        <span class="k">return</span> <span class="t">Email</span>(raw) <span class="k">if</span> <span class="s">"@"</span> <span class="k">in</span> raw <span class="k">else</span> <span class="k">None</span>  <span class="c"><bdi># بيتأكد من الصحة عند الإنشاء</bdi></span>
+    <span class="k">def</span> <span class="f">try_create</span>(raw):
+        <span class="kc">return</span> <span class="t">Email</span>(raw) <span class="kc">if</span> <span class="s">"@"</span> <span class="k">in</span> raw <span class="kc">else</span> <span class="k">None</span>  <span class="c"><bdi># بيتأكد من الصحة عند الإنشاء</bdi></span>
 
-    <span class="k">def</span> equals(<span class="k">self</span>, other):
-        <span class="k">return</span> <span class="k">self</span>.__value == other.__value
+    <span class="k">def</span> <span class="f">equals</span>(<span class="k">self</span>, other):
+        <span class="kc">return</span> <span class="k">self</span>.__value == other.__value
 
-    <span class="k">def</span> text(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.__value
+    <span class="k">def</span> <span class="f">text</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.__value
 
 
-<span class="k">for</span> raw <span class="k">in</span> [<span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span>]:
-    e = <span class="t">Email</span>.try_create(raw)
-    <span class="k">print</span>(<span class="s">f"{e.text()} is valid"</span> <span class="k">if</span> e <span class="k">else</span> <span class="s">f"{raw} is invalid"</span>)
+<span class="kc">for</span> raw <span class="k">in</span> [<span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span>]:
+    e = <span class="t">Email</span>.<span class="f">try_create</span>(raw)
+    <span class="k">print</span>(<span class="s">f"{e.text()} is valid"</span> <span class="kc">if</span> e <span class="kc">else</span> <span class="s">f"{raw} is invalid"</span>)
 
-a = <span class="t">Email</span>.try_create(<span class="s">"Mona@Mail.com"</span>)
-b = <span class="t">Email</span>.try_create(<span class="s">"mona@mail.com"</span>)
-c = <span class="t">Email</span>.try_create(<span class="s">"omar@mail.com"</span>)
-<span class="k">print</span>(<span class="s">"equal:"</span>, <span class="s">"yes"</span> <span class="k">if</span> a.equals(b) <span class="k">else</span> <span class="s">"no"</span>)
-<span class="k">print</span>(<span class="s">"equal:"</span>, <span class="s">"yes"</span> <span class="k">if</span> a.equals(c) <span class="k">else</span> <span class="s">"no"</span>)
+a = <span class="t">Email</span>.<span class="f">try_create</span>(<span class="s">"Mona@Mail.com"</span>)
+b = <span class="t">Email</span>.<span class="f">try_create</span>(<span class="s">"mona@mail.com"</span>)
+c = <span class="t">Email</span>.<span class="f">try_create</span>(<span class="s">"omar@mail.com"</span>)
+<span class="k">print</span>(<span class="s">"equal:"</span>, <span class="s">"yes"</span> <span class="kc">if</span> a.<span class="f">equals</span>(b) <span class="kc">else</span> <span class="s">"no"</span>)
+<span class="k">print</span>(<span class="s">"equal:"</span>, <span class="s">"yes"</span> <span class="kc">if</span> a.<span class="f">equals</span>(c) <span class="kc">else</span> <span class="s">"no"</span>)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>mona@mail.com is valid
 oops is invalid
 equal: yes
@@ -94,26 +95,26 @@ equal: no</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir=
 <span class="k">class</span> <span class="t">Email</span> {
   #value;
 
-  <span class="k">constructor</span>(value) { <span class="k">this</span>.#value = value.toLowerCase(); }
+  <span class="k">constructor</span>(value) { <span class="k">this</span>.#value = value.<span class="f">toLowerCase</span>(); }
 
-  <span class="k">static</span> tryCreate(raw) {
-    <span class="k">return</span> raw.includes(<span class="s">"@"</span>) ? <span class="k">new</span> <span class="t">Email</span>(raw) : <span class="k">null</span>; <span class="c"><bdi>// بيتأكد من الصحة عند الإنشاء</bdi></span>
+  <span class="k">static</span> <span class="f">tryCreate</span>(raw) {
+    <span class="kc">return</span> raw.<span class="f">includes</span>(<span class="s">"@"</span>) ? <span class="k">new</span> <span class="t">Email</span>(raw) : <span class="k">null</span>; <span class="c"><bdi>// بيتأكد من الصحة عند الإنشاء</bdi></span>
   }
 
-  equals(other) { <span class="k">return</span> <span class="k">this</span>.#value === other.#value; }
+  <span class="f">equals</span>(other) { <span class="kc">return</span> <span class="k">this</span>.#value === other.#value; }
 
-  text() { <span class="k">return</span> <span class="k">this</span>.#value; }
+  <span class="f">text</span>() { <span class="kc">return</span> <span class="k">this</span>.#value; }
 }
 
-<span class="k">for</span> (<span class="k">const</span> raw <span class="k">of</span> [<span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span>]) {
-  <span class="k">const</span> e = <span class="t">Email</span>.tryCreate(raw);
-  console.log(e ? <span class="s">`${e.text()} is valid`</span> : <span class="s">`${raw} is invalid`</span>);
+<span class="kc">for</span> (<span class="k">const</span> raw <span class="k">of</span> [<span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span>]) {
+  <span class="k">const</span> e = <span class="t">Email</span>.<span class="f">tryCreate</span>(raw);
+  console.<span class="f">log</span>(e ? <span class="s">`${e.text()} is valid`</span> : <span class="s">`${raw} is invalid`</span>);
 }
-<span class="k">const</span> a = <span class="t">Email</span>.tryCreate(<span class="s">"Mona@Mail.com"</span>);
-<span class="k">const</span> b = <span class="t">Email</span>.tryCreate(<span class="s">"mona@mail.com"</span>);
-<span class="k">const</span> c = <span class="t">Email</span>.tryCreate(<span class="s">"omar@mail.com"</span>);
-console.log(<span class="s">"equal: "</span> + (a.equals(b) ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
-console.log(<span class="s">"equal: "</span> + (a.equals(c) ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
+<span class="k">const</span> a = <span class="t">Email</span>.<span class="f">tryCreate</span>(<span class="s">"Mona@Mail.com"</span>);
+<span class="k">const</span> b = <span class="t">Email</span>.<span class="f">tryCreate</span>(<span class="s">"mona@mail.com"</span>);
+<span class="k">const</span> c = <span class="t">Email</span>.<span class="f">tryCreate</span>(<span class="s">"omar@mail.com"</span>);
+console.<span class="f">log</span>(<span class="s">"equal: "</span> + (a.<span class="f">equals</span>(b) ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
+console.<span class="f">log</span>(<span class="s">"equal: "</span> + (a.<span class="f">equals</span>(c) ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>mona@mail.com is valid
 oops is invalid
 equal: yes
@@ -121,40 +122,40 @@ equal: no</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir=
 <span class="k">class</span> <span class="t">Email</span> {
   <span class="k">private</span> value: <span class="k">string</span>;
 
-  <span class="k">private</span> <span class="k">constructor</span>(value: <span class="k">string</span>) { <span class="k">this</span>.value = value.toLowerCase(); }
+  <span class="k">private</span> <span class="k">constructor</span>(value: <span class="k">string</span>) { <span class="k">this</span>.value = value.<span class="f">toLowerCase</span>(); }
 
-  <span class="k">static</span> tryCreate(raw: <span class="k">string</span>): <span class="t">Email</span> | <span class="k">null</span> {
-    <span class="k">return</span> raw.includes(<span class="s">"@"</span>) ? <span class="k">new</span> <span class="t">Email</span>(raw) : <span class="k">null</span>; <span class="c"><bdi>// بيتأكد من الصحة عند الإنشاء</bdi></span>
+  <span class="k">static</span> <span class="f">tryCreate</span>(raw: <span class="k">string</span>): <span class="t">Email</span> | <span class="k">null</span> {
+    <span class="kc">return</span> raw.<span class="f">includes</span>(<span class="s">"@"</span>) ? <span class="k">new</span> <span class="t">Email</span>(raw) : <span class="k">null</span>; <span class="c"><bdi>// بيتأكد من الصحة عند الإنشاء</bdi></span>
   }
 
-  equals(other: <span class="t">Email</span>): <span class="k">boolean</span> { <span class="k">return</span> <span class="k">this</span>.value === other.value; }
+  <span class="f">equals</span>(other: <span class="t">Email</span>): <span class="k">boolean</span> { <span class="kc">return</span> <span class="k">this</span>.value === other.value; }
 
-  text(): <span class="k">string</span> { <span class="k">return</span> <span class="k">this</span>.value; }
+  <span class="f">text</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="k">this</span>.value; }
 }
 
-<span class="k">for</span> (<span class="k">const</span> raw <span class="k">of</span> [<span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span>]) {
-  <span class="k">const</span> e = <span class="t">Email</span>.tryCreate(raw);
-  console.log(e ? <span class="s">`${e.text()} is valid`</span> : <span class="s">`${raw} is invalid`</span>);
+<span class="kc">for</span> (<span class="k">const</span> raw <span class="k">of</span> [<span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span>]) {
+  <span class="k">const</span> e = <span class="t">Email</span>.<span class="f">tryCreate</span>(raw);
+  console.<span class="f">log</span>(e ? <span class="s">`${e.text()} is valid`</span> : <span class="s">`${raw} is invalid`</span>);
 }
-<span class="k">const</span> a = <span class="t">Email</span>.tryCreate(<span class="s">"Mona@Mail.com"</span>)!;
-<span class="k">const</span> b = <span class="t">Email</span>.tryCreate(<span class="s">"mona@mail.com"</span>)!;
-<span class="k">const</span> c = <span class="t">Email</span>.tryCreate(<span class="s">"omar@mail.com"</span>)!;
-console.log(<span class="s">"equal: "</span> + (a.equals(b) ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
-console.log(<span class="s">"equal: "</span> + (a.equals(c) ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
+<span class="k">const</span> a = <span class="t">Email</span>.<span class="f">tryCreate</span>(<span class="s">"Mona@Mail.com"</span>)!;
+<span class="k">const</span> b = <span class="t">Email</span>.<span class="f">tryCreate</span>(<span class="s">"mona@mail.com"</span>)!;
+<span class="k">const</span> c = <span class="t">Email</span>.<span class="f">tryCreate</span>(<span class="s">"omar@mail.com"</span>)!;
+console.<span class="f">log</span>(<span class="s">"equal: "</span> + (a.<span class="f">equals</span>(b) ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
+console.<span class="f">log</span>(<span class="s">"equal: "</span> + (a.<span class="f">equals</span>(c) ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>mona@mail.com is valid
 oops is invalid
 equal: yes
 equal: no</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
-        <span class="k">for</span> (<span class="t">String</span> raw : <span class="k">new</span> <span class="t">String</span>[] {<span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span>}) {
-            <span class="t">Email</span> e = <span class="t">Email</span>.tryCreate(raw);
-            <span class="t">System</span>.out.println(e != <span class="k">null</span> ? e.text() + <span class="s">" is valid"</span> : raw + <span class="s">" is invalid"</span>);
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+        <span class="kc">for</span> (<span class="t">String</span> raw : <span class="k">new</span> <span class="t">String</span>[] {<span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span>}) {
+            <span class="t">Email</span> e = <span class="t">Email</span>.<span class="f">tryCreate</span>(raw);
+            <span class="t">System</span>.out.<span class="f">println</span>(e != <span class="k">null</span> ? e.<span class="f">text</span>() + <span class="s">" is valid"</span> : raw + <span class="s">" is invalid"</span>);
         }
-        <span class="t">Email</span> a = <span class="t">Email</span>.tryCreate(<span class="s">"Mona@Mail.com"</span>);
-        <span class="t">Email</span> b = <span class="t">Email</span>.tryCreate(<span class="s">"mona@mail.com"</span>);
-        <span class="t">Email</span> c = <span class="t">Email</span>.tryCreate(<span class="s">"omar@mail.com"</span>);
-        <span class="t">System</span>.out.println(<span class="s">"equal: "</span> + (a.equals(b) ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
-        <span class="t">System</span>.out.println(<span class="s">"equal: "</span> + (a.equals(c) ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
+        <span class="t">Email</span> a = <span class="t">Email</span>.<span class="f">tryCreate</span>(<span class="s">"Mona@Mail.com"</span>);
+        <span class="t">Email</span> b = <span class="t">Email</span>.<span class="f">tryCreate</span>(<span class="s">"mona@mail.com"</span>);
+        <span class="t">Email</span> c = <span class="t">Email</span>.<span class="f">tryCreate</span>(<span class="s">"omar@mail.com"</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"equal: "</span> + (a.<span class="f">equals</span>(b) ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"equal: "</span> + (a.<span class="f">equals</span>(c) ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
     }
 }
 
@@ -162,26 +163,26 @@ equal: no</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre di
 <span class="k">final</span> <span class="k">class</span> <span class="t">Email</span> {
     <span class="k">private</span> <span class="k">final</span> <span class="t">String</span> value;
 
-    <span class="k">private</span> <span class="t">Email</span>(<span class="t">String</span> value) { <span class="k">this</span>.value = value.toLowerCase(); }
+    <span class="k">private</span> <span class="t">Email</span>(<span class="t">String</span> value) { <span class="k">this</span>.value = value.<span class="f">toLowerCase</span>(); }
 
-    <span class="k">static</span> <span class="t">Email</span> tryCreate(<span class="t">String</span> raw) {
-        <span class="k">return</span> raw.contains(<span class="s">"@"</span>) ? <span class="k">new</span> <span class="t">Email</span>(raw) : <span class="k">null</span>; <span class="c"><bdi>// بيتأكد من الصحة عند الإنشاء</bdi></span>
+    <span class="k">static</span> <span class="t">Email</span> <span class="f">tryCreate</span>(<span class="t">String</span> raw) {
+        <span class="kc">return</span> raw.<span class="f">contains</span>(<span class="s">"@"</span>) ? <span class="k">new</span> <span class="t">Email</span>(raw) : <span class="k">null</span>; <span class="c"><bdi>// بيتأكد من الصحة عند الإنشاء</bdi></span>
     }
 
-    <span class="k">boolean</span> equals(<span class="t">Email</span> other) { <span class="k">return</span> value.equals(other.value); }
+    <span class="k">boolean</span> <span class="f">equals</span>(<span class="t">Email</span> other) { <span class="kc">return</span> value.<span class="f">equals</span>(other.value); }
 
-    <span class="t">String</span> text() { <span class="k">return</span> value; }
+    <span class="t">String</span> <span class="f">text</span>() { <span class="kc">return</span> value; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>mona@mail.com is valid
 oops is invalid
 equal: yes
-equal: no</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+equal: no</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
     <span class="k">static</span> <span class="k">void</span> <span class="t">Main</span>()
     {
-        <span class="k">foreach</span> (<span class="k">string</span> raw <span class="k">in</span> <span class="k">new</span> <span class="k">string</span>[] { <span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span> })
+        <span class="kc">foreach</span> (<span class="k">string</span> raw <span class="k">in</span> <span class="k">new</span> <span class="k">string</span>[] { <span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span> })
         {
             <span class="t">Email</span> e = <span class="t">Email</span>.<span class="t">TryCreate</span>(raw);
             <span class="t">Console</span>.<span class="t">WriteLine</span>(e != <span class="k">null</span> ? e.<span class="t">Text</span>() + <span class="s">" is valid"</span> : raw + <span class="s">" is invalid"</span>);
@@ -203,12 +204,12 @@ equal: no</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir=
 
     <span class="k">public</span> <span class="k">static</span> <span class="t">Email</span> <span class="t">TryCreate</span>(<span class="k">string</span> raw)
     {
-        <span class="k">return</span> raw.<span class="t">Contains</span>(<span class="s">"@"</span>) ? <span class="k">new</span> <span class="t">Email</span>(raw) : <span class="k">null</span>; <span class="c"><bdi>// بيتأكد من الصحة عند الإنشاء</bdi></span>
+        <span class="kc">return</span> raw.<span class="t">Contains</span>(<span class="s">"@"</span>) ? <span class="k">new</span> <span class="t">Email</span>(raw) : <span class="k">null</span>; <span class="c"><bdi>// بيتأكد من الصحة عند الإنشاء</bdi></span>
     }
 
-    <span class="k">public</span> <span class="k">bool</span> <span class="t">SameAs</span>(<span class="t">Email</span> other) { <span class="k">return</span> value == other.value; }
+    <span class="k">public</span> <span class="k">bool</span> <span class="t">SameAs</span>(<span class="t">Email</span> other) { <span class="kc">return</span> value == other.value; }
 
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Text</span>() { <span class="k">return</span> value; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Text</span>() { <span class="kc">return</span> value; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>mona@mail.com is valid
 oops is invalid
@@ -222,32 +223,32 @@ equal: no</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir
 <span class="k">class</span> <span class="t">Email</span> {
     <span class="k">std</span>::string value_;
 
-    <span class="k">explicit</span> <span class="t">Email</span>(<span class="k">std</span>::string value) : value_(value) {
-        <span class="k">std</span>::transform(value_.begin(), value_.end(), value_.begin(),
-                       [](unsigned <span class="k">char</span> ch) { <span class="k">return</span> static_cast&lt;<span class="k">char</span>&gt;(<span class="k">std</span>::tolower(ch)); });
+    <span class="k">explicit</span> <span class="t">Email</span>(<span class="k">std</span>::string value) : <span class="f">value_</span>(value) {
+        <span class="k">std</span>::<span class="f">transform</span>(value_.<span class="f">begin</span>(), value_.<span class="f">end</span>(), value_.<span class="f">begin</span>(),
+                       [](unsigned <span class="k">char</span> ch) { <span class="kc">return</span> static_cast&lt;<span class="k">char</span>&gt;(<span class="k">std</span>::<span class="f">tolower</span>(ch)); });
     }
 
 <span class="k">public</span>:
-    <span class="k">static</span> <span class="k">std</span>::unique_ptr&lt;<span class="t">Email</span>&gt; tryCreate(<span class="k">const</span> <span class="k">std</span>::string&amp; raw) {
-        <span class="k">if</span> (raw.find(<span class="s">'@'</span>) == <span class="k">std</span>::string::npos) <span class="k">return</span> <span class="k">nullptr</span>; <span class="c"><bdi>// بيتأكد من الصحة عند الإنشاء</bdi></span>
-        <span class="k">return</span> <span class="k">std</span>::unique_ptr&lt;<span class="t">Email</span>&gt;(<span class="k">new</span> <span class="t">Email</span>(raw));
+    <span class="k">static</span> <span class="k">std</span>::unique_ptr&lt;<span class="t">Email</span>&gt; <span class="f">tryCreate</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; raw) {
+        <span class="kc">if</span> (raw.<span class="f">find</span>(<span class="s">'@'</span>) == <span class="k">std</span>::string::npos) <span class="kc">return</span> <span class="k">nullptr</span>; <span class="c"><bdi>// بيتأكد من الصحة عند الإنشاء</bdi></span>
+        <span class="kc">return</span> <span class="k">std</span>::unique_ptr&lt;<span class="t">Email</span>&gt;(<span class="k">new</span> <span class="t">Email</span>(raw));
     }
 
-    <span class="k">bool</span> equals(<span class="k">const</span> <span class="t">Email</span>&amp; other) <span class="k">const</span> { <span class="k">return</span> value_ == other.value_; }
+    <span class="k">bool</span> <span class="f">equals</span>(<span class="k">const</span> <span class="t">Email</span>&amp; other) <span class="k">const</span> { <span class="kc">return</span> value_ == other.value_; }
 
-    <span class="k">std</span>::string text() <span class="k">const</span> { <span class="k">return</span> value_; }
+    <span class="k">std</span>::string <span class="f">text</span>() <span class="k">const</span> { <span class="kc">return</span> value_; }
 };
 
-<span class="k">int</span> main() {
-    <span class="k">for</span> (<span class="k">std</span>::string raw : {<span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span>}) {
-        <span class="k">auto</span> e = <span class="t">Email</span>::tryCreate(raw);
-        <span class="k">std</span>::cout &lt;&lt; (e ? e-&gt;text() + <span class="s">" is valid"</span> : raw + <span class="s">" is invalid"</span>) &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="kc">for</span> (<span class="k">std</span>::string raw : {<span class="s">"mona@mail.com"</span>, <span class="s">"oops"</span>}) {
+        <span class="k">auto</span> e = <span class="t">Email</span>::<span class="f">tryCreate</span>(raw);
+        <span class="k">std</span>::cout &lt;&lt; (e ? e-&gt;<span class="f">text</span>() + <span class="s">" is valid"</span> : raw + <span class="s">" is invalid"</span>) &lt;&lt; <span class="s">"\n"</span>;
     }
-    <span class="k">auto</span> a = <span class="t">Email</span>::tryCreate(<span class="s">"Mona@Mail.com"</span>);
-    <span class="k">auto</span> b = <span class="t">Email</span>::tryCreate(<span class="s">"mona@mail.com"</span>);
-    <span class="k">auto</span> c = <span class="t">Email</span>::tryCreate(<span class="s">"omar@mail.com"</span>);
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"equal: "</span> &lt;&lt; (a-&gt;equals(*b) ? <span class="s">"yes"</span> : <span class="s">"no"</span>) &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"equal: "</span> &lt;&lt; (a-&gt;equals(*c) ? <span class="s">"yes"</span> : <span class="s">"no"</span>) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">auto</span> a = <span class="t">Email</span>::<span class="f">tryCreate</span>(<span class="s">"Mona@Mail.com"</span>);
+    <span class="k">auto</span> b = <span class="t">Email</span>::<span class="f">tryCreate</span>(<span class="s">"mona@mail.com"</span>);
+    <span class="k">auto</span> c = <span class="t">Email</span>::<span class="f">tryCreate</span>(<span class="s">"omar@mail.com"</span>);
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"equal: "</span> &lt;&lt; (a-&gt;<span class="f">equals</span>(*b) ? <span class="s">"yes"</span> : <span class="s">"no"</span>) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"equal: "</span> &lt;&lt; (a-&gt;<span class="f">equals</span>(*c) ? <span class="s">"yes"</span> : <span class="s">"no"</span>) &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>mona@mail.com is valid
 oops is invalid

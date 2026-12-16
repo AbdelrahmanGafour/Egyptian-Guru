@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/equality-copy">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -40,7 +41,7 @@
 <h3>تطبقها إزاي</h3><ol class="points steps"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg></span><span>اسأل نفسك: عايز نفس الـ object ولا نسخة منه؟</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg></span><span>لو نسخة: اكتب <code dir="ltr">copy()</code> بتعمل object جديد.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 4a14 14 0 019 25c-3 3-3 5-3 7H18c0-2 0-4-3-7a14 14 0 019-25z"/><path class="l" d="M19 41h10M21 45h6"/></svg></span><span>انسخ أي list أو object داخلي بنفسك (deep).</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg></span><span>قارن بـ identity لو بتسأل «نفس الـ object؟» وبـ equals لو «نفس القيمة؟».</span></li></ol></section>
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">class</span> <span class="t">Profile</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">public</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">public</span> <span class="k">array</span> <span class="v">$tags</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">public</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">public</span> <span class="k">array</span> <span class="v">$tags</span>) {}
 }
 
 <span class="v">$original</span> = <span class="k">new</span> <span class="t">Profile</span>(<span class="s">"Mona"</span>, [<span class="s">"a"</span>]);
@@ -53,17 +54,17 @@
 <span class="v">$copy</span>-&gt;name = <span class="s">"Sara"</span>;
 <span class="v">$copy</span>-&gt;tags[] = <span class="s">"b"</span>;         <span class="c"><bdi>// الـ array بيتنسخ بالقيمة في PHP</bdi></span>
 <span class="k">echo</span> <span class="s">"copy is same object: "</span>, <span class="v">$copy</span> === <span class="v">$original</span> ? <span class="s">"yes"</span> : <span class="s">"no"</span>, <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="s">"original after copy edit: "</span>, <span class="v">$original</span>-&gt;name, <span class="s">", "</span>, count(<span class="v">$original</span>-&gt;tags), <span class="s">" tags"</span>, <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="s">"copy: "</span>, <span class="v">$copy</span>-&gt;name, <span class="s">", "</span>, count(<span class="v">$copy</span>-&gt;tags), <span class="s">" tags"</span>, <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"original after copy edit: "</span>, <span class="v">$original</span>-&gt;name, <span class="s">", "</span>, <span class="f">count</span>(<span class="v">$original</span>-&gt;tags), <span class="s">" tags"</span>, <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"copy: "</span>, <span class="v">$copy</span>-&gt;name, <span class="s">", "</span>, <span class="f">count</span>(<span class="v">$copy</span>-&gt;tags), <span class="s">" tags"</span>, <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>alias changed original: Omar
 alias is same object: yes
 copy is same object: no
 original after copy edit: Omar, 1 tags
-copy: Sara, 2 tags</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> copy
+copy: Sara, 2 tags</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> copy
 
 
 <span class="k">class</span> <span class="t">Profile</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, name, tags):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, name, tags):
         <span class="k">self</span>.name = name
         <span class="k">self</span>.tags = tags
 
@@ -72,12 +73,12 @@ original = <span class="t">Profile</span>(<span class="s">"Mona"</span>, [<span 
 alias = original              <span class="c"><bdi># نفس الـ object</bdi></span>
 alias.name = <span class="s">"Omar"</span>
 <span class="k">print</span>(<span class="s">"alias changed original:"</span>, original.name)
-<span class="k">print</span>(<span class="s">"alias is same object:"</span>, <span class="s">"yes"</span> <span class="k">if</span> alias <span class="k">is</span> original <span class="k">else</span> <span class="s">"no"</span>)
+<span class="k">print</span>(<span class="s">"alias is same object:"</span>, <span class="s">"yes"</span> <span class="kc">if</span> alias <span class="k">is</span> original <span class="kc">else</span> <span class="s">"no"</span>)
 
-duplicate = copy.deepcopy(original)  <span class="c"><bdi># نسخة جديدة بالكامل</bdi></span>
+duplicate = copy.<span class="f">deepcopy</span>(original)  <span class="c"><bdi># نسخة جديدة بالكامل</bdi></span>
 duplicate.name = <span class="s">"Sara"</span>
-duplicate.tags.append(<span class="s">"b"</span>)
-<span class="k">print</span>(<span class="s">"copy is same object:"</span>, <span class="s">"yes"</span> <span class="k">if</span> duplicate <span class="k">is</span> original <span class="k">else</span> <span class="s">"no"</span>)
+duplicate.tags.<span class="f">append</span>(<span class="s">"b"</span>)
+<span class="k">print</span>(<span class="s">"copy is same object:"</span>, <span class="s">"yes"</span> <span class="kc">if</span> duplicate <span class="k">is</span> original <span class="kc">else</span> <span class="s">"no"</span>)
 <span class="k">print</span>(<span class="s">f"original after copy edit: {original.name}, {len(original.tags)} tags"</span>)
 <span class="k">print</span>(<span class="s">f"copy: {duplicate.name}, {len(duplicate.tags)} tags"</span>)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>alias changed original: Omar
@@ -94,15 +95,15 @@ copy: Sara, 2 tags</code></pre></div><div role="tabpanel" data-lang="js" hidden>
 <span class="k">const</span> original = <span class="k">new</span> <span class="t">Profile</span>(<span class="s">"Mona"</span>, [<span class="s">"a"</span>]);
 <span class="k">const</span> alias = original;            <span class="c"><bdi>// نفس الـ object</bdi></span>
 alias.name = <span class="s">"Omar"</span>;
-console.log(<span class="s">"alias changed original: "</span> + original.name);
-console.log(<span class="s">"alias is same object: "</span> + (alias === original ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
+console.<span class="f">log</span>(<span class="s">"alias changed original: "</span> + original.name);
+console.<span class="f">log</span>(<span class="s">"alias is same object: "</span> + (alias === original ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
 
-<span class="k">const</span> copy = structuredClone(original); <span class="c"><bdi>// نسخة جديدة بالكامل (deep copy)</bdi></span>
+<span class="k">const</span> copy = <span class="f">structuredClone</span>(original); <span class="c"><bdi>// نسخة جديدة بالكامل (deep copy)</bdi></span>
 copy.name = <span class="s">"Sara"</span>;
-copy.tags.push(<span class="s">"b"</span>);
-console.log(<span class="s">"copy is same object: "</span> + (copy === original ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
-console.log(<span class="s">`original after copy edit: ${original.name}, ${original.tags.length} tags`</span>);
-console.log(<span class="s">`copy: ${copy.name}, ${copy.tags.length} tags`</span>);
+copy.tags.<span class="f">push</span>(<span class="s">"b"</span>);
+console.<span class="f">log</span>(<span class="s">"copy is same object: "</span> + (copy === original ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
+console.<span class="f">log</span>(<span class="s">`original after copy edit: ${original.name}, ${original.tags.length} tags`</span>);
+console.<span class="f">log</span>(<span class="s">`copy: ${copy.name}, ${copy.tags.length} tags`</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>alias changed original: Omar
 alias is same object: yes
 copy is same object: no
@@ -120,36 +121,36 @@ copy: Sara, 2 tags</code></pre></div><div role="tabpanel" data-lang="ts" hidden>
 <span class="k">const</span> original = <span class="k">new</span> <span class="t">Profile</span>(<span class="s">"Mona"</span>, [<span class="s">"a"</span>]);
 <span class="k">const</span> alias = original;            <span class="c"><bdi>// نفس الـ object</bdi></span>
 alias.name = <span class="s">"Omar"</span>;
-console.log(<span class="s">"alias changed original: "</span> + original.name);
-console.log(<span class="s">"alias is same object: "</span> + (alias === original ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
+console.<span class="f">log</span>(<span class="s">"alias changed original: "</span> + original.name);
+console.<span class="f">log</span>(<span class="s">"alias is same object: "</span> + (alias === original ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
 
-<span class="k">const</span> copy: <span class="t">Profile</span> = structuredClone(original); <span class="c"><bdi>// نسخة جديدة بالكامل (deep copy)</bdi></span>
+<span class="k">const</span> copy: <span class="t">Profile</span> = <span class="f">structuredClone</span>(original); <span class="c"><bdi>// نسخة جديدة بالكامل (deep copy)</bdi></span>
 copy.name = <span class="s">"Sara"</span>;
-copy.tags.push(<span class="s">"b"</span>);
-console.log(<span class="s">"copy is same object: "</span> + (copy === original ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
-console.log(<span class="s">`original after copy edit: ${original.name}, ${original.tags.length} tags`</span>);
-console.log(<span class="s">`copy: ${copy.name}, ${copy.tags.length} tags`</span>);
+copy.tags.<span class="f">push</span>(<span class="s">"b"</span>);
+console.<span class="f">log</span>(<span class="s">"copy is same object: "</span> + (copy === original ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
+console.<span class="f">log</span>(<span class="s">`original after copy edit: ${original.name}, ${original.tags.length} tags`</span>);
+console.<span class="f">log</span>(<span class="s">`copy: ${copy.name}, ${copy.tags.length} tags`</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>alias changed original: Omar
 alias is same object: yes
 copy is same object: no
 original after copy edit: Omar, 1 tags
-copy: Sara, 2 tags</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> java.util.<span class="t">ArrayList</span>;
-<span class="k">import</span> java.util.<span class="t">List</span>;
+copy: Sara, 2 tags</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> java.util.<span class="t">ArrayList</span>;
+<span class="kc">import</span> java.util.<span class="t">List</span>;
 
 <span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
-        <span class="t">Profile</span> original = <span class="k">new</span> <span class="t">Profile</span>(<span class="s">"Mona"</span>, <span class="k">new</span> <span class="t">ArrayList</span>&lt;<span class="t">String</span>&gt;(<span class="t">List</span>.of(<span class="s">"a"</span>)));
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+        <span class="t">Profile</span> original = <span class="k">new</span> <span class="t">Profile</span>(<span class="s">"Mona"</span>, <span class="k">new</span> <span class="t">ArrayList</span>&lt;<span class="t">String</span>&gt;(<span class="t">List</span>.<span class="f">of</span>(<span class="s">"a"</span>)));
         <span class="t">Profile</span> alias = original;           <span class="c"><bdi>// نفس الـ object</bdi></span>
         alias.name = <span class="s">"Omar"</span>;
-        <span class="t">System</span>.out.println(<span class="s">"alias changed original: "</span> + original.name);
-        <span class="t">System</span>.out.println(<span class="s">"alias is same object: "</span> + (alias == original ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"alias changed original: "</span> + original.name);
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"alias is same object: "</span> + (alias == original ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
 
-        <span class="t">Profile</span> copy = original.deepCopy();  <span class="c"><bdi>// نسخة جديدة بالكامل</bdi></span>
+        <span class="t">Profile</span> copy = original.<span class="f">deepCopy</span>();  <span class="c"><bdi>// نسخة جديدة بالكامل</bdi></span>
         copy.name = <span class="s">"Sara"</span>;
-        copy.tags.add(<span class="s">"b"</span>);
-        <span class="t">System</span>.out.println(<span class="s">"copy is same object: "</span> + (copy == original ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
-        <span class="t">System</span>.out.println(<span class="s">"original after copy edit: "</span> + original.name + <span class="s">", "</span> + original.tags.size() + <span class="s">" tags"</span>);
-        <span class="t">System</span>.out.println(<span class="s">"copy: "</span> + copy.name + <span class="s">", "</span> + copy.tags.size() + <span class="s">" tags"</span>);
+        copy.tags.<span class="f">add</span>(<span class="s">"b"</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"copy is same object: "</span> + (copy == original ? <span class="s">"yes"</span> : <span class="s">"no"</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"original after copy edit: "</span> + original.name + <span class="s">", "</span> + original.tags.<span class="f">size</span>() + <span class="s">" tags"</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"copy: "</span> + copy.name + <span class="s">", "</span> + copy.tags.<span class="f">size</span>() + <span class="s">" tags"</span>);
     }
 }
 
@@ -162,14 +163,14 @@ copy: Sara, 2 tags</code></pre></div><div role="tabpanel" data-lang="java" hidde
         <span class="k">this</span>.tags = tags;
     }
 
-    <span class="t">Profile</span> deepCopy() { <span class="k">return</span> <span class="k">new</span> <span class="t">Profile</span>(name, <span class="k">new</span> <span class="t">ArrayList</span>&lt;<span class="t">String</span>&gt;(tags)); }
+    <span class="t">Profile</span> <span class="f">deepCopy</span>() { <span class="kc">return</span> <span class="k">new</span> <span class="t">Profile</span>(name, <span class="k">new</span> <span class="t">ArrayList</span>&lt;<span class="t">String</span>&gt;(tags)); }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>alias changed original: Omar
 alias is same object: yes
 copy is same object: no
 original after copy edit: Omar, 1 tags
-copy: Sara, 2 tags</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
+copy: Sara, 2 tags</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -201,7 +202,7 @@ copy: Sara, 2 tags</code></pre></div><div role="tabpanel" data-lang="cs" hidden>
         <span class="t">Tags</span> = tags;
     }
 
-    <span class="k">public</span> <span class="t">Profile</span> <span class="t">DeepCopy</span>() { <span class="k">return</span> <span class="k">new</span> <span class="t">Profile</span>(<span class="t">Name</span>, <span class="k">new</span> <span class="t">List</span>&lt;<span class="k">string</span>&gt;(<span class="t">Tags</span>)); }
+    <span class="k">public</span> <span class="t">Profile</span> <span class="t">DeepCopy</span>() { <span class="kc">return</span> <span class="k">new</span> <span class="t">Profile</span>(<span class="t">Name</span>, <span class="k">new</span> <span class="t">List</span>&lt;<span class="k">string</span>&gt;(<span class="t">Tags</span>)); }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>alias changed original: Omar
 alias is same object: yes
@@ -216,7 +217,7 @@ copy: Sara, 2 tags</code></pre></div><div role="tabpanel" data-lang="cpp" hidden
     <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; tags;
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="t">Profile</span> original{<span class="s">"Mona"</span>, {<span class="s">"a"</span>}};
     <span class="t">Profile</span>&amp; alias = original;          <span class="c"><bdi>// reference: نفس الـ object</bdi></span>
     alias.name = <span class="s">"Omar"</span>;
@@ -225,10 +226,10 @@ copy: Sara, 2 tags</code></pre></div><div role="tabpanel" data-lang="cpp" hidden
 
     <span class="t">Profile</span> copy = original;            <span class="c"><bdi>// نسخة جديدة بالكامل (copy constructor)</bdi></span>
     copy.name = <span class="s">"Sara"</span>;
-    copy.tags.push_back(<span class="s">"b"</span>);
+    copy.tags.<span class="f">push_back</span>(<span class="s">"b"</span>);
     <span class="k">std</span>::cout &lt;&lt; <span class="s">"copy is same object: "</span> &lt;&lt; (&amp;copy == &amp;original ? <span class="s">"yes"</span> : <span class="s">"no"</span>) &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"original after copy edit: "</span> &lt;&lt; original.name &lt;&lt; <span class="s">", "</span> &lt;&lt; original.tags.size() &lt;&lt; <span class="s">" tags\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"copy: "</span> &lt;&lt; copy.name &lt;&lt; <span class="s">", "</span> &lt;&lt; copy.tags.size() &lt;&lt; <span class="s">" tags\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"original after copy edit: "</span> &lt;&lt; original.name &lt;&lt; <span class="s">", "</span> &lt;&lt; original.tags.<span class="f">size</span>() &lt;&lt; <span class="s">" tags\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"copy: "</span> &lt;&lt; copy.name &lt;&lt; <span class="s">", "</span> &lt;&lt; copy.tags.<span class="f">size</span>() &lt;&lt; <span class="s">" tags\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>alias changed original: Omar
 alias is same object: yes

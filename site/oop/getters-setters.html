@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/getters-setters">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -40,41 +41,41 @@
 <span class="k">class</span> <span class="t">Person</span> {
     <span class="k">private</span> <span class="k">int</span> <span class="v">$age</span>;
 
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">int</span> <span class="v">$age</span>) {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">int</span> <span class="v">$age</span>) {
         <span class="v">$this</span>-&gt;age = <span class="v">$age</span>;
     }
 
-    <span class="k">public</span> <span class="k">function</span> getAge(): <span class="k">int</span> {
-        <span class="k">return</span> <span class="v">$this</span>-&gt;age;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">getAge</span>(): <span class="k">int</span> {
+        <span class="kc">return</span> <span class="v">$this</span>-&gt;age;
     }
 
     <span class="c"><bdi>// الـ setter بيتحقق قبل ما يخزّن</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> setAge(<span class="k">int</span> <span class="v">$value</span>): <span class="k">void</span> {
-        <span class="k">if</span> (<span class="v">$value</span> &gt;= <span class="n">0</span> &amp;&amp; <span class="v">$value</span> &lt;= <span class="n">150</span>) {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">setAge</span>(<span class="k">int</span> <span class="v">$value</span>): <span class="k">void</span> {
+        <span class="kc">if</span> (<span class="v">$value</span> &gt;= <span class="n">0</span> &amp;&amp; <span class="v">$value</span> &lt;= <span class="n">150</span>) {
             <span class="v">$this</span>-&gt;age = <span class="v">$value</span>;
         }
     }
 }
 
 <span class="v">$p</span> = <span class="k">new</span> <span class="t">Person</span>(<span class="n">20</span>);
-<span class="k">echo</span> <span class="s">"age = "</span>, <span class="v">$p</span>-&gt;getAge(), <span class="t">PHP_EOL</span>;
-<span class="v">$p</span>-&gt;setAge(<span class="n">30</span>);
-<span class="k">echo</span> <span class="s">"age = "</span>, <span class="v">$p</span>-&gt;getAge(), <span class="t">PHP_EOL</span>;
-<span class="v">$p</span>-&gt;setAge(-<span class="n">5</span>); <span class="c"><bdi>// مرفوض</bdi></span>
-<span class="k">echo</span> <span class="s">"age = "</span>, <span class="v">$p</span>-&gt;getAge(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"age = "</span>, <span class="v">$p</span>-&gt;<span class="f">getAge</span>(), <span class="t">PHP_EOL</span>;
+<span class="v">$p</span>-&gt;<span class="f">setAge</span>(<span class="n">30</span>);
+<span class="k">echo</span> <span class="s">"age = "</span>, <span class="v">$p</span>-&gt;<span class="f">getAge</span>(), <span class="t">PHP_EOL</span>;
+<span class="v">$p</span>-&gt;<span class="f">setAge</span>(-<span class="n">5</span>); <span class="c"><bdi>// مرفوض</bdi></span>
+<span class="k">echo</span> <span class="s">"age = "</span>, <span class="v">$p</span>-&gt;<span class="f">getAge</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>age = 20
 age = 30
 age = 30</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Person</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, age):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, age):
         <span class="k">self</span>._age = age
 
     @property
-    <span class="k">def</span> age(<span class="k">self</span>):  <span class="c"><bdi># getter</bdi></span>
-        <span class="k">return</span> <span class="k">self</span>._age
+    <span class="k">def</span> <span class="f">age</span>(<span class="k">self</span>):  <span class="c"><bdi># getter</bdi></span>
+        <span class="kc">return</span> <span class="k">self</span>._age
 
     @age.setter
-    <span class="k">def</span> age(<span class="k">self</span>, value):  <span class="c"><bdi># الـ setter بيتحقق قبل ما يخزّن</bdi></span>
-        <span class="k">if</span> <span class="n">0</span> &lt;= value &lt;= <span class="n">150</span>:
+    <span class="k">def</span> <span class="f">age</span>(<span class="k">self</span>, value):  <span class="c"><bdi># الـ setter بيتحقق قبل ما يخزّن</bdi></span>
+        <span class="kc">if</span> <span class="n">0</span> &lt;= value &lt;= <span class="n">150</span>:
             <span class="k">self</span>._age = value
 
 
@@ -93,24 +94,24 @@ age = 30</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="
     <span class="k">this</span>.#age = age;
   }
 
-  <span class="k">get</span> age() {
-    <span class="k">return</span> <span class="k">this</span>.#age;
+  <span class="k">get</span> <span class="f">age</span>() {
+    <span class="kc">return</span> <span class="k">this</span>.#age;
   }
 
   <span class="c"><bdi>// الـ setter بيتحقق قبل ما يخزّن</bdi></span>
-  <span class="k">set</span> age(value) {
-    <span class="k">if</span> (value &gt;= <span class="n">0</span> &amp;&amp; value &lt;= <span class="n">150</span>) {
+  <span class="k">set</span> <span class="f">age</span>(value) {
+    <span class="kc">if</span> (value &gt;= <span class="n">0</span> &amp;&amp; value &lt;= <span class="n">150</span>) {
       <span class="k">this</span>.#age = value;
     }
   }
 }
 
 <span class="k">const</span> p = <span class="k">new</span> <span class="t">Person</span>(<span class="n">20</span>);
-console.log(<span class="s">"age = "</span> + p.age);
+console.<span class="f">log</span>(<span class="s">"age = "</span> + p.age);
 p.age = <span class="n">30</span>;
-console.log(<span class="s">"age = "</span> + p.age);
+console.<span class="f">log</span>(<span class="s">"age = "</span> + p.age);
 p.age = -<span class="n">5</span>; <span class="c"><bdi>// مرفوض</bdi></span>
-console.log(<span class="s">"age = "</span> + p.age);
+console.<span class="f">log</span>(<span class="s">"age = "</span> + p.age);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>age = 20
 age = 30
 age = 30</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Person</span> {
@@ -120,34 +121,34 @@ age = 30</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="
     <span class="k">this</span>.ageValue = age;
   }
 
-  <span class="k">get</span> age(): <span class="k">number</span> {
-    <span class="k">return</span> <span class="k">this</span>.ageValue;
+  <span class="k">get</span> <span class="f">age</span>(): <span class="k">number</span> {
+    <span class="kc">return</span> <span class="k">this</span>.ageValue;
   }
 
   <span class="c"><bdi>// الـ setter بيتحقق قبل ما يخزّن</bdi></span>
-  <span class="k">set</span> age(value: <span class="k">number</span>) {
-    <span class="k">if</span> (value &gt;= <span class="n">0</span> &amp;&amp; value &lt;= <span class="n">150</span>) {
+  <span class="k">set</span> <span class="f">age</span>(value: <span class="k">number</span>) {
+    <span class="kc">if</span> (value &gt;= <span class="n">0</span> &amp;&amp; value &lt;= <span class="n">150</span>) {
       <span class="k">this</span>.ageValue = value;
     }
   }
 }
 
 <span class="k">const</span> p = <span class="k">new</span> <span class="t">Person</span>(<span class="n">20</span>);
-console.log(<span class="s">"age = "</span> + p.age);
+console.<span class="f">log</span>(<span class="s">"age = "</span> + p.age);
 p.age = <span class="n">30</span>;
-console.log(<span class="s">"age = "</span> + p.age);
+console.<span class="f">log</span>(<span class="s">"age = "</span> + p.age);
 p.age = -<span class="n">5</span>; <span class="c"><bdi>// مرفوض</bdi></span>
-console.log(<span class="s">"age = "</span> + p.age);
+console.<span class="f">log</span>(<span class="s">"age = "</span> + p.age);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>age = 20
 age = 30
 age = 30</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Person</span> p = <span class="k">new</span> <span class="t">Person</span>(<span class="n">20</span>);
-        <span class="t">System</span>.out.println(<span class="s">"age = "</span> + p.getAge());
-        p.setAge(<span class="n">30</span>);
-        <span class="t">System</span>.out.println(<span class="s">"age = "</span> + p.getAge());
-        p.setAge(-<span class="n">5</span>); <span class="c"><bdi>// مرفوض</bdi></span>
-        <span class="t">System</span>.out.println(<span class="s">"age = "</span> + p.getAge());
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"age = "</span> + p.<span class="f">getAge</span>());
+        p.<span class="f">setAge</span>(<span class="n">30</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"age = "</span> + p.<span class="f">getAge</span>());
+        p.<span class="f">setAge</span>(-<span class="n">5</span>); <span class="c"><bdi>// مرفوض</bdi></span>
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"age = "</span> + p.<span class="f">getAge</span>());
     }
 }
 
@@ -158,20 +159,20 @@ age = 30</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir
         <span class="k">this</span>.age = age;
     }
 
-    <span class="k">int</span> getAge() {
-        <span class="k">return</span> age;
+    <span class="k">int</span> <span class="f">getAge</span>() {
+        <span class="kc">return</span> age;
     }
 
     <span class="c"><bdi>// الـ setter بيتحقق قبل ما يخزّن</bdi></span>
-    <span class="k">void</span> setAge(<span class="k">int</span> value) {
-        <span class="k">if</span> (value &gt;= <span class="n">0</span> &amp;&amp; value &lt;= <span class="n">150</span>) {
+    <span class="k">void</span> <span class="f">setAge</span>(<span class="k">int</span> value) {
+        <span class="kc">if</span> (value &gt;= <span class="n">0</span> &amp;&amp; value &lt;= <span class="n">150</span>) {
             <span class="k">this</span>.age = value;
         }
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>age = 20
 age = 30
-age = 30</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+age = 30</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -198,10 +199,10 @@ age = 30</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="
     <span class="c"><bdi>// property: getter و setter بشكل خاصية</bdi></span>
     <span class="k">public</span> <span class="k">int</span> <span class="t">Age</span>
     {
-        <span class="k">get</span> { <span class="k">return</span> age; }
+        <span class="k">get</span> { <span class="kc">return</span> age; }
         <span class="k">set</span>
         {
-            <span class="k">if</span> (value &gt;= <span class="n">0</span> &amp;&amp; value &lt;= <span class="n">150</span>)
+            <span class="kc">if</span> (value &gt;= <span class="n">0</span> &amp;&amp; value &lt;= <span class="n">150</span>)
             {
                 age = value;
             }
@@ -216,25 +217,25 @@ age = 30</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir=
     <span class="k">int</span> age_;
 
 <span class="k">public</span>:
-    <span class="t">Person</span>(<span class="k">int</span> age) : age_(age) {}
+    <span class="t">Person</span>(<span class="k">int</span> age) : <span class="f">age_</span>(age) {}
 
-    <span class="k">int</span> age() <span class="k">const</span> { <span class="k">return</span> age_; }
+    <span class="k">int</span> <span class="f">age</span>() <span class="k">const</span> { <span class="kc">return</span> age_; }
 
     <span class="c"><bdi>// الـ setter بيتحقق قبل ما يخزّن</bdi></span>
-    <span class="k">void</span> setAge(<span class="k">int</span> value) {
-        <span class="k">if</span> (value &gt;= <span class="n">0</span> &amp;&amp; value &lt;= <span class="n">150</span>) {
+    <span class="k">void</span> <span class="f">setAge</span>(<span class="k">int</span> value) {
+        <span class="kc">if</span> (value &gt;= <span class="n">0</span> &amp;&amp; value &lt;= <span class="n">150</span>) {
             age_ = value;
         }
     }
 };
 
-<span class="k">int</span> main() {
-    <span class="t">Person</span> p(<span class="n">20</span>);
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"age = "</span> &lt;&lt; p.age() &lt;&lt; <span class="s">"\n"</span>;
-    p.setAge(<span class="n">30</span>);
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"age = "</span> &lt;&lt; p.age() &lt;&lt; <span class="s">"\n"</span>;
-    p.setAge(-<span class="n">5</span>); <span class="c"><bdi>// مرفوض</bdi></span>
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"age = "</span> &lt;&lt; p.age() &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">Person</span> <span class="f">p</span>(<span class="n">20</span>);
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"age = "</span> &lt;&lt; p.<span class="f">age</span>() &lt;&lt; <span class="s">"\n"</span>;
+    p.<span class="f">setAge</span>(<span class="n">30</span>);
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"age = "</span> &lt;&lt; p.<span class="f">age</span>() &lt;&lt; <span class="s">"\n"</span>;
+    p.<span class="f">setAge</span>(-<span class="n">5</span>); <span class="c"><bdi>// مرفوض</bdi></span>
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"age = "</span> &lt;&lt; p.<span class="f">age</span>() &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>age = 20
 age = 30

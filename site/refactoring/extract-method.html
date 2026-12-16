@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-refactoring" data-base="../" data-page="refactoring/extract-method">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -34,31 +35,31 @@
 <section id="solution"><h2>الحل</h2><figure class="scene k-s"><figcaption><b>الحل في صورة</b><button class="play">شغّلها خطوة خطوة</button></figcaption><div class="stage" dir="rtl" tabindex="0"><svg viewBox="0 0 348 492" style="max-width:348px" role="img" aria-label="الدالة بتبقى 4 خطوات بأسامي، والتفاصيل جوه كل خطوة"><g class="link" data-n="0" data-to="1"><path d="M244.7 199.0L104.8 73.4"/><polygon points="103.3,72.0 116.2,75.6 108.2,84.5"/></g><g class="link" data-n="1" data-to="2"><path d="M235.8 215.0L114.2 178.6"/><polygon points="112.2,178.0 125.5,175.7 122.0,187.2"/></g><g class="link" data-n="2" data-to="3"><path d="M235.8 239.0L114.2 275.4"/><polygon points="112.2,276.0 122.0,266.8 125.5,278.3"/></g><g class="link" data-n="3" data-to="4"><path d="M244.7 255.0L104.8 380.6"/><polygon points="103.3,382.0 108.2,369.5 116.2,378.4"/></g><g class="node" data-i="0"><circle cx="276.0" cy="227.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="253.0" y="204.0" aria-hidden="true"><rect class="w" x="5" y="9" width="38" height="30" rx="4"/><path class="l" d="M5 17H43"/><path class="l" d="M18 23l-6 5 6 5M30 23l6 5-6 5M26 22l-4 12"/></svg><text x="276.0" y="281.0" direction="ltr">printInvoice()</text></g><g class="node" data-i="1"><circle cx="72.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="21.0" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg><text x="72.0" y="98.0" direction="ltr">subtotal()</text></g><g class="node" data-i="2"><circle cx="72.0" cy="166.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="143.0" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg><text x="72.0" y="220.0" direction="ltr">discounted()</text></g><g class="node" data-i="3"><circle cx="72.0" cy="288.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="265.0" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg><text x="72.0" y="342.0" direction="ltr">withShipping()</text></g><g class="node" data-i="4"><circle cx="72.0" cy="410.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="387.0" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg><text x="72.0" y="464.0" direction="ltr">withTax()</text></g></svg></div><p>الدالة بتبقى 4 خطوات بأسامي، والتفاصيل جوه كل خطوة</p></figure><p>كل جزء له غرض واحد بيتحول لدالة باسم فعل: <code dir="ltr">subtotal</code> و <code dir="ltr">discounted</code> و <code dir="ltr">withShipping</code> و <code dir="ltr">withTax</code>. الدالة الأصلية بقت بتقول "الإجمالي = ضريبة(شحن(خصم(مجموع)))" وبتتقرا في 5 ثواني.</p><p>الـ output بيفضل نفس الشكل بالظبط. إحنا غيّرنا الترتيب جوه الكود، مش اللي بيعمله.</p>
 <aside><figure class="scene k-a"><figcaption><b>من حياتنا</b><button class="play">شغّلها خطوة خطوة</button></figcaption><div class="stage" dir="rtl" tabindex="0"><svg viewBox="0 0 552 126" style="max-width:552px" role="img" aria-label="الفهرس بيوريك الصورة الكبيرة"><g class="link" data-n="0" data-to="1"><path d="M438.0 44.0L320.0 44.0"/><polygon points="318.0,44.0 330.0,38.0 330.0,50.0"/></g><g class="link" data-n="1" data-to="2"><path d="M234.0 44.0L116.0 44.0"/><polygon points="114.0,44.0 126.0,38.0 126.0,50.0"/></g><g class="node" data-i="0"><circle cx="480.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="457.0" y="21.0" aria-hidden="true"><path class="f" d="M24 11C18 6 10 6 5 9v30c5-3 13-3 19 2 6-5 14-5 19-2V9c-5-3-13-3-19 2z"/><path class="l" d="M24 11v30"/></svg><text x="480.0" y="98.0" direction="rtl">كتاب</text></g><g class="node" data-i="1"><circle cx="276.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="253.0" y="21.0" aria-hidden="true"><rect class="w" x="6" y="6" width="36" height="36" rx="5"/><circle class="d" cx="14" cy="15" r="2.5"/><path class="l" d="M21 15h14"/><circle class="d" cx="14" cy="24" r="2.5"/><path class="l" d="M21 24h14"/><circle class="d" cx="14" cy="33" r="2.5"/><path class="l" d="M21 33h14"/></svg><text x="276.0" y="98.0" direction="rtl">فهرس</text></g><g class="node" data-i="2"><circle cx="72.0" cy="44.0" r="36"/><svg class="ic" viewBox="0 0 48 48" width="46" height="46" x="49.0" y="21.0" aria-hidden="true"><path class="f" d="M3 24C9 14 16 10 24 10s15 4 21 14c-6 10-13 14-21 14S9 34 3 24z"/><circle class="w" cx="24" cy="24" r="8"/><circle class="d" cx="24" cy="24" r="3.5"/></svg><text x="72.0" y="98.0" direction="rtl">إنت</text></g><g class="tag"><rect x="344.4" y="33.0" width="69.2" height="22" rx="11"/><text x="379.0" y="48.5" direction="rtl">بتقسّمه</text></g><g class="tag"><rect x="144.2" y="33.0" width="61.6" height="22" rx="11"/><text x="175.0" y="48.5" direction="rtl">بتلاقي</text></g></svg></div><p>الفهرس بيوريك الصورة الكبيرة</p></figure><p>زي إنك تقسم كتاب لفصول بعناوين. نفس الكلام، بس تعرف تروح للجزء اللي عايزه من غير ما تقرا من الأول.</p></aside></section>
 <section id="code"><h2>قبل وبعد</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" data-lang="php" aria-selected="true">PHP</button><button role="tab" data-lang="python" aria-selected="false">Python</button></div><div role="tabpanel" data-lang="php"><div class="pane before"><p class="plabel"><b>قبل</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code>&lt;?php
-<span class="k">function</span> printInvoice(<span class="k">array</span> <span class="v">$order</span>): <span class="k">void</span> {
+<span class="k">function</span> <span class="f">printInvoice</span>(<span class="k">array</span> <span class="v">$order</span>): <span class="k">void</span> {
     <span class="c"><bdi>// subtotal</bdi></span>
     <span class="v">$total</span> = <span class="n">0</span>;
-    <span class="k">foreach</span> (<span class="v">$order</span>[<span class="s">'items'</span>] <span class="k">as</span> <span class="v">$item</span>) {
+    <span class="kc">foreach</span> (<span class="v">$order</span>[<span class="s">'items'</span>] <span class="k">as</span> <span class="v">$item</span>) {
         <span class="v">$total</span> += <span class="v">$item</span>[<span class="s">'price'</span>] * <span class="v">$item</span>[<span class="s">'qty'</span>];
     }
     <span class="c"><bdi>// discount</bdi></span>
-    <span class="k">if</span> (<span class="v">$total</span> &gt; <span class="n">5000</span>) {
+    <span class="kc">if</span> (<span class="v">$total</span> &gt; <span class="n">5000</span>) {
         <span class="v">$total</span> = <span class="v">$total</span> * <span class="n">0.9</span>;
     }
     <span class="c"><bdi>// shipping</bdi></span>
-    <span class="k">if</span> (<span class="v">$order</span>[<span class="s">'city'</span>] !== <span class="s">'Cairo'</span>) {
+    <span class="kc">if</span> (<span class="v">$order</span>[<span class="s">'city'</span>] !== <span class="s">'Cairo'</span>) {
         <span class="v">$total</span> += <span class="n">60</span>;
     }
     <span class="c"><bdi>// tax</bdi></span>
     <span class="v">$total</span> = <span class="v">$total</span> * <span class="n">1.14</span>;
 
     <span class="k">echo</span> <span class="s">"Customer: {$order['customer']}\n"</span>;
-    <span class="k">foreach</span> (<span class="v">$order</span>[<span class="s">'items'</span>] <span class="k">as</span> <span class="v">$item</span>) {
+    <span class="kc">foreach</span> (<span class="v">$order</span>[<span class="s">'items'</span>] <span class="k">as</span> <span class="v">$item</span>) {
         <span class="k">echo</span> <span class="s">"- {$item['name']} x{$item['qty']}\n"</span>;
     }
-    <span class="k">echo</span> <span class="s">"Total: "</span> . number_format(<span class="v">$total</span>, <span class="n">2</span>) . <span class="s">"\n"</span>;
+    <span class="k">echo</span> <span class="s">"Total: "</span> . <span class="f">number_format</span>(<span class="v">$total</span>, <span class="n">2</span>) . <span class="s">"\n"</span>;
 }
 
-printInvoice([
+<span class="f">printInvoice</span>([
     <span class="s">'customer'</span> =&gt; <span class="s">'Mona'</span>, <span class="s">'city'</span> =&gt; <span class="s">'Alex'</span>,
     <span class="s">'items'</span> =&gt; [
         [<span class="s">'name'</span> =&gt; <span class="s">'Laptop bag'</span>, <span class="s">'price'</span> =&gt; <span class="n">3000</span>, <span class="s">'qty'</span> =&gt; <span class="n">2</span>],
@@ -66,102 +67,102 @@ printInvoice([
     ],
 ]);
 </code></pre></div><p class="step-arrow"><span>بعد التنضيف</span></p><div class="pane after"><p class="plabel"><b>بعد</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code>&lt;?php
-<span class="k">function</span> subtotal(<span class="k">array</span> <span class="v">$items</span>): <span class="k">float</span> {
+<span class="k">function</span> <span class="f">subtotal</span>(<span class="k">array</span> <span class="v">$items</span>): <span class="k">float</span> {
     <span class="v">$total</span> = <span class="n">0</span>;
-    <span class="k">foreach</span> (<span class="v">$items</span> <span class="k">as</span> <span class="v">$item</span>) {
+    <span class="kc">foreach</span> (<span class="v">$items</span> <span class="k">as</span> <span class="v">$item</span>) {
         <span class="v">$total</span> += <span class="v">$item</span>[<span class="s">'price'</span>] * <span class="v">$item</span>[<span class="s">'qty'</span>];
     }
-    <span class="k">return</span> <span class="v">$total</span>;
+    <span class="kc">return</span> <span class="v">$total</span>;
 }
 
-<span class="k">function</span> applyDiscount(<span class="k">float</span> <span class="v">$total</span>): <span class="k">float</span> {
-    <span class="k">return</span> <span class="v">$total</span> &gt; <span class="n">5000</span> ? <span class="v">$total</span> * <span class="n">0.9</span> : <span class="v">$total</span>;
+<span class="k">function</span> <span class="f">applyDiscount</span>(<span class="k">float</span> <span class="v">$total</span>): <span class="k">float</span> {
+    <span class="kc">return</span> <span class="v">$total</span> &gt; <span class="n">5000</span> ? <span class="v">$total</span> * <span class="n">0.9</span> : <span class="v">$total</span>;
 }
 
-<span class="k">function</span> addShipping(<span class="k">float</span> <span class="v">$total</span>, <span class="k">string</span> <span class="v">$city</span>): <span class="k">float</span> {
-    <span class="k">return</span> <span class="v">$city</span> === <span class="s">'Cairo'</span> ? <span class="v">$total</span> : <span class="v">$total</span> + <span class="n">60</span>;
+<span class="k">function</span> <span class="f">addShipping</span>(<span class="k">float</span> <span class="v">$total</span>, <span class="k">string</span> <span class="v">$city</span>): <span class="k">float</span> {
+    <span class="kc">return</span> <span class="v">$city</span> === <span class="s">'Cairo'</span> ? <span class="v">$total</span> : <span class="v">$total</span> + <span class="n">60</span>;
 }
 
-<span class="k">function</span> addTax(<span class="k">float</span> <span class="v">$total</span>): <span class="k">float</span> {
-    <span class="k">return</span> <span class="v">$total</span> * <span class="n">1.14</span>;
+<span class="k">function</span> <span class="f">addTax</span>(<span class="k">float</span> <span class="v">$total</span>): <span class="k">float</span> {
+    <span class="kc">return</span> <span class="v">$total</span> * <span class="n">1.14</span>;
 }
 
-<span class="k">function</span> printInvoice(<span class="k">array</span> <span class="v">$order</span>): <span class="k">void</span> {
-    <span class="v">$total</span> = subtotal(<span class="v">$order</span>[<span class="s">'items'</span>]);
-    <span class="v">$total</span> = applyDiscount(<span class="v">$total</span>);
-    <span class="v">$total</span> = addShipping(<span class="v">$total</span>, <span class="v">$order</span>[<span class="s">'city'</span>]);
-    <span class="v">$total</span> = addTax(<span class="v">$total</span>);
+<span class="k">function</span> <span class="f">printInvoice</span>(<span class="k">array</span> <span class="v">$order</span>): <span class="k">void</span> {
+    <span class="v">$total</span> = <span class="f">subtotal</span>(<span class="v">$order</span>[<span class="s">'items'</span>]);
+    <span class="v">$total</span> = <span class="f">applyDiscount</span>(<span class="v">$total</span>);
+    <span class="v">$total</span> = <span class="f">addShipping</span>(<span class="v">$total</span>, <span class="v">$order</span>[<span class="s">'city'</span>]);
+    <span class="v">$total</span> = <span class="f">addTax</span>(<span class="v">$total</span>);
 
     <span class="k">echo</span> <span class="s">"Customer: {$order['customer']}\n"</span>;
-    <span class="k">foreach</span> (<span class="v">$order</span>[<span class="s">'items'</span>] <span class="k">as</span> <span class="v">$item</span>) {
+    <span class="kc">foreach</span> (<span class="v">$order</span>[<span class="s">'items'</span>] <span class="k">as</span> <span class="v">$item</span>) {
         <span class="k">echo</span> <span class="s">"- {$item['name']} x{$item['qty']}\n"</span>;
     }
-    <span class="k">echo</span> <span class="s">"Total: "</span> . number_format(<span class="v">$total</span>, <span class="n">2</span>) . <span class="s">"\n"</span>;
+    <span class="k">echo</span> <span class="s">"Total: "</span> . <span class="f">number_format</span>(<span class="v">$total</span>, <span class="n">2</span>) . <span class="s">"\n"</span>;
 }
 
-printInvoice([
+<span class="f">printInvoice</span>([
     <span class="s">'customer'</span> =&gt; <span class="s">'Mona'</span>, <span class="s">'city'</span> =&gt; <span class="s">'Alex'</span>,
     <span class="s">'items'</span> =&gt; [
         [<span class="s">'name'</span> =&gt; <span class="s">'Laptop bag'</span>, <span class="s">'price'</span> =&gt; <span class="n">3000</span>, <span class="s">'qty'</span> =&gt; <span class="n">2</span>],
         [<span class="s">'name'</span> =&gt; <span class="s">'Mouse'</span>, <span class="s">'price'</span> =&gt; <span class="n">450</span>, <span class="s">'qty'</span> =&gt; <span class="n">1</span>],
     ],
 ]);
-</code></pre></div></div><div role="tabpanel" data-lang="python" hidden><div class="pane before"><p class="plabel"><b>قبل</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="k">def</span> print_invoice(order):
+</code></pre></div></div><div role="tabpanel" data-lang="python" hidden><div class="pane before"><p class="plabel"><b>قبل</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="k">def</span> <span class="f">print_invoice</span>(order):
     <span class="c"><bdi># subtotal</bdi></span>
     total = <span class="n">0</span>
-    <span class="k">for</span> item <span class="k">in</span> order[<span class="s">"items"</span>]:
+    <span class="kc">for</span> item <span class="k">in</span> order[<span class="s">"items"</span>]:
         total += item[<span class="s">"price"</span>] * item[<span class="s">"qty"</span>]
     <span class="c"><bdi># discount</bdi></span>
-    <span class="k">if</span> total &gt; <span class="n">5000</span>:
+    <span class="kc">if</span> total &gt; <span class="n">5000</span>:
         total = total * <span class="n">0.9</span>
     <span class="c"><bdi># shipping</bdi></span>
-    <span class="k">if</span> order[<span class="s">"city"</span>] != <span class="s">"Cairo"</span>:
+    <span class="kc">if</span> order[<span class="s">"city"</span>] != <span class="s">"Cairo"</span>:
         total += <span class="n">60</span>
     <span class="c"><bdi># tax</bdi></span>
     total = total * <span class="n">1.14</span>
 
     <span class="k">print</span>(<span class="s">f"Customer: {order['customer']}"</span>)
-    <span class="k">for</span> item <span class="k">in</span> order[<span class="s">"items"</span>]:
+    <span class="kc">for</span> item <span class="k">in</span> order[<span class="s">"items"</span>]:
         <span class="k">print</span>(<span class="s">f"- {item['name']} x{item['qty']}"</span>)
     <span class="k">print</span>(<span class="s">f"Total: {total:,.2f}"</span>)
 
 
-print_invoice({
+<span class="f">print_invoice</span>({
     <span class="s">"customer"</span>: <span class="s">"Mona"</span>, <span class="s">"city"</span>: <span class="s">"Alex"</span>,
     <span class="s">"items"</span>: [
         {<span class="s">"name"</span>: <span class="s">"Laptop bag"</span>, <span class="s">"price"</span>: <span class="n">3000</span>, <span class="s">"qty"</span>: <span class="n">2</span>},
         {<span class="s">"name"</span>: <span class="s">"Mouse"</span>, <span class="s">"price"</span>: <span class="n">450</span>, <span class="s">"qty"</span>: <span class="n">1</span>},
     ],
 })
-</code></pre></div><p class="step-arrow"><span>بعد التنضيف</span></p><div class="pane after"><p class="plabel"><b>بعد</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="k">def</span> subtotal(items):
-    <span class="k">return</span> sum(i[<span class="s">"price"</span>] * i[<span class="s">"qty"</span>] <span class="k">for</span> i <span class="k">in</span> items)
+</code></pre></div><p class="step-arrow"><span>بعد التنضيف</span></p><div class="pane after"><p class="plabel"><b>بعد</b><button class="copy">Copy الكود</button></p><pre dir="ltr" tabindex="0"><code><span class="k">def</span> <span class="f">subtotal</span>(items):
+    <span class="kc">return</span> <span class="f">sum</span>(i[<span class="s">"price"</span>] * i[<span class="s">"qty"</span>] <span class="kc">for</span> i <span class="k">in</span> items)
 
 
-<span class="k">def</span> apply_discount(total):
-    <span class="k">return</span> total * <span class="n">0.9</span> <span class="k">if</span> total &gt; <span class="n">5000</span> <span class="k">else</span> total
+<span class="k">def</span> <span class="f">apply_discount</span>(total):
+    <span class="kc">return</span> total * <span class="n">0.9</span> <span class="kc">if</span> total &gt; <span class="n">5000</span> <span class="kc">else</span> total
 
 
-<span class="k">def</span> add_shipping(total, city):
-    <span class="k">return</span> total <span class="k">if</span> city == <span class="s">"Cairo"</span> <span class="k">else</span> total + <span class="n">60</span>
+<span class="k">def</span> <span class="f">add_shipping</span>(total, city):
+    <span class="kc">return</span> total <span class="kc">if</span> city == <span class="s">"Cairo"</span> <span class="kc">else</span> total + <span class="n">60</span>
 
 
-<span class="k">def</span> add_tax(total):
-    <span class="k">return</span> total * <span class="n">1.14</span>
+<span class="k">def</span> <span class="f">add_tax</span>(total):
+    <span class="kc">return</span> total * <span class="n">1.14</span>
 
 
-<span class="k">def</span> print_invoice(order):
-    total = subtotal(order[<span class="s">"items"</span>])
-    total = apply_discount(total)
-    total = add_shipping(total, order[<span class="s">"city"</span>])
-    total = add_tax(total)
+<span class="k">def</span> <span class="f">print_invoice</span>(order):
+    total = <span class="f">subtotal</span>(order[<span class="s">"items"</span>])
+    total = <span class="f">apply_discount</span>(total)
+    total = <span class="f">add_shipping</span>(total, order[<span class="s">"city"</span>])
+    total = <span class="f">add_tax</span>(total)
 
     <span class="k">print</span>(<span class="s">f"Customer: {order['customer']}"</span>)
-    <span class="k">for</span> item <span class="k">in</span> order[<span class="s">"items"</span>]:
+    <span class="kc">for</span> item <span class="k">in</span> order[<span class="s">"items"</span>]:
         <span class="k">print</span>(<span class="s">f"- {item['name']} x{item['qty']}"</span>)
     <span class="k">print</span>(<span class="s">f"Total: {total:,.2f}"</span>)
 
 
-print_invoice({
+<span class="f">print_invoice</span>({
     <span class="s">"customer"</span>: <span class="s">"Mona"</span>, <span class="s">"city"</span>: <span class="s">"Alex"</span>,
     <span class="s">"items"</span>: [
         {<span class="s">"name"</span>: <span class="s">"Laptop bag"</span>, <span class="s">"price"</span>: <span class="n">3000</span>, <span class="s">"qty"</span>: <span class="n">2</span>},

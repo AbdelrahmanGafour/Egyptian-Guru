@@ -111,7 +111,12 @@ pre code{font-size:inherit}
 pre bdi{font-family:var(--mono)}
 .outlabel{margin:0;padding:.3rem 1.25rem;border-top:1px solid #ffffff1f;font-size:.85rem;color:#a9b8cc}
 pre.out{background:#0004;color:#b9e6c9}
-.k{color:#8fb4ff}.s{color:#f3c27b}.c{color:#8b9bb4}.v{color:#f19ab5}.n{color:#7fdcd0}.t{color:#c7b2ff}
+/* VS Code "Dark+" colours */
+.k{color:#569cd6}.kc{color:#c586c0}.s{color:#ce9178}.c{color:#6a9955}.v{color:#9cdcfe}.n{color:#b5cea8}.t{color:#4ec9b0}.f{color:#dcdcaa}
+.hl-wrap{position:relative;background:var(--code-bg)}
+.hl-pre{position:absolute;inset:0;margin:0;overflow:hidden;pointer-events:none;white-space:pre;box-sizing:border-box;color:var(--code-ink);background:transparent}
+.hl-ta{position:relative;background:transparent!important;color:transparent!important;caret-color:var(--code-ink);box-sizing:border-box}
+.hl-ta::selection{background:#264f78aa}
 
 .trade{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 ul,ol{padding-inline-start:1.4rem}

@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/composition-over-inheritance">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -38,75 +39,75 @@
 <h3>تطبقها إزاي</h3><ol class="points steps"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg></span><span>حدد الجزء اللي بيتغير ومختلف بين الـ classes.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M8 14h10c-3-10 14-10 11 0h11v10c10-3 10 14 0 11v8H8z"/></svg></span><span>اعمله interface وكل نسخة class.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg></span><span>خلّي الـ class الأساسي يشيل reference للـ interface.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M5 42V22l12 8v-8l12 8v-8h6V8h8v34z"/><rect class="w" x="11" y="34" width="6" height="5" rx="1"/><rect class="w" x="23" y="34" width="6" height="5" rx="1"/></svg></span><span>اعمل setter أو constructor parameter لتبديل السلوك.</span></li></ol></section>
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">interface</span> <span class="t">FlyBehavior</span> {
-    <span class="k">public</span> <span class="k">function</span> fly(): <span class="k">string</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">fly</span>(): <span class="k">string</span>;
 }
 
 <span class="k">class</span> <span class="t">FlyWithWings</span> <span class="k">implements</span> <span class="t">FlyBehavior</span> {
-    <span class="k">public</span> <span class="k">function</span> fly(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"flies"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">fly</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"flies"</span>; }
 }
 
 <span class="k">class</span> <span class="t">NoFly</span> <span class="k">implements</span> <span class="t">FlyBehavior</span> {
-    <span class="k">public</span> <span class="k">function</span> fly(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"can't fly"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">fly</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"can't fly"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Duck</span> {
     <span class="c"><bdi>// composition: البطة عندها behavior، مش هي نفسها طيّارة</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">private</span> <span class="t">FlyBehavior</span> <span class="v">$behavior</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">private</span> <span class="t">FlyBehavior</span> <span class="v">$behavior</span>) {}
 
-    <span class="k">public</span> <span class="k">function</span> setBehavior(<span class="t">FlyBehavior</span> <span class="v">$behavior</span>): <span class="k">void</span> {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">setBehavior</span>(<span class="t">FlyBehavior</span> <span class="v">$behavior</span>): <span class="k">void</span> {
         <span class="v">$this</span>-&gt;behavior = <span class="v">$behavior</span>; <span class="c"><bdi>// بنبدّله وقت التشغيل</bdi></span>
     }
 
-    <span class="k">public</span> <span class="k">function</span> perform(<span class="k">string</span> <span class="v">$label</span> = <span class="s">""</span>): <span class="k">string</span> {
-        <span class="k">return</span> (<span class="v">$label</span> ?: <span class="v">$this</span>-&gt;name) . <span class="s">": "</span> . <span class="v">$this</span>-&gt;behavior-&gt;fly();
+    <span class="k">public</span> <span class="k">function</span> <span class="f">perform</span>(<span class="k">string</span> <span class="v">$label</span> = <span class="s">""</span>): <span class="k">string</span> {
+        <span class="kc">return</span> (<span class="v">$label</span> ?: <span class="v">$this</span>-&gt;name) . <span class="s">": "</span> . <span class="v">$this</span>-&gt;behavior-&gt;<span class="f">fly</span>();
     }
 }
 
 <span class="v">$mallard</span> = <span class="k">new</span> <span class="t">Duck</span>(<span class="s">"Mallard"</span>, <span class="k">new</span> <span class="t">FlyWithWings</span>());
 <span class="v">$rubber</span> = <span class="k">new</span> <span class="t">Duck</span>(<span class="s">"Rubber"</span>, <span class="k">new</span> <span class="t">NoFly</span>());
-<span class="k">echo</span> <span class="v">$mallard</span>-&gt;perform(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$rubber</span>-&gt;perform(), <span class="t">PHP_EOL</span>;
-<span class="v">$rubber</span>-&gt;setBehavior(<span class="k">new</span> <span class="t">FlyWithWings</span>());
-<span class="k">echo</span> <span class="v">$rubber</span>-&gt;perform(<span class="s">"Rubber after upgrade"</span>), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$mallard</span>-&gt;<span class="f">perform</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$rubber</span>-&gt;<span class="f">perform</span>(), <span class="t">PHP_EOL</span>;
+<span class="v">$rubber</span>-&gt;<span class="f">setBehavior</span>(<span class="k">new</span> <span class="t">FlyWithWings</span>());
+<span class="k">echo</span> <span class="v">$rubber</span>-&gt;<span class="f">perform</span>(<span class="s">"Rubber after upgrade"</span>), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mallard: flies
 Rubber: can&#x27;t fly
 Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">FlyWithWings</span>:
-    <span class="k">def</span> fly(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"flies"</span>
+    <span class="k">def</span> <span class="f">fly</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"flies"</span>
 
 
 <span class="k">class</span> <span class="t">NoFly</span>:
-    <span class="k">def</span> fly(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"can't fly"</span>
+    <span class="k">def</span> <span class="f">fly</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"can't fly"</span>
 
 
 <span class="k">class</span> <span class="t">Duck</span>:
     <span class="c"><bdi># composition: البطة عندها behavior، مش هي نفسها طيّارة</bdi></span>
-    <span class="k">def</span> __init__(<span class="k">self</span>, name, behavior):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, name, behavior):
         <span class="k">self</span>.name = name
         <span class="k">self</span>.behavior = behavior
 
-    <span class="k">def</span> set_behavior(<span class="k">self</span>, behavior):
+    <span class="k">def</span> <span class="f">set_behavior</span>(<span class="k">self</span>, behavior):
         <span class="k">self</span>.behavior = behavior  <span class="c"><bdi># بنبدّله وقت التشغيل</bdi></span>
 
-    <span class="k">def</span> perform(<span class="k">self</span>, label=<span class="k">None</span>):
-        <span class="k">return</span> <span class="s">f"{label or self.name}: {self.behavior.fly()}"</span>
+    <span class="k">def</span> <span class="f">perform</span>(<span class="k">self</span>, label=<span class="k">None</span>):
+        <span class="kc">return</span> <span class="s">f"{label or self.name}: {self.behavior.fly()}"</span>
 
 
 mallard = <span class="t">Duck</span>(<span class="s">"Mallard"</span>, <span class="t">FlyWithWings</span>())
 rubber = <span class="t">Duck</span>(<span class="s">"Rubber"</span>, <span class="t">NoFly</span>())
-<span class="k">print</span>(mallard.perform())
-<span class="k">print</span>(rubber.perform())
-rubber.set_behavior(<span class="t">FlyWithWings</span>())
-<span class="k">print</span>(rubber.perform(<span class="s">"Rubber after upgrade"</span>))
+<span class="k">print</span>(mallard.<span class="f">perform</span>())
+<span class="k">print</span>(rubber.<span class="f">perform</span>())
+rubber.<span class="f">set_behavior</span>(<span class="t">FlyWithWings</span>())
+<span class="k">print</span>(rubber.<span class="f">perform</span>(<span class="s">"Rubber after upgrade"</span>))
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mallard: flies
 Rubber: can&#x27;t fly
 Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">FlyWithWings</span> {
-  fly() { <span class="k">return</span> <span class="s">"flies"</span>; }
+  <span class="f">fly</span>() { <span class="kc">return</span> <span class="s">"flies"</span>; }
 }
 
 <span class="k">class</span> <span class="t">NoFly</span> {
-  fly() { <span class="k">return</span> <span class="s">"can't fly"</span>; }
+  <span class="f">fly</span>() { <span class="kc">return</span> <span class="s">"can't fly"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Duck</span> {
@@ -116,33 +117,33 @@ Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="js
     <span class="k">this</span>.behavior = behavior;
   }
 
-  setBehavior(behavior) {
+  <span class="f">setBehavior</span>(behavior) {
     <span class="k">this</span>.behavior = behavior; <span class="c"><bdi>// بنبدّله وقت التشغيل</bdi></span>
   }
 
-  perform(label) {
-    <span class="k">return</span> <span class="s">`${label || this.name}: ${this.behavior.fly()}`</span>;
+  <span class="f">perform</span>(label) {
+    <span class="kc">return</span> <span class="s">`${label || this.name}: ${this.behavior.fly()}`</span>;
   }
 }
 
 <span class="k">const</span> mallard = <span class="k">new</span> <span class="t">Duck</span>(<span class="s">"Mallard"</span>, <span class="k">new</span> <span class="t">FlyWithWings</span>());
 <span class="k">const</span> rubber = <span class="k">new</span> <span class="t">Duck</span>(<span class="s">"Rubber"</span>, <span class="k">new</span> <span class="t">NoFly</span>());
-console.log(mallard.perform());
-console.log(rubber.perform());
-rubber.setBehavior(<span class="k">new</span> <span class="t">FlyWithWings</span>());
-console.log(rubber.perform(<span class="s">"Rubber after upgrade"</span>));
+console.<span class="f">log</span>(mallard.<span class="f">perform</span>());
+console.<span class="f">log</span>(rubber.<span class="f">perform</span>());
+rubber.<span class="f">setBehavior</span>(<span class="k">new</span> <span class="t">FlyWithWings</span>());
+console.<span class="f">log</span>(rubber.<span class="f">perform</span>(<span class="s">"Rubber after upgrade"</span>));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mallard: flies
 Rubber: can&#x27;t fly
 Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">interface</span> <span class="t">FlyBehavior</span> {
-  fly(): <span class="k">string</span>;
+  <span class="f">fly</span>(): <span class="k">string</span>;
 }
 
 <span class="k">class</span> <span class="t">FlyWithWings</span> <span class="k">implements</span> <span class="t">FlyBehavior</span> {
-  fly(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"flies"</span>; }
+  <span class="f">fly</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"flies"</span>; }
 }
 
 <span class="k">class</span> <span class="t">NoFly</span> <span class="k">implements</span> <span class="t">FlyBehavior</span> {
-  fly(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"can't fly"</span>; }
+  <span class="f">fly</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"can't fly"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Duck</span> {
@@ -155,44 +156,44 @@ Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="ts
     <span class="k">this</span>.behavior = behavior;
   }
 
-  setBehavior(behavior: <span class="t">FlyBehavior</span>): <span class="k">void</span> {
+  <span class="f">setBehavior</span>(behavior: <span class="t">FlyBehavior</span>): <span class="k">void</span> {
     <span class="k">this</span>.behavior = behavior; <span class="c"><bdi>// بنبدّله وقت التشغيل</bdi></span>
   }
 
-  perform(label?: <span class="k">string</span>): <span class="k">string</span> {
-    <span class="k">return</span> <span class="s">`${label || this.name}: ${this.behavior.fly()}`</span>;
+  <span class="f">perform</span>(label?: <span class="k">string</span>): <span class="k">string</span> {
+    <span class="kc">return</span> <span class="s">`${label || this.name}: ${this.behavior.fly()}`</span>;
   }
 }
 
 <span class="k">const</span> mallard = <span class="k">new</span> <span class="t">Duck</span>(<span class="s">"Mallard"</span>, <span class="k">new</span> <span class="t">FlyWithWings</span>());
 <span class="k">const</span> rubber = <span class="k">new</span> <span class="t">Duck</span>(<span class="s">"Rubber"</span>, <span class="k">new</span> <span class="t">NoFly</span>());
-console.log(mallard.perform());
-console.log(rubber.perform());
-rubber.setBehavior(<span class="k">new</span> <span class="t">FlyWithWings</span>());
-console.log(rubber.perform(<span class="s">"Rubber after upgrade"</span>));
+console.<span class="f">log</span>(mallard.<span class="f">perform</span>());
+console.<span class="f">log</span>(rubber.<span class="f">perform</span>());
+rubber.<span class="f">setBehavior</span>(<span class="k">new</span> <span class="t">FlyWithWings</span>());
+console.<span class="f">log</span>(rubber.<span class="f">perform</span>(<span class="s">"Rubber after upgrade"</span>));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mallard: flies
 Rubber: can&#x27;t fly
 Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Duck</span> mallard = <span class="k">new</span> <span class="t">Duck</span>(<span class="s">"Mallard"</span>, <span class="k">new</span> <span class="t">FlyWithWings</span>());
         <span class="t">Duck</span> rubber = <span class="k">new</span> <span class="t">Duck</span>(<span class="s">"Rubber"</span>, <span class="k">new</span> <span class="t">NoFly</span>());
-        <span class="t">System</span>.out.println(mallard.perform(<span class="k">null</span>));
-        <span class="t">System</span>.out.println(rubber.perform(<span class="k">null</span>));
-        rubber.setBehavior(<span class="k">new</span> <span class="t">FlyWithWings</span>());
-        <span class="t">System</span>.out.println(rubber.perform(<span class="s">"Rubber after upgrade"</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(mallard.<span class="f">perform</span>(<span class="k">null</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(rubber.<span class="f">perform</span>(<span class="k">null</span>));
+        rubber.<span class="f">setBehavior</span>(<span class="k">new</span> <span class="t">FlyWithWings</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(rubber.<span class="f">perform</span>(<span class="s">"Rubber after upgrade"</span>));
     }
 }
 
 <span class="k">interface</span> <span class="t">FlyBehavior</span> {
-    <span class="t">String</span> fly();
+    <span class="t">String</span> <span class="f">fly</span>();
 }
 
 <span class="k">class</span> <span class="t">FlyWithWings</span> <span class="k">implements</span> <span class="t">FlyBehavior</span> {
-    <span class="k">public</span> <span class="t">String</span> fly() { <span class="k">return</span> <span class="s">"flies"</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">fly</span>() { <span class="kc">return</span> <span class="s">"flies"</span>; }
 }
 
 <span class="k">class</span> <span class="t">NoFly</span> <span class="k">implements</span> <span class="t">FlyBehavior</span> {
-    <span class="k">public</span> <span class="t">String</span> fly() { <span class="k">return</span> <span class="s">"can't fly"</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">fly</span>() { <span class="kc">return</span> <span class="s">"can't fly"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Duck</span> {
@@ -205,17 +206,17 @@ Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="ja
         <span class="k">this</span>.behavior = behavior;
     }
 
-    <span class="k">void</span> setBehavior(<span class="t">FlyBehavior</span> behavior) {
+    <span class="k">void</span> <span class="f">setBehavior</span>(<span class="t">FlyBehavior</span> behavior) {
         <span class="k">this</span>.behavior = behavior; <span class="c"><bdi>// بنبدّله وقت التشغيل</bdi></span>
     }
 
-    <span class="t">String</span> perform(<span class="t">String</span> label) {
-        <span class="k">return</span> (label != <span class="k">null</span> ? label : name) + <span class="s">": "</span> + behavior.fly();
+    <span class="t">String</span> <span class="f">perform</span>(<span class="t">String</span> label) {
+        <span class="kc">return</span> (label != <span class="k">null</span> ? label : name) + <span class="s">": "</span> + behavior.<span class="f">fly</span>();
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mallard: flies
 Rubber: can&#x27;t fly
-Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -237,12 +238,12 @@ Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="cs
 
 <span class="k">class</span> <span class="t">FlyWithWings</span> : <span class="t">IFlyBehavior</span>
 {
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Fly</span>() { <span class="k">return</span> <span class="s">"flies"</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Fly</span>() { <span class="kc">return</span> <span class="s">"flies"</span>; }
 }
 
 <span class="k">class</span> <span class="t">NoFly</span> : <span class="t">IFlyBehavior</span>
 {
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Fly</span>() { <span class="k">return</span> <span class="s">"can't fly"</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Fly</span>() { <span class="kc">return</span> <span class="s">"can't fly"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Duck</span>
@@ -264,7 +265,7 @@ Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="cs
 
     <span class="k">public</span> <span class="k">string</span> <span class="t">Perform</span>(<span class="k">string</span> label)
     {
-        <span class="k">return</span> (label ?? name) + <span class="s">": "</span> + behavior.<span class="t">Fly</span>();
+        <span class="kc">return</span> (label ?? name) + <span class="s">": "</span> + behavior.<span class="t">Fly</span>();
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mallard: flies
@@ -275,18 +276,18 @@ Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="cp
 
 <span class="k">class</span> <span class="t">FlyBehavior</span> {
 <span class="k">public</span>:
-    <span class="k">virtual</span> ~<span class="t">FlyBehavior</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string fly() <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">FlyBehavior</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">fly</span>() <span class="k">const</span> = <span class="n">0</span>;
 };
 
 <span class="k">class</span> <span class="t">FlyWithWings</span> : <span class="k">public</span> <span class="t">FlyBehavior</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string fly() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"flies"</span>; }
+    <span class="k">std</span>::string <span class="f">fly</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"flies"</span>; }
 };
 
 <span class="k">class</span> <span class="t">NoFly</span> : <span class="k">public</span> <span class="t">FlyBehavior</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string fly() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"can't fly"</span>; }
+    <span class="k">std</span>::string <span class="f">fly</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"can't fly"</span>; }
 };
 
 <span class="k">class</span> <span class="t">Duck</span> {
@@ -296,24 +297,24 @@ Rubber after upgrade: flies</code></pre></div><div role="tabpanel" data-lang="cp
 <span class="k">public</span>:
     <span class="c"><bdi>// composition: البطة عندها behavior، مش هي نفسها طيّارة</bdi></span>
     <span class="t">Duck</span>(<span class="k">std</span>::string name, <span class="k">std</span>::unique_ptr&lt;<span class="t">FlyBehavior</span>&gt; behavior)
-        : name_(name), behavior_(<span class="k">std</span>::move(behavior)) {}
+        : <span class="f">name_</span>(name), <span class="f">behavior_</span>(<span class="k">std</span>::<span class="f">move</span>(behavior)) {}
 
-    <span class="k">void</span> setBehavior(<span class="k">std</span>::unique_ptr&lt;<span class="t">FlyBehavior</span>&gt; behavior) {
-        behavior_ = <span class="k">std</span>::move(behavior); <span class="c"><bdi>// بنبدّله وقت التشغيل</bdi></span>
+    <span class="k">void</span> <span class="f">setBehavior</span>(<span class="k">std</span>::unique_ptr&lt;<span class="t">FlyBehavior</span>&gt; behavior) {
+        behavior_ = <span class="k">std</span>::<span class="f">move</span>(behavior); <span class="c"><bdi>// بنبدّله وقت التشغيل</bdi></span>
     }
 
-    <span class="k">std</span>::string perform(<span class="k">const</span> <span class="k">std</span>::string&amp; label = <span class="s">""</span>) <span class="k">const</span> {
-        <span class="k">return</span> (label.empty() ? name_ : label) + <span class="s">": "</span> + behavior_-&gt;fly();
+    <span class="k">std</span>::string <span class="f">perform</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; label = <span class="s">""</span>) <span class="k">const</span> {
+        <span class="kc">return</span> (label.<span class="f">empty</span>() ? name_ : label) + <span class="s">": "</span> + behavior_-&gt;<span class="f">fly</span>();
     }
 };
 
-<span class="k">int</span> main() {
-    <span class="t">Duck</span> mallard(<span class="s">"Mallard"</span>, <span class="k">std</span>::make_unique&lt;<span class="t">FlyWithWings</span>&gt;());
-    <span class="t">Duck</span> rubber(<span class="s">"Rubber"</span>, <span class="k">std</span>::make_unique&lt;<span class="t">NoFly</span>&gt;());
-    <span class="k">std</span>::cout &lt;&lt; mallard.perform() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; rubber.perform() &lt;&lt; <span class="s">"\n"</span>;
-    rubber.setBehavior(<span class="k">std</span>::make_unique&lt;<span class="t">FlyWithWings</span>&gt;());
-    <span class="k">std</span>::cout &lt;&lt; rubber.perform(<span class="s">"Rubber after upgrade"</span>) &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">Duck</span> <span class="f">mallard</span>(<span class="s">"Mallard"</span>, <span class="k">std</span>::make_unique&lt;<span class="t">FlyWithWings</span>&gt;());
+    <span class="t">Duck</span> <span class="f">rubber</span>(<span class="s">"Rubber"</span>, <span class="k">std</span>::make_unique&lt;<span class="t">NoFly</span>&gt;());
+    <span class="k">std</span>::cout &lt;&lt; mallard.<span class="f">perform</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; rubber.<span class="f">perform</span>() &lt;&lt; <span class="s">"\n"</span>;
+    rubber.<span class="f">setBehavior</span>(<span class="k">std</span>::make_unique&lt;<span class="t">FlyWithWings</span>&gt;());
+    <span class="k">std</span>::cout &lt;&lt; rubber.<span class="f">perform</span>(<span class="s">"Rubber after upgrade"</span>) &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mallard: flies
 Rubber: can&#x27;t fly

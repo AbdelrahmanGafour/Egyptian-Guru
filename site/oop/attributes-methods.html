@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/attributes-methods">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -38,58 +39,58 @@
 <h3>تطبقها إزاي</h3><ol class="points steps"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg></span><span>اسأل: إيه المعلومات اللي الـ object لازم يفتكرها؟ دي الخصائص.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg></span><span>اسأل: إيه الحاجات اللي ممكن تتعمل عليه؟ دي الدوال.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect class="w" x="5" y="9" width="38" height="30" rx="4"/><path class="l" d="M5 17H43"/><path class="l" d="M18 23l-6 5 6 5M30 23l6 5-6 5M26 22l-4 12"/></svg></span><span>خلّي الدوال هي اللي تغيّر الخصائص، مش الكود اللي برا.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M27 3L9 27h13l-3 18 20-26H26z"/></svg></span><span>ارجع من الدالة حاجة بتقول نجحت ولا لأ لو العملية ممكن تفشل.</span></li></ol></section>
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">class</span> <span class="t">Product</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(
         <span class="k">public</span> <span class="k">string</span> <span class="v">$name</span>,
         <span class="k">public</span> <span class="k">int</span> <span class="v">$price</span>,
         <span class="k">public</span> <span class="k">int</span> <span class="v">$stock</span>,
     ) {}
 
     <span class="c"><bdi>// بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> sell(<span class="k">int</span> <span class="v">$qty</span>): <span class="k">bool</span> {
-        <span class="k">if</span> (<span class="v">$qty</span> &gt; <span class="v">$this</span>-&gt;stock) {
-            <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">sell</span>(<span class="k">int</span> <span class="v">$qty</span>): <span class="k">bool</span> {
+        <span class="kc">if</span> (<span class="v">$qty</span> &gt; <span class="v">$this</span>-&gt;stock) {
+            <span class="kc">return</span> <span class="k">false</span>;
         }
         <span class="v">$this</span>-&gt;stock -= <span class="v">$qty</span>;
-        <span class="k">return</span> <span class="k">true</span>;
+        <span class="kc">return</span> <span class="k">true</span>;
     }
 
     <span class="c"><bdi>// بتقرا الحالة من غير ما تغيّرها</bdi></span>
-    <span class="k">public</span> <span class="k">function</span> label(): <span class="k">string</span> {
-        <span class="k">return</span> <span class="s">"{$this-&gt;name}: {$this-&gt;price} EGP, {$this-&gt;stock} left"</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">label</span>(): <span class="k">string</span> {
+        <span class="kc">return</span> <span class="s">"{$this-&gt;name}: {$this-&gt;price} EGP, {$this-&gt;stock} left"</span>;
     }
 }
 
 <span class="v">$laptop</span> = <span class="k">new</span> <span class="t">Product</span>(<span class="s">"Laptop"</span>, <span class="n">18000</span>, <span class="n">10</span>);
-<span class="k">echo</span> <span class="v">$laptop</span>-&gt;sell(<span class="n">3</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>, <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$laptop</span>-&gt;label(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$laptop</span>-&gt;sell(<span class="n">20</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>, <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$laptop</span>-&gt;label(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$laptop</span>-&gt;<span class="f">sell</span>(<span class="n">3</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>, <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$laptop</span>-&gt;<span class="f">label</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$laptop</span>-&gt;<span class="f">sell</span>(<span class="n">20</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>, <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$laptop</span>-&gt;<span class="f">label</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sold
 Laptop: 18000 EGP, 7 left
 not enough stock
 Laptop: 18000 EGP, 7 left</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Product</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, name, price, stock):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, name, price, stock):
         <span class="k">self</span>.name = name
         <span class="k">self</span>.price = price
         <span class="k">self</span>.stock = stock
 
     <span class="c"><bdi># بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة</bdi></span>
-    <span class="k">def</span> sell(<span class="k">self</span>, qty):
-        <span class="k">if</span> qty &gt; <span class="k">self</span>.stock:
-            <span class="k">return</span> <span class="k">False</span>
+    <span class="k">def</span> <span class="f">sell</span>(<span class="k">self</span>, qty):
+        <span class="kc">if</span> qty &gt; <span class="k">self</span>.stock:
+            <span class="kc">return</span> <span class="k">False</span>
         <span class="k">self</span>.stock -= qty
-        <span class="k">return</span> <span class="k">True</span>
+        <span class="kc">return</span> <span class="k">True</span>
 
     <span class="c"><bdi># بتقرا الحالة من غير ما تغيّرها</bdi></span>
-    <span class="k">def</span> label(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">f"{self.name}: {self.price} EGP, {self.stock} left"</span>
+    <span class="k">def</span> <span class="f">label</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">f"{self.name}: {self.price} EGP, {self.stock} left"</span>
 
 
 laptop = <span class="t">Product</span>(<span class="s">"Laptop"</span>, <span class="n">18000</span>, <span class="n">10</span>)
-<span class="k">print</span>(<span class="s">"sold"</span> <span class="k">if</span> laptop.sell(<span class="n">3</span>) <span class="k">else</span> <span class="s">"not enough stock"</span>)
-<span class="k">print</span>(laptop.label())
-<span class="k">print</span>(<span class="s">"sold"</span> <span class="k">if</span> laptop.sell(<span class="n">20</span>) <span class="k">else</span> <span class="s">"not enough stock"</span>)
-<span class="k">print</span>(laptop.label())
+<span class="k">print</span>(<span class="s">"sold"</span> <span class="kc">if</span> laptop.<span class="f">sell</span>(<span class="n">3</span>) <span class="kc">else</span> <span class="s">"not enough stock"</span>)
+<span class="k">print</span>(laptop.<span class="f">label</span>())
+<span class="k">print</span>(<span class="s">"sold"</span> <span class="kc">if</span> laptop.<span class="f">sell</span>(<span class="n">20</span>) <span class="kc">else</span> <span class="s">"not enough stock"</span>)
+<span class="k">print</span>(laptop.<span class="f">label</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sold
 Laptop: 18000 EGP, 7 left
 not enough stock
@@ -101,25 +102,25 @@ Laptop: 18000 EGP, 7 left</code></pre></div><div role="tabpanel" data-lang="js" 
   }
 
   <span class="c"><bdi>// بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة</bdi></span>
-  sell(qty) {
-    <span class="k">if</span> (qty &gt; <span class="k">this</span>.stock) {
-      <span class="k">return</span> <span class="k">false</span>;
+  <span class="f">sell</span>(qty) {
+    <span class="kc">if</span> (qty &gt; <span class="k">this</span>.stock) {
+      <span class="kc">return</span> <span class="k">false</span>;
     }
     <span class="k">this</span>.stock -= qty;
-    <span class="k">return</span> <span class="k">true</span>;
+    <span class="kc">return</span> <span class="k">true</span>;
   }
 
   <span class="c"><bdi>// بتقرا الحالة من غير ما تغيّرها</bdi></span>
-  label() {
-    <span class="k">return</span> <span class="s">`${this.name}: ${this.price} EGP, ${this.stock} left`</span>;
+  <span class="f">label</span>() {
+    <span class="kc">return</span> <span class="s">`${this.name}: ${this.price} EGP, ${this.stock} left`</span>;
   }
 }
 
 <span class="k">const</span> laptop = <span class="k">new</span> <span class="t">Product</span>(<span class="s">"Laptop"</span>, <span class="n">18000</span>, <span class="n">10</span>);
-console.log(laptop.sell(<span class="n">3</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>);
-console.log(laptop.label());
-console.log(laptop.sell(<span class="n">20</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>);
-console.log(laptop.label());
+console.<span class="f">log</span>(laptop.<span class="f">sell</span>(<span class="n">3</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>);
+console.<span class="f">log</span>(laptop.<span class="f">label</span>());
+console.<span class="f">log</span>(laptop.<span class="f">sell</span>(<span class="n">20</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>);
+console.<span class="f">log</span>(laptop.<span class="f">label</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sold
 Laptop: 18000 EGP, 7 left
 not enough stock
@@ -135,35 +136,35 @@ Laptop: 18000 EGP, 7 left</code></pre></div><div role="tabpanel" data-lang="ts" 
   }
 
   <span class="c"><bdi>// بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة</bdi></span>
-  sell(qty: <span class="k">number</span>): <span class="k">boolean</span> {
-    <span class="k">if</span> (qty &gt; <span class="k">this</span>.stock) {
-      <span class="k">return</span> <span class="k">false</span>;
+  <span class="f">sell</span>(qty: <span class="k">number</span>): <span class="k">boolean</span> {
+    <span class="kc">if</span> (qty &gt; <span class="k">this</span>.stock) {
+      <span class="kc">return</span> <span class="k">false</span>;
     }
     <span class="k">this</span>.stock -= qty;
-    <span class="k">return</span> <span class="k">true</span>;
+    <span class="kc">return</span> <span class="k">true</span>;
   }
 
   <span class="c"><bdi>// بتقرا الحالة من غير ما تغيّرها</bdi></span>
-  label(): <span class="k">string</span> {
-    <span class="k">return</span> <span class="s">`${this.name}: ${this.price} EGP, ${this.stock} left`</span>;
+  <span class="f">label</span>(): <span class="k">string</span> {
+    <span class="kc">return</span> <span class="s">`${this.name}: ${this.price} EGP, ${this.stock} left`</span>;
   }
 }
 
 <span class="k">const</span> laptop = <span class="k">new</span> <span class="t">Product</span>(<span class="s">"Laptop"</span>, <span class="n">18000</span>, <span class="n">10</span>);
-console.log(laptop.sell(<span class="n">3</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>);
-console.log(laptop.label());
-console.log(laptop.sell(<span class="n">20</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>);
-console.log(laptop.label());
+console.<span class="f">log</span>(laptop.<span class="f">sell</span>(<span class="n">3</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>);
+console.<span class="f">log</span>(laptop.<span class="f">label</span>());
+console.<span class="f">log</span>(laptop.<span class="f">sell</span>(<span class="n">20</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>);
+console.<span class="f">log</span>(laptop.<span class="f">label</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sold
 Laptop: 18000 EGP, 7 left
 not enough stock
 Laptop: 18000 EGP, 7 left</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Product</span> laptop = <span class="k">new</span> <span class="t">Product</span>(<span class="s">"Laptop"</span>, <span class="n">18000</span>, <span class="n">10</span>);
-        <span class="t">System</span>.out.println(laptop.sell(<span class="n">3</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>);
-        <span class="t">System</span>.out.println(laptop.label());
-        <span class="t">System</span>.out.println(laptop.sell(<span class="n">20</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>);
-        <span class="t">System</span>.out.println(laptop.label());
+        <span class="t">System</span>.out.<span class="f">println</span>(laptop.<span class="f">sell</span>(<span class="n">3</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(laptop.<span class="f">label</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(laptop.<span class="f">sell</span>(<span class="n">20</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(laptop.<span class="f">label</span>());
     }
 }
 
@@ -179,23 +180,23 @@ Laptop: 18000 EGP, 7 left</code></pre></div><div role="tabpanel" data-lang="java
     }
 
     <span class="c"><bdi>// بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة</bdi></span>
-    <span class="k">boolean</span> sell(<span class="k">int</span> qty) {
-        <span class="k">if</span> (qty &gt; stock) {
-            <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">boolean</span> <span class="f">sell</span>(<span class="k">int</span> qty) {
+        <span class="kc">if</span> (qty &gt; stock) {
+            <span class="kc">return</span> <span class="k">false</span>;
         }
         stock -= qty;
-        <span class="k">return</span> <span class="k">true</span>;
+        <span class="kc">return</span> <span class="k">true</span>;
     }
 
     <span class="c"><bdi>// بتقرا الحالة من غير ما تغيّرها</bdi></span>
-    <span class="t">String</span> label() {
-        <span class="k">return</span> name + <span class="s">": "</span> + price + <span class="s">" EGP, "</span> + stock + <span class="s">" left"</span>;
+    <span class="t">String</span> <span class="f">label</span>() {
+        <span class="kc">return</span> name + <span class="s">": "</span> + price + <span class="s">" EGP, "</span> + stock + <span class="s">" left"</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sold
 Laptop: 18000 EGP, 7 left
 not enough stock
-Laptop: 18000 EGP, 7 left</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+Laptop: 18000 EGP, 7 left</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -225,18 +226,18 @@ Laptop: 18000 EGP, 7 left</code></pre></div><div role="tabpanel" data-lang="cs" 
     <span class="c"><bdi>// بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة</bdi></span>
     <span class="k">public</span> <span class="k">bool</span> <span class="t">Sell</span>(<span class="k">int</span> qty)
     {
-        <span class="k">if</span> (qty &gt; <span class="t">Stock</span>)
+        <span class="kc">if</span> (qty &gt; <span class="t">Stock</span>)
         {
-            <span class="k">return</span> <span class="k">false</span>;
+            <span class="kc">return</span> <span class="k">false</span>;
         }
         <span class="t">Stock</span> -= qty;
-        <span class="k">return</span> <span class="k">true</span>;
+        <span class="kc">return</span> <span class="k">true</span>;
     }
 
     <span class="c"><bdi>// بتقرا الحالة من غير ما تغيّرها</bdi></span>
     <span class="k">public</span> <span class="k">string</span> <span class="t">Label</span>()
     {
-        <span class="k">return</span> <span class="t">Name</span> + <span class="s">": "</span> + <span class="t">Price</span> + <span class="s">" EGP, "</span> + <span class="t">Stock</span> + <span class="s">" left"</span>;
+        <span class="kc">return</span> <span class="t">Name</span> + <span class="s">": "</span> + <span class="t">Price</span> + <span class="s">" EGP, "</span> + <span class="t">Stock</span> + <span class="s">" left"</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sold
@@ -251,29 +252,29 @@ Laptop: 18000 EGP, 7 left</code></pre></div><div role="tabpanel" data-lang="cpp"
     <span class="k">int</span> price;
     <span class="k">int</span> stock;
 
-    <span class="t">Product</span>(<span class="k">std</span>::string name, <span class="k">int</span> price, <span class="k">int</span> stock) : name(name), price(price), stock(stock) {}
+    <span class="t">Product</span>(<span class="k">std</span>::string name, <span class="k">int</span> price, <span class="k">int</span> stock) : <span class="f">name</span>(name), <span class="f">price</span>(price), <span class="f">stock</span>(stock) {}
 
     <span class="c"><bdi>// بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة</bdi></span>
-    <span class="k">bool</span> sell(<span class="k">int</span> qty) {
-        <span class="k">if</span> (qty &gt; stock) {
-            <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">bool</span> <span class="f">sell</span>(<span class="k">int</span> qty) {
+        <span class="kc">if</span> (qty &gt; stock) {
+            <span class="kc">return</span> <span class="k">false</span>;
         }
         stock -= qty;
-        <span class="k">return</span> <span class="k">true</span>;
+        <span class="kc">return</span> <span class="k">true</span>;
     }
 
     <span class="c"><bdi>// بتقرا الحالة من غير ما تغيّرها</bdi></span>
-    <span class="k">std</span>::string label() <span class="k">const</span> {
-        <span class="k">return</span> name + <span class="s">": "</span> + <span class="k">std</span>::to_string(price) + <span class="s">" EGP, "</span> + <span class="k">std</span>::to_string(stock) + <span class="s">" left"</span>;
+    <span class="k">std</span>::string <span class="f">label</span>() <span class="k">const</span> {
+        <span class="kc">return</span> name + <span class="s">": "</span> + <span class="k">std</span>::<span class="f">to_string</span>(price) + <span class="s">" EGP, "</span> + <span class="k">std</span>::<span class="f">to_string</span>(stock) + <span class="s">" left"</span>;
     }
 };
 
-<span class="k">int</span> main() {
-    <span class="t">Product</span> laptop(<span class="s">"Laptop"</span>, <span class="n">18000</span>, <span class="n">10</span>);
-    <span class="k">std</span>::cout &lt;&lt; (laptop.sell(<span class="n">3</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>) &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; laptop.label() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; (laptop.sell(<span class="n">20</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>) &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; laptop.label() &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">Product</span> <span class="f">laptop</span>(<span class="s">"Laptop"</span>, <span class="n">18000</span>, <span class="n">10</span>);
+    <span class="k">std</span>::cout &lt;&lt; (laptop.<span class="f">sell</span>(<span class="n">3</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; laptop.<span class="f">label</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; (laptop.<span class="f">sell</span>(<span class="n">20</span>) ? <span class="s">"sold"</span> : <span class="s">"not enough stock"</span>) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; laptop.<span class="f">label</span>() &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sold
 Laptop: 18000 EGP, 7 left

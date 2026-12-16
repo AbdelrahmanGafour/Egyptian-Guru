@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="pattern c-patterns" data-base="../" data-page="patterns/memento">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,7 +40,7 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="c"><bdi>// الـ snapshot: مبيتعدلش</bdi></span>
 <span class="k">final</span> <span class="k">class</span> <span class="t">Snapshot</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(
         <span class="k">public</span> <span class="k">readonly</span> <span class="k">float</span> <span class="v">$price</span>,
         <span class="k">public</span> <span class="k">readonly</span> <span class="k">float</span> <span class="v">$discount</span>,
     ) {}
@@ -49,75 +50,75 @@
     <span class="k">private</span> <span class="k">float</span> <span class="v">$price</span> = <span class="n">0</span>;
     <span class="k">private</span> <span class="k">float</span> <span class="v">$discount</span> = <span class="n">0</span>;
 
-    <span class="k">public</span> <span class="k">function</span> edit(<span class="k">float</span> <span class="v">$price</span>, <span class="k">float</span> <span class="v">$discount</span>): <span class="k">void</span> {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">edit</span>(<span class="k">float</span> <span class="v">$price</span>, <span class="k">float</span> <span class="v">$discount</span>): <span class="k">void</span> {
         <span class="v">$this</span>-&gt;price = <span class="v">$price</span>;
         <span class="v">$this</span>-&gt;discount = <span class="v">$discount</span>;
     }
-    <span class="k">public</span> <span class="k">function</span> save(): <span class="t">Snapshot</span> { <span class="k">return</span> <span class="k">new</span> <span class="t">Snapshot</span>(<span class="v">$this</span>-&gt;price, <span class="v">$this</span>-&gt;discount); }
-    <span class="k">public</span> <span class="k">function</span> restore(<span class="t">Snapshot</span> <span class="v">$s</span>): <span class="k">void</span> {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">save</span>(): <span class="t">Snapshot</span> { <span class="kc">return</span> <span class="k">new</span> <span class="t">Snapshot</span>(<span class="v">$this</span>-&gt;price, <span class="v">$this</span>-&gt;discount); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">restore</span>(<span class="t">Snapshot</span> <span class="v">$s</span>): <span class="k">void</span> {
         <span class="v">$this</span>-&gt;price = <span class="v">$s</span>-&gt;price;
         <span class="v">$this</span>-&gt;discount = <span class="v">$s</span>-&gt;discount;
     }
-    <span class="k">public</span> <span class="k">function</span> total(): <span class="k">float</span> { <span class="k">return</span> <span class="v">$this</span>-&gt;price - <span class="v">$this</span>-&gt;discount; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">total</span>(): <span class="k">float</span> { <span class="kc">return</span> <span class="v">$this</span>-&gt;price - <span class="v">$this</span>-&gt;discount; }
 }
 
 <span class="v">$draft</span> = <span class="k">new</span> <span class="t">QuoteDraft</span>();
 <span class="v">$history</span> = [];                 <span class="c"><bdi>// الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها</bdi></span>
 
-<span class="v">$draft</span>-&gt;edit(<span class="n">10000</span>, <span class="n">500</span>);
-<span class="v">$history</span>[] = <span class="v">$draft</span>-&gt;save();
+<span class="v">$draft</span>-&gt;<span class="f">edit</span>(<span class="n">10000</span>, <span class="n">500</span>);
+<span class="v">$history</span>[] = <span class="v">$draft</span>-&gt;<span class="f">save</span>();
 
-<span class="v">$draft</span>-&gt;edit(<span class="n">10000</span>, <span class="n">4000</span>);
-<span class="k">echo</span> <span class="v">$draft</span>-&gt;total(), <span class="t">PHP_EOL</span>;
+<span class="v">$draft</span>-&gt;<span class="f">edit</span>(<span class="n">10000</span>, <span class="n">4000</span>);
+<span class="k">echo</span> <span class="v">$draft</span>-&gt;<span class="f">total</span>(), <span class="t">PHP_EOL</span>;
 
-<span class="v">$draft</span>-&gt;restore(array_pop(<span class="v">$history</span>));
-<span class="k">echo</span> <span class="v">$draft</span>-&gt;total(), <span class="t">PHP_EOL</span>;
+<span class="v">$draft</span>-&gt;<span class="f">restore</span>(<span class="f">array_pop</span>(<span class="v">$history</span>));
+<span class="k">echo</span> <span class="v">$draft</span>-&gt;<span class="f">total</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>6000
-9500</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+9500</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> dataclasses <span class="kc">import</span> dataclass
 
 
 <span class="c"><bdi># الـ snapshot: مبيتعدلش</bdi></span>
-@dataclass(frozen=<span class="k">True</span>)
+@<span class="f">dataclass</span>(frozen=<span class="k">True</span>)
 <span class="k">class</span> <span class="t">Snapshot</span>:
     price: float
     discount: float
 
 
 <span class="k">class</span> <span class="t">QuoteDraft</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>):
         <span class="k">self</span>._price = <span class="k">self</span>._discount = <span class="n">0</span>
 
-    <span class="k">def</span> edit(<span class="k">self</span>, price, discount):
+    <span class="k">def</span> <span class="f">edit</span>(<span class="k">self</span>, price, discount):
         <span class="k">self</span>._price, <span class="k">self</span>._discount = price, discount
 
-    <span class="k">def</span> save(<span class="k">self</span>) -&gt; <span class="t">Snapshot</span>:
-        <span class="k">return</span> <span class="t">Snapshot</span>(<span class="k">self</span>._price, <span class="k">self</span>._discount)
+    <span class="k">def</span> <span class="f">save</span>(<span class="k">self</span>) -&gt; <span class="t">Snapshot</span>:
+        <span class="kc">return</span> <span class="t">Snapshot</span>(<span class="k">self</span>._price, <span class="k">self</span>._discount)
 
-    <span class="k">def</span> restore(<span class="k">self</span>, snapshot: <span class="t">Snapshot</span>):
-        <span class="k">self</span>.edit(snapshot.price, snapshot.discount)
+    <span class="k">def</span> <span class="f">restore</span>(<span class="k">self</span>, snapshot: <span class="t">Snapshot</span>):
+        <span class="k">self</span>.<span class="f">edit</span>(snapshot.price, snapshot.discount)
 
-    <span class="k">def</span> total(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>._price - <span class="k">self</span>._discount
+    <span class="k">def</span> <span class="f">total</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>._price - <span class="k">self</span>._discount
 
 
 draft = <span class="t">QuoteDraft</span>()
 history = []  <span class="c"><bdi># الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها</bdi></span>
 
-draft.edit(<span class="n">10000</span>, <span class="n">500</span>)
-history.append(draft.save())
+draft.<span class="f">edit</span>(<span class="n">10000</span>, <span class="n">500</span>)
+history.<span class="f">append</span>(draft.<span class="f">save</span>())
 
-draft.edit(<span class="n">10000</span>, <span class="n">4000</span>)
-<span class="k">print</span>(draft.total())
+draft.<span class="f">edit</span>(<span class="n">10000</span>, <span class="n">4000</span>)
+<span class="k">print</span>(draft.<span class="f">total</span>())
 
-draft.restore(history.pop())
-<span class="k">print</span>(draft.total())
+draft.<span class="f">restore</span>(history.<span class="f">pop</span>())
+<span class="k">print</span>(draft.<span class="f">total</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>6000
 9500</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// الـ snapshot: مبيتعدلش</bdi></span>
 <span class="k">class</span> <span class="t">Snapshot</span> {
   <span class="k">constructor</span>(price, discount) {
     <span class="k">this</span>.price = price;
     <span class="k">this</span>.discount = discount;
-    <span class="t">Object</span>.freeze(<span class="k">this</span>);
+    <span class="t">Object</span>.<span class="f">freeze</span>(<span class="k">this</span>);
   }
 }
 
@@ -125,27 +126,27 @@ draft.restore(history.pop())
   #price = <span class="n">0</span>;
   #discount = <span class="n">0</span>;
 
-  edit(price, discount) {
+  <span class="f">edit</span>(price, discount) {
     <span class="k">this</span>.#price = price;
     <span class="k">this</span>.#discount = discount;
   }
 
-  save() { <span class="k">return</span> <span class="k">new</span> <span class="t">Snapshot</span>(<span class="k">this</span>.#price, <span class="k">this</span>.#discount); }
-  restore(snapshot) { <span class="k">this</span>.edit(snapshot.price, snapshot.discount); }
-  total() { <span class="k">return</span> <span class="k">this</span>.#price - <span class="k">this</span>.#discount; }
+  <span class="f">save</span>() { <span class="kc">return</span> <span class="k">new</span> <span class="t">Snapshot</span>(<span class="k">this</span>.#price, <span class="k">this</span>.#discount); }
+  <span class="f">restore</span>(snapshot) { <span class="k">this</span>.<span class="f">edit</span>(snapshot.price, snapshot.discount); }
+  <span class="f">total</span>() { <span class="kc">return</span> <span class="k">this</span>.#price - <span class="k">this</span>.#discount; }
 }
 
 <span class="k">const</span> draft = <span class="k">new</span> <span class="t">QuoteDraft</span>();
 <span class="k">const</span> history = []; <span class="c"><bdi>// الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها</bdi></span>
 
-draft.edit(<span class="n">10000</span>, <span class="n">500</span>);
-history.push(draft.save());
+draft.<span class="f">edit</span>(<span class="n">10000</span>, <span class="n">500</span>);
+history.<span class="f">push</span>(draft.<span class="f">save</span>());
 
-draft.edit(<span class="n">10000</span>, <span class="n">4000</span>);
-console.log(draft.total());
+draft.<span class="f">edit</span>(<span class="n">10000</span>, <span class="n">4000</span>);
+console.<span class="f">log</span>(draft.<span class="f">total</span>());
 
-draft.restore(history.pop());
-console.log(draft.total());
+draft.<span class="f">restore</span>(history.<span class="f">pop</span>());
+console.<span class="f">log</span>(draft.<span class="f">total</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>6000
 9500</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// الـ snapshot: مبيتعدلش</bdi></span>
 <span class="k">class</span> <span class="t">Snapshot</span> {
@@ -162,44 +163,44 @@ console.log(draft.total());
   <span class="k">private</span> price = <span class="n">0</span>;
   <span class="k">private</span> discount = <span class="n">0</span>;
 
-  edit(price: <span class="k">number</span>, discount: <span class="k">number</span>): <span class="k">void</span> {
+  <span class="f">edit</span>(price: <span class="k">number</span>, discount: <span class="k">number</span>): <span class="k">void</span> {
     <span class="k">this</span>.price = price;
     <span class="k">this</span>.discount = discount;
   }
 
-  save(): <span class="t">Snapshot</span> { <span class="k">return</span> <span class="k">new</span> <span class="t">Snapshot</span>(<span class="k">this</span>.price, <span class="k">this</span>.discount); }
-  restore(snapshot: <span class="t">Snapshot</span>): <span class="k">void</span> { <span class="k">this</span>.edit(snapshot.price, snapshot.discount); }
-  total(): <span class="k">number</span> { <span class="k">return</span> <span class="k">this</span>.price - <span class="k">this</span>.discount; }
+  <span class="f">save</span>(): <span class="t">Snapshot</span> { <span class="kc">return</span> <span class="k">new</span> <span class="t">Snapshot</span>(<span class="k">this</span>.price, <span class="k">this</span>.discount); }
+  <span class="f">restore</span>(snapshot: <span class="t">Snapshot</span>): <span class="k">void</span> { <span class="k">this</span>.<span class="f">edit</span>(snapshot.price, snapshot.discount); }
+  <span class="f">total</span>(): <span class="k">number</span> { <span class="kc">return</span> <span class="k">this</span>.price - <span class="k">this</span>.discount; }
 }
 
 <span class="k">const</span> draft = <span class="k">new</span> <span class="t">QuoteDraft</span>();
 <span class="k">const</span> history: <span class="t">Snapshot</span>[] = []; <span class="c"><bdi>// الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها</bdi></span>
 
-draft.edit(<span class="n">10000</span>, <span class="n">500</span>);
-history.push(draft.save());
+draft.<span class="f">edit</span>(<span class="n">10000</span>, <span class="n">500</span>);
+history.<span class="f">push</span>(draft.<span class="f">save</span>());
 
-draft.edit(<span class="n">10000</span>, <span class="n">4000</span>);
-console.log(draft.total());
+draft.<span class="f">edit</span>(<span class="n">10000</span>, <span class="n">4000</span>);
+console.<span class="f">log</span>(draft.<span class="f">total</span>());
 
-draft.restore(history.pop()!);
-console.log(draft.total());
+draft.<span class="f">restore</span>(history.<span class="f">pop</span>()!);
+console.<span class="f">log</span>(draft.<span class="f">total</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>6000
-9500</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> java.util.<span class="t">ArrayDeque</span>;
-<span class="k">import</span> java.util.<span class="t">Deque</span>;
+9500</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> java.util.<span class="t">ArrayDeque</span>;
+<span class="kc">import</span> java.util.<span class="t">Deque</span>;
 
 <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">QuoteDraft</span> draft = <span class="k">new</span> <span class="t">QuoteDraft</span>();
         <span class="t">Deque</span>&lt;<span class="t">Snapshot</span>&gt; history = <span class="k">new</span> <span class="t">ArrayDeque</span>&lt;&gt;(); <span class="c"><bdi>// الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها</bdi></span>
 
-        draft.edit(<span class="n">10000</span>, <span class="n">500</span>);
-        history.push(draft.save());
+        draft.<span class="f">edit</span>(<span class="n">10000</span>, <span class="n">500</span>);
+        history.<span class="f">push</span>(draft.<span class="f">save</span>());
 
-        draft.edit(<span class="n">10000</span>, <span class="n">4000</span>);
-        <span class="t">System</span>.out.println(draft.total());
+        draft.<span class="f">edit</span>(<span class="n">10000</span>, <span class="n">4000</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(draft.<span class="f">total</span>());
 
-        draft.restore(history.pop());
-        <span class="t">System</span>.out.println(draft.total());
+        draft.<span class="f">restore</span>(history.<span class="f">pop</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(draft.<span class="f">total</span>());
     }
 }
 
@@ -210,18 +211,18 @@ console.log(draft.total());
     <span class="k">private</span> <span class="k">int</span> price = <span class="n">0</span>;
     <span class="k">private</span> <span class="k">int</span> discount = <span class="n">0</span>;
 
-    <span class="k">void</span> edit(<span class="k">int</span> price, <span class="k">int</span> discount) {
+    <span class="k">void</span> <span class="f">edit</span>(<span class="k">int</span> price, <span class="k">int</span> discount) {
         <span class="k">this</span>.price = price;
         <span class="k">this</span>.discount = discount;
     }
 
-    <span class="t">Snapshot</span> save() { <span class="k">return</span> <span class="k">new</span> <span class="t">Snapshot</span>(price, discount); }
-    <span class="k">void</span> restore(<span class="t">Snapshot</span> snapshot) { edit(snapshot.price(), snapshot.discount()); }
-    <span class="k">int</span> total() { <span class="k">return</span> price - discount; }
+    <span class="t">Snapshot</span> <span class="f">save</span>() { <span class="kc">return</span> <span class="k">new</span> <span class="t">Snapshot</span>(price, discount); }
+    <span class="k">void</span> <span class="f">restore</span>(<span class="t">Snapshot</span> snapshot) { <span class="f">edit</span>(snapshot.<span class="f">price</span>(), snapshot.<span class="f">discount</span>()); }
+    <span class="k">int</span> <span class="f">total</span>() { <span class="kc">return</span> price - discount; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>6000
-9500</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
+9500</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
 
 <span class="k">var</span> draft = <span class="k">new</span> <span class="t">QuoteDraft</span>();
 <span class="k">var</span> history = <span class="k">new</span> <span class="t">Stack</span>&lt;<span class="t">Snapshot</span>&gt;(); <span class="c"><bdi>// الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها</bdi></span>
@@ -265,33 +266,33 @@ draft.<span class="t">Restore</span>(history.<span class="t">Pop</span>());
 
 <span class="k">class</span> <span class="t">QuoteDraft</span> {
 <span class="k">public</span>:
-    <span class="k">void</span> edit(<span class="k">int</span> price, <span class="k">int</span> discount) {
+    <span class="k">void</span> <span class="f">edit</span>(<span class="k">int</span> price, <span class="k">int</span> discount) {
         price_ = price;
         discount_ = discount;
     }
 
-    <span class="t">Snapshot</span> save() <span class="k">const</span> { <span class="k">return</span> {price_, discount_}; }
-    <span class="k">void</span> restore(<span class="k">const</span> <span class="t">Snapshot</span>&amp; snapshot) { edit(snapshot.price, snapshot.discount); }
-    <span class="k">int</span> total() <span class="k">const</span> { <span class="k">return</span> price_ - discount_; }
+    <span class="t">Snapshot</span> <span class="f">save</span>() <span class="k">const</span> { <span class="kc">return</span> {price_, discount_}; }
+    <span class="k">void</span> <span class="f">restore</span>(<span class="k">const</span> <span class="t">Snapshot</span>&amp; snapshot) { <span class="f">edit</span>(snapshot.price, snapshot.discount); }
+    <span class="k">int</span> <span class="f">total</span>() <span class="k">const</span> { <span class="kc">return</span> price_ - discount_; }
 
 <span class="k">private</span>:
     <span class="k">int</span> price_ = <span class="n">0</span>;
     <span class="k">int</span> discount_ = <span class="n">0</span>;
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="t">QuoteDraft</span> draft;
     <span class="k">std</span>::vector&lt;<span class="t">Snapshot</span>&gt; history;  <span class="c"><bdi>// الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها</bdi></span>
 
-    draft.edit(<span class="n">10000</span>, <span class="n">500</span>);
-    history.push_back(draft.save());
+    draft.<span class="f">edit</span>(<span class="n">10000</span>, <span class="n">500</span>);
+    history.<span class="f">push_back</span>(draft.<span class="f">save</span>());
 
-    draft.edit(<span class="n">10000</span>, <span class="n">4000</span>);
-    <span class="k">std</span>::cout &lt;&lt; draft.total() &lt;&lt; <span class="s">'\n'</span>;
+    draft.<span class="f">edit</span>(<span class="n">10000</span>, <span class="n">4000</span>);
+    <span class="k">std</span>::cout &lt;&lt; draft.<span class="f">total</span>() &lt;&lt; <span class="s">'\n'</span>;
 
-    draft.restore(history.back());
-    history.pop_back();
-    <span class="k">std</span>::cout &lt;&lt; draft.total() &lt;&lt; <span class="s">'\n'</span>;
+    draft.<span class="f">restore</span>(history.<span class="f">back</span>());
+    history.<span class="f">pop_back</span>();
+    <span class="k">std</span>::cout &lt;&lt; draft.<span class="f">total</span>() &lt;&lt; <span class="s">'\n'</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>6000
 9500</code></pre></div></div><h3>الكود شغال إزاي</h3><ol class="points walk"><li><span class="pa"><svg viewBox="0 0 139 71" width="139" height="71" aria-hidden="true"><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="108.6" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="94.6" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><circle class="w" cx="24" cy="24" r="13"/><path class="l" d="M29 18h-7a3 3 0 000 6h4a3 3 0 010 6h-7M24 14v4M24 30v4"/></svg><text x="108.6" y="63" direction="rtl">خصم 500</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><path class="f" d="M7 7h28l6 6v28H7z"/><rect class="w" x="15" y="7" width="16" height="11" rx="1"/><rect class="w" x="13" y="26" width="22" height="15" rx="2"/></svg><text x="30.0" y="63" direction="ltr">save()</text></g></svg></span><span>بنعمل edit بخصم 500 وناخد <code dir="ltr">save()</code>.</span></li><li><span class="pa"><svg viewBox="0 0 160 71" width="160" height="71" aria-hidden="true"><g class="a"><path d="M91.0 26H77.0"/><path d="M82.0 21l-5 5 5 5"/></g><g class="n"><circle cx="126.5" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="112.5" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><circle class="w" cx="24" cy="24" r="13"/><path class="l" d="M29 18h-7a3 3 0 000 6h4a3 3 0 010 6h-7M24 14v4M24 30v4"/></svg><text x="126.5" y="63" direction="rtl">خصم 4000</text></g><g class="n"><circle cx="37.5" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="23.5" y="12.0" aria-hidden="true"><rect class="f" x="9" y="4" width="30" height="40" rx="5"/><rect class="w" x="14" y="10" width="20" height="9" rx="2"/><circle class="d" cx="17" cy="27" r="2.4"/><circle class="d" cx="17" cy="35" r="2.4"/><circle class="d" cx="24" cy="27" r="2.4"/><circle class="d" cx="24" cy="35" r="2.4"/><circle class="d" cx="31" cy="27" r="2.4"/><circle class="d" cx="31" cy="35" r="2.4"/></svg><text x="37.5" y="63" direction="ltr">total 6000</text></g></svg></span><span>بعدين نجرب خصم 4000، فالـ total يبقى 6000.</span></li><li><span class="pa"><svg viewBox="0 0 162 71" width="162" height="71" aria-hidden="true"><g class="a"><path d="M91.0 26H77.0"/><path d="M82.0 21l-5 5 5 5"/></g><g class="n"><circle cx="127.5" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="113.5" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M17 19h12a8 8 0 010 16h-7M22 13l-6 6 6 6"/></svg><text x="127.5" y="63" direction="ltr">restore()</text></g><g class="n"><circle cx="37.5" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="23.5" y="12.0" aria-hidden="true"><rect class="f" x="9" y="4" width="30" height="40" rx="5"/><rect class="w" x="14" y="10" width="20" height="9" rx="2"/><circle class="d" cx="17" cy="27" r="2.4"/><circle class="d" cx="17" cy="35" r="2.4"/><circle class="d" cx="24" cy="27" r="2.4"/><circle class="d" cx="24" cy="35" r="2.4"/><circle class="d" cx="31" cy="27" r="2.4"/><circle class="d" cx="31" cy="35" r="2.4"/></svg><text x="37.5" y="63" direction="ltr">total 9500</text></g></svg></span><span><code dir="ltr">restore()</code> بترجّع الـ snapshot القديمة، فالـ total يرجع 9500.</span></li></ol></section>

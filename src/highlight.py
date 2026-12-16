@@ -19,6 +19,9 @@ JAVA_KW = set("abstract boolean break case catch char class continue default dou
               "while record sealed permits final override".split())
 
 
+CONTROL = set("if else elif for foreach while do switch case break continue return throw try catch finally yield await import from export except raise with pass assert default using".split())
+
+
 def highlight(code, lang):
     comment = r"#[^\n]*" if lang == "python" else r"//[^\n]*"
     string = r"""f?"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'"""
@@ -31,7 +34,7 @@ def highlight(code, lang):
         out.append(e(code[last:m.start()], quote=False))
         kind, val = m.lastgroup, m.group()
         if kind == "w":
-            kind = "k" if val in kw else ("t" if val[0].isupper() else "")
+            kind = (("kc" if val in CONTROL else "k") if val in kw else ("t" if val[0].isupper() else ("f" if code[m.end():m.end() + 1] == "(" else "")))
         text = e(val, quote=False)
         if kind == "c":
             text = f'<span class="c"><bdi>{text}</bdi></span>'
@@ -60,7 +63,7 @@ def highlight_sql(code):
         out.append(e(code[last:m.start()], quote=False))
         kind, val = m.lastgroup, m.group()
         if kind == "w":
-            kind = "k" if val.lower() in KW else ("t" if code[m.end():m.end() + 1] == "(" else "")
+            kind = ("kc" if val.lower() in CONTROL else "k") if val.lower() in KW else ("f" if code[m.end():m.end() + 1] == "(" else "")
         text = e(val, quote=False)
         if kind == "c":
             text = f'<span class="c">-- <bdi>{e(val[2:].strip(), quote=False)}</bdi></span>'

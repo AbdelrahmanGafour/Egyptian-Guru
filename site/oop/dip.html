@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/dip">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,92 +40,92 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="c"><bdi>// الـ high-level (Switch) بيعتمد على abstraction (Switchable)، مش على Bulb أو Fan مباشرة</bdi></span>
 <span class="k">interface</span> <span class="t">Switchable</span> {
-    <span class="k">public</span> <span class="k">function</span> turnOn(): <span class="k">string</span>;
-    <span class="k">public</span> <span class="k">function</span> turnOff(): <span class="k">string</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">turnOn</span>(): <span class="k">string</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">turnOff</span>(): <span class="k">string</span>;
 }
 
 <span class="k">class</span> <span class="t">Bulb</span> <span class="k">implements</span> <span class="t">Switchable</span> {
-    <span class="k">public</span> <span class="k">function</span> turnOn(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Bulb on"</span>; }
-    <span class="k">public</span> <span class="k">function</span> turnOff(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Bulb off"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">turnOn</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Bulb on"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">turnOff</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Bulb off"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Fan</span> <span class="k">implements</span> <span class="t">Switchable</span> {
-    <span class="k">public</span> <span class="k">function</span> turnOn(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Fan on"</span>; }
-    <span class="k">public</span> <span class="k">function</span> turnOff(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Fan off"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">turnOn</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Fan on"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">turnOff</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Fan off"</span>; }
 }
 
 <span class="k">class</span> <span class="t">LightSwitch</span> {
     <span class="k">private</span> <span class="k">bool</span> <span class="v">$on</span> = <span class="k">false</span>;
 
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="t">Switchable</span> <span class="v">$device</span>) {} <span class="c"><bdi>// بيجيله من برا</bdi></span>
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="t">Switchable</span> <span class="v">$device</span>) {} <span class="c"><bdi>// بيجيله من برا</bdi></span>
 
-    <span class="k">public</span> <span class="k">function</span> press(): <span class="k">string</span> {
+    <span class="k">public</span> <span class="k">function</span> <span class="f">press</span>(): <span class="k">string</span> {
         <span class="v">$this</span>-&gt;on = !<span class="v">$this</span>-&gt;on;
-        <span class="k">return</span> <span class="v">$this</span>-&gt;on ? <span class="v">$this</span>-&gt;device-&gt;turnOn() : <span class="v">$this</span>-&gt;device-&gt;turnOff();
+        <span class="kc">return</span> <span class="v">$this</span>-&gt;on ? <span class="v">$this</span>-&gt;device-&gt;<span class="f">turnOn</span>() : <span class="v">$this</span>-&gt;device-&gt;<span class="f">turnOff</span>();
     }
 }
 
 <span class="v">$bulbSwitch</span> = <span class="k">new</span> <span class="t">LightSwitch</span>(<span class="k">new</span> <span class="t">Bulb</span>());
-<span class="k">echo</span> <span class="v">$bulbSwitch</span>-&gt;press(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$bulbSwitch</span>-&gt;press(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$bulbSwitch</span>-&gt;<span class="f">press</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$bulbSwitch</span>-&gt;<span class="f">press</span>(), <span class="t">PHP_EOL</span>;
 <span class="v">$fanSwitch</span> = <span class="k">new</span> <span class="t">LightSwitch</span>(<span class="k">new</span> <span class="t">Fan</span>());
-<span class="k">echo</span> <span class="v">$fanSwitch</span>-&gt;press(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$fanSwitch</span>-&gt;<span class="f">press</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bulb on
 Bulb off
-Fan on</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">from</span> abc <span class="k">import</span> <span class="t">ABC</span>, abstractmethod
+Fan on</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> abc <span class="kc">import</span> <span class="t">ABC</span>, abstractmethod
 
 
 <span class="c"><bdi># الـ high-level (LightSwitch) بيعتمد على abstraction (Switchable)، مش على Bulb أو Fan مباشرة</bdi></span>
 <span class="k">class</span> <span class="t">Switchable</span>(<span class="t">ABC</span>):
     @abstractmethod
-    <span class="k">def</span> turn_on(<span class="k">self</span>): ...
+    <span class="k">def</span> <span class="f">turn_on</span>(<span class="k">self</span>): ...
 
     @abstractmethod
-    <span class="k">def</span> turn_off(<span class="k">self</span>): ...
+    <span class="k">def</span> <span class="f">turn_off</span>(<span class="k">self</span>): ...
 
 
 <span class="k">class</span> <span class="t">Bulb</span>(<span class="t">Switchable</span>):
-    <span class="k">def</span> turn_on(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"Bulb on"</span>
+    <span class="k">def</span> <span class="f">turn_on</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"Bulb on"</span>
 
-    <span class="k">def</span> turn_off(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"Bulb off"</span>
+    <span class="k">def</span> <span class="f">turn_off</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"Bulb off"</span>
 
 
 <span class="k">class</span> <span class="t">Fan</span>(<span class="t">Switchable</span>):
-    <span class="k">def</span> turn_on(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"Fan on"</span>
+    <span class="k">def</span> <span class="f">turn_on</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"Fan on"</span>
 
-    <span class="k">def</span> turn_off(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"Fan off"</span>
+    <span class="k">def</span> <span class="f">turn_off</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"Fan off"</span>
 
 
 <span class="k">class</span> <span class="t">LightSwitch</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, device):  <span class="c"><bdi># بيجيله من برا</bdi></span>
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, device):  <span class="c"><bdi># بيجيله من برا</bdi></span>
         <span class="k">self</span>.__device = device
         <span class="k">self</span>.__on = <span class="k">False</span>
 
-    <span class="k">def</span> press(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">press</span>(<span class="k">self</span>):
         <span class="k">self</span>.__on = <span class="k">not</span> <span class="k">self</span>.__on
-        <span class="k">return</span> <span class="k">self</span>.__device.turn_on() <span class="k">if</span> <span class="k">self</span>.__on <span class="k">else</span> <span class="k">self</span>.__device.turn_off()
+        <span class="kc">return</span> <span class="k">self</span>.__device.<span class="f">turn_on</span>() <span class="kc">if</span> <span class="k">self</span>.__on <span class="kc">else</span> <span class="k">self</span>.__device.<span class="f">turn_off</span>()
 
 
 bulb_switch = <span class="t">LightSwitch</span>(<span class="t">Bulb</span>())
-<span class="k">print</span>(bulb_switch.press())
-<span class="k">print</span>(bulb_switch.press())
+<span class="k">print</span>(bulb_switch.<span class="f">press</span>())
+<span class="k">print</span>(bulb_switch.<span class="f">press</span>())
 fan_switch = <span class="t">LightSwitch</span>(<span class="t">Fan</span>())
-<span class="k">print</span>(fan_switch.press())
+<span class="k">print</span>(fan_switch.<span class="f">press</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bulb on
 Bulb off
 Fan on</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// الـ high-level (LightSwitch) بيعتمد على أي device عنده turnOn/turnOff، مش على Bulb أو Fan مباشرة</bdi></span>
 <span class="k">class</span> <span class="t">Bulb</span> {
-  turnOn() { <span class="k">return</span> <span class="s">"Bulb on"</span>; }
-  turnOff() { <span class="k">return</span> <span class="s">"Bulb off"</span>; }
+  <span class="f">turnOn</span>() { <span class="kc">return</span> <span class="s">"Bulb on"</span>; }
+  <span class="f">turnOff</span>() { <span class="kc">return</span> <span class="s">"Bulb off"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Fan</span> {
-  turnOn() { <span class="k">return</span> <span class="s">"Fan on"</span>; }
-  turnOff() { <span class="k">return</span> <span class="s">"Fan off"</span>; }
+  <span class="f">turnOn</span>() { <span class="kc">return</span> <span class="s">"Fan on"</span>; }
+  <span class="f">turnOff</span>() { <span class="kc">return</span> <span class="s">"Fan off"</span>; }
 }
 
 <span class="k">class</span> <span class="t">LightSwitch</span> {
@@ -133,33 +134,33 @@ Fan on</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="lt
 
   <span class="k">constructor</span>(device) { <span class="k">this</span>.#device = device; } <span class="c"><bdi>// بيجيله من برا</bdi></span>
 
-  press() {
+  <span class="f">press</span>() {
     <span class="k">this</span>.#on = !<span class="k">this</span>.#on;
-    <span class="k">return</span> <span class="k">this</span>.#on ? <span class="k">this</span>.#device.turnOn() : <span class="k">this</span>.#device.turnOff();
+    <span class="kc">return</span> <span class="k">this</span>.#on ? <span class="k">this</span>.#device.<span class="f">turnOn</span>() : <span class="k">this</span>.#device.<span class="f">turnOff</span>();
   }
 }
 
 <span class="k">const</span> bulbSwitch = <span class="k">new</span> <span class="t">LightSwitch</span>(<span class="k">new</span> <span class="t">Bulb</span>());
-console.log(bulbSwitch.press());
-console.log(bulbSwitch.press());
+console.<span class="f">log</span>(bulbSwitch.<span class="f">press</span>());
+console.<span class="f">log</span>(bulbSwitch.<span class="f">press</span>());
 <span class="k">const</span> fanSwitch = <span class="k">new</span> <span class="t">LightSwitch</span>(<span class="k">new</span> <span class="t">Fan</span>());
-console.log(fanSwitch.press());
+console.<span class="f">log</span>(fanSwitch.<span class="f">press</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bulb on
 Bulb off
 Fan on</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// الـ high-level (LightSwitch) بيعتمد على abstraction (Switchable)، مش على Bulb أو Fan مباشرة</bdi></span>
 <span class="k">interface</span> <span class="t">Switchable</span> {
-  turnOn(): <span class="k">string</span>;
-  turnOff(): <span class="k">string</span>;
+  <span class="f">turnOn</span>(): <span class="k">string</span>;
+  <span class="f">turnOff</span>(): <span class="k">string</span>;
 }
 
 <span class="k">class</span> <span class="t">Bulb</span> <span class="k">implements</span> <span class="t">Switchable</span> {
-  turnOn(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Bulb on"</span>; }
-  turnOff(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Bulb off"</span>; }
+  <span class="f">turnOn</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Bulb on"</span>; }
+  <span class="f">turnOff</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Bulb off"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Fan</span> <span class="k">implements</span> <span class="t">Switchable</span> {
-  turnOn(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Fan on"</span>; }
-  turnOff(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Fan off"</span>; }
+  <span class="f">turnOn</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Fan on"</span>; }
+  <span class="f">turnOff</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Fan off"</span>; }
 }
 
 <span class="k">class</span> <span class="t">LightSwitch</span> {
@@ -168,43 +169,43 @@ Fan on</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="lt
 
   <span class="k">constructor</span>(device: <span class="t">Switchable</span>) { <span class="k">this</span>.device = device; } <span class="c"><bdi>// بيجيله من برا</bdi></span>
 
-  press(): <span class="k">string</span> {
+  <span class="f">press</span>(): <span class="k">string</span> {
     <span class="k">this</span>.on = !<span class="k">this</span>.on;
-    <span class="k">return</span> <span class="k">this</span>.on ? <span class="k">this</span>.device.turnOn() : <span class="k">this</span>.device.turnOff();
+    <span class="kc">return</span> <span class="k">this</span>.on ? <span class="k">this</span>.device.<span class="f">turnOn</span>() : <span class="k">this</span>.device.<span class="f">turnOff</span>();
   }
 }
 
 <span class="k">const</span> bulbSwitch = <span class="k">new</span> <span class="t">LightSwitch</span>(<span class="k">new</span> <span class="t">Bulb</span>());
-console.log(bulbSwitch.press());
-console.log(bulbSwitch.press());
+console.<span class="f">log</span>(bulbSwitch.<span class="f">press</span>());
+console.<span class="f">log</span>(bulbSwitch.<span class="f">press</span>());
 <span class="k">const</span> fanSwitch = <span class="k">new</span> <span class="t">LightSwitch</span>(<span class="k">new</span> <span class="t">Fan</span>());
-console.log(fanSwitch.press());
+console.<span class="f">log</span>(fanSwitch.<span class="f">press</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bulb on
 Bulb off
 Fan on</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">LightSwitch</span> bulbSwitch = <span class="k">new</span> <span class="t">LightSwitch</span>(<span class="k">new</span> <span class="t">Bulb</span>());
-        <span class="t">System</span>.out.println(bulbSwitch.press());
-        <span class="t">System</span>.out.println(bulbSwitch.press());
+        <span class="t">System</span>.out.<span class="f">println</span>(bulbSwitch.<span class="f">press</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(bulbSwitch.<span class="f">press</span>());
         <span class="t">LightSwitch</span> fanSwitch = <span class="k">new</span> <span class="t">LightSwitch</span>(<span class="k">new</span> <span class="t">Fan</span>());
-        <span class="t">System</span>.out.println(fanSwitch.press());
+        <span class="t">System</span>.out.<span class="f">println</span>(fanSwitch.<span class="f">press</span>());
     }
 }
 
 <span class="c"><bdi>// الـ high-level (LightSwitch) بيعتمد على abstraction (Switchable)، مش على Bulb أو Fan مباشرة</bdi></span>
 <span class="k">interface</span> <span class="t">Switchable</span> {
-    <span class="t">String</span> turnOn();
-    <span class="t">String</span> turnOff();
+    <span class="t">String</span> <span class="f">turnOn</span>();
+    <span class="t">String</span> <span class="f">turnOff</span>();
 }
 
 <span class="k">class</span> <span class="t">Bulb</span> <span class="k">implements</span> <span class="t">Switchable</span> {
-    <span class="k">public</span> <span class="t">String</span> turnOn() { <span class="k">return</span> <span class="s">"Bulb on"</span>; }
-    <span class="k">public</span> <span class="t">String</span> turnOff() { <span class="k">return</span> <span class="s">"Bulb off"</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">turnOn</span>() { <span class="kc">return</span> <span class="s">"Bulb on"</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">turnOff</span>() { <span class="kc">return</span> <span class="s">"Bulb off"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Fan</span> <span class="k">implements</span> <span class="t">Switchable</span> {
-    <span class="k">public</span> <span class="t">String</span> turnOn() { <span class="k">return</span> <span class="s">"Fan on"</span>; }
-    <span class="k">public</span> <span class="t">String</span> turnOff() { <span class="k">return</span> <span class="s">"Fan off"</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">turnOn</span>() { <span class="kc">return</span> <span class="s">"Fan on"</span>; }
+    <span class="k">public</span> <span class="t">String</span> <span class="f">turnOff</span>() { <span class="kc">return</span> <span class="s">"Fan off"</span>; }
 }
 
 <span class="k">class</span> <span class="t">LightSwitch</span> {
@@ -213,14 +214,14 @@ Fan on</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="
 
     <span class="t">LightSwitch</span>(<span class="t">Switchable</span> device) { <span class="k">this</span>.device = device; } <span class="c"><bdi>// بيجيله من برا</bdi></span>
 
-    <span class="t">String</span> press() {
+    <span class="t">String</span> <span class="f">press</span>() {
         on = !on;
-        <span class="k">return</span> on ? device.turnOn() : device.turnOff();
+        <span class="kc">return</span> on ? device.<span class="f">turnOn</span>() : device.<span class="f">turnOff</span>();
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bulb on
 Bulb off
-Fan on</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+Fan on</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -243,14 +244,14 @@ Fan on</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="lt
 
 <span class="k">class</span> <span class="t">Bulb</span> : <span class="t">Switchable</span>
 {
-    <span class="k">public</span> <span class="k">string</span> <span class="t">TurnOn</span>() { <span class="k">return</span> <span class="s">"Bulb on"</span>; }
-    <span class="k">public</span> <span class="k">string</span> <span class="t">TurnOff</span>() { <span class="k">return</span> <span class="s">"Bulb off"</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">TurnOn</span>() { <span class="kc">return</span> <span class="s">"Bulb on"</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">TurnOff</span>() { <span class="kc">return</span> <span class="s">"Bulb off"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Fan</span> : <span class="t">Switchable</span>
 {
-    <span class="k">public</span> <span class="k">string</span> <span class="t">TurnOn</span>() { <span class="k">return</span> <span class="s">"Fan on"</span>; }
-    <span class="k">public</span> <span class="k">string</span> <span class="t">TurnOff</span>() { <span class="k">return</span> <span class="s">"Fan off"</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">TurnOn</span>() { <span class="kc">return</span> <span class="s">"Fan on"</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">TurnOff</span>() { <span class="kc">return</span> <span class="s">"Fan off"</span>; }
 }
 
 <span class="k">class</span> <span class="t">LightSwitch</span>
@@ -263,7 +264,7 @@ Fan on</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="lt
     <span class="k">public</span> <span class="k">string</span> <span class="t">Press</span>()
     {
         on = !on;
-        <span class="k">return</span> on ? device.<span class="t">TurnOn</span>() : device.<span class="t">TurnOff</span>();
+        <span class="kc">return</span> on ? device.<span class="t">TurnOn</span>() : device.<span class="t">TurnOff</span>();
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bulb on
@@ -274,21 +275,21 @@ Fan on</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir="l
 <span class="c"><bdi>// الـ high-level (LightSwitch) بيعتمد على abstraction (Switchable)، مش على Bulb أو Fan مباشرة</bdi></span>
 <span class="k">class</span> <span class="t">Switchable</span> {
 <span class="k">public</span>:
-    <span class="k">virtual</span> ~<span class="t">Switchable</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string turnOn() <span class="k">const</span> = <span class="n">0</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string turnOff() <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">Switchable</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">turnOn</span>() <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">turnOff</span>() <span class="k">const</span> = <span class="n">0</span>;
 };
 
 <span class="k">class</span> <span class="t">Bulb</span> : <span class="k">public</span> <span class="t">Switchable</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string turnOn() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Bulb on"</span>; }
-    <span class="k">std</span>::string turnOff() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Bulb off"</span>; }
+    <span class="k">std</span>::string <span class="f">turnOn</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Bulb on"</span>; }
+    <span class="k">std</span>::string <span class="f">turnOff</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Bulb off"</span>; }
 };
 
 <span class="k">class</span> <span class="t">Fan</span> : <span class="k">public</span> <span class="t">Switchable</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string turnOn() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Fan on"</span>; }
-    <span class="k">std</span>::string turnOff() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Fan off"</span>; }
+    <span class="k">std</span>::string <span class="f">turnOn</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Fan on"</span>; }
+    <span class="k">std</span>::string <span class="f">turnOff</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Fan off"</span>; }
 };
 
 <span class="k">class</span> <span class="t">LightSwitch</span> {
@@ -296,22 +297,22 @@ Fan on</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir="l
     <span class="k">bool</span> on_ = <span class="k">false</span>;
 
 <span class="k">public</span>:
-    <span class="k">explicit</span> <span class="t">LightSwitch</span>(<span class="k">const</span> <span class="t">Switchable</span>&amp; device) : device_(device) {} <span class="c"><bdi>// بيجيله من برا</bdi></span>
+    <span class="k">explicit</span> <span class="t">LightSwitch</span>(<span class="k">const</span> <span class="t">Switchable</span>&amp; device) : <span class="f">device_</span>(device) {} <span class="c"><bdi>// بيجيله من برا</bdi></span>
 
-    <span class="k">std</span>::string press() {
+    <span class="k">std</span>::string <span class="f">press</span>() {
         on_ = !on_;
-        <span class="k">return</span> on_ ? device_.turnOn() : device_.turnOff();
+        <span class="kc">return</span> on_ ? device_.<span class="f">turnOn</span>() : device_.<span class="f">turnOff</span>();
     }
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="t">Bulb</span> bulb;
     <span class="t">Fan</span> fan;
-    <span class="t">LightSwitch</span> bulbSwitch(bulb);
-    <span class="k">std</span>::cout &lt;&lt; bulbSwitch.press() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; bulbSwitch.press() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="t">LightSwitch</span> fanSwitch(fan);
-    <span class="k">std</span>::cout &lt;&lt; fanSwitch.press() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="t">LightSwitch</span> <span class="f">bulbSwitch</span>(bulb);
+    <span class="k">std</span>::cout &lt;&lt; bulbSwitch.<span class="f">press</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; bulbSwitch.<span class="f">press</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="t">LightSwitch</span> <span class="f">fanSwitch</span>(fan);
+    <span class="k">std</span>::cout &lt;&lt; fanSwitch.<span class="f">press</span>() &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Bulb on
 Bulb off

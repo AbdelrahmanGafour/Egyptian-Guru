@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/inheritance">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -38,50 +39,50 @@
 <h3>تطبقها إزاي</h3><ol class="points steps"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg></span><span>اتأكد إن العلاقة «is-a» فعلًا (Manager is an Employee).</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="l" d="M24 14v10M10 34V24h28v10"/><rect class="f" x="17" y="4" width="14" height="11" rx="3"/><rect class="w" x="3" y="32" width="14" height="11" rx="3"/><rect class="w" x="31" y="32" width="14" height="11" rx="3"/></svg></span><span>اعمل subclass بـ <code dir="ltr">extends</code>.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M5 42V22l12 8v-8l12 8v-8h6V8h8v34z"/><rect class="w" x="11" y="34" width="6" height="5" rx="1"/><rect class="w" x="23" y="34" width="6" height="5" rx="1"/></svg></span><span>نده constructor الأب بـ <code dir="ltr">super(...)</code>.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg></span><span>ضيف الخصائص والدوال الخاصة بالـ subclass.</span></li></ol></section>
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">class</span> <span class="t">Employee</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">protected</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">protected</span> <span class="k">int</span> <span class="v">$salary</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">protected</span> <span class="k">string</span> <span class="v">$name</span>, <span class="k">protected</span> <span class="k">int</span> <span class="v">$salary</span>) {}
 
-    <span class="k">public</span> <span class="k">function</span> info(): <span class="k">string</span> {
-        <span class="k">return</span> <span class="s">"{$this-&gt;name} earns {$this-&gt;salary}"</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">info</span>(): <span class="k">string</span> {
+        <span class="kc">return</span> <span class="s">"{$this-&gt;name} earns {$this-&gt;salary}"</span>;
     }
 }
 
 <span class="k">class</span> <span class="t">Manager</span> <span class="k">extends</span> <span class="t">Employee</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">string</span> <span class="v">$name</span>, <span class="k">int</span> <span class="v">$salary</span>, <span class="k">private</span> <span class="k">int</span> <span class="v">$teamSize</span>) {
-        parent::__construct(<span class="v">$name</span>, <span class="v">$salary</span>); <span class="c"><bdi>// نده constructor الأب</bdi></span>
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">string</span> <span class="v">$name</span>, <span class="k">int</span> <span class="v">$salary</span>, <span class="k">private</span> <span class="k">int</span> <span class="v">$teamSize</span>) {
+        parent::<span class="f">__construct</span>(<span class="v">$name</span>, <span class="v">$salary</span>); <span class="c"><bdi>// نده constructor الأب</bdi></span>
     }
 
-    <span class="k">public</span> <span class="k">function</span> info(): <span class="k">string</span> {
-        <span class="k">return</span> parent::info() . <span class="s">" and leads {$this-&gt;teamSize}"</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">info</span>(): <span class="k">string</span> {
+        <span class="kc">return</span> parent::<span class="f">info</span>() . <span class="s">" and leads {$this-&gt;teamSize}"</span>;
     }
 }
 
 <span class="v">$mona</span> = <span class="k">new</span> <span class="t">Employee</span>(<span class="s">"Mona"</span>, <span class="n">8000</span>);
 <span class="v">$omar</span> = <span class="k">new</span> <span class="t">Manager</span>(<span class="s">"Omar"</span>, <span class="n">15000</span>, <span class="n">4</span>);
-<span class="k">echo</span> <span class="v">$mona</span>-&gt;info(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$omar</span>-&gt;info(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$mona</span>-&gt;<span class="f">info</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$omar</span>-&gt;<span class="f">info</span>(), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona earns 8000
 Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Employee</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, name, salary):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, name, salary):
         <span class="k">self</span>.name = name
         <span class="k">self</span>.salary = salary
 
-    <span class="k">def</span> info(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">f"{self.name} earns {self.salary}"</span>
+    <span class="k">def</span> <span class="f">info</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">f"{self.name} earns {self.salary}"</span>
 
 
 <span class="k">class</span> <span class="t">Manager</span>(<span class="t">Employee</span>):  <span class="c"><bdi># Manager ورث من Employee</bdi></span>
-    <span class="k">def</span> __init__(<span class="k">self</span>, name, salary, team_size):
-        super().__init__(name, salary)  <span class="c"><bdi># نده constructor الأب</bdi></span>
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, name, salary, team_size):
+        <span class="f">super</span>().<span class="f">__init__</span>(name, salary)  <span class="c"><bdi># نده constructor الأب</bdi></span>
         <span class="k">self</span>.team_size = team_size
 
-    <span class="k">def</span> info(<span class="k">self</span>):
-        <span class="k">return</span> super().info() + <span class="s">f" and leads {self.team_size}"</span>
+    <span class="k">def</span> <span class="f">info</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="f">super</span>().<span class="f">info</span>() + <span class="s">f" and leads {self.team_size}"</span>
 
 
 mona = <span class="t">Employee</span>(<span class="s">"Mona"</span>, <span class="n">8000</span>)
 omar = <span class="t">Manager</span>(<span class="s">"Omar"</span>, <span class="n">15000</span>, <span class="n">4</span>)
-<span class="k">print</span>(mona.info())
-<span class="k">print</span>(omar.info())
+<span class="k">print</span>(mona.<span class="f">info</span>())
+<span class="k">print</span>(omar.<span class="f">info</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona earns 8000
 Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Employee</span> {
   <span class="k">constructor</span>(name, salary) {
@@ -89,8 +90,8 @@ Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="j
     <span class="k">this</span>.salary = salary;
   }
 
-  info() {
-    <span class="k">return</span> <span class="s">`${this.name} earns ${this.salary}`</span>;
+  <span class="f">info</span>() {
+    <span class="kc">return</span> <span class="s">`${this.name} earns ${this.salary}`</span>;
   }
 }
 
@@ -100,15 +101,15 @@ Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="j
     <span class="k">this</span>.teamSize = teamSize;
   }
 
-  info() {
-    <span class="k">return</span> <span class="k">super</span>.info() + <span class="s">` and leads ${this.teamSize}`</span>;
+  <span class="f">info</span>() {
+    <span class="kc">return</span> <span class="k">super</span>.<span class="f">info</span>() + <span class="s">` and leads ${this.teamSize}`</span>;
   }
 }
 
 <span class="k">const</span> mona = <span class="k">new</span> <span class="t">Employee</span>(<span class="s">"Mona"</span>, <span class="n">8000</span>);
 <span class="k">const</span> omar = <span class="k">new</span> <span class="t">Manager</span>(<span class="s">"Omar"</span>, <span class="n">15000</span>, <span class="n">4</span>);
-console.log(mona.info());
-console.log(omar.info());
+console.<span class="f">log</span>(mona.<span class="f">info</span>());
+console.<span class="f">log</span>(omar.<span class="f">info</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona earns 8000
 Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Employee</span> {
   name: <span class="k">string</span>;
@@ -119,8 +120,8 @@ Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="t
     <span class="k">this</span>.salary = salary;
   }
 
-  info(): <span class="k">string</span> {
-    <span class="k">return</span> <span class="s">`${this.name} earns ${this.salary}`</span>;
+  <span class="f">info</span>(): <span class="k">string</span> {
+    <span class="kc">return</span> <span class="s">`${this.name} earns ${this.salary}`</span>;
   }
 }
 
@@ -132,22 +133,22 @@ Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="t
     <span class="k">this</span>.teamSize = teamSize;
   }
 
-  info(): <span class="k">string</span> {
-    <span class="k">return</span> <span class="k">super</span>.info() + <span class="s">` and leads ${this.teamSize}`</span>;
+  <span class="f">info</span>(): <span class="k">string</span> {
+    <span class="kc">return</span> <span class="k">super</span>.<span class="f">info</span>() + <span class="s">` and leads ${this.teamSize}`</span>;
   }
 }
 
 <span class="k">const</span> mona = <span class="k">new</span> <span class="t">Employee</span>(<span class="s">"Mona"</span>, <span class="n">8000</span>);
 <span class="k">const</span> omar = <span class="k">new</span> <span class="t">Manager</span>(<span class="s">"Omar"</span>, <span class="n">15000</span>, <span class="n">4</span>);
-console.log(mona.info());
-console.log(omar.info());
+console.<span class="f">log</span>(mona.<span class="f">info</span>());
+console.<span class="f">log</span>(omar.<span class="f">info</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona earns 8000
 Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Employee</span> mona = <span class="k">new</span> <span class="t">Employee</span>(<span class="s">"Mona"</span>, <span class="n">8000</span>);
         <span class="t">Employee</span> omar = <span class="k">new</span> <span class="t">Manager</span>(<span class="s">"Omar"</span>, <span class="n">15000</span>, <span class="n">4</span>);
-        <span class="t">System</span>.out.println(mona.info());
-        <span class="t">System</span>.out.println(omar.info());
+        <span class="t">System</span>.out.<span class="f">println</span>(mona.<span class="f">info</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(omar.<span class="f">info</span>());
     }
 }
 
@@ -160,8 +161,8 @@ Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="j
         <span class="k">this</span>.salary = salary;
     }
 
-    <span class="t">String</span> info() {
-        <span class="k">return</span> name + <span class="s">" earns "</span> + salary;
+    <span class="t">String</span> <span class="f">info</span>() {
+        <span class="kc">return</span> name + <span class="s">" earns "</span> + salary;
     }
 }
 
@@ -174,12 +175,12 @@ Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="j
     }
 
     @<span class="t">Override</span>
-    <span class="t">String</span> info() {
-        <span class="k">return</span> <span class="k">super</span>.info() + <span class="s">" and leads "</span> + teamSize;
+    <span class="t">String</span> <span class="f">info</span>() {
+        <span class="kc">return</span> <span class="k">super</span>.<span class="f">info</span>() + <span class="s">" and leads "</span> + teamSize;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona earns 8000
-Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -205,7 +206,7 @@ Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="c
 
     <span class="k">public</span> <span class="k">virtual</span> <span class="k">string</span> <span class="t">Info</span>()
     {
-        <span class="k">return</span> name + <span class="s">" earns "</span> + salary;
+        <span class="kc">return</span> name + <span class="s">" earns "</span> + salary;
     }
 }
 
@@ -213,14 +214,14 @@ Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="c
 {
     <span class="k">private</span> <span class="k">int</span> teamSize;
 
-    <span class="k">public</span> <span class="t">Manager</span>(<span class="k">string</span> name, <span class="k">int</span> salary, <span class="k">int</span> teamSize) : base(name, salary) <span class="c"><bdi>// نده constructor الأب</bdi></span>
+    <span class="k">public</span> <span class="t">Manager</span>(<span class="k">string</span> name, <span class="k">int</span> salary, <span class="k">int</span> teamSize) : <span class="f">base</span>(name, salary) <span class="c"><bdi>// نده constructor الأب</bdi></span>
     {
         <span class="k">this</span>.teamSize = teamSize;
     }
 
     <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Info</span>()
     {
-        <span class="k">return</span> base.<span class="t">Info</span>() + <span class="s">" and leads "</span> + teamSize;
+        <span class="kc">return</span> base.<span class="t">Info</span>() + <span class="s">" and leads "</span> + teamSize;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona earns 8000
@@ -233,11 +234,11 @@ Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="c
     <span class="k">int</span> salary;
 
 <span class="k">public</span>:
-    <span class="t">Employee</span>(<span class="k">std</span>::string name, <span class="k">int</span> salary) : name(name), salary(salary) {}
-    <span class="k">virtual</span> ~<span class="t">Employee</span>() = <span class="k">default</span>;
+    <span class="t">Employee</span>(<span class="k">std</span>::string name, <span class="k">int</span> salary) : <span class="f">name</span>(name), <span class="f">salary</span>(salary) {}
+    <span class="k">virtual</span> ~<span class="t">Employee</span>() = <span class="kc">default</span>;
 
-    <span class="k">virtual</span> <span class="k">std</span>::string info() <span class="k">const</span> {
-        <span class="k">return</span> name + <span class="s">" earns "</span> + <span class="k">std</span>::to_string(salary);
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">info</span>() <span class="k">const</span> {
+        <span class="kc">return</span> name + <span class="s">" earns "</span> + <span class="k">std</span>::<span class="f">to_string</span>(salary);
     }
 };
 
@@ -246,18 +247,18 @@ Omar earns 15000 and leads 4</code></pre></div><div role="tabpanel" data-lang="c
 
 <span class="k">public</span>:
     <span class="t">Manager</span>(<span class="k">std</span>::string name, <span class="k">int</span> salary, <span class="k">int</span> teamSize)
-        : <span class="t">Employee</span>(name, salary), teamSize(teamSize) {} <span class="c"><bdi>// نده constructor الأب</bdi></span>
+        : <span class="t">Employee</span>(name, salary), <span class="f">teamSize</span>(teamSize) {} <span class="c"><bdi>// نده constructor الأب</bdi></span>
 
-    <span class="k">std</span>::string info() <span class="k">const</span> <span class="k">override</span> {
-        <span class="k">return</span> <span class="t">Employee</span>::info() + <span class="s">" and leads "</span> + <span class="k">std</span>::to_string(teamSize);
+    <span class="k">std</span>::string <span class="f">info</span>() <span class="k">const</span> <span class="k">override</span> {
+        <span class="kc">return</span> <span class="t">Employee</span>::<span class="f">info</span>() + <span class="s">" and leads "</span> + <span class="k">std</span>::<span class="f">to_string</span>(teamSize);
     }
 };
 
-<span class="k">int</span> main() {
-    <span class="t">Employee</span> mona(<span class="s">"Mona"</span>, <span class="n">8000</span>);
-    <span class="t">Manager</span> omar(<span class="s">"Omar"</span>, <span class="n">15000</span>, <span class="n">4</span>);
-    <span class="k">std</span>::cout &lt;&lt; mona.info() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; omar.info() &lt;&lt; <span class="s">"\n"</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">Employee</span> <span class="f">mona</span>(<span class="s">"Mona"</span>, <span class="n">8000</span>);
+    <span class="t">Manager</span> <span class="f">omar</span>(<span class="s">"Omar"</span>, <span class="n">15000</span>, <span class="n">4</span>);
+    <span class="k">std</span>::cout &lt;&lt; mona.<span class="f">info</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; omar.<span class="f">info</span>() &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Mona earns 8000
 Omar earns 15000 and leads 4</code></pre></div></div><details class="try"><summary>▶ جرّب الكود بنفسك: عدّل وشغّل</summary><div class="cbox" data-mode="example"></div></details><h3>الكود شغال إزاي</h3><ol class="points walk"><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M3 24C9 14 16 10 24 10s15 4 21 14c-6 10-13 14-21 14S9 34 3 24z"/><circle class="w" cx="24" cy="24" r="8"/><circle class="d" cx="24" cy="24" r="3.5"/></svg></span><span><code dir="ltr">Manager</code> مش بيكرر <code dir="ltr">name</code> و<code dir="ltr">salary</code>، بياخدهم من <code dir="ltr">Employee</code>.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M5 42V22l12 8v-8l12 8v-8h6V8h8v34z"/><rect class="w" x="11" y="34" width="6" height="5" rx="1"/><rect class="w" x="23" y="34" width="6" height="5" rx="1"/></svg></span><span><code dir="ltr">super</code> بينده constructor الأب.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M24 4a14 14 0 019 25c-3 3-3 5-3 7H18c0-2 0-4-3-7a14 14 0 019-25z"/><path class="l" d="M19 41h10M21 45h6"/></svg></span><span><code dir="ltr">info()</code> بتاعت الـ Manager بتبني على نص الأب وبتزود عليه.</span></li><li><span class="pi"><svg class="ic" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg></span><span>الـ Employee مبيعرفش حاجة عن الـ Manager.</span></li></ol></section>

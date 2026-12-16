@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="pattern c-patterns" data-base="../" data-page="patterns/template-method">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,148 +40,148 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">Importer</span> {
     <span class="c"><bdi>// الهيكل ثابت: parse وبعدين filter وبعدين report</bdi></span>
-    <span class="k">final</span> <span class="k">public</span> <span class="k">function</span> import(<span class="k">string</span> <span class="v">$raw</span>): <span class="k">string</span> {
-        <span class="v">$rows</span> = <span class="v">$this</span>-&gt;parse(<span class="v">$raw</span>);
-        <span class="v">$valid</span> = array_filter(<span class="v">$rows</span>, <span class="k">fn</span> (<span class="k">string</span> <span class="v">$email</span>) =&gt; str_contains(<span class="v">$email</span>, <span class="s">'@'</span>));
-        <span class="k">return</span> <span class="v">$this</span>-&gt;report(count(<span class="v">$valid</span>), count(<span class="v">$rows</span>));
+    <span class="k">final</span> <span class="k">public</span> <span class="k">function</span> <span class="f">import</span>(<span class="k">string</span> <span class="v">$raw</span>): <span class="k">string</span> {
+        <span class="v">$rows</span> = <span class="v">$this</span>-&gt;<span class="f">parse</span>(<span class="v">$raw</span>);
+        <span class="v">$valid</span> = <span class="f">array_filter</span>(<span class="v">$rows</span>, <span class="k">fn</span> (<span class="k">string</span> <span class="v">$email</span>) =&gt; <span class="f">str_contains</span>(<span class="v">$email</span>, <span class="s">'@'</span>));
+        <span class="kc">return</span> <span class="v">$this</span>-&gt;<span class="f">report</span>(<span class="f">count</span>(<span class="v">$valid</span>), <span class="f">count</span>(<span class="v">$rows</span>));
     }
 
-    <span class="k">abstract</span> <span class="k">protected</span> <span class="k">function</span> parse(<span class="k">string</span> <span class="v">$raw</span>): <span class="k">array</span>;
+    <span class="k">abstract</span> <span class="k">protected</span> <span class="k">function</span> <span class="f">parse</span>(<span class="k">string</span> <span class="v">$raw</span>): <span class="k">array</span>;
 
     <span class="c"><bdi>// hook اختياري، الـ children ممكن يغيروه</bdi></span>
-    <span class="k">protected</span> <span class="k">function</span> report(<span class="k">int</span> <span class="v">$ok</span>, <span class="k">int</span> <span class="v">$all</span>): <span class="k">string</span> {
-        <span class="k">return</span> <span class="s">"imported $ok of $all"</span>;
+    <span class="k">protected</span> <span class="k">function</span> <span class="f">report</span>(<span class="k">int</span> <span class="v">$ok</span>, <span class="k">int</span> <span class="v">$all</span>): <span class="k">string</span> {
+        <span class="kc">return</span> <span class="s">"imported $ok of $all"</span>;
     }
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">CsvImporter</span> <span class="k">extends</span> <span class="t">Importer</span> {
-    <span class="k">protected</span> <span class="k">function</span> parse(<span class="k">string</span> <span class="v">$raw</span>): <span class="k">array</span> { <span class="k">return</span> explode(<span class="s">','</span>, <span class="v">$raw</span>); }
+    <span class="k">protected</span> <span class="k">function</span> <span class="f">parse</span>(<span class="k">string</span> <span class="v">$raw</span>): <span class="k">array</span> { <span class="kc">return</span> <span class="f">explode</span>(<span class="s">','</span>, <span class="v">$raw</span>); }
 }
 <span class="k">final</span> <span class="k">class</span> <span class="t">JsonImporter</span> <span class="k">extends</span> <span class="t">Importer</span> {
-    <span class="k">protected</span> <span class="k">function</span> parse(<span class="k">string</span> <span class="v">$raw</span>): <span class="k">array</span> { <span class="k">return</span> json_decode(<span class="v">$raw</span>, <span class="k">true</span>); }
+    <span class="k">protected</span> <span class="k">function</span> <span class="f">parse</span>(<span class="k">string</span> <span class="v">$raw</span>): <span class="k">array</span> { <span class="kc">return</span> <span class="f">json_decode</span>(<span class="v">$raw</span>, <span class="k">true</span>); }
 }
 
-<span class="k">echo</span> (<span class="k">new</span> <span class="t">CsvImporter</span>())-&gt;import(<span class="s">'a@x.com,broken,b@x.com'</span>), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> (<span class="k">new</span> <span class="t">JsonImporter</span>())-&gt;import(<span class="s">'["c@x.com","d@x.com"]'</span>), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> (<span class="k">new</span> <span class="t">CsvImporter</span>())-&gt;<span class="f">import</span>(<span class="s">'a@x.com,broken,b@x.com'</span>), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> (<span class="k">new</span> <span class="t">JsonImporter</span>())-&gt;<span class="f">import</span>(<span class="s">'["c@x.com","d@x.com"]'</span>), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>imported 2 of 3
-imported 2 of 2</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> json
-<span class="k">from</span> abc <span class="k">import</span> <span class="t">ABC</span>, abstractmethod
+imported 2 of 2</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> json
+<span class="kc">from</span> abc <span class="kc">import</span> <span class="t">ABC</span>, abstractmethod
 
 
 <span class="k">class</span> <span class="t">Importer</span>(<span class="t">ABC</span>):
     <span class="c"><bdi># الهيكل ثابت: parse وبعدين filter وبعدين report</bdi></span>
-    <span class="k">def</span> import_data(<span class="k">self</span>, raw: str) -&gt; str:
-        rows = <span class="k">self</span>.parse(raw)
-        valid = [email <span class="k">for</span> email <span class="k">in</span> rows <span class="k">if</span> <span class="s">"@"</span> <span class="k">in</span> email]
-        <span class="k">return</span> <span class="k">self</span>.report(len(valid), len(rows))
+    <span class="k">def</span> <span class="f">import_data</span>(<span class="k">self</span>, raw: str) -&gt; str:
+        rows = <span class="k">self</span>.<span class="f">parse</span>(raw)
+        valid = [email <span class="kc">for</span> email <span class="k">in</span> rows <span class="kc">if</span> <span class="s">"@"</span> <span class="k">in</span> email]
+        <span class="kc">return</span> <span class="k">self</span>.<span class="f">report</span>(<span class="f">len</span>(valid), <span class="f">len</span>(rows))
 
     @abstractmethod
-    <span class="k">def</span> parse(<span class="k">self</span>, raw: str) -&gt; list[str]: ...
+    <span class="k">def</span> <span class="f">parse</span>(<span class="k">self</span>, raw: str) -&gt; list[str]: ...
 
     <span class="c"><bdi># hook اختياري، الـ children ممكن يغيروه</bdi></span>
-    <span class="k">def</span> report(<span class="k">self</span>, ok, total):
-        <span class="k">return</span> <span class="s">f"imported {ok} of {total}"</span>
+    <span class="k">def</span> <span class="f">report</span>(<span class="k">self</span>, ok, total):
+        <span class="kc">return</span> <span class="s">f"imported {ok} of {total}"</span>
 
 
 <span class="k">class</span> <span class="t">CsvImporter</span>(<span class="t">Importer</span>):
-    <span class="k">def</span> parse(<span class="k">self</span>, raw):
-        <span class="k">return</span> raw.split(<span class="s">","</span>)
+    <span class="k">def</span> <span class="f">parse</span>(<span class="k">self</span>, raw):
+        <span class="kc">return</span> raw.<span class="f">split</span>(<span class="s">","</span>)
 
 
 <span class="k">class</span> <span class="t">JsonImporter</span>(<span class="t">Importer</span>):
-    <span class="k">def</span> parse(<span class="k">self</span>, raw):
-        <span class="k">return</span> json.loads(raw)
+    <span class="k">def</span> <span class="f">parse</span>(<span class="k">self</span>, raw):
+        <span class="kc">return</span> json.<span class="f">loads</span>(raw)
 
 
-<span class="k">print</span>(<span class="t">CsvImporter</span>().import_data(<span class="s">"a@x.com,broken,b@x.com"</span>))
-<span class="k">print</span>(<span class="t">JsonImporter</span>().import_data(<span class="s">'["c@x.com","d@x.com"]'</span>))
+<span class="k">print</span>(<span class="t">CsvImporter</span>().<span class="f">import_data</span>(<span class="s">"a@x.com,broken,b@x.com"</span>))
+<span class="k">print</span>(<span class="t">JsonImporter</span>().<span class="f">import_data</span>(<span class="s">'["c@x.com","d@x.com"]'</span>))
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>imported 2 of 3
 imported 2 of 2</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Importer</span> {
   <span class="c"><bdi>// الهيكل ثابت: parse وبعدين filter وبعدين report</bdi></span>
-  importData(raw) {
-    <span class="k">const</span> rows = <span class="k">this</span>.parse(raw);
-    <span class="k">const</span> valid = rows.filter((email) =&gt; email.includes(<span class="s">"@"</span>));
-    <span class="k">return</span> <span class="k">this</span>.report(valid.length, rows.length);
+  <span class="f">importData</span>(raw) {
+    <span class="k">const</span> rows = <span class="k">this</span>.<span class="f">parse</span>(raw);
+    <span class="k">const</span> valid = rows.<span class="f">filter</span>((email) =&gt; email.<span class="f">includes</span>(<span class="s">"@"</span>));
+    <span class="kc">return</span> <span class="k">this</span>.<span class="f">report</span>(valid.length, rows.length);
   }
 
-  parse(raw) { <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"subclass must implement"</span>); }
+  <span class="f">parse</span>(raw) { <span class="kc">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"subclass must implement"</span>); }
 
   <span class="c"><bdi>// hook اختياري، الـ children ممكن يغيروه</bdi></span>
-  report(ok, total) { <span class="k">return</span> <span class="s">`imported ${ok} of ${total}`</span>; }
+  <span class="f">report</span>(ok, total) { <span class="kc">return</span> <span class="s">`imported ${ok} of ${total}`</span>; }
 }
 
 <span class="k">class</span> <span class="t">CsvImporter</span> <span class="k">extends</span> <span class="t">Importer</span> {
-  parse(raw) { <span class="k">return</span> raw.split(<span class="s">","</span>); }
+  <span class="f">parse</span>(raw) { <span class="kc">return</span> raw.<span class="f">split</span>(<span class="s">","</span>); }
 }
 <span class="k">class</span> <span class="t">JsonImporter</span> <span class="k">extends</span> <span class="t">Importer</span> {
-  parse(raw) { <span class="k">return</span> <span class="t">JSON</span>.parse(raw); }
+  <span class="f">parse</span>(raw) { <span class="kc">return</span> <span class="t">JSON</span>.<span class="f">parse</span>(raw); }
 }
 
-console.log(<span class="k">new</span> <span class="t">CsvImporter</span>().importData(<span class="s">"a@x.com,broken,b@x.com"</span>));
-console.log(<span class="k">new</span> <span class="t">JsonImporter</span>().importData(<span class="s">'["c@x.com","d@x.com"]'</span>));
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">CsvImporter</span>().<span class="f">importData</span>(<span class="s">"a@x.com,broken,b@x.com"</span>));
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">JsonImporter</span>().<span class="f">importData</span>(<span class="s">'["c@x.com","d@x.com"]'</span>));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>imported 2 of 3
 imported 2 of 2</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">abstract</span> <span class="k">class</span> <span class="t">Importer</span> {
   <span class="c"><bdi>// الهيكل ثابت: parse وبعدين filter وبعدين report</bdi></span>
-  importData(raw: <span class="k">string</span>): <span class="k">string</span> {
-    <span class="k">const</span> rows = <span class="k">this</span>.parse(raw);
-    <span class="k">const</span> valid = rows.filter((email) =&gt; email.includes(<span class="s">"@"</span>));
-    <span class="k">return</span> <span class="k">this</span>.report(valid.length, rows.length);
+  <span class="f">importData</span>(raw: <span class="k">string</span>): <span class="k">string</span> {
+    <span class="k">const</span> rows = <span class="k">this</span>.<span class="f">parse</span>(raw);
+    <span class="k">const</span> valid = rows.<span class="f">filter</span>((email) =&gt; email.<span class="f">includes</span>(<span class="s">"@"</span>));
+    <span class="kc">return</span> <span class="k">this</span>.<span class="f">report</span>(valid.length, rows.length);
   }
 
-  <span class="k">protected</span> <span class="k">abstract</span> parse(raw: <span class="k">string</span>): <span class="k">string</span>[];
+  <span class="k">protected</span> <span class="k">abstract</span> <span class="f">parse</span>(raw: <span class="k">string</span>): <span class="k">string</span>[];
 
   <span class="c"><bdi>// hook اختياري، الـ children ممكن يغيروه</bdi></span>
-  <span class="k">protected</span> report(ok: <span class="k">number</span>, total: <span class="k">number</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">`imported ${ok} of ${total}`</span>; }
+  <span class="k">protected</span> <span class="f">report</span>(ok: <span class="k">number</span>, total: <span class="k">number</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">`imported ${ok} of ${total}`</span>; }
 }
 
 <span class="k">class</span> <span class="t">CsvImporter</span> <span class="k">extends</span> <span class="t">Importer</span> {
-  <span class="k">protected</span> parse(raw: <span class="k">string</span>): <span class="k">string</span>[] { <span class="k">return</span> raw.split(<span class="s">","</span>); }
+  <span class="k">protected</span> <span class="f">parse</span>(raw: <span class="k">string</span>): <span class="k">string</span>[] { <span class="kc">return</span> raw.<span class="f">split</span>(<span class="s">","</span>); }
 }
 <span class="k">class</span> <span class="t">JsonImporter</span> <span class="k">extends</span> <span class="t">Importer</span> {
-  <span class="k">protected</span> parse(raw: <span class="k">string</span>): <span class="k">string</span>[] { <span class="k">return</span> <span class="t">JSON</span>.parse(raw) <span class="k">as</span> <span class="k">string</span>[]; }
+  <span class="k">protected</span> <span class="f">parse</span>(raw: <span class="k">string</span>): <span class="k">string</span>[] { <span class="kc">return</span> <span class="t">JSON</span>.<span class="f">parse</span>(raw) <span class="k">as</span> <span class="k">string</span>[]; }
 }
 
-console.log(<span class="k">new</span> <span class="t">CsvImporter</span>().importData(<span class="s">"a@x.com,broken,b@x.com"</span>));
-console.log(<span class="k">new</span> <span class="t">JsonImporter</span>().importData(<span class="s">'["c@x.com","d@x.com"]'</span>));
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">CsvImporter</span>().<span class="f">importData</span>(<span class="s">"a@x.com,broken,b@x.com"</span>));
+console.<span class="f">log</span>(<span class="k">new</span> <span class="t">JsonImporter</span>().<span class="f">importData</span>(<span class="s">'["c@x.com","d@x.com"]'</span>));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>imported 2 of 3
-imported 2 of 2</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> java.util.<span class="t">Arrays</span>;
-<span class="k">import</span> java.util.<span class="t">List</span>;
+imported 2 of 2</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> java.util.<span class="t">Arrays</span>;
+<span class="kc">import</span> java.util.<span class="t">List</span>;
 
 <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
-        <span class="t">System</span>.out.println(<span class="k">new</span> <span class="t">CsvImporter</span>().importData(<span class="s">"a@x.com,broken,b@x.com"</span>));
-        <span class="t">System</span>.out.println(<span class="k">new</span> <span class="t">JsonImporter</span>().importData(<span class="s">"[\"c@x.com\",\"d@x.com\"]"</span>));
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="k">new</span> <span class="t">CsvImporter</span>().<span class="f">importData</span>(<span class="s">"a@x.com,broken,b@x.com"</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="k">new</span> <span class="t">JsonImporter</span>().<span class="f">importData</span>(<span class="s">"[\"c@x.com\",\"d@x.com\"]"</span>));
     }
 }
 
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">Importer</span> {
     <span class="c"><bdi>// الهيكل ثابت: parse وبعدين filter وبعدين report</bdi></span>
-    <span class="k">final</span> <span class="t">String</span> importData(<span class="t">String</span> raw) {
-        <span class="t">List</span>&lt;<span class="t">String</span>&gt; rows = parse(raw);
-        <span class="k">long</span> valid = rows.stream().filter(email -&gt; email.contains(<span class="s">"@"</span>)).count();
-        <span class="k">return</span> report(valid, rows.size());
+    <span class="k">final</span> <span class="t">String</span> <span class="f">importData</span>(<span class="t">String</span> raw) {
+        <span class="t">List</span>&lt;<span class="t">String</span>&gt; rows = <span class="f">parse</span>(raw);
+        <span class="k">long</span> valid = rows.<span class="f">stream</span>().<span class="f">filter</span>(email -&gt; email.<span class="f">contains</span>(<span class="s">"@"</span>)).<span class="f">count</span>();
+        <span class="kc">return</span> <span class="f">report</span>(valid, rows.<span class="f">size</span>());
     }
 
-    <span class="k">protected</span> <span class="k">abstract</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; parse(<span class="t">String</span> raw);
+    <span class="k">protected</span> <span class="k">abstract</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; <span class="f">parse</span>(<span class="t">String</span> raw);
 
     <span class="c"><bdi>// hook اختياري، الـ children ممكن يغيروه</bdi></span>
-    <span class="k">protected</span> <span class="t">String</span> report(<span class="k">long</span> ok, <span class="k">int</span> total) { <span class="k">return</span> <span class="s">"imported "</span> + ok + <span class="s">" of "</span> + total; }
+    <span class="k">protected</span> <span class="t">String</span> <span class="f">report</span>(<span class="k">long</span> ok, <span class="k">int</span> total) { <span class="kc">return</span> <span class="s">"imported "</span> + ok + <span class="s">" of "</span> + total; }
 }
 
 <span class="k">class</span> <span class="t">CsvImporter</span> <span class="k">extends</span> <span class="t">Importer</span> {
-    <span class="k">protected</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; parse(<span class="t">String</span> raw) { <span class="k">return</span> <span class="t">Arrays</span>.asList(raw.split(<span class="s">","</span>)); }
+    <span class="k">protected</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; <span class="f">parse</span>(<span class="t">String</span> raw) { <span class="kc">return</span> <span class="t">Arrays</span>.<span class="f">asList</span>(raw.<span class="f">split</span>(<span class="s">","</span>)); }
 }
 
 <span class="k">class</span> <span class="t">JsonImporter</span> <span class="k">extends</span> <span class="t">Importer</span> {
     <span class="c"><bdi>// parser مبسّط بدل library عشان المثال يفضل قصير</bdi></span>
-    <span class="k">protected</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; parse(<span class="t">String</span> raw) {
-        <span class="k">return</span> <span class="t">Arrays</span>.asList(raw.replaceAll(<span class="s">"[\\[\\]\"]"</span>, <span class="s">""</span>).split(<span class="s">","</span>));
+    <span class="k">protected</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; <span class="f">parse</span>(<span class="t">String</span> raw) {
+        <span class="kc">return</span> <span class="t">Arrays</span>.<span class="f">asList</span>(raw.<span class="f">replaceAll</span>(<span class="s">"[\\[\\]\"]"</span>, <span class="s">""</span>).<span class="f">split</span>(<span class="s">","</span>));
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>imported 2 of 3
-imported 2 of 2</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Linq</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Text</span>.<span class="t">Json</span>;
+imported 2 of 2</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Linq</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Text</span>.<span class="t">Json</span>;
 
 <span class="t">Console</span>.<span class="t">WriteLine</span>(<span class="k">new</span> <span class="t">CsvImporter</span>().<span class="t">ImportData</span>(<span class="s">"a@x.com,broken,b@x.com"</span>));
 <span class="t">Console</span>.<span class="t">WriteLine</span>(<span class="k">new</span> <span class="t">JsonImporter</span>().<span class="t">ImportData</span>(<span class="s">"[\"c@x.com\",\"d@x.com\"]"</span>));
@@ -192,7 +193,7 @@ imported 2 of 2</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pr
     {
         <span class="t">List</span>&lt;<span class="k">string</span>&gt; rows = <span class="t">Parse</span>(raw);
         <span class="k">int</span> valid = rows.<span class="t">Count</span>(email =&gt; email.<span class="t">Contains</span>(<span class="s">'@'</span>));
-        <span class="k">return</span> <span class="t">Report</span>(valid, rows.<span class="t">Count</span>);
+        <span class="kc">return</span> <span class="t">Report</span>(valid, rows.<span class="t">Count</span>);
     }
 
     <span class="k">protected</span> <span class="k">abstract</span> <span class="t">List</span>&lt;<span class="k">string</span>&gt; <span class="t">Parse</span>(<span class="k">string</span> raw);
@@ -219,49 +220,49 @@ imported 2 of 2</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><p
 
 <span class="k">class</span> <span class="t">Importer</span> {
 <span class="k">public</span>:
-    <span class="k">virtual</span> ~<span class="t">Importer</span>() = <span class="k">default</span>;
+    <span class="k">virtual</span> ~<span class="t">Importer</span>() = <span class="kc">default</span>;
 
     <span class="c"><bdi>// الهيكل ثابت: parse وبعدين filter وبعدين report</bdi></span>
-    <span class="k">std</span>::string importData(<span class="k">const</span> <span class="k">std</span>::string&amp; raw) <span class="k">const</span> {
-        <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; rows = parse(raw);
-        <span class="k">auto</span> valid = <span class="k">std</span>::count_if(rows.begin(), rows.end(), [](<span class="k">const</span> <span class="k">std</span>::string&amp; email) { <span class="k">return</span> email.find(<span class="s">'@'</span>) != <span class="k">std</span>::string::npos; });
-        <span class="k">return</span> report(static_cast&lt;<span class="k">int</span>&gt;(valid), static_cast&lt;<span class="k">int</span>&gt;(rows.size()));
+    <span class="k">std</span>::string <span class="f">importData</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; raw) <span class="k">const</span> {
+        <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; rows = <span class="f">parse</span>(raw);
+        <span class="k">auto</span> valid = <span class="k">std</span>::<span class="f">count_if</span>(rows.<span class="f">begin</span>(), rows.<span class="f">end</span>(), [](<span class="k">const</span> <span class="k">std</span>::string&amp; email) { <span class="kc">return</span> email.<span class="f">find</span>(<span class="s">'@'</span>) != <span class="k">std</span>::string::npos; });
+        <span class="kc">return</span> <span class="f">report</span>(static_cast&lt;<span class="k">int</span>&gt;(valid), static_cast&lt;<span class="k">int</span>&gt;(rows.<span class="f">size</span>()));
     }
 
 <span class="k">protected</span>:
-    <span class="k">virtual</span> <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; parse(<span class="k">const</span> <span class="k">std</span>::string&amp; raw) <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; <span class="f">parse</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; raw) <span class="k">const</span> = <span class="n">0</span>;
 
     <span class="c"><bdi>// hook اختياري، الـ children ممكن يغيروه</bdi></span>
-    <span class="k">virtual</span> <span class="k">std</span>::string report(<span class="k">int</span> ok, <span class="k">int</span> total) <span class="k">const</span> {
-        <span class="k">return</span> <span class="s">"imported "</span> + <span class="k">std</span>::to_string(ok) + <span class="s">" of "</span> + <span class="k">std</span>::to_string(total);
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">report</span>(<span class="k">int</span> ok, <span class="k">int</span> total) <span class="k">const</span> {
+        <span class="kc">return</span> <span class="s">"imported "</span> + <span class="k">std</span>::<span class="f">to_string</span>(ok) + <span class="s">" of "</span> + <span class="k">std</span>::<span class="f">to_string</span>(total);
     }
 
-    <span class="k">static</span> <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; split(<span class="k">const</span> <span class="k">std</span>::string&amp; text) {
+    <span class="k">static</span> <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; <span class="f">split</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; text) {
         <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; parts;
-        <span class="k">std</span>::stringstream stream(text);
-        <span class="k">for</span> (<span class="k">std</span>::string part; <span class="k">std</span>::getline(stream, part, <span class="s">','</span>);) parts.push_back(part);
-        <span class="k">return</span> parts;
+        <span class="k">std</span>::stringstream <span class="f">stream</span>(text);
+        <span class="kc">for</span> (<span class="k">std</span>::string part; <span class="k">std</span>::<span class="f">getline</span>(stream, part, <span class="s">','</span>);) parts.<span class="f">push_back</span>(part);
+        <span class="kc">return</span> parts;
     }
 };
 
 <span class="k">struct</span> <span class="t">CsvImporter</span> : <span class="t">Importer</span> {
 <span class="k">protected</span>:
-    <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; parse(<span class="k">const</span> <span class="k">std</span>::string&amp; raw) <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> split(raw); }
+    <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; <span class="f">parse</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; raw) <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="f">split</span>(raw); }
 };
 
 <span class="k">struct</span> <span class="t">JsonImporter</span> : <span class="t">Importer</span> {
 <span class="k">protected</span>:
     <span class="c"><bdi>// parser مبسّط بدل library عشان المثال يفضل قصير</bdi></span>
-    <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; parse(<span class="k">const</span> <span class="k">std</span>::string&amp; raw) <span class="k">const</span> <span class="k">override</span> {
+    <span class="k">std</span>::vector&lt;<span class="k">std</span>::string&gt; <span class="f">parse</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; raw) <span class="k">const</span> <span class="k">override</span> {
         <span class="k">std</span>::string cleaned;
-        <span class="k">for</span> (<span class="k">char</span> c : raw) <span class="k">if</span> (c != <span class="s">'['</span> &amp;&amp; c != <span class="s">']'</span> &amp;&amp; c != <span class="s">'"'</span>) cleaned += c;
-        <span class="k">return</span> split(cleaned);
+        <span class="kc">for</span> (<span class="k">char</span> c : raw) <span class="kc">if</span> (c != <span class="s">'['</span> &amp;&amp; c != <span class="s">']'</span> &amp;&amp; c != <span class="s">'"'</span>) cleaned += c;
+        <span class="kc">return</span> <span class="f">split</span>(cleaned);
     }
 };
 
-<span class="k">int</span> main() {
-    <span class="k">std</span>::cout &lt;&lt; <span class="t">CsvImporter</span>().importData(<span class="s">"a@x.com,broken,b@x.com"</span>) &lt;&lt; <span class="s">'\n'</span>;
-    <span class="k">std</span>::cout &lt;&lt; <span class="t">JsonImporter</span>().importData(<span class="s">"[\"c@x.com\",\"d@x.com\"]"</span>) &lt;&lt; <span class="s">'\n'</span>;
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="k">std</span>::cout &lt;&lt; <span class="t">CsvImporter</span>().<span class="f">importData</span>(<span class="s">"a@x.com,broken,b@x.com"</span>) &lt;&lt; <span class="s">'\n'</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="t">JsonImporter</span>().<span class="f">importData</span>(<span class="s">"[\"c@x.com\",\"d@x.com\"]"</span>) &lt;&lt; <span class="s">'\n'</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>imported 2 of 3
 imported 2 of 2</code></pre></div></div><h3>الكود شغال إزاي</h3><ol class="points walk"><li><span class="pa"><svg viewBox="0 0 297 71" width="297" height="71" aria-hidden="true"><g class="a"><path d="M232.0 26H218.0"/><path d="M223.0 21l-5 5 5 5"/></g><g class="a"><path d="M154.0 26H140.0"/><path d="M145.0 21l-5 5 5 5"/></g><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="265.6" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="251.6" y="12.0" aria-hidden="true"><path class="f" d="M11 4h18l10 10v30H11z"/><path class="w" d="M29 4v10h10"/><path class="l" d="M17 24h16M17 31h16"/></svg><text x="265.6" y="63" direction="ltr">import()</text></g><g class="n"><circle cx="186.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="172.0" y="12.0" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg><text x="186.0" y="63" direction="ltr">parse</text></g><g class="n"><circle cx="108.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="94.0" y="12.0" aria-hidden="true"><path class="f" d="M5 8h38L29 25v15l-10-5V25z"/><path class="l" d="M14 14h20"/></svg><text x="108.0" y="63" direction="ltr">filter</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><path class="l" d="M6 6v36h36"/><rect class="f" x="11" y="26" width="7" height="16" rx="1"/><rect class="d" x="21" y="18" width="7" height="24" rx="1"/><rect class="f" x="31" y="10" width="7" height="32" rx="1"/></svg><text x="30.0" y="63" direction="ltr">report</text></g></svg></span><span>الـ method الرئيسية في الأب هي اللي بتنده <code dir="ltr">parse()</code> وبعدين الـ filter وبعدين <code dir="ltr">report()</code>.</span></li><li><span class="pa"><svg viewBox="0 0 138 84" width="138" height="84" aria-hidden="true"><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="108.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="94.0" y="12.0" aria-hidden="true"><path class="f" d="M11 4h18l10 10v30H11z"/><path class="w" d="M29 4v10h10"/><path class="l" d="M17 24h16M17 31h16"/></svg><text x="108.0" y="63" direction="ltr">child</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg><text x="30.0" y="63" direction="ltr">parse()</text><text x="30.0" y="76" direction="rtl">بس</text></g></svg></span><span>كل child كتب <code dir="ltr">parse()</code> بس.</span></li><li><span class="pa"><svg viewBox="0 0 236 84" width="236" height="84" aria-hidden="true"><g class="a"><path d="M154.0 26H140.0"/><path d="M145.0 21l-5 5 5 5"/></g><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="195.8" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="181.8" y="12.0" aria-hidden="true"><path class="f" d="M5 8h38L29 25v15l-10-5V25z"/><path class="l" d="M14 14h20"/></svg><text x="195.8" y="63" direction="ltr">filter</text><text x="195.8" y="76" direction="rtl">مرة واحدة</text></g><g class="n"><circle cx="108.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="94.0" y="12.0" aria-hidden="true"><path class="f" d="M30 6a11 11 0 00-10 15L5 36l7 7 15-15a11 11 0 0015-13l-7 7-7-2-2-7z"/></svg><text x="108.0" y="63" direction="rtl">تصليح</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><circle class="f" cx="17" cy="17" r="7"/><path class="f" d="M4 40c0-9 6-14 13-14s13 5 13 14z"/><circle class="w" cx="33" cy="14" r="6"/><path class="w" d="M30 25c8-2 14 4 14 12H34"/></svg><text x="30.0" y="63" direction="rtl">للكل</text></g></svg></span><span>الـ filter مكتوب مرة واحدة، فأي تصليح فيه بيوصل للكل.</span></li></ol></section>

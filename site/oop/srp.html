@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/srp">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -41,33 +42,33 @@
 
 <span class="c"><bdi>// 1) بيحسب (منطق الفاتورة)</bdi></span>
 <span class="k">class</span> <span class="t">Invoice</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">public</span> <span class="k">int</span> <span class="v">$id</span>, <span class="k">private</span> <span class="k">array</span> <span class="v">$prices</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">public</span> <span class="k">int</span> <span class="v">$id</span>, <span class="k">private</span> <span class="k">array</span> <span class="v">$prices</span>) {}
 
-    <span class="k">public</span> <span class="k">function</span> total(): <span class="k">int</span> { <span class="k">return</span> array_sum(<span class="v">$this</span>-&gt;prices); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">total</span>(): <span class="k">int</span> { <span class="kc">return</span> <span class="f">array_sum</span>(<span class="v">$this</span>-&gt;prices); }
 }
 
 <span class="c"><bdi>// 2) بيعرض (شكل الطباعة)</bdi></span>
 <span class="k">class</span> <span class="t">InvoicePrinter</span> {
-    <span class="k">public</span> <span class="k">function</span> format(<span class="t">Invoice</span> <span class="v">$inv</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Invoice #{$inv-&gt;id} -&gt; {$inv-&gt;total()} EGP"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">format</span>(<span class="t">Invoice</span> <span class="v">$inv</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Invoice #{$inv-&gt;id} -&gt; {$inv-&gt;total()} EGP"</span>; }
 }
 
 <span class="c"><bdi>// 3) بيخزّن (التخزين)</bdi></span>
 <span class="k">class</span> <span class="t">InvoiceRepository</span> {
     <span class="k">private</span> <span class="k">array</span> <span class="v">$saved</span> = [];
 
-    <span class="k">public</span> <span class="k">function</span> save(<span class="t">Invoice</span> <span class="v">$inv</span>): <span class="k">void</span> { <span class="v">$this</span>-&gt;saved[] = <span class="v">$inv</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">save</span>(<span class="t">Invoice</span> <span class="v">$inv</span>): <span class="k">void</span> { <span class="v">$this</span>-&gt;saved[] = <span class="v">$inv</span>; }
 
-    <span class="k">public</span> <span class="k">function</span> count(): <span class="k">int</span> { <span class="k">return</span> count(<span class="v">$this</span>-&gt;saved); }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">count</span>(): <span class="k">int</span> { <span class="kc">return</span> <span class="f">count</span>(<span class="v">$this</span>-&gt;saved); }
 }
 
 <span class="v">$invoice</span> = <span class="k">new</span> <span class="t">Invoice</span>(<span class="n">1</span>, [<span class="n">100</span>, <span class="n">50</span>]);
 <span class="v">$printer</span> = <span class="k">new</span> <span class="t">InvoicePrinter</span>();
 <span class="v">$repo</span> = <span class="k">new</span> <span class="t">InvoiceRepository</span>();
 
-<span class="k">echo</span> <span class="s">"total: "</span>, <span class="v">$invoice</span>-&gt;total(), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$printer</span>-&gt;format(<span class="v">$invoice</span>), <span class="t">PHP_EOL</span>;
-<span class="v">$repo</span>-&gt;save(<span class="v">$invoice</span>);
-<span class="k">echo</span> <span class="s">"saved "</span>, <span class="v">$repo</span>-&gt;count(), <span class="s">" invoice(s)"</span>, <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="s">"total: "</span>, <span class="v">$invoice</span>-&gt;<span class="f">total</span>(), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$printer</span>-&gt;<span class="f">format</span>(<span class="v">$invoice</span>), <span class="t">PHP_EOL</span>;
+<span class="v">$repo</span>-&gt;<span class="f">save</span>(<span class="v">$invoice</span>);
+<span class="k">echo</span> <span class="s">"saved "</span>, <span class="v">$repo</span>-&gt;<span class="f">count</span>(), <span class="s">" invoice(s)"</span>, <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>total: 150
 Invoice #1 -&gt; 150 EGP
 saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi># كل class له سبب واحد بس يتغير بسببه</bdi></span>
@@ -75,40 +76,40 @@ saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="python" hid
 
 <span class="c"><bdi># 1) بيحسب (منطق الفاتورة)</bdi></span>
 <span class="k">class</span> <span class="t">Invoice</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, id, prices):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, id, prices):
         <span class="k">self</span>.id = id
         <span class="k">self</span>.__prices = prices
 
-    <span class="k">def</span> total(<span class="k">self</span>):
-        <span class="k">return</span> sum(<span class="k">self</span>.__prices)
+    <span class="k">def</span> <span class="f">total</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="f">sum</span>(<span class="k">self</span>.__prices)
 
 
 <span class="c"><bdi># 2) بيعرض (شكل الطباعة)</bdi></span>
 <span class="k">class</span> <span class="t">InvoicePrinter</span>:
-    <span class="k">def</span> format(<span class="k">self</span>, inv):
-        <span class="k">return</span> <span class="s">f"Invoice #{inv.id} -&gt; {inv.total()} EGP"</span>
+    <span class="k">def</span> <span class="f">format</span>(<span class="k">self</span>, inv):
+        <span class="kc">return</span> <span class="s">f"Invoice #{inv.id} -&gt; {inv.total()} EGP"</span>
 
 
 <span class="c"><bdi># 3) بيخزّن (التخزين)</bdi></span>
 <span class="k">class</span> <span class="t">InvoiceRepository</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>):
         <span class="k">self</span>.__saved = []
 
-    <span class="k">def</span> save(<span class="k">self</span>, inv):
-        <span class="k">self</span>.__saved.append(inv)
+    <span class="k">def</span> <span class="f">save</span>(<span class="k">self</span>, inv):
+        <span class="k">self</span>.__saved.<span class="f">append</span>(inv)
 
-    <span class="k">def</span> count(<span class="k">self</span>):
-        <span class="k">return</span> len(<span class="k">self</span>.__saved)
+    <span class="k">def</span> <span class="f">count</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="f">len</span>(<span class="k">self</span>.__saved)
 
 
 invoice = <span class="t">Invoice</span>(<span class="n">1</span>, [<span class="n">100</span>, <span class="n">50</span>])
 printer = <span class="t">InvoicePrinter</span>()
 repo = <span class="t">InvoiceRepository</span>()
 
-<span class="k">print</span>(<span class="s">"total:"</span>, invoice.total())
-<span class="k">print</span>(printer.format(invoice))
-repo.save(invoice)
-<span class="k">print</span>(<span class="s">"saved"</span>, repo.count(), <span class="s">"invoice(s)"</span>)
+<span class="k">print</span>(<span class="s">"total:"</span>, invoice.<span class="f">total</span>())
+<span class="k">print</span>(printer.<span class="f">format</span>(invoice))
+repo.<span class="f">save</span>(invoice)
+<span class="k">print</span>(<span class="s">"saved"</span>, repo.<span class="f">count</span>(), <span class="s">"invoice(s)"</span>)
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>total: 150
 Invoice #1 -&gt; 150 EGP
 saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// كل class له سبب واحد بس يتغير بسببه</bdi></span>
@@ -122,31 +123,31 @@ saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="js" hidden>
     <span class="k">this</span>.#prices = prices;
   }
 
-  total() { <span class="k">return</span> <span class="k">this</span>.#prices.reduce((a, b) =&gt; a + b, <span class="n">0</span>); }
+  <span class="f">total</span>() { <span class="kc">return</span> <span class="k">this</span>.#prices.<span class="f">reduce</span>((a, b) =&gt; a + b, <span class="n">0</span>); }
 }
 
 <span class="c"><bdi>// 2) بيعرض (شكل الطباعة)</bdi></span>
 <span class="k">class</span> <span class="t">InvoicePrinter</span> {
-  format(inv) { <span class="k">return</span> <span class="s">`Invoice #${inv.id} -&gt; ${inv.total()} EGP`</span>; }
+  <span class="f">format</span>(inv) { <span class="kc">return</span> <span class="s">`Invoice #${inv.id} -&gt; ${inv.total()} EGP`</span>; }
 }
 
 <span class="c"><bdi>// 3) بيخزّن (التخزين)</bdi></span>
 <span class="k">class</span> <span class="t">InvoiceRepository</span> {
   #saved = [];
 
-  save(inv) { <span class="k">this</span>.#saved.push(inv); }
+  <span class="f">save</span>(inv) { <span class="k">this</span>.#saved.<span class="f">push</span>(inv); }
 
-  count() { <span class="k">return</span> <span class="k">this</span>.#saved.length; }
+  <span class="f">count</span>() { <span class="kc">return</span> <span class="k">this</span>.#saved.length; }
 }
 
 <span class="k">const</span> invoice = <span class="k">new</span> <span class="t">Invoice</span>(<span class="n">1</span>, [<span class="n">100</span>, <span class="n">50</span>]);
 <span class="k">const</span> printer = <span class="k">new</span> <span class="t">InvoicePrinter</span>();
 <span class="k">const</span> repo = <span class="k">new</span> <span class="t">InvoiceRepository</span>();
 
-console.log(<span class="s">"total: "</span> + invoice.total());
-console.log(printer.format(invoice));
-repo.save(invoice);
-console.log(<span class="s">"saved "</span> + repo.count() + <span class="s">" invoice(s)"</span>);
+console.<span class="f">log</span>(<span class="s">"total: "</span> + invoice.<span class="f">total</span>());
+console.<span class="f">log</span>(printer.<span class="f">format</span>(invoice));
+repo.<span class="f">save</span>(invoice);
+console.<span class="f">log</span>(<span class="s">"saved "</span> + repo.<span class="f">count</span>() + <span class="s">" invoice(s)"</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>total: 150
 Invoice #1 -&gt; 150 EGP
 saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// كل class له سبب واحد بس يتغير بسببه</bdi></span>
@@ -161,46 +162,46 @@ saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="ts" hidden>
     <span class="k">this</span>.prices = prices;
   }
 
-  total(): <span class="k">number</span> { <span class="k">return</span> <span class="k">this</span>.prices.reduce((a, b) =&gt; a + b, <span class="n">0</span>); }
+  <span class="f">total</span>(): <span class="k">number</span> { <span class="kc">return</span> <span class="k">this</span>.prices.<span class="f">reduce</span>((a, b) =&gt; a + b, <span class="n">0</span>); }
 }
 
 <span class="c"><bdi>// 2) بيعرض (شكل الطباعة)</bdi></span>
 <span class="k">class</span> <span class="t">InvoicePrinter</span> {
-  format(inv: <span class="t">Invoice</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">`Invoice #${inv.id} -&gt; ${inv.total()} EGP`</span>; }
+  <span class="f">format</span>(inv: <span class="t">Invoice</span>): <span class="k">string</span> { <span class="kc">return</span> <span class="s">`Invoice #${inv.id} -&gt; ${inv.total()} EGP`</span>; }
 }
 
 <span class="c"><bdi>// 3) بيخزّن (التخزين)</bdi></span>
 <span class="k">class</span> <span class="t">InvoiceRepository</span> {
   <span class="k">private</span> saved: <span class="t">Invoice</span>[] = [];
 
-  save(inv: <span class="t">Invoice</span>): <span class="k">void</span> { <span class="k">this</span>.saved.push(inv); }
+  <span class="f">save</span>(inv: <span class="t">Invoice</span>): <span class="k">void</span> { <span class="k">this</span>.saved.<span class="f">push</span>(inv); }
 
-  count(): <span class="k">number</span> { <span class="k">return</span> <span class="k">this</span>.saved.length; }
+  <span class="f">count</span>(): <span class="k">number</span> { <span class="kc">return</span> <span class="k">this</span>.saved.length; }
 }
 
 <span class="k">const</span> invoice = <span class="k">new</span> <span class="t">Invoice</span>(<span class="n">1</span>, [<span class="n">100</span>, <span class="n">50</span>]);
 <span class="k">const</span> printer = <span class="k">new</span> <span class="t">InvoicePrinter</span>();
 <span class="k">const</span> repo = <span class="k">new</span> <span class="t">InvoiceRepository</span>();
 
-console.log(<span class="s">"total: "</span> + invoice.total());
-console.log(printer.format(invoice));
-repo.save(invoice);
-console.log(<span class="s">"saved "</span> + repo.count() + <span class="s">" invoice(s)"</span>);
+console.<span class="f">log</span>(<span class="s">"total: "</span> + invoice.<span class="f">total</span>());
+console.<span class="f">log</span>(printer.<span class="f">format</span>(invoice));
+repo.<span class="f">save</span>(invoice);
+console.<span class="f">log</span>(<span class="s">"saved "</span> + repo.<span class="f">count</span>() + <span class="s">" invoice(s)"</span>);
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>total: 150
 Invoice #1 -&gt; 150 EGP
-saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> java.util.<span class="t">ArrayList</span>;
-<span class="k">import</span> java.util.<span class="t">List</span>;
+saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> java.util.<span class="t">ArrayList</span>;
+<span class="kc">import</span> java.util.<span class="t">List</span>;
 
 <span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Invoice</span> invoice = <span class="k">new</span> <span class="t">Invoice</span>(<span class="n">1</span>, <span class="k">new</span> <span class="k">int</span>[] {<span class="n">100</span>, <span class="n">50</span>});
         <span class="t">InvoicePrinter</span> printer = <span class="k">new</span> <span class="t">InvoicePrinter</span>();
         <span class="t">InvoiceRepository</span> repo = <span class="k">new</span> <span class="t">InvoiceRepository</span>();
 
-        <span class="t">System</span>.out.println(<span class="s">"total: "</span> + invoice.total());
-        <span class="t">System</span>.out.println(printer.format(invoice));
-        repo.save(invoice);
-        <span class="t">System</span>.out.println(<span class="s">"saved "</span> + repo.count() + <span class="s">" invoice(s)"</span>);
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"total: "</span> + invoice.<span class="f">total</span>());
+        <span class="t">System</span>.out.<span class="f">println</span>(printer.<span class="f">format</span>(invoice));
+        repo.<span class="f">save</span>(invoice);
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"saved "</span> + repo.<span class="f">count</span>() + <span class="s">" invoice(s)"</span>);
     }
 }
 
@@ -216,30 +217,30 @@ saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="java" hidde
         <span class="k">this</span>.prices = prices;
     }
 
-    <span class="k">int</span> total() {
+    <span class="k">int</span> <span class="f">total</span>() {
         <span class="k">int</span> sum = <span class="n">0</span>;
-        <span class="k">for</span> (<span class="k">int</span> p : prices) { sum += p; }
-        <span class="k">return</span> sum;
+        <span class="kc">for</span> (<span class="k">int</span> p : prices) { sum += p; }
+        <span class="kc">return</span> sum;
     }
 }
 
 <span class="c"><bdi>// 2) بيعرض (شكل الطباعة)</bdi></span>
 <span class="k">class</span> <span class="t">InvoicePrinter</span> {
-    <span class="t">String</span> format(<span class="t">Invoice</span> inv) { <span class="k">return</span> <span class="s">"Invoice #"</span> + inv.id + <span class="s">" -&gt; "</span> + inv.total() + <span class="s">" EGP"</span>; }
+    <span class="t">String</span> <span class="f">format</span>(<span class="t">Invoice</span> inv) { <span class="kc">return</span> <span class="s">"Invoice #"</span> + inv.id + <span class="s">" -&gt; "</span> + inv.<span class="f">total</span>() + <span class="s">" EGP"</span>; }
 }
 
 <span class="c"><bdi>// 3) بيخزّن (التخزين)</bdi></span>
 <span class="k">class</span> <span class="t">InvoiceRepository</span> {
     <span class="k">private</span> <span class="k">final</span> <span class="t">List</span>&lt;<span class="t">Invoice</span>&gt; saved = <span class="k">new</span> <span class="t">ArrayList</span>&lt;&gt;();
 
-    <span class="k">void</span> save(<span class="t">Invoice</span> inv) { saved.add(inv); }
+    <span class="k">void</span> <span class="f">save</span>(<span class="t">Invoice</span> inv) { saved.<span class="f">add</span>(inv); }
 
-    <span class="k">int</span> count() { <span class="k">return</span> saved.size(); }
+    <span class="k">int</span> <span class="f">count</span>() { <span class="kc">return</span> saved.<span class="f">size</span>(); }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>total: 150
 Invoice #1 -&gt; 150 EGP
-saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
+saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -273,15 +274,15 @@ saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="cs" hidden>
     <span class="k">public</span> <span class="k">int</span> <span class="t">Total</span>()
     {
         <span class="k">int</span> sum = <span class="n">0</span>;
-        <span class="k">foreach</span> (<span class="k">int</span> p <span class="k">in</span> prices) { sum += p; }
-        <span class="k">return</span> sum;
+        <span class="kc">foreach</span> (<span class="k">int</span> p <span class="k">in</span> prices) { sum += p; }
+        <span class="kc">return</span> sum;
     }
 }
 
 <span class="c"><bdi>// 2) بيعرض (شكل الطباعة)</bdi></span>
 <span class="k">class</span> <span class="t">InvoicePrinter</span>
 {
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Format</span>(<span class="t">Invoice</span> inv) { <span class="k">return</span> <span class="s">"Invoice #"</span> + inv.<span class="t">Id</span> + <span class="s">" -&gt; "</span> + inv.<span class="t">Total</span>() + <span class="s">" EGP"</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Format</span>(<span class="t">Invoice</span> inv) { <span class="kc">return</span> <span class="s">"Invoice #"</span> + inv.<span class="t">Id</span> + <span class="s">" -&gt; "</span> + inv.<span class="t">Total</span>() + <span class="s">" EGP"</span>; }
 }
 
 <span class="c"><bdi>// 3) بيخزّن (التخزين)</bdi></span>
@@ -291,7 +292,7 @@ saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="cs" hidden>
 
     <span class="k">public</span> <span class="k">void</span> <span class="t">Save</span>(<span class="t">Invoice</span> inv) { saved.<span class="t">Add</span>(inv); }
 
-    <span class="k">public</span> <span class="k">int</span> <span class="t">Count</span>() { <span class="k">return</span> saved.<span class="t">Count</span>; }
+    <span class="k">public</span> <span class="k">int</span> <span class="t">Count</span>() { <span class="kc">return</span> saved.<span class="t">Count</span>; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>total: 150
 Invoice #1 -&gt; 150 EGP
@@ -307,22 +308,22 @@ saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="cpp" hidden
     <span class="k">std</span>::vector&lt;<span class="k">int</span>&gt; prices_;
 
 <span class="k">public</span>:
-    <span class="t">Invoice</span>(<span class="k">int</span> id, <span class="k">std</span>::vector&lt;<span class="k">int</span>&gt; prices) : id_(id), prices_(prices) {}
+    <span class="t">Invoice</span>(<span class="k">int</span> id, <span class="k">std</span>::vector&lt;<span class="k">int</span>&gt; prices) : <span class="f">id_</span>(id), <span class="f">prices_</span>(prices) {}
 
-    <span class="k">int</span> id() <span class="k">const</span> { <span class="k">return</span> id_; }
+    <span class="k">int</span> <span class="f">id</span>() <span class="k">const</span> { <span class="kc">return</span> id_; }
 
-    <span class="k">int</span> total() <span class="k">const</span> {
+    <span class="k">int</span> <span class="f">total</span>() <span class="k">const</span> {
         <span class="k">int</span> sum = <span class="n">0</span>;
-        <span class="k">for</span> (<span class="k">int</span> p : prices_) { sum += p; }
-        <span class="k">return</span> sum;
+        <span class="kc">for</span> (<span class="k">int</span> p : prices_) { sum += p; }
+        <span class="kc">return</span> sum;
     }
 };
 
 <span class="c"><bdi>// 2) بيعرض (شكل الطباعة)</bdi></span>
 <span class="k">class</span> <span class="t">InvoicePrinter</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string format(<span class="k">const</span> <span class="t">Invoice</span>&amp; inv) <span class="k">const</span> {
-        <span class="k">return</span> <span class="s">"Invoice #"</span> + <span class="k">std</span>::to_string(inv.id()) + <span class="s">" -&gt; "</span> + <span class="k">std</span>::to_string(inv.total()) + <span class="s">" EGP"</span>;
+    <span class="k">std</span>::string <span class="f">format</span>(<span class="k">const</span> <span class="t">Invoice</span>&amp; inv) <span class="k">const</span> {
+        <span class="kc">return</span> <span class="s">"Invoice #"</span> + <span class="k">std</span>::<span class="f">to_string</span>(inv.<span class="f">id</span>()) + <span class="s">" -&gt; "</span> + <span class="k">std</span>::<span class="f">to_string</span>(inv.<span class="f">total</span>()) + <span class="s">" EGP"</span>;
     }
 };
 
@@ -331,20 +332,20 @@ saved 1 invoice(s)</code></pre></div><div role="tabpanel" data-lang="cpp" hidden
     <span class="k">std</span>::vector&lt;<span class="t">Invoice</span>&gt; saved_;
 
 <span class="k">public</span>:
-    <span class="k">void</span> save(<span class="k">const</span> <span class="t">Invoice</span>&amp; inv) { saved_.push_back(inv); }
+    <span class="k">void</span> <span class="f">save</span>(<span class="k">const</span> <span class="t">Invoice</span>&amp; inv) { saved_.<span class="f">push_back</span>(inv); }
 
-    <span class="k">int</span> count() <span class="k">const</span> { <span class="k">return</span> static_cast&lt;<span class="k">int</span>&gt;(saved_.size()); }
+    <span class="k">int</span> <span class="f">count</span>() <span class="k">const</span> { <span class="kc">return</span> static_cast&lt;<span class="k">int</span>&gt;(saved_.<span class="f">size</span>()); }
 };
 
-<span class="k">int</span> main() {
-    <span class="t">Invoice</span> invoice(<span class="n">1</span>, {<span class="n">100</span>, <span class="n">50</span>});
+<span class="k">int</span> <span class="f">main</span>() {
+    <span class="t">Invoice</span> <span class="f">invoice</span>(<span class="n">1</span>, {<span class="n">100</span>, <span class="n">50</span>});
     <span class="t">InvoicePrinter</span> printer;
     <span class="t">InvoiceRepository</span> repo;
 
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"total: "</span> &lt;&lt; invoice.total() &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; printer.format(invoice) &lt;&lt; <span class="s">"\n"</span>;
-    repo.save(invoice);
-    <span class="k">std</span>::cout &lt;&lt; <span class="s">"saved "</span> &lt;&lt; repo.count() &lt;&lt; <span class="s">" invoice(s)\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"total: "</span> &lt;&lt; invoice.<span class="f">total</span>() &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; printer.<span class="f">format</span>(invoice) &lt;&lt; <span class="s">"\n"</span>;
+    repo.<span class="f">save</span>(invoice);
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"saved "</span> &lt;&lt; repo.<span class="f">count</span>() &lt;&lt; <span class="s">" invoice(s)\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>total: 150
 Invoice #1 -&gt; 150 EGP

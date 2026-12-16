@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/lsp">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,165 +40,165 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="c"><bdi>// الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر</bdi></span>
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">Bird</span> {
-    <span class="k">abstract</span> <span class="k">public</span> <span class="k">function</span> name(): <span class="k">string</span>;
+    <span class="k">abstract</span> <span class="k">public</span> <span class="k">function</span> <span class="f">name</span>(): <span class="k">string</span>;
 
-    <span class="k">public</span> <span class="k">function</span> eat(): <span class="k">string</span> { <span class="k">return</span> <span class="v">$this</span>-&gt;name() . <span class="s">" eats"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">eat</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="v">$this</span>-&gt;<span class="f">name</span>() . <span class="s">" eats"</span>; }
 }
 
 <span class="c"><bdi>// الطيارة بس هي اللي بتطير</bdi></span>
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">FlyingBird</span> <span class="k">extends</span> <span class="t">Bird</span> {
-    <span class="k">public</span> <span class="k">function</span> fly(): <span class="k">string</span> { <span class="k">return</span> <span class="v">$this</span>-&gt;name() . <span class="s">" flies"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">fly</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="v">$this</span>-&gt;<span class="f">name</span>() . <span class="s">" flies"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Sparrow</span> <span class="k">extends</span> <span class="t">FlyingBird</span> {
-    <span class="k">public</span> <span class="k">function</span> name(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Sparrow"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">name</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Sparrow"</span>; }
 }
 
 <span class="c"><bdi>// البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط</bdi></span>
 <span class="k">class</span> <span class="t">Penguin</span> <span class="k">extends</span> <span class="t">Bird</span> {
-    <span class="k">public</span> <span class="k">function</span> name(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Penguin"</span>; }
+    <span class="k">public</span> <span class="k">function</span> <span class="f">name</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Penguin"</span>; }
 }
 
-<span class="k">function</span> feed(<span class="t">Bird</span> <span class="v">$b</span>): <span class="k">void</span> { <span class="k">echo</span> <span class="v">$b</span>-&gt;eat(), <span class="t">PHP_EOL</span>; }       <span class="c"><bdi>// أي Bird</bdi></span>
-<span class="k">function</span> launch(<span class="t">FlyingBird</span> <span class="v">$b</span>): <span class="k">void</span> { <span class="k">echo</span> <span class="v">$b</span>-&gt;fly(), <span class="t">PHP_EOL</span>; } <span class="c"><bdi>// الطيارة بس</bdi></span>
+<span class="k">function</span> <span class="f">feed</span>(<span class="t">Bird</span> <span class="v">$b</span>): <span class="k">void</span> { <span class="k">echo</span> <span class="v">$b</span>-&gt;<span class="f">eat</span>(), <span class="t">PHP_EOL</span>; }       <span class="c"><bdi>// أي Bird</bdi></span>
+<span class="k">function</span> <span class="f">launch</span>(<span class="t">FlyingBird</span> <span class="v">$b</span>): <span class="k">void</span> { <span class="k">echo</span> <span class="v">$b</span>-&gt;<span class="f">fly</span>(), <span class="t">PHP_EOL</span>; } <span class="c"><bdi>// الطيارة بس</bdi></span>
 
-<span class="k">foreach</span> ([<span class="k">new</span> <span class="t">Sparrow</span>(), <span class="k">new</span> <span class="t">Penguin</span>()] <span class="k">as</span> <span class="v">$bird</span>) { feed(<span class="v">$bird</span>); }
-launch(<span class="k">new</span> <span class="t">Sparrow</span>());
+<span class="kc">foreach</span> ([<span class="k">new</span> <span class="t">Sparrow</span>(), <span class="k">new</span> <span class="t">Penguin</span>()] <span class="k">as</span> <span class="v">$bird</span>) { <span class="f">feed</span>(<span class="v">$bird</span>); }
+<span class="f">launch</span>(<span class="k">new</span> <span class="t">Sparrow</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sparrow eats
 Penguin eats
-Sparrow flies</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">from</span> abc <span class="k">import</span> <span class="t">ABC</span>, abstractmethod
+Sparrow flies</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> abc <span class="kc">import</span> <span class="t">ABC</span>, abstractmethod
 
 
 <span class="c"><bdi># الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر</bdi></span>
 <span class="k">class</span> <span class="t">Bird</span>(<span class="t">ABC</span>):
     @abstractmethod
-    <span class="k">def</span> name(<span class="k">self</span>): ...
+    <span class="k">def</span> <span class="f">name</span>(<span class="k">self</span>): ...
 
-    <span class="k">def</span> eat(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.name() + <span class="s">" eats"</span>
+    <span class="k">def</span> <span class="f">eat</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.<span class="f">name</span>() + <span class="s">" eats"</span>
 
 
 <span class="c"><bdi># الطيارة بس هي اللي بتطير</bdi></span>
 <span class="k">class</span> <span class="t">FlyingBird</span>(<span class="t">Bird</span>):
-    <span class="k">def</span> fly(<span class="k">self</span>):
-        <span class="k">return</span> <span class="k">self</span>.name() + <span class="s">" flies"</span>
+    <span class="k">def</span> <span class="f">fly</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="k">self</span>.<span class="f">name</span>() + <span class="s">" flies"</span>
 
 
 <span class="k">class</span> <span class="t">Sparrow</span>(<span class="t">FlyingBird</span>):
-    <span class="k">def</span> name(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"Sparrow"</span>
+    <span class="k">def</span> <span class="f">name</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"Sparrow"</span>
 
 
 <span class="c"><bdi># البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط</bdi></span>
 <span class="k">class</span> <span class="t">Penguin</span>(<span class="t">Bird</span>):
-    <span class="k">def</span> name(<span class="k">self</span>):
-        <span class="k">return</span> <span class="s">"Penguin"</span>
+    <span class="k">def</span> <span class="f">name</span>(<span class="k">self</span>):
+        <span class="kc">return</span> <span class="s">"Penguin"</span>
 
 
-<span class="k">def</span> feed(b):  <span class="c"><bdi># أي Bird</bdi></span>
-    <span class="k">print</span>(b.eat())
+<span class="k">def</span> <span class="f">feed</span>(b):  <span class="c"><bdi># أي Bird</bdi></span>
+    <span class="k">print</span>(b.<span class="f">eat</span>())
 
 
-<span class="k">def</span> launch(b):  <span class="c"><bdi># الطيارة بس</bdi></span>
-    <span class="k">print</span>(b.fly())
+<span class="k">def</span> <span class="f">launch</span>(b):  <span class="c"><bdi># الطيارة بس</bdi></span>
+    <span class="k">print</span>(b.<span class="f">fly</span>())
 
 
-<span class="k">for</span> bird <span class="k">in</span> [<span class="t">Sparrow</span>(), <span class="t">Penguin</span>()]:
-    feed(bird)
-launch(<span class="t">Sparrow</span>())
+<span class="kc">for</span> bird <span class="k">in</span> [<span class="t">Sparrow</span>(), <span class="t">Penguin</span>()]:
+    <span class="f">feed</span>(bird)
+<span class="f">launch</span>(<span class="t">Sparrow</span>())
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sparrow eats
 Penguin eats
 Sparrow flies</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر</bdi></span>
 <span class="k">class</span> <span class="t">Bird</span> {
-  name() { <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"not implemented"</span>); }
+  <span class="f">name</span>() { <span class="kc">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"not implemented"</span>); }
 
-  eat() { <span class="k">return</span> <span class="k">this</span>.name() + <span class="s">" eats"</span>; }
+  <span class="f">eat</span>() { <span class="kc">return</span> <span class="k">this</span>.<span class="f">name</span>() + <span class="s">" eats"</span>; }
 }
 
 <span class="c"><bdi>// الطيارة بس هي اللي بتطير</bdi></span>
 <span class="k">class</span> <span class="t">FlyingBird</span> <span class="k">extends</span> <span class="t">Bird</span> {
-  fly() { <span class="k">return</span> <span class="k">this</span>.name() + <span class="s">" flies"</span>; }
+  <span class="f">fly</span>() { <span class="kc">return</span> <span class="k">this</span>.<span class="f">name</span>() + <span class="s">" flies"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Sparrow</span> <span class="k">extends</span> <span class="t">FlyingBird</span> {
-  name() { <span class="k">return</span> <span class="s">"Sparrow"</span>; }
+  <span class="f">name</span>() { <span class="kc">return</span> <span class="s">"Sparrow"</span>; }
 }
 
 <span class="c"><bdi>// البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط</bdi></span>
 <span class="k">class</span> <span class="t">Penguin</span> <span class="k">extends</span> <span class="t">Bird</span> {
-  name() { <span class="k">return</span> <span class="s">"Penguin"</span>; }
+  <span class="f">name</span>() { <span class="kc">return</span> <span class="s">"Penguin"</span>; }
 }
 
-<span class="k">function</span> feed(b) { console.log(b.eat()); }       <span class="c"><bdi>// أي Bird</bdi></span>
-<span class="k">function</span> launch(b) { console.log(b.fly()); }     <span class="c"><bdi>// الطيارة بس</bdi></span>
+<span class="k">function</span> <span class="f">feed</span>(b) { console.<span class="f">log</span>(b.<span class="f">eat</span>()); }       <span class="c"><bdi>// أي Bird</bdi></span>
+<span class="k">function</span> <span class="f">launch</span>(b) { console.<span class="f">log</span>(b.<span class="f">fly</span>()); }     <span class="c"><bdi>// الطيارة بس</bdi></span>
 
-<span class="k">for</span> (<span class="k">const</span> bird <span class="k">of</span> [<span class="k">new</span> <span class="t">Sparrow</span>(), <span class="k">new</span> <span class="t">Penguin</span>()]) { feed(bird); }
-launch(<span class="k">new</span> <span class="t">Sparrow</span>());
+<span class="kc">for</span> (<span class="k">const</span> bird <span class="k">of</span> [<span class="k">new</span> <span class="t">Sparrow</span>(), <span class="k">new</span> <span class="t">Penguin</span>()]) { <span class="f">feed</span>(bird); }
+<span class="f">launch</span>(<span class="k">new</span> <span class="t">Sparrow</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sparrow eats
 Penguin eats
 Sparrow flies</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر</bdi></span>
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">Bird</span> {
-  <span class="k">abstract</span> name(): <span class="k">string</span>;
+  <span class="k">abstract</span> <span class="f">name</span>(): <span class="k">string</span>;
 
-  eat(): <span class="k">string</span> { <span class="k">return</span> <span class="k">this</span>.name() + <span class="s">" eats"</span>; }
+  <span class="f">eat</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="k">this</span>.<span class="f">name</span>() + <span class="s">" eats"</span>; }
 }
 
 <span class="c"><bdi>// الطيارة بس هي اللي بتطير</bdi></span>
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">FlyingBird</span> <span class="k">extends</span> <span class="t">Bird</span> {
-  fly(): <span class="k">string</span> { <span class="k">return</span> <span class="k">this</span>.name() + <span class="s">" flies"</span>; }
+  <span class="f">fly</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="k">this</span>.<span class="f">name</span>() + <span class="s">" flies"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Sparrow</span> <span class="k">extends</span> <span class="t">FlyingBird</span> {
-  name(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Sparrow"</span>; }
+  <span class="f">name</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Sparrow"</span>; }
 }
 
 <span class="c"><bdi>// البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط</bdi></span>
 <span class="k">class</span> <span class="t">Penguin</span> <span class="k">extends</span> <span class="t">Bird</span> {
-  name(): <span class="k">string</span> { <span class="k">return</span> <span class="s">"Penguin"</span>; }
+  <span class="f">name</span>(): <span class="k">string</span> { <span class="kc">return</span> <span class="s">"Penguin"</span>; }
 }
 
-<span class="k">function</span> feed(b: <span class="t">Bird</span>): <span class="k">void</span> { console.log(b.eat()); }             <span class="c"><bdi>// أي Bird</bdi></span>
-<span class="k">function</span> launch(b: <span class="t">FlyingBird</span>): <span class="k">void</span> { console.log(b.fly()); }     <span class="c"><bdi>// الطيارة بس</bdi></span>
+<span class="k">function</span> <span class="f">feed</span>(b: <span class="t">Bird</span>): <span class="k">void</span> { console.<span class="f">log</span>(b.<span class="f">eat</span>()); }             <span class="c"><bdi>// أي Bird</bdi></span>
+<span class="k">function</span> <span class="f">launch</span>(b: <span class="t">FlyingBird</span>): <span class="k">void</span> { console.<span class="f">log</span>(b.<span class="f">fly</span>()); }     <span class="c"><bdi>// الطيارة بس</bdi></span>
 
 <span class="k">const</span> birds: <span class="t">Bird</span>[] = [<span class="k">new</span> <span class="t">Sparrow</span>(), <span class="k">new</span> <span class="t">Penguin</span>()];
-<span class="k">for</span> (<span class="k">const</span> bird <span class="k">of</span> birds) { feed(bird); }
-launch(<span class="k">new</span> <span class="t">Sparrow</span>());
+<span class="kc">for</span> (<span class="k">const</span> bird <span class="k">of</span> birds) { <span class="f">feed</span>(bird); }
+<span class="f">launch</span>(<span class="k">new</span> <span class="t">Sparrow</span>());
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sparrow eats
 Penguin eats
 Sparrow flies</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">static</span> <span class="k">void</span> feed(<span class="t">Bird</span> b) { <span class="t">System</span>.out.println(b.eat()); }             <span class="c"><bdi>// أي Bird</bdi></span>
-    <span class="k">static</span> <span class="k">void</span> launch(<span class="t">FlyingBird</span> b) { <span class="t">System</span>.out.println(b.fly()); }     <span class="c"><bdi>// الطيارة بس</bdi></span>
+    <span class="k">static</span> <span class="k">void</span> <span class="f">feed</span>(<span class="t">Bird</span> b) { <span class="t">System</span>.out.<span class="f">println</span>(b.<span class="f">eat</span>()); }             <span class="c"><bdi>// أي Bird</bdi></span>
+    <span class="k">static</span> <span class="k">void</span> <span class="f">launch</span>(<span class="t">FlyingBird</span> b) { <span class="t">System</span>.out.<span class="f">println</span>(b.<span class="f">fly</span>()); }     <span class="c"><bdi>// الطيارة بس</bdi></span>
 
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Bird</span>[] birds = { <span class="k">new</span> <span class="t">Sparrow</span>(), <span class="k">new</span> <span class="t">Penguin</span>() };
-        <span class="k">for</span> (<span class="t">Bird</span> bird : birds) { feed(bird); }
-        launch(<span class="k">new</span> <span class="t">Sparrow</span>());
+        <span class="kc">for</span> (<span class="t">Bird</span> bird : birds) { <span class="f">feed</span>(bird); }
+        <span class="f">launch</span>(<span class="k">new</span> <span class="t">Sparrow</span>());
     }
 }
 
 <span class="c"><bdi>// الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر</bdi></span>
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">Bird</span> {
-    <span class="k">abstract</span> <span class="t">String</span> name();
+    <span class="k">abstract</span> <span class="t">String</span> <span class="f">name</span>();
 
-    <span class="t">String</span> eat() { <span class="k">return</span> name() + <span class="s">" eats"</span>; }
+    <span class="t">String</span> <span class="f">eat</span>() { <span class="kc">return</span> <span class="f">name</span>() + <span class="s">" eats"</span>; }
 }
 
 <span class="c"><bdi>// الطيارة بس هي اللي بتطير</bdi></span>
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">FlyingBird</span> <span class="k">extends</span> <span class="t">Bird</span> {
-    <span class="t">String</span> fly() { <span class="k">return</span> name() + <span class="s">" flies"</span>; }
+    <span class="t">String</span> <span class="f">fly</span>() { <span class="kc">return</span> <span class="f">name</span>() + <span class="s">" flies"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Sparrow</span> <span class="k">extends</span> <span class="t">FlyingBird</span> {
-    <span class="t">String</span> name() { <span class="k">return</span> <span class="s">"Sparrow"</span>; }
+    <span class="t">String</span> <span class="f">name</span>() { <span class="kc">return</span> <span class="s">"Sparrow"</span>; }
 }
 
 <span class="c"><bdi>// البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط</bdi></span>
 <span class="k">class</span> <span class="t">Penguin</span> <span class="k">extends</span> <span class="t">Bird</span> {
-    <span class="t">String</span> name() { <span class="k">return</span> <span class="s">"Penguin"</span>; }
+    <span class="t">String</span> <span class="f">name</span>() { <span class="kc">return</span> <span class="s">"Penguin"</span>; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sparrow eats
 Penguin eats
-Sparrow flies</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+Sparrow flies</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -207,7 +208,7 @@ Sparrow flies</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre 
     <span class="k">static</span> <span class="k">void</span> <span class="t">Main</span>()
     {
         <span class="t">Bird</span>[] birds = { <span class="k">new</span> <span class="t">Sparrow</span>(), <span class="k">new</span> <span class="t">Penguin</span>() };
-        <span class="k">foreach</span> (<span class="t">Bird</span> bird <span class="k">in</span> birds) { <span class="t">Feed</span>(bird); }
+        <span class="kc">foreach</span> (<span class="t">Bird</span> bird <span class="k">in</span> birds) { <span class="t">Feed</span>(bird); }
         <span class="t">Launch</span>(<span class="k">new</span> <span class="t">Sparrow</span>());
     }
 }
@@ -217,24 +218,24 @@ Sparrow flies</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre 
 {
     <span class="k">public</span> <span class="k">abstract</span> <span class="k">string</span> <span class="t">Name</span>();
 
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Eat</span>() { <span class="k">return</span> <span class="t">Name</span>() + <span class="s">" eats"</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Eat</span>() { <span class="kc">return</span> <span class="t">Name</span>() + <span class="s">" eats"</span>; }
 }
 
 <span class="c"><bdi>// الطيارة بس هي اللي بتطير</bdi></span>
 <span class="k">abstract</span> <span class="k">class</span> <span class="t">FlyingBird</span> : <span class="t">Bird</span>
 {
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Fly</span>() { <span class="k">return</span> <span class="t">Name</span>() + <span class="s">" flies"</span>; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Fly</span>() { <span class="kc">return</span> <span class="t">Name</span>() + <span class="s">" flies"</span>; }
 }
 
 <span class="k">class</span> <span class="t">Sparrow</span> : <span class="t">FlyingBird</span>
 {
-    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Name</span>() { <span class="k">return</span> <span class="s">"Sparrow"</span>; }
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Name</span>() { <span class="kc">return</span> <span class="s">"Sparrow"</span>; }
 }
 
 <span class="c"><bdi>// البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط</bdi></span>
 <span class="k">class</span> <span class="t">Penguin</span> : <span class="t">Bird</span>
 {
-    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Name</span>() { <span class="k">return</span> <span class="s">"Penguin"</span>; }
+    <span class="k">public</span> <span class="k">override</span> <span class="k">string</span> <span class="t">Name</span>() { <span class="kc">return</span> <span class="s">"Penguin"</span>; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sparrow eats
 Penguin eats
@@ -245,38 +246,38 @@ Sparrow flies</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre
 <span class="c"><bdi>// الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر</bdi></span>
 <span class="k">class</span> <span class="t">Bird</span> {
 <span class="k">public</span>:
-    <span class="k">virtual</span> ~<span class="t">Bird</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string name() <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">Bird</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> = <span class="n">0</span>;
 
-    <span class="k">std</span>::string eat() <span class="k">const</span> { <span class="k">return</span> name() + <span class="s">" eats"</span>; }
+    <span class="k">std</span>::string <span class="f">eat</span>() <span class="k">const</span> { <span class="kc">return</span> <span class="f">name</span>() + <span class="s">" eats"</span>; }
 };
 
 <span class="c"><bdi>// الطيارة بس هي اللي بتطير</bdi></span>
 <span class="k">class</span> <span class="t">FlyingBird</span> : <span class="k">public</span> <span class="t">Bird</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string fly() <span class="k">const</span> { <span class="k">return</span> name() + <span class="s">" flies"</span>; }
+    <span class="k">std</span>::string <span class="f">fly</span>() <span class="k">const</span> { <span class="kc">return</span> <span class="f">name</span>() + <span class="s">" flies"</span>; }
 };
 
 <span class="k">class</span> <span class="t">Sparrow</span> : <span class="k">public</span> <span class="t">FlyingBird</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string name() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Sparrow"</span>; }
+    <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Sparrow"</span>; }
 };
 
 <span class="c"><bdi>// البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط</bdi></span>
 <span class="k">class</span> <span class="t">Penguin</span> : <span class="k">public</span> <span class="t">Bird</span> {
 <span class="k">public</span>:
-    <span class="k">std</span>::string name() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">"Penguin"</span>; }
+    <span class="k">std</span>::string <span class="f">name</span>() <span class="k">const</span> <span class="k">override</span> { <span class="kc">return</span> <span class="s">"Penguin"</span>; }
 };
 
-<span class="k">void</span> feed(<span class="k">const</span> <span class="t">Bird</span>&amp; b) { <span class="k">std</span>::cout &lt;&lt; b.eat() &lt;&lt; <span class="s">"\n"</span>; }             <span class="c"><bdi>// أي Bird</bdi></span>
-<span class="k">void</span> launch(<span class="k">const</span> <span class="t">FlyingBird</span>&amp; b) { <span class="k">std</span>::cout &lt;&lt; b.fly() &lt;&lt; <span class="s">"\n"</span>; }     <span class="c"><bdi>// الطيارة بس</bdi></span>
+<span class="k">void</span> <span class="f">feed</span>(<span class="k">const</span> <span class="t">Bird</span>&amp; b) { <span class="k">std</span>::cout &lt;&lt; b.<span class="f">eat</span>() &lt;&lt; <span class="s">"\n"</span>; }             <span class="c"><bdi>// أي Bird</bdi></span>
+<span class="k">void</span> <span class="f">launch</span>(<span class="k">const</span> <span class="t">FlyingBird</span>&amp; b) { <span class="k">std</span>::cout &lt;&lt; b.<span class="f">fly</span>() &lt;&lt; <span class="s">"\n"</span>; }     <span class="c"><bdi>// الطيارة بس</bdi></span>
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="t">Sparrow</span> sparrow;
     <span class="t">Penguin</span> penguin;
     <span class="k">std</span>::vector&lt;<span class="k">const</span> <span class="t">Bird</span>*&gt; birds = {&amp;sparrow, &amp;penguin};
-    <span class="k">for</span> (<span class="k">const</span> <span class="t">Bird</span>* bird : birds) { feed(*bird); }
-    launch(sparrow);
+    <span class="kc">for</span> (<span class="k">const</span> <span class="t">Bird</span>* bird : birds) { <span class="f">feed</span>(*bird); }
+    <span class="f">launch</span>(sparrow);
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>Sparrow eats
 Penguin eats

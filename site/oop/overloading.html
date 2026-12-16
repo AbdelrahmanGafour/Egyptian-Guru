@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="lesson c-oop" data-base="../" data-page="oop/overloading">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,87 +40,87 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="c"><bdi>// PHP مفيهوش overloading حقيقي: دالة واحدة بتفحص اللي اتبعت</bdi></span>
 <span class="k">class</span> <span class="t">Calc</span> {
-    <span class="k">public</span> <span class="k">function</span> add(<span class="k">int</span>|<span class="k">string</span> ...<span class="v">$args</span>): <span class="k">int</span>|<span class="k">string</span> {
-        <span class="k">if</span> (is_string(<span class="v">$args</span>[<span class="n">0</span>])) {
-            <span class="k">return</span> implode(<span class="s">""</span>, <span class="v">$args</span>);
+    <span class="k">public</span> <span class="k">function</span> <span class="f">add</span>(<span class="k">int</span>|<span class="k">string</span> ...<span class="v">$args</span>): <span class="k">int</span>|<span class="k">string</span> {
+        <span class="kc">if</span> (<span class="f">is_string</span>(<span class="v">$args</span>[<span class="n">0</span>])) {
+            <span class="kc">return</span> <span class="f">implode</span>(<span class="s">""</span>, <span class="v">$args</span>);
         }
-        <span class="k">return</span> array_sum(<span class="v">$args</span>);
+        <span class="kc">return</span> <span class="f">array_sum</span>(<span class="v">$args</span>);
     }
 }
 
 <span class="v">$calc</span> = <span class="k">new</span> <span class="t">Calc</span>();
-<span class="k">echo</span> <span class="v">$calc</span>-&gt;add(<span class="n">1</span>, <span class="n">2</span>), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$calc</span>-&gt;add(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>), <span class="t">PHP_EOL</span>;
-<span class="k">echo</span> <span class="v">$calc</span>-&gt;add(<span class="s">"a"</span>, <span class="s">"b"</span>), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$calc</span>-&gt;<span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$calc</span>-&gt;<span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>), <span class="t">PHP_EOL</span>;
+<span class="k">echo</span> <span class="v">$calc</span>-&gt;<span class="f">add</span>(<span class="s">"a"</span>, <span class="s">"b"</span>), <span class="t">PHP_EOL</span>;
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>3
 6
 ab</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi># Python مفيهوش overloading حقيقي: دالة واحدة بتفحص اللي اتبعت</bdi></span>
 <span class="k">class</span> <span class="t">Calc</span>:
-    <span class="k">def</span> add(<span class="k">self</span>, *args):
-        <span class="k">if</span> isinstance(args[<span class="n">0</span>], str):
-            <span class="k">return</span> <span class="s">""</span>.join(args)
-        <span class="k">return</span> sum(args)
+    <span class="k">def</span> <span class="f">add</span>(<span class="k">self</span>, *args):
+        <span class="kc">if</span> <span class="f">isinstance</span>(args[<span class="n">0</span>], str):
+            <span class="kc">return</span> <span class="s">""</span>.<span class="f">join</span>(args)
+        <span class="kc">return</span> <span class="f">sum</span>(args)
 
 
 calc = <span class="t">Calc</span>()
-<span class="k">print</span>(calc.add(<span class="n">1</span>, <span class="n">2</span>))
-<span class="k">print</span>(calc.add(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>))
-<span class="k">print</span>(calc.add(<span class="s">"a"</span>, <span class="s">"b"</span>))
+<span class="k">print</span>(calc.<span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>))
+<span class="k">print</span>(calc.<span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>))
+<span class="k">print</span>(calc.<span class="f">add</span>(<span class="s">"a"</span>, <span class="s">"b"</span>))
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>3
 6
 ab</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// JavaScript مفيهوش overloading حقيقي: دالة واحدة بتفحص اللي اتبعت</bdi></span>
 <span class="k">class</span> <span class="t">Calc</span> {
-  add(...args) {
-    <span class="k">if</span> (<span class="k">typeof</span> args[<span class="n">0</span>] === <span class="s">"string"</span>) {
-      <span class="k">return</span> args.join(<span class="s">""</span>);
+  <span class="f">add</span>(...args) {
+    <span class="kc">if</span> (<span class="k">typeof</span> args[<span class="n">0</span>] === <span class="s">"string"</span>) {
+      <span class="kc">return</span> args.<span class="f">join</span>(<span class="s">""</span>);
     }
-    <span class="k">return</span> args.reduce((sum, n) =&gt; sum + n, <span class="n">0</span>);
+    <span class="kc">return</span> args.<span class="f">reduce</span>((sum, n) =&gt; sum + n, <span class="n">0</span>);
   }
 }
 
 <span class="k">const</span> calc = <span class="k">new</span> <span class="t">Calc</span>();
-console.log(calc.add(<span class="n">1</span>, <span class="n">2</span>));
-console.log(calc.add(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>));
-console.log(calc.add(<span class="s">"a"</span>, <span class="s">"b"</span>));
+console.<span class="f">log</span>(calc.<span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>));
+console.<span class="f">log</span>(calc.<span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>));
+console.<span class="f">log</span>(calc.<span class="f">add</span>(<span class="s">"a"</span>, <span class="s">"b"</span>));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>3
 6
 ab</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Calc</span> {
   <span class="c"><bdi>// TypeScript بيسمح بكتابة أكتر من signature، والتنفيذ واحد</bdi></span>
-  add(a: <span class="k">number</span>, b: <span class="k">number</span>): <span class="k">number</span>;
-  add(a: <span class="k">number</span>, b: <span class="k">number</span>, c: <span class="k">number</span>): <span class="k">number</span>;
-  add(a: <span class="k">string</span>, b: <span class="k">string</span>): <span class="k">string</span>;
-  add(...args: <span class="k">any</span>[]): <span class="k">any</span> {
-    <span class="k">if</span> (<span class="k">typeof</span> args[<span class="n">0</span>] === <span class="s">"string"</span>) {
-      <span class="k">return</span> args.join(<span class="s">""</span>);
+  <span class="f">add</span>(a: <span class="k">number</span>, b: <span class="k">number</span>): <span class="k">number</span>;
+  <span class="f">add</span>(a: <span class="k">number</span>, b: <span class="k">number</span>, c: <span class="k">number</span>): <span class="k">number</span>;
+  <span class="f">add</span>(a: <span class="k">string</span>, b: <span class="k">string</span>): <span class="k">string</span>;
+  <span class="f">add</span>(...args: <span class="k">any</span>[]): <span class="k">any</span> {
+    <span class="kc">if</span> (<span class="k">typeof</span> args[<span class="n">0</span>] === <span class="s">"string"</span>) {
+      <span class="kc">return</span> args.<span class="f">join</span>(<span class="s">""</span>);
     }
-    <span class="k">return</span> args.reduce((sum: <span class="k">number</span>, n: <span class="k">number</span>) =&gt; sum + n, <span class="n">0</span>);
+    <span class="kc">return</span> args.<span class="f">reduce</span>((sum: <span class="k">number</span>, n: <span class="k">number</span>) =&gt; sum + n, <span class="n">0</span>);
   }
 }
 
 <span class="k">const</span> calc = <span class="k">new</span> <span class="t">Calc</span>();
-console.log(calc.add(<span class="n">1</span>, <span class="n">2</span>));
-console.log(calc.add(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>));
-console.log(calc.add(<span class="s">"a"</span>, <span class="s">"b"</span>));
+console.<span class="f">log</span>(calc.<span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>));
+console.<span class="f">log</span>(calc.<span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>));
+console.<span class="f">log</span>(calc.<span class="f">add</span>(<span class="s">"a"</span>, <span class="s">"b"</span>));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>3
 6
 ab</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
         <span class="t">Calc</span> calc = <span class="k">new</span> <span class="t">Calc</span>();
-        <span class="t">System</span>.out.println(calc.add(<span class="n">1</span>, <span class="n">2</span>));
-        <span class="t">System</span>.out.println(calc.add(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>));
-        <span class="t">System</span>.out.println(calc.add(<span class="s">"a"</span>, <span class="s">"b"</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(calc.<span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(calc.<span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>));
+        <span class="t">System</span>.out.<span class="f">println</span>(calc.<span class="f">add</span>(<span class="s">"a"</span>, <span class="s">"b"</span>));
     }
 }
 
 <span class="k">class</span> <span class="t">Calc</span> {
     <span class="c"><bdi>// نفس الاسم، parameters مختلفة: المترجم بيختار وقت الترجمة</bdi></span>
-    <span class="k">int</span> add(<span class="k">int</span> a, <span class="k">int</span> b) { <span class="k">return</span> a + b; }
-    <span class="k">int</span> add(<span class="k">int</span> a, <span class="k">int</span> b, <span class="k">int</span> c) { <span class="k">return</span> a + b + c; }
-    <span class="t">String</span> add(<span class="t">String</span> a, <span class="t">String</span> b) { <span class="k">return</span> a + b; }
+    <span class="k">int</span> <span class="f">add</span>(<span class="k">int</span> a, <span class="k">int</span> b) { <span class="kc">return</span> a + b; }
+    <span class="k">int</span> <span class="f">add</span>(<span class="k">int</span> a, <span class="k">int</span> b, <span class="k">int</span> c) { <span class="kc">return</span> a + b + c; }
+    <span class="t">String</span> <span class="f">add</span>(<span class="t">String</span> a, <span class="t">String</span> b) { <span class="kc">return</span> a + b; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>3
 6
-ab</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
+ab</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
 
 <span class="k">class</span> <span class="t">Program</span>
 {
@@ -135,9 +136,9 @@ ab</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" t
 <span class="k">class</span> <span class="t">Calc</span>
 {
     <span class="c"><bdi>// نفس الاسم، parameters مختلفة: المترجم بيختار وقت الترجمة</bdi></span>
-    <span class="k">public</span> <span class="k">int</span> <span class="t">Add</span>(<span class="k">int</span> a, <span class="k">int</span> b) { <span class="k">return</span> a + b; }
-    <span class="k">public</span> <span class="k">int</span> <span class="t">Add</span>(<span class="k">int</span> a, <span class="k">int</span> b, <span class="k">int</span> c) { <span class="k">return</span> a + b + c; }
-    <span class="k">public</span> <span class="k">string</span> <span class="t">Add</span>(<span class="k">string</span> a, <span class="k">string</span> b) { <span class="k">return</span> a + b; }
+    <span class="k">public</span> <span class="k">int</span> <span class="t">Add</span>(<span class="k">int</span> a, <span class="k">int</span> b) { <span class="kc">return</span> a + b; }
+    <span class="k">public</span> <span class="k">int</span> <span class="t">Add</span>(<span class="k">int</span> a, <span class="k">int</span> b, <span class="k">int</span> c) { <span class="kc">return</span> a + b + c; }
+    <span class="k">public</span> <span class="k">string</span> <span class="t">Add</span>(<span class="k">string</span> a, <span class="k">string</span> b) { <span class="kc">return</span> a + b; }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>3
 6
@@ -147,16 +148,16 @@ ab</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir="ltr" 
 <span class="k">class</span> <span class="t">Calc</span> {
 <span class="k">public</span>:
     <span class="c"><bdi>// نفس الاسم، parameters مختلفة: المترجم بيختار وقت الترجمة</bdi></span>
-    <span class="k">int</span> add(<span class="k">int</span> a, <span class="k">int</span> b) <span class="k">const</span> { <span class="k">return</span> a + b; }
-    <span class="k">int</span> add(<span class="k">int</span> a, <span class="k">int</span> b, <span class="k">int</span> c) <span class="k">const</span> { <span class="k">return</span> a + b + c; }
-    <span class="k">std</span>::string add(<span class="k">const</span> <span class="k">std</span>::string&amp; a, <span class="k">const</span> <span class="k">std</span>::string&amp; b) <span class="k">const</span> { <span class="k">return</span> a + b; }
+    <span class="k">int</span> <span class="f">add</span>(<span class="k">int</span> a, <span class="k">int</span> b) <span class="k">const</span> { <span class="kc">return</span> a + b; }
+    <span class="k">int</span> <span class="f">add</span>(<span class="k">int</span> a, <span class="k">int</span> b, <span class="k">int</span> c) <span class="k">const</span> { <span class="kc">return</span> a + b + c; }
+    <span class="k">std</span>::string <span class="f">add</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; a, <span class="k">const</span> <span class="k">std</span>::string&amp; b) <span class="k">const</span> { <span class="kc">return</span> a + b; }
 };
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="t">Calc</span> calc;
-    <span class="k">std</span>::cout &lt;&lt; calc.add(<span class="n">1</span>, <span class="n">2</span>) &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; calc.add(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>) &lt;&lt; <span class="s">"\n"</span>;
-    <span class="k">std</span>::cout &lt;&lt; calc.add(<span class="k">std</span>::string(<span class="s">"a"</span>), <span class="k">std</span>::string(<span class="s">"b"</span>)) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; calc.<span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; calc.<span class="f">add</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>) &lt;&lt; <span class="s">"\n"</span>;
+    <span class="k">std</span>::cout &lt;&lt; calc.<span class="f">add</span>(<span class="k">std</span>::<span class="f">string</span>(<span class="s">"a"</span>), <span class="k">std</span>::<span class="f">string</span>(<span class="s">"b"</span>)) &lt;&lt; <span class="s">"\n"</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>3
 6

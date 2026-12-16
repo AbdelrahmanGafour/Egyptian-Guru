@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
+<script src="../assets/highlight.js"></script>
 </head>
 <body class="pattern c-patterns" data-base="../" data-page="patterns/adapter">
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -39,61 +40,61 @@
 <section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" class="lang" data-lang="php" data-tip="PHP" aria-label="PHP" aria-selected="true"><img src="../assets/lang/php.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="python" data-tip="Python" aria-label="Python" aria-selected="false"><img src="../assets/lang/python.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="js" data-tip="JavaScript" aria-label="JavaScript" aria-selected="false"><img src="../assets/lang/javascript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="ts" data-tip="TypeScript" aria-label="TypeScript" aria-selected="false"><img src="../assets/lang/typescript.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="java" data-tip="Java" aria-label="Java" aria-selected="false"><img src="../assets/lang/java.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cs" data-tip="C#" aria-label="C#" aria-selected="false"><img src="../assets/lang/csharp.svg" width="25" height="25" alt="" aria-hidden="true"></button><button role="tab" class="lang" data-lang="cpp" data-tip="C++" aria-label="C++" aria-selected="false"><img src="../assets/lang/cplusplus.svg" width="25" height="25" alt="" aria-hidden="true"></button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="c"><bdi>// الـ interface اللي الـ system بتاعنا معتمد عليه</bdi></span>
 <span class="k">interface</span> <span class="t">SmsSender</span> {
-    <span class="k">public</span> <span class="k">function</span> send(<span class="k">string</span> <span class="v">$phone</span>, <span class="k">string</span> <span class="v">$message</span>): <span class="k">string</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">send</span>(<span class="k">string</span> <span class="v">$phone</span>, <span class="k">string</span> <span class="v">$message</span>): <span class="k">string</span>;
 }
 
 <span class="c"><bdi>// library خارجية قديمة مش هنقدر نعدّلها</bdi></span>
 <span class="k">final</span> <span class="k">class</span> <span class="t">LegacySmsApi</span> {
-    <span class="k">public</span> <span class="k">function</span> push(<span class="k">array</span> <span class="v">$payload</span>): <span class="k">int</span> {
-        <span class="k">return</span> strlen(<span class="v">$payload</span>[<span class="s">'txt'</span>]) &gt; <span class="n">0</span> ? <span class="n">200</span> : <span class="n">400</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">push</span>(<span class="k">array</span> <span class="v">$payload</span>): <span class="k">int</span> {
+        <span class="kc">return</span> <span class="f">strlen</span>(<span class="v">$payload</span>[<span class="s">'txt'</span>]) &gt; <span class="n">0</span> ? <span class="n">200</span> : <span class="n">400</span>;
     }
 }
 
 <span class="k">final</span> <span class="k">class</span> <span class="t">LegacySmsAdapter</span> <span class="k">implements</span> <span class="t">SmsSender</span> {
-    <span class="k">public</span> <span class="k">function</span> __construct(<span class="k">private</span> <span class="t">LegacySmsApi</span> <span class="v">$api</span>) {}
+    <span class="k">public</span> <span class="k">function</span> <span class="f">__construct</span>(<span class="k">private</span> <span class="t">LegacySmsApi</span> <span class="v">$api</span>) {}
 
-    <span class="k">public</span> <span class="k">function</span> send(<span class="k">string</span> <span class="v">$phone</span>, <span class="k">string</span> <span class="v">$message</span>): <span class="k">string</span> {
-        <span class="v">$status</span> = <span class="v">$this</span>-&gt;api-&gt;push([<span class="s">'msisdn'</span> =&gt; <span class="s">'2'</span> . <span class="v">$phone</span>, <span class="s">'txt'</span> =&gt; <span class="v">$message</span>]);
-        <span class="k">return</span> <span class="v">$status</span> === <span class="n">200</span> ? <span class="s">"sent to $phone"</span> : <span class="s">"failed for $phone"</span>;
+    <span class="k">public</span> <span class="k">function</span> <span class="f">send</span>(<span class="k">string</span> <span class="v">$phone</span>, <span class="k">string</span> <span class="v">$message</span>): <span class="k">string</span> {
+        <span class="v">$status</span> = <span class="v">$this</span>-&gt;api-&gt;<span class="f">push</span>([<span class="s">'msisdn'</span> =&gt; <span class="s">'2'</span> . <span class="v">$phone</span>, <span class="s">'txt'</span> =&gt; <span class="v">$message</span>]);
+        <span class="kc">return</span> <span class="v">$status</span> === <span class="n">200</span> ? <span class="s">"sent to $phone"</span> : <span class="s">"failed for $phone"</span>;
     }
 }
 
-<span class="k">function</span> remind(<span class="t">SmsSender</span> <span class="v">$sender</span>): <span class="k">string</span> {
-    <span class="k">return</span> <span class="v">$sender</span>-&gt;send(<span class="s">'01000000000'</span>, <span class="s">'Meeting at 10'</span>);
+<span class="k">function</span> <span class="f">remind</span>(<span class="t">SmsSender</span> <span class="v">$sender</span>): <span class="k">string</span> {
+    <span class="kc">return</span> <span class="v">$sender</span>-&gt;<span class="f">send</span>(<span class="s">'01000000000'</span>, <span class="s">'Meeting at 10'</span>);
 }
 
-<span class="k">echo</span> remind(<span class="k">new</span> <span class="t">LegacySmsAdapter</span>(<span class="k">new</span> <span class="t">LegacySmsApi</span>())), <span class="t">PHP_EOL</span>;
-</code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sent to 01000000000</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="k">from</span> typing <span class="k">import</span> <span class="t">Protocol</span>
+<span class="k">echo</span> <span class="f">remind</span>(<span class="k">new</span> <span class="t">LegacySmsAdapter</span>(<span class="k">new</span> <span class="t">LegacySmsApi</span>())), <span class="t">PHP_EOL</span>;
+</code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sent to 01000000000</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">from</span> typing <span class="kc">import</span> <span class="t">Protocol</span>
 
 
 <span class="c"><bdi># الـ interface اللي الـ system بتاعنا معتمد عليه</bdi></span>
 <span class="k">class</span> <span class="t">SmsSender</span>(<span class="t">Protocol</span>):
-    <span class="k">def</span> send(<span class="k">self</span>, phone: str, message: str) -&gt; str: ...
+    <span class="k">def</span> <span class="f">send</span>(<span class="k">self</span>, phone: str, message: str) -&gt; str: ...
 
 
 <span class="c"><bdi># library خارجية قديمة مش هنقدر نعدّلها</bdi></span>
 <span class="k">class</span> <span class="t">LegacySmsApi</span>:
-    <span class="k">def</span> push(<span class="k">self</span>, payload: dict) -&gt; int:
-        <span class="k">return</span> <span class="n">200</span> <span class="k">if</span> payload[<span class="s">"txt"</span>] <span class="k">else</span> <span class="n">400</span>
+    <span class="k">def</span> <span class="f">push</span>(<span class="k">self</span>, payload: dict) -&gt; int:
+        <span class="kc">return</span> <span class="n">200</span> <span class="kc">if</span> payload[<span class="s">"txt"</span>] <span class="kc">else</span> <span class="n">400</span>
 
 
 <span class="k">class</span> <span class="t">LegacySmsAdapter</span>:
-    <span class="k">def</span> __init__(<span class="k">self</span>, api: <span class="t">LegacySmsApi</span>):
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, api: <span class="t">LegacySmsApi</span>):
         <span class="k">self</span>._api = api
 
-    <span class="k">def</span> send(<span class="k">self</span>, phone, message):
-        status = <span class="k">self</span>._api.push({<span class="s">"msisdn"</span>: <span class="s">"2"</span> + phone, <span class="s">"txt"</span>: message})
-        <span class="k">return</span> <span class="s">f"sent to {phone}"</span> <span class="k">if</span> status == <span class="n">200</span> <span class="k">else</span> <span class="s">f"failed for {phone}"</span>
+    <span class="k">def</span> <span class="f">send</span>(<span class="k">self</span>, phone, message):
+        status = <span class="k">self</span>._api.<span class="f">push</span>({<span class="s">"msisdn"</span>: <span class="s">"2"</span> + phone, <span class="s">"txt"</span>: message})
+        <span class="kc">return</span> <span class="s">f"sent to {phone}"</span> <span class="kc">if</span> status == <span class="n">200</span> <span class="kc">else</span> <span class="s">f"failed for {phone}"</span>
 
 
-<span class="k">def</span> remind(sender: <span class="t">SmsSender</span>) -&gt; str:
-    <span class="k">return</span> sender.send(<span class="s">"01000000000"</span>, <span class="s">"Meeting at 10"</span>)
+<span class="k">def</span> <span class="f">remind</span>(sender: <span class="t">SmsSender</span>) -&gt; str:
+    <span class="kc">return</span> sender.<span class="f">send</span>(<span class="s">"01000000000"</span>, <span class="s">"Meeting at 10"</span>)
 
 
-<span class="k">print</span>(remind(<span class="t">LegacySmsAdapter</span>(<span class="t">LegacySmsApi</span>())))
+<span class="k">print</span>(<span class="f">remind</span>(<span class="t">LegacySmsAdapter</span>(<span class="t">LegacySmsApi</span>())))
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sent to 01000000000</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// library خارجية قديمة مش هنقدر نعدّلها</bdi></span>
 <span class="k">class</span> <span class="t">LegacySmsApi</span> {
-  push(payload) { <span class="k">return</span> payload.txt ? <span class="n">200</span> : <span class="n">400</span>; }
+  <span class="f">push</span>(payload) { <span class="kc">return</span> payload.txt ? <span class="n">200</span> : <span class="n">400</span>; }
 }
 
 <span class="c"><bdi>// الـ interface اللي الـ system بتاعنا معتمد عليه: send(phone, message)</bdi></span>
@@ -101,26 +102,26 @@
   #api;
   <span class="k">constructor</span>(api) { <span class="k">this</span>.#api = api; }
 
-  send(phone, message) {
-    <span class="k">const</span> status = <span class="k">this</span>.#api.push({ msisdn: <span class="s">"2"</span> + phone, txt: message });
-    <span class="k">return</span> status === <span class="n">200</span> ? <span class="s">`sent to ${phone}`</span> : <span class="s">`failed for ${phone}`</span>;
+  <span class="f">send</span>(phone, message) {
+    <span class="k">const</span> status = <span class="k">this</span>.#api.<span class="f">push</span>({ msisdn: <span class="s">"2"</span> + phone, txt: message });
+    <span class="kc">return</span> status === <span class="n">200</span> ? <span class="s">`sent to ${phone}`</span> : <span class="s">`failed for ${phone}`</span>;
   }
 }
 
-<span class="k">function</span> remind(sender) {
-  <span class="k">return</span> sender.send(<span class="s">"01000000000"</span>, <span class="s">"Meeting at 10"</span>);
+<span class="k">function</span> <span class="f">remind</span>(sender) {
+  <span class="kc">return</span> sender.<span class="f">send</span>(<span class="s">"01000000000"</span>, <span class="s">"Meeting at 10"</span>);
 }
 
-console.log(remind(<span class="k">new</span> <span class="t">LegacySmsAdapter</span>(<span class="k">new</span> <span class="t">LegacySmsApi</span>())));
+console.<span class="f">log</span>(<span class="f">remind</span>(<span class="k">new</span> <span class="t">LegacySmsAdapter</span>(<span class="k">new</span> <span class="t">LegacySmsApi</span>())));
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sent to 01000000000</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="c"><bdi>// الـ interface اللي الـ system بتاعنا معتمد عليه</bdi></span>
 <span class="k">interface</span> <span class="t">SmsSender</span> {
-  send(phone: <span class="k">string</span>, message: <span class="k">string</span>): <span class="k">string</span>;
+  <span class="f">send</span>(phone: <span class="k">string</span>, message: <span class="k">string</span>): <span class="k">string</span>;
 }
 
 <span class="c"><bdi>// library خارجية قديمة مش هنقدر نعدّلها</bdi></span>
 <span class="k">class</span> <span class="t">LegacySmsApi</span> {
-  push(payload: { msisdn: <span class="k">string</span>; txt: <span class="k">string</span> }): <span class="k">number</span> {
-    <span class="k">return</span> payload.txt ? <span class="n">200</span> : <span class="n">400</span>;
+  <span class="f">push</span>(payload: { msisdn: <span class="k">string</span>; txt: <span class="k">string</span> }): <span class="k">number</span> {
+    <span class="kc">return</span> payload.txt ? <span class="n">200</span> : <span class="n">400</span>;
   }
 }
 
@@ -128,38 +129,38 @@ console.log(remind(<span class="k">new</span> <span class="t">LegacySmsAdapter</
   <span class="k">private</span> api: <span class="t">LegacySmsApi</span>;
   <span class="k">constructor</span>(api: <span class="t">LegacySmsApi</span>) { <span class="k">this</span>.api = api; }
 
-  send(phone: <span class="k">string</span>, message: <span class="k">string</span>): <span class="k">string</span> {
-    <span class="k">const</span> status = <span class="k">this</span>.api.push({ msisdn: <span class="s">"2"</span> + phone, txt: message });
-    <span class="k">return</span> status === <span class="n">200</span> ? <span class="s">`sent to ${phone}`</span> : <span class="s">`failed for ${phone}`</span>;
+  <span class="f">send</span>(phone: <span class="k">string</span>, message: <span class="k">string</span>): <span class="k">string</span> {
+    <span class="k">const</span> status = <span class="k">this</span>.api.<span class="f">push</span>({ msisdn: <span class="s">"2"</span> + phone, txt: message });
+    <span class="kc">return</span> status === <span class="n">200</span> ? <span class="s">`sent to ${phone}`</span> : <span class="s">`failed for ${phone}`</span>;
   }
 }
 
-<span class="k">function</span> remind(sender: <span class="t">SmsSender</span>): <span class="k">string</span> {
-  <span class="k">return</span> sender.send(<span class="s">"01000000000"</span>, <span class="s">"Meeting at 10"</span>);
+<span class="k">function</span> <span class="f">remind</span>(sender: <span class="t">SmsSender</span>): <span class="k">string</span> {
+  <span class="kc">return</span> sender.<span class="f">send</span>(<span class="s">"01000000000"</span>, <span class="s">"Meeting at 10"</span>);
 }
 
-console.log(remind(<span class="k">new</span> <span class="t">LegacySmsAdapter</span>(<span class="k">new</span> <span class="t">LegacySmsApi</span>())));
-</code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sent to 01000000000</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">import</span> java.util.<span class="t">Map</span>;
+console.<span class="f">log</span>(<span class="f">remind</span>(<span class="k">new</span> <span class="t">LegacySmsAdapter</span>(<span class="k">new</span> <span class="t">LegacySmsApi</span>())));
+</code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sent to 01000000000</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">import</span> java.util.<span class="t">Map</span>;
 
 <span class="k">class</span> <span class="t">Main</span> {
-    <span class="k">static</span> <span class="t">String</span> remind(<span class="t">SmsSender</span> sender) {
-        <span class="k">return</span> sender.send(<span class="s">"01000000000"</span>, <span class="s">"Meeting at 10"</span>);
+    <span class="k">static</span> <span class="t">String</span> <span class="f">remind</span>(<span class="t">SmsSender</span> sender) {
+        <span class="kc">return</span> sender.<span class="f">send</span>(<span class="s">"01000000000"</span>, <span class="s">"Meeting at 10"</span>);
     }
 
-    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
-        <span class="t">System</span>.out.println(remind(<span class="k">new</span> <span class="t">LegacySmsAdapter</span>(<span class="k">new</span> <span class="t">LegacySmsApi</span>())));
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+        <span class="t">System</span>.out.<span class="f">println</span>(<span class="f">remind</span>(<span class="k">new</span> <span class="t">LegacySmsAdapter</span>(<span class="k">new</span> <span class="t">LegacySmsApi</span>())));
     }
 }
 
 <span class="c"><bdi>// الـ interface اللي الـ system بتاعنا معتمد عليه</bdi></span>
 <span class="k">interface</span> <span class="t">SmsSender</span> {
-    <span class="t">String</span> send(<span class="t">String</span> phone, <span class="t">String</span> message);
+    <span class="t">String</span> <span class="f">send</span>(<span class="t">String</span> phone, <span class="t">String</span> message);
 }
 
 <span class="c"><bdi>// library خارجية قديمة مش هنقدر نعدّلها</bdi></span>
 <span class="k">class</span> <span class="t">LegacySmsApi</span> {
-    <span class="k">int</span> push(<span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt; payload) {
-        <span class="k">return</span> payload.get(<span class="s">"txt"</span>).isEmpty() ? <span class="n">400</span> : <span class="n">200</span>;
+    <span class="k">int</span> <span class="f">push</span>(<span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt; payload) {
+        <span class="kc">return</span> payload.<span class="f">get</span>(<span class="s">"txt"</span>).<span class="f">isEmpty</span>() ? <span class="n">400</span> : <span class="n">200</span>;
     }
 }
 
@@ -168,13 +169,13 @@ console.log(remind(<span class="k">new</span> <span class="t">LegacySmsAdapter</
 
     <span class="t">LegacySmsAdapter</span>(<span class="t">LegacySmsApi</span> api) { <span class="k">this</span>.api = api; }
 
-    <span class="k">public</span> <span class="t">String</span> send(<span class="t">String</span> phone, <span class="t">String</span> message) {
-        <span class="k">int</span> status = api.push(<span class="t">Map</span>.of(<span class="s">"msisdn"</span>, <span class="s">"2"</span> + phone, <span class="s">"txt"</span>, message));
-        <span class="k">return</span> status == <span class="n">200</span> ? <span class="s">"sent to "</span> + phone : <span class="s">"failed for "</span> + phone;
+    <span class="k">public</span> <span class="t">String</span> <span class="f">send</span>(<span class="t">String</span> phone, <span class="t">String</span> message) {
+        <span class="k">int</span> status = api.<span class="f">push</span>(<span class="t">Map</span>.<span class="f">of</span>(<span class="s">"msisdn"</span>, <span class="s">"2"</span> + phone, <span class="s">"txt"</span>, message));
+        <span class="kc">return</span> status == <span class="n">200</span> ? <span class="s">"sent to "</span> + phone : <span class="s">"failed for "</span> + phone;
     }
 }
-</code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sent to 01000000000</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="k">using</span> <span class="t">System</span>;
-<span class="k">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
+</code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sent to 01000000000</code></pre></div><div role="tabpanel" data-lang="cs" hidden><pre dir="ltr" tabindex="0"><code><span class="kc">using</span> <span class="t">System</span>;
+<span class="kc">using</span> <span class="t">System</span>.<span class="t">Collections</span>.<span class="t">Generic</span>;
 
 <span class="t">Console</span>.<span class="t">WriteLine</span>(<span class="t">Remind</span>(<span class="k">new</span> <span class="t">LegacySmsAdapter</span>(<span class="k">new</span> <span class="t">LegacySmsApi</span>())));
 
@@ -201,7 +202,7 @@ console.log(remind(<span class="k">new</span> <span class="t">LegacySmsAdapter</
     <span class="k">public</span> <span class="k">string</span> <span class="t">Send</span>(<span class="k">string</span> phone, <span class="k">string</span> message)
     {
         <span class="k">int</span> status = _api.<span class="t">Push</span>(<span class="k">new</span> <span class="t">Dictionary</span>&lt;<span class="k">string</span>, <span class="k">string</span>&gt; { [<span class="s">"msisdn"</span>] = <span class="s">"2"</span> + phone, [<span class="s">"txt"</span>] = message });
-        <span class="k">return</span> status == <span class="n">200</span> ? $<span class="s">"sent to {phone}"</span> : $<span class="s">"failed for {phone}"</span>;
+        <span class="kc">return</span> status == <span class="n">200</span> ? $<span class="s">"sent to {phone}"</span> : $<span class="s">"failed for {phone}"</span>;
     }
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sent to 01000000000</code></pre></div><div role="tabpanel" data-lang="cpp" hidden><pre dir="ltr" tabindex="0"><code>#<span class="k">include</span> &lt;iostream&gt;
@@ -210,33 +211,33 @@ console.log(remind(<span class="k">new</span> <span class="t">LegacySmsAdapter</
 
 <span class="c"><bdi>// الـ interface اللي الـ system بتاعنا معتمد عليه</bdi></span>
 <span class="k">struct</span> <span class="t">SmsSender</span> {
-    <span class="k">virtual</span> ~<span class="t">SmsSender</span>() = <span class="k">default</span>;
-    <span class="k">virtual</span> <span class="k">std</span>::string send(<span class="k">const</span> <span class="k">std</span>::string&amp; phone, <span class="k">const</span> <span class="k">std</span>::string&amp; message) <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> ~<span class="t">SmsSender</span>() = <span class="kc">default</span>;
+    <span class="k">virtual</span> <span class="k">std</span>::string <span class="f">send</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; phone, <span class="k">const</span> <span class="k">std</span>::string&amp; message) <span class="k">const</span> = <span class="n">0</span>;
 };
 
 <span class="c"><bdi>// library خارجية قديمة مش هنقدر نعدّلها</bdi></span>
 <span class="k">struct</span> <span class="t">LegacySmsApi</span> {
-    <span class="k">int</span> push(<span class="k">const</span> <span class="k">std</span>::map&lt;<span class="k">std</span>::string, <span class="k">std</span>::string&gt;&amp; payload) <span class="k">const</span> { <span class="k">return</span> payload.at(<span class="s">"txt"</span>).empty() ? <span class="n">400</span> : <span class="n">200</span>; }
+    <span class="k">int</span> <span class="f">push</span>(<span class="k">const</span> <span class="k">std</span>::map&lt;<span class="k">std</span>::string, <span class="k">std</span>::string&gt;&amp; payload) <span class="k">const</span> { <span class="kc">return</span> payload.<span class="f">at</span>(<span class="s">"txt"</span>).<span class="f">empty</span>() ? <span class="n">400</span> : <span class="n">200</span>; }
 };
 
 <span class="k">class</span> <span class="t">LegacySmsAdapter</span> : <span class="k">public</span> <span class="t">SmsSender</span> {
 <span class="k">public</span>:
-    <span class="k">explicit</span> <span class="t">LegacySmsAdapter</span>(<span class="k">const</span> <span class="t">LegacySmsApi</span>&amp; api) : api_(api) {}
+    <span class="k">explicit</span> <span class="t">LegacySmsAdapter</span>(<span class="k">const</span> <span class="t">LegacySmsApi</span>&amp; api) : <span class="f">api_</span>(api) {}
 
-    <span class="k">std</span>::string send(<span class="k">const</span> <span class="k">std</span>::string&amp; phone, <span class="k">const</span> <span class="k">std</span>::string&amp; message) <span class="k">const</span> <span class="k">override</span> {
-        <span class="k">int</span> status = api_.push({{<span class="s">"msisdn"</span>, <span class="s">"2"</span> + phone}, {<span class="s">"txt"</span>, message}});
-        <span class="k">return</span> status == <span class="n">200</span> ? <span class="s">"sent to "</span> + phone : <span class="s">"failed for "</span> + phone;
+    <span class="k">std</span>::string <span class="f">send</span>(<span class="k">const</span> <span class="k">std</span>::string&amp; phone, <span class="k">const</span> <span class="k">std</span>::string&amp; message) <span class="k">const</span> <span class="k">override</span> {
+        <span class="k">int</span> status = api_.<span class="f">push</span>({{<span class="s">"msisdn"</span>, <span class="s">"2"</span> + phone}, {<span class="s">"txt"</span>, message}});
+        <span class="kc">return</span> status == <span class="n">200</span> ? <span class="s">"sent to "</span> + phone : <span class="s">"failed for "</span> + phone;
     }
 
 <span class="k">private</span>:
     <span class="k">const</span> <span class="t">LegacySmsApi</span>&amp; api_;
 };
 
-<span class="k">std</span>::string remind(<span class="k">const</span> <span class="t">SmsSender</span>&amp; sender) { <span class="k">return</span> sender.send(<span class="s">"01000000000"</span>, <span class="s">"Meeting at 10"</span>); }
+<span class="k">std</span>::string <span class="f">remind</span>(<span class="k">const</span> <span class="t">SmsSender</span>&amp; sender) { <span class="kc">return</span> sender.<span class="f">send</span>(<span class="s">"01000000000"</span>, <span class="s">"Meeting at 10"</span>); }
 
-<span class="k">int</span> main() {
+<span class="k">int</span> <span class="f">main</span>() {
     <span class="t">LegacySmsApi</span> api;
-    <span class="k">std</span>::cout &lt;&lt; remind(<span class="t">LegacySmsAdapter</span>(api)) &lt;&lt; <span class="s">'\n'</span>;
+    <span class="k">std</span>::cout &lt;&lt; <span class="f">remind</span>(<span class="t">LegacySmsAdapter</span>(api)) &lt;&lt; <span class="s">'\n'</span>;
 }
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>sent to 01000000000</code></pre></div></div><h3>الكود شغال إزاي</h3><ol class="points walk"><li><span class="pa"><svg viewBox="0 0 229 84" width="229" height="84" aria-hidden="true"><g class="a"><path d="M163.9 26H149.9"/><path d="M154.9 21l-5 5 5 5"/></g><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="197.5" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="183.5" y="12.0" aria-hidden="true"><path class="f" d="M10 34c4-4 3-9 4-15a10 10 0 0120 0c1 6 0 11 4 15z"/><path class="l" d="M20 40a4 4 0 008 0M24 5v4"/></svg><text x="197.5" y="63" direction="ltr">remind()</text></g><g class="n"><circle cx="113.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="99.0" y="12.0" aria-hidden="true"><path class="f" d="M8 14h10c-3-10 14-10 11 0h11v10c10-3 10 14 0 11v8H8z"/></svg><text x="113.0" y="63" direction="ltr">SmsSender</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><rect class="f" x="9" y="21" width="30" height="22" rx="4"/><path class="l" d="M15 21v-6a9 9 0 0118 0v6"/><circle class="d" cx="24" cy="31" r="3"/></svg><text x="30.0" y="63" direction="ltr">library</text><text x="30.0" y="76" direction="rtl">مخفية</text></g></svg></span><span><code dir="ltr">remind()</code> بتطلب أي حاجة من نوع <code dir="ltr">SmsSender</code>، ومتعرفش حاجة عن الـ library القديمة.</span></li><li><span class="pa"><svg viewBox="0 0 236 71" width="236" height="71" aria-hidden="true"><g class="a"><path d="M173.5 26H159.5"/><path d="M164.5 21l-5 5 5 5"/></g><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="205.5" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="191.5" y="12.0" aria-hidden="true"><rect class="f" x="13" y="4" width="22" height="40" rx="5"/><rect class="w" x="17" y="10" width="14" height="24" rx="1"/><circle class="d" cx="24" cy="39" r="1.6"/></svg><text x="205.5" y="63" direction="rtl">رقم</text></g><g class="n"><circle cx="117.8" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="103.8" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M24 14v20M14 24h20"/></svg><text x="117.8" y="63" direction="rtl">كود البلد</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><rect class="f" x="5" y="11" width="38" height="27" rx="4"/><path class="l" d="M7 14l17 13 17-13"/></svg><text x="30.0" y="63" direction="ltr">txt</text></g></svg></span><span>الـ Adapter بيحط كود البلد قبل الرقم ويغير اسم الرسالة لـ <code dir="ltr">txt</code>.</span></li><li><span class="pa"><svg viewBox="0 0 216 84" width="216" height="84" aria-hidden="true"><g class="a"><path d="M154.0 26H140.0"/><path d="M145.0 21l-5 5 5 5"/></g><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="186.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="172.0" y="12.0" aria-hidden="true"><path class="f" d="M12 17h24v9a12 12 0 01-24 0z"/><path class="l" d="M18 17V6M30 17V6M24 38v7"/></svg><text x="186.0" y="63" direction="ltr">200</text></g><g class="n"><circle cx="108.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="94.0" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M17 19h12a8 8 0 010 16h-7M22 13l-6 6 6 6"/></svg><text x="108.0" y="63" direction="rtl">ترجمة</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><path class="f" d="M6 9h36v24H22l-10 8v-8H6z"/><path class="l" d="M14 18h20M14 25h13"/></svg><text x="30.0" y="63" direction="rtl">رسالة</text><text x="30.0" y="76" direction="rtl">مفهومة</text></g></svg></span><span>ولما الـ library ترجّع <code dir="ltr">200</code> بيترجمها لجملة مفهومة.</span></li></ol></section>
 <section id="when"><h2>تستخدمه إمتى</h2><ul class="points use"><li><span class="pa"><svg viewBox="0 0 216 84" width="216" height="84" aria-hidden="true"><g class="a"><path d="M154.0 26H140.0"/><path d="M145.0 21l-5 5 5 5"/></g><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="186.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="172.0" y="12.0" aria-hidden="true"><path class="f" d="M12 17h24v9a12 12 0 01-24 0z"/><path class="l" d="M18 17V6M30 17V6M24 38v7"/></svg><text x="186.0" y="63" direction="ltr">library</text><text x="186.0" y="76" direction="rtl">خارجية</text></g><g class="n"><circle cx="108.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="94.0" y="12.0" aria-hidden="true"><path class="f" d="M8 14h10c-3-10 14-10 11 0h11v10c10-3 10 14 0 11v8H8z"/></svg><text x="108.0" y="63" direction="ltr">Adapter</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><path class="l" d="M24 24L9 9M24 24L39 9M24 24L9 39M24 24l15 15"/><circle class="w" cx="9" cy="9" r="5"/><circle class="w" cx="9" cy="39" r="5"/><circle class="w" cx="39" cy="9" r="5"/><circle class="w" cx="39" cy="39" r="5"/><circle class="f" cx="24" cy="24" r="11"/></svg><text x="30.0" y="63" direction="ltr">system</text></g></svg></span><span>بتربط library خارجية أو legacy system.</span></li><li><span class="pa"><svg viewBox="0 0 219 71" width="219" height="71" aria-hidden="true"><g class="a"><path d="M157.2 26H143.2"/><path d="M148.2 21l-5 5 5 5"/></g><g class="a"><path d="M79.2 26H65.2"/><path d="M70.2 21l-5 5 5 5"/></g><g class="n"><circle cx="189.2" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="175.2" y="12.0" aria-hidden="true"><path class="l" d="M24 24L9 9M24 24L39 9M24 24L9 39M24 24l15 15"/><circle class="w" cx="9" cy="9" r="5"/><circle class="w" cx="9" cy="39" r="5"/><circle class="w" cx="39" cy="9" r="5"/><circle class="w" cx="39" cy="39" r="5"/><circle class="f" cx="24" cy="24" r="11"/></svg><text x="189.2" y="63" direction="ltr">system</text></g><g class="n"><circle cx="111.2" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="97.2" y="12.0" aria-hidden="true"><path class="f" d="M8 14h10c-3-10 14-10 11 0h11v10c10-3 10 14 0 11v8H8z"/></svg><text x="111.2" y="63" direction="ltr">Adapter</text></g><g class="n"><circle cx="31.6" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="17.6" y="12.0" aria-hidden="true"><path class="f" d="M12 17h24v9a12 12 0 01-24 0z"/><path class="l" d="M18 17V6M30 17V6M24 38v7"/></svg><text x="31.6" y="63" direction="ltr">provider</text></g></svg></span><span>عايز تعزل الـ system عن provider ممكن يتغير.</span></li></ul><h3>وتبعد عنه إمتى</h3><ul class="points avoid"><li><span class="pa"><svg viewBox="0 0 171 84" width="171" height="84" aria-hidden="true"><g class="a"><path d="M108.6 26H94.6"/><path d="M99.6 21l-5 5 5 5"/></g><g class="n"><circle cx="140.6" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="126.6" y="12.0" aria-hidden="true"><rect class="w" x="5" y="9" width="38" height="30" rx="4"/><path class="l" d="M5 17H43"/><path class="l" d="M18 23l-6 5 6 5M30 23l6 5-6 5M26 22l-4 12"/></svg><text x="140.6" y="63" direction="rtl">كودين</text><text x="140.6" y="76" direction="rtl">بتوعك</text></g><g class="n"><circle cx="46.3" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="32.3" y="12.0" aria-hidden="true"><path class="f" d="M30 6a11 11 0 00-10 15L5 36l7 7 15-15a11 11 0 0015-13l-7 7-7-2-2-7z"/></svg><text x="46.3" y="63" direction="rtl">عدّل مباشرة</text></g></svg></span><span>الكودين بتوعك وتقدر توحدهم بتعديل بسيط.</span></li></ul>
