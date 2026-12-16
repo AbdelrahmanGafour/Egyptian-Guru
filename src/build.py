@@ -1,4 +1,4 @@
-"""Build كود بالمصري: one static site, three courses, shared sidebar, quizzes and progress."""
+"""Build Egyptian Guru: one static site, three courses, shared sidebar, quizzes and progress."""
 import json, pathlib, shutil, sys, tarfile
 import visuals
 from common import e, inline, parse_quiz, quiz_block, done_block
@@ -7,7 +7,7 @@ from visuals import icon, scene, SCENES
 SRC = pathlib.Path(__file__).parent
 ROOT = SRC.parent
 OUT = ROOT / "site"
-SITE = "كود بالمصري"
+SITE = "Egyptian Guru"
 
 import course_patterns, course_sql
 COURSES = [course_patterns, course_sql]
@@ -74,7 +74,7 @@ def layout(cid, slug, title, main, cls="", desc=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc or 'شرح Design Patterns و SQL و Refactoring بالمصري، برسومات وأمثلة شغالة واختبارات.')}">
-<link rel="icon" href="{base}assets/icon.svg">
+<link rel="icon" type="image/png" href="{base}assets/logo.png">
 <link rel="stylesheet" href="{base}assets/style.css">
 <script src="{base}assets/theme.js"></script>
 </head>
@@ -82,7 +82,7 @@ def layout(cid, slug, title, main, cls="", desc=""):
 <a class="skip" href="#main">روح للمحتوى</a>
 <header class="top">
 <button id="menu" aria-expanded="false" aria-controls="side">المنيو</button>
-<a class="brand" href="{base}index.html">كود<span> بالمصري</span></a>
+<a class="brand" href="{base}index.html"><img src="{base}assets/logo.png" alt="" width="38" height="52"><span>Egyptian Guru</span></a>
 <div class="search"><input id="q" type="search" placeholder="دوّر على pattern أو أمر SQL أو مشكلة" aria-label="بحث" autocomplete="off"><ul id="results" hidden></ul></div>
 <button id="theme">Dark mode</button>
 </header>

@@ -1,6 +1,8 @@
 <div align="center">
 
-# كود بالمصري · Egyptian Guru
+<img src="docs/logo.png" alt="Egyptian Guru logo" width="150">
+
+# Egyptian Guru
 
 **Learn programming in Egyptian Arabic: Design Patterns, SQL and Refactoring, with a drawing, working code and a quiz for every lesson.**
 

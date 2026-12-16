@@ -40,10 +40,11 @@ def render(courses, all_lessons):
     how = '<ol class="how">' + "".join(
         f'<li><span class="pi">{icon(i, size=36)}</span><span><b>{t}</b>{d}</span></li>' for i, t, d in steps) + "</ol>"
     return f"""<header class="home-top">
-<h1>كود بالمصري</h1>
+<img class="home-logo" src="assets/logo.png" alt="Egyptian Guru" width="150" height="208">
+<div class="home-text"><h1>Egyptian Guru</h1>
 <p class="lead">تتعلم الـ design patterns والـ SQL والـ refactoring بالمصري، والمصطلحات التقنية بالإنجليزي زي ما بتتقال في الشغل. كل نقطة ليها رسمة، وكل كود اتجرب.</p>
 <p class="resume" hidden><a class="button" href="#"></a></p>
-<p class="overall" hidden></p>
+<p class="overall" hidden></p></div>
 </header>
 {"".join(bands)}
 <section class="band"><h2>إزاي تذاكر</h2>{how}</section>"""

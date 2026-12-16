@@ -48,7 +48,8 @@ code{font-family:var(--mono);font-size:.85em}
 .skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:1rem;z-index:30;background:var(--surface);padding:.5rem 1rem}
 
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1rem;height:64px;padding:0 1.25rem;background:var(--surface);border-bottom:1px solid var(--line)}
-.brand{font:600 1.6rem/1 var(--display);color:var(--ink);text-decoration:none}
+.brand{display:flex;align-items:center;gap:.6rem;font:600 1.45rem/1 var(--display);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand img{display:block;height:48px;width:auto}
 button,.button{font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.35rem .85rem;cursor:pointer}
 #menu{display:none}
 .search{position:relative;flex:1;max-width:460px;margin-inline:auto}
@@ -146,7 +147,7 @@ th{font-family:var(--display);font-weight:600}
   }
 @media (max-width:600px){
   body{font-size:16px}
-  .top{gap:.5rem;padding:0 .6rem}.brand span{display:none}.brand{font-size:1.25rem}
+  .top{gap:.5rem;padding:0 .6rem}.brand{font-size:1.1rem;gap:.4rem}.brand img{height:40px}
   #theme{font-size:0;width:36px;height:36px;padding:0}#theme::before{content:'◐';font-size:1.1rem}
   .hero{flex-direction:column;align-items:flex-start;gap:.75rem}.hero>.badge{width:88px;height:88px}.hero>.badge .ic{width:56px;height:56px}
   .trade,dl{grid-template-columns:1fr}dd{margin-bottom:.6rem}
@@ -309,7 +310,10 @@ details.course>summary:hover{background:color-mix(in srgb,var(--accent) 9%,trans
 
 /* ---- front page ---- */
 .home main{max-width:1120px}
-.home-top{padding:1.2rem 0 .5rem;max-width:760px}
+.home-top{padding:1.2rem 0 .5rem;max-width:900px;display:flex;align-items:center;gap:2rem}
+.home-logo{flex:none;width:150px;height:auto}
+.home-text{min-width:0}
+@media (max-width:600px){.home-top{flex-direction:column;align-items:flex-start;gap:.75rem}.home-logo{width:110px}}
 .home-top h1{font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.15;margin-bottom:.3em}
 .overall{margin:.8rem 0 0;font-weight:600}
 .resume{margin:1.2rem 0 0}

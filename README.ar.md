@@ -1,6 +1,8 @@
 <div align="center" dir="rtl">
 
-# كود بالمصري · Egyptian Guru
+<img src="docs/logo.png" alt="Egyptian Guru logo" width="150">
+
+# Egyptian Guru
 
 **اتعلم البرمجة بالمصري: Design Patterns و SQL و Refactoring، وكل درس فيه رسمة وكود اتجرّب فعلًا واختبار.**
 
@@ -10,7 +12,7 @@
 
 ![Courses](https://img.shields.io/badge/courses-3-2b4a9b) ![Lessons](https://img.shields.io/badge/lessons-69-2f7d32) ![Quiz](https://img.shields.io/badge/quizzes-69-c2410c) ![Offline](https://img.shields.io/badge/works-offline-132238) ![Code](https://img.shields.io/badge/code-MIT-blue) ![Content](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey)
 
-<img src="docs/screenshots/home.png" alt="الصفحة الرئيسية لكود بالمصري" width="900">
+<img src="docs/screenshots/home.png" alt="الصفحة الرئيسية لـ Egyptian Guru" width="900">
 
 </div>
 
@@ -20,7 +22,7 @@
 
 ## ليه المشروع ده؟
 
-أغلب المحتوى التقني بالإنجليزي، وبيفترض إنك بتفكّر بالإنجليزي. **كود بالمصري** بيشرح نفس الأفكار بالطريقة اللي المبرمجين المصريين بيتكلموا بيها فعلًا: جُمل عربي، والمصطلحات التقنية زي ما هي بالإنجليزي (`interface` و`query` و`commit`)، والصفحات من اليمين للشمال.
+أغلب المحتوى التقني بالإنجليزي، وبيفترض إنك بتفكّر بالإنجليزي. **Egyptian Guru** (كود بالمصري) بيشرح نفس الأفكار بالطريقة اللي المبرمجين المصريين بيتكلموا بيها فعلًا: جُمل عربي، والمصطلحات التقنية زي ما هي بالإنجليزي (`interface` و`query` و`commit`)، والصفحات من اليمين للشمال.
 
 كل درس ماشي على نفس الترتيب، فمش هتتوه:
 
