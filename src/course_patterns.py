@@ -10,7 +10,7 @@ EX = json.loads((SRC / "examples.json").read_text())
 TITLE = "Design Patterns"
 TITLE_AR = "أنماط التصميم"
 BLURB = "22 pattern من بتوع الـ OOP: لكل واحد المشكلة والحل و diagram ومثال PHP و Python شغال."
-ICON = "pyramid"
+ICON = "puzzle"
 
 FAMILIES = {
     "creational": ("Creational Patterns", "Creational", "بتنظم طريقة عمل الـ objects، عشان كودك ميتربطش بـ classes معينة.",

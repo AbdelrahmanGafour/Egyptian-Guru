@@ -17,10 +17,8 @@ Dark mode is a night-sky lapis (`#0b1226`) with gold and sand text.
 
 ## Motifs
 
-- **Cartouche headings**: page titles sit in a gold rounded outline with a bar at the end.
 - **Zigzag borders**: the "water" pattern under the sidebar logo, in section dividers and the footer.
 - **Hieroglyph details**: real Unicode glyphs (𓂀 𓋹 𓆣 𓇳 ...) rendered with the bundled *Noto Sans Egyptian Hieroglyphs* font (class `.hiero`).
-- **Icon set**: `ankh`, `pyramid`, `obelisk`, `scarab`, `papyrus`, `cartouche`, `sun`, `lotus`, `horus` in `src/visuals.py` (`ICONS`). Sidebar course icons: pyramid (Patterns), papyrus (SQL), scarab (Refactoring).
 - **Cartoon scenes** (`src/cartoons.py`): a papyrus UML scroll and stepped pyramid; golden-pyramidion database cylinders and a hieroglyph table; tangled blocks turned into a tidy pyramid.
 
 ## Intensity

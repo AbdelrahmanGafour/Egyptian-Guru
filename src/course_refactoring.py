@@ -10,7 +10,7 @@ EX = json.loads((SRC / "examples.json").read_text())
 TITLE = "Refactoring"
 TITLE_AR = "Refactoring بالمصري"
 BLURB = "ريحة الكود الوحش وإزاي تظبطه: 14 درس، وكل مثال قبل وبعد بنفس الـ output بالظبط."
-ICON = "scarab"
+ICON = "wrench"
 
 FAMILIES = {
     "smells": ("ريحة الكود", "Code Smells", "علامات بتقولك إن الكود محتاج تنضيف، حتى لو بيشتغل صح.",

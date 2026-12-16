@@ -11,7 +11,7 @@ RES = json.loads((SRC / "results.json").read_text())
 TITLE = "SQL"
 TITLE_AR = "SQL من الصفر"
 BLURB = "33 درس من أول SELECT لحد EXPLAIN: رسومات، وشكل الـ data قبل وبعد، وكود بنتيجته الحقيقية، وتمرين بحله."
-ICON = "papyrus"
+ICON = "db"
 
 FAMILIES = {
     "beginner": ("المستوى المبتدئ", "Beginner", "تقرا الـ data وتفلترها وتلخصها وتعدلها.",
