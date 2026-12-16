@@ -266,6 +266,20 @@
     select(current);
   }
 
+  $$('.vsdemo').forEach(function (d) {
+    var max = 2, say = $('.vsd-step', d), next = $('.vsd-next', d);
+    function show() {
+      var s = +d.dataset.step;
+      $$('[data-from]', d).forEach(function (el) { el.hidden = s < +el.dataset.from; });
+      $$('[data-until]', d).forEach(function (el) { el.hidden = s > +el.dataset.until; });
+      $$('[data-at]', d).forEach(function (el) { el.hidden = s !== +el.dataset.at; });
+      say.textContent = 'خطوة ' + (s + 1) + ' من ' + (max + 1);
+      next.disabled = s >= max;
+    }
+    next.addEventListener('click', function () { d.dataset.step = Math.min(max, +d.dataset.step + 1); show(); });
+    $('.vsd-reset', d).addEventListener('click', function () { d.dataset.step = 0; show(); });
+    show();
+  });
   $$('.cbox').forEach(function (box) {
     if (box.dataset.mode === 'example') {
       var d = box.closest('details');

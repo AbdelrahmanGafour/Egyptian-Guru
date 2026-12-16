@@ -118,13 +118,36 @@ def challenge_block(slug, p):
             f'<div class="cbox" data-mode="challenge"><script type="application/json" class="cdata">{js_data(data)}</script></div></section>')
 
 
+def compare_block(p):
+    """Side-by-side OOP vs Functional card plus a step-by-step demo (both optional sections)."""
+    if not p.get("compare"):
+        return ""
+    head, *rows = p["compare"].split("\n")
+    (ia, a), (ib, b) = (x.strip().split(":") for x in head.split("|"))
+    cells = "".join(f'<div class="vs-k">{inline(k)}</div><div class="vs-a">{inline(x)}</div><div class="vs-b">{inline(y)}</div>'
+                    for k, x, y in (r.split(" :: ") for r in rows))
+    demo = ""
+    if p.get("demo") == "cart":
+        demo = """<div class="vsdemo" data-step="0"><div class="vsd-bar"><button type="button" class="vsd-next">▶ الخطوة الجاية</button><button type="button" class="vsd-reset">من الأول</button><span class="vsd-step" aria-live="polite"></span></div><div class="vs">
+<div class="vsd-col vs-a"><h4>OOP: <code>cart</code></h4><div class="vsd-box"><b>Cart</b><div class="vsd-row">items = <i class="chip">100</i><i class="chip new" data-from="1">50</i></div>
+<div class="vsd-out" data-from="2"><code>cart.total()</code> ← <b>150</b></div></div>
+<p class="vsd-say" data-at="0">عندنا object واحد بيشيل قايمة الأسعار.</p><p class="vsd-say" data-at="1">✎ <b>نفس الـ object</b> اتعدّل: الحالة اتغيّرت من جوه.</p><p class="vsd-say" data-at="2">بيحسب من الحالة اللي جواه، فالنتيجة بتعتمد على اللي حصل قبل كده.</p></div>
+<div class="vsd-col vs-b"><h4>Functional: <code>prices</code></h4><div class="vsd-box"><div class="vsd-row" data-until="0">prices = <i class="chip">100</i></div><div class="vsd-row old" data-from="1">prices = <i class="chip">100</i> <small>🔒 زي ما هي</small></div>
+<div class="vsd-row" data-from="1">prices2 = <i class="chip">100</i><i class="chip new">50</i> <small>✚ قايمة جديدة</small></div>
+<div class="vsd-out" data-from="2"><code>total(prices2)</code> ← <b>150</b></div></div>
+<p class="vsd-say" data-at="0">عندنا بيانات عادية ودالة بتاخدها.</p><p class="vsd-say" data-at="1">مفيش حاجة اتعدّلت: عملنا <b>نسخة جديدة</b> والأصلية فضلت.</p><p class="vsd-say" data-at="2">نفس المدخل يدّي نفس المخرج في أي وقت.</p></div></div></div>"""
+    return (f'<section id="compare"><h2>الفرق بالرسمة</h2><div class="vs vs-table"><div class="vs-corner"></div>'
+            f'<div class="vs-h vs-a">{icon(ia, size=30)}<b>{e(a)}</b></div><div class="vs-h vs-b">{icon(ib, size=30)}<b>{e(b)}</b></div>{cells}</div>'
+            f'{"<h3>جرّبها خطوة خطوة</h3>" if demo else ""}{demo}</section>')
+
+
 def lesson_page(p):
     sl, fam = p["slug"], p["family"]
     parts = "".join(f'<li>{art(f"{ID}/{sl}.parts", n, pick(a + " " + b, "parts"))}<span><b dir="ltr">{e(a)}</b>{inline(b)}</span></li>'
                     for n, (a, b) in enumerate((x.split(" :: ") for x in p["parts"].split("\n")), 1))
     related = "".join(f'<li><a href="{s}.html">{emb(s)}<b dir="ltr">{e(lessons[s]["en"])}</b></a><span>{inline(note)}</span></li>'
                       for s, note in (x.split(" :: ") for x in p["related"].split("\n")) if s in lessons)  # check_oop.py fails on unknown slugs
-    toc = [("problem", "المشكلة"), ("solution", "الفكرة"), ("structure", "الـ Structure"), ("code", "الكود"), ("challenge", "التحدي"),
+    toc = [("problem", "المشكلة"), ("solution", "الفكرة")] + ([("compare", "الفرق بالرسمة")] if p.get("compare") else []) + [("structure", "الـ Structure"), ("code", "الكود"), ("challenge", "التحدي"),
            ("when", "إمتى"), ("related", "دروس قريبة")]
     return f"""<article class="{fam}">
 <header class="hero">{emblem(p['emblem'], fam, 132)}<div>
@@ -136,6 +159,7 @@ def lesson_page(p):
 <section id="problem"><h2>المشكلة</h2>{scene(f"{ID}/{sl}.p")}{paragraphs(p["problem"])}</section>
 <section id="solution"><h2>الفكرة</h2>{scene(f"{ID}/{sl}.s")}{paragraphs(p["solution"])}
 <aside>{scene(f"{ID}/{sl}.a")}{paragraphs(p["analogy"])}</aside></section>
+{compare_block(p)}
 <section id="structure"><h2>الـ Structure</h2><div class="figure" tabindex="0" dir="ltr">{diagram(p['diagram'], p['en'])}</div><p class="hint">اسحب الـ diagram يمين وشمال عشان تشوف الباقي.</p>
 <h3>مين بيعمل إيه</h3><ul class="points parts">{parts}</ul>
 <h3>تطبقها إزاي</h3>{points(p["steps"], "steps", "ol", key=f"{ID}/{sl}.steps")}</section>
