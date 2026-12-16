@@ -8,8 +8,8 @@ SRC = pathlib.Path(__file__).parent / "refactoring"
 ID = "refactoring"
 EX = json.loads((SRC / "examples.json").read_text())
 TITLE = "Refactoring"
-TITLE_AR = "Refactoring بالمصري"
-TITLE_SIDE = "Refactoring"
+TITLE_AR = "Refactoring"
+TITLE_SIDE = TITLE_AR
 BLURB = "ريحة الكود الوحش وإزاي تظبطه: 14 درس، وكل مثال قبل وبعد بنفس الـ output بالظبط."
 ICON = "scarab"
 

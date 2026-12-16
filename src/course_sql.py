@@ -9,8 +9,8 @@ SRC = pathlib.Path(__file__).parent / "sql"
 ID = "sql"
 RES = json.loads((SRC / "results.json").read_text())
 TITLE = "SQL"
-TITLE_AR = "SQL من الصفر"
-TITLE_SIDE = "SQL From Zero"
+TITLE_AR = "SQL From Zero"
+TITLE_SIDE = TITLE_AR
 BLURB = "33 درس من أول SELECT لحد EXPLAIN: رسومات، وشكل الـ data قبل وبعد، وكود بنتيجته الحقيقية، وتمرين بحله."
 ICON = "papyrus"
 
