@@ -101,6 +101,18 @@ ICONS.update({
 })
 
 
+# OOP course icons
+ICONS.update({
+    "bank": P("M24 5L5 15h38z") + R(9, 19, 6, 17, 1, "w") + R(21, 19, 6, 17, 1, "w") + R(33, 19, 6, 17, 1, "w") + R(4, 38, 40, 6, 2, "d"),
+    "blueprint": R(5, 8, 38, 32, 4, "w") + L("M5 18h38M16 18v22") + C(30, 29, 5) + L("M25 24l10 10"),
+    "stamp": R(15, 5, 18, 16, 8) + R(10, 21, 28, 8, 2, "d") + R(6, 33, 36, 10, 3, "w"),
+    "swap": L("M8 17h30M31 9l8 8-8 8M40 31H10M17 23l-8 8 8 8"),
+    "family": C(24, 9, 5, "d") + L("M24 14v8M10 22h28M10 22v8M24 22v8M38 22v8") + R(4, 30, 12, 10, 3, "w") + R(18, 30, 12, 10, 3, "w") + R(32, 30, 12, 10, 3, "w"),
+    "snow": L("M24 4v40M7 14l34 20M41 14L7 34") + C(24, 24, 5, "w"),
+    "mask": P("M6 10c12 4 24 4 36 0v14c0 10-8 18-18 18S6 34 6 24z") + C(16, 22, 3, "w") + C(32, 22, 3, "w") + L("M17 32c4 4 10 4 14 0"),
+})
+
+
 # pharaonic icons (same 48x48 grid)
 ICONS.update({
     "ankh": P("M24 22c-9 0-9-16 0-16s9 16 0 16z", "w") + L("M24 22v22M12 30h24"),
@@ -322,12 +334,21 @@ WORDS_REFACTORING = [
     (r"commit|git|حفظ", "save"), (r"polymorph|subclass|interface", "puzzle"), (r"read|قراءة|يقرا|يفهم", "eye"),
     (r"code|كود", "code"), (r"coupling|dependency", "hub"),
 ]
+WORDS_OOP = [
+    (r"private|encapsul|hidden|مخفي|بيحمي|حماية", "lock"), (r"test|اختبار|mock", "flask"), (r"interface|contract|عقد", "puzzle"),
+    (r"abstract|abstraction|تجريد", "layers"), (r"inherit|extends|parent|child|وراثة|subclass|base class", "tree"),
+    (r"polymorph|override|overload|أشكال", "hub"), (r"constructor|new |ينشئ|بيعمل object|create", "factory"),
+    (r"static|shared|مشترك", "globe"), (r"exception|error|throw|خطأ|فشل", "bolt"), (r"immutab|ثابت|مبيتغيرش", "shield"),
+    (r"enum|قيم محددة|constants|ثوابت", "list"), (r"inject|dependency|اعتماد", "plug"), (r"generic|نوع|type", "box"),
+    (r"money|price|سعر|فلوس|coin|balance|رصيد", "coin"), (r"user|customer|عميل|مستخدم", "user"), (r"method|function|دالة", "gear"),
+    (r"property|attribute|field|خاصية|بيانات", "table"), (r"class|كلاس|object|أوبجكت", "box"), (r"code|كود", "code"),
+]
 WORDS = WORDS_SQL
 ACTIVE = {"words": WORDS_SQL}
 
 
 def use_words(name):
-    ACTIVE["words"] = {"sql": WORDS_SQL, "patterns": WORDS_PATTERNS, "refactoring": WORDS_REFACTORING}[name]
+    ACTIVE["words"] = {"sql": WORDS_SQL, "patterns": WORDS_PATTERNS, "refactoring": WORDS_REFACTORING, "oop": WORDS_OOP}[name]
 
 
 DEFAULT = {"use": "check", "avoid": "cross", "pros": "bolt", "cons": "scale", "steps": "gear", "walk": "eye", "parts": "box", "text": "bulb"}

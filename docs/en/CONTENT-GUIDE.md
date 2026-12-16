@@ -150,3 +150,11 @@ Each lesson needs at least 2 wrong answers and an explanation (`!`). The build s
 - Start from a **problem** the reader can picture, then show the solution.
 - Say when **not** to use something. Every pattern has an "avoid" section for a reason.
 - One idea per line in the point lists. The strips assume short lines.
+
+## Writing an OOP lesson
+
+Lessons live in `src/oop/content/<family>.txt` (`basics`, `pillars`, `relations`, `solid`), one `@ slug | English title | Arabic title | family | level` block each, with the same sections as a pattern lesson plus `challenge` (the task, in Arabic) and `hint` (3 lines, shown one by one).
+
+Code goes in `src/oop/code/*.txt` as `=== slug lang` blocks for all 7 languages (`php python js ts java cs cpp`), plus `=== slug~ch lang` for the challenge. Mark the part the learner writes with `// >>> what to write` and `// <<<` (`# >>>` in Python). Rules: every language must print exactly the same text (print booleans as words like `yes`/`no`, use integers); C# must stay C# 7.3 (classic `class Program { static void Main() }`); Java's first class is `public class Main`; C++ is C++17 and must compile with no warnings; TypeScript must run in Node strip-only mode (no enums, no parameter properties).
+
+Then run `python src/oop/run_examples.py --jobs 8` (optionally with slugs to run only those lessons), add 3 quiz questions to `src/quizzes/oop.txt`, and run `python src/check_oop.py`.

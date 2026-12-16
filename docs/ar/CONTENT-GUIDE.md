@@ -181,3 +181,11 @@ proxy = pair | shield | user,globe
 - فكرة واحدة في كل سطر في قوايم النقاط. الشرائط مبنية على سطور قصيرة.
 
 </div>
+
+## كتابة درس OOP
+
+الدروس في `src/oop/content/<family>.txt` (`basics` و`pillars` و`relations` و`solid`)، كل درس block بالشكل `@ slug | العنوان بالإنجليزي | العنوان بالعربي | family | level`، وفيه نفس أقسام درس الـ pattern ومعاها `challenge` (المطلوب بالعربي) و`hint` (3 أسطر بتظهر واحد واحد).
+
+الكود في `src/oop/code/*.txt` على شكل blocks `=== slug lang` للـ 7 لغات (`php python js ts java cs cpp`)، ومعاهم `=== slug~ch lang` للتحدي. علّم الجزء اللي الطالب بيكتبه بـ `// >>> المطلوب` و `// <<<` (أو `# >>>` في Python). القواعد: كل اللغات لازم تطبع نفس النص بالظبط (اطبع الـ boolean ككلمة زي `yes`/`no` واستخدم أرقام صحيحة)؛ الـ C# يفضل C# 7.3 (`class Program { static void Main() }` الكلاسيكي)؛ أول class في Java هو `public class Main`؛ الـ C++ بـ C++17 ولازم يتكمبل من غير warnings؛ والـ TypeScript لازم يشتغل في Node بوضع strip-only (من غير enums ولا parameter properties).
+
+بعدين شغّل `python src/oop/run_examples.py --jobs 8` (وممكن تديله slugs عشان يشغّل دروس معينة)، وزوّد 3 أسئلة في `src/quizzes/oop.txt`، وشغّل `python src/check_oop.py`.

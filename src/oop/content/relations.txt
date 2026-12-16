@@ -1,0 +1,645 @@
+@ relationships | Association, Aggregation, Composition | العلاقات بين الـ classes | relations | 2
+## intent
+ثلاث أنواع علاقة «has-a» وبتفرق في مين المسؤول عن عمر الـ object.
+## emblem
+hub | link | box,box,box
+## p
+user:Car, user:Team | gear:Engine, user:Player ;; 1>3:has, 2>4:has ;; كله «has-a» بس عمر الأجزاء مختلف
+## problem
+قلنا إن `Car` بيها `Engine`، و`Team` فيها `Player`، و`Driver` بيسوق `Car`. كلها بتتكتب بـ field جوه الـ class فبتتشبه. بس لو مسحت الـ `Car` هل الـ `Engine` لازم يتمسح؟ ولو الفريق اتفك هل اللاعيبة يختفوا؟
+
+لو مفهمتش الفرق هتسيب حاجات يتيمة في الـ memory، أو تمسح حاجات لسه غيرك محتاجها.
+## s
+user:Car, user:Team | gear:Engine/composition, users:Player/aggregation ;; 1>3:بتعمله, 2>4:من برا ;; composition: يموت مع المالك. aggregation: يعيش لوحده
+## solution
+فيه ثلاث علاقات:
+- **Association**: object بيعرف object تاني ويستخدمه (السواق بيسوق عربية). مفيش ملكية.
+- **Aggregation**: مجموعة وأجزاء، لكن الأجزاء **تعيش لوحدها** وبتتبعت من برا (الفريق واللاعيبة).
+- **Composition**: الكل **بيعمل** أجزاءه جواه، وبتموت معاه (العربية والمحرك).
+
+السؤال اللي يحدد: **مين بيعمل الجزء ومين بيمسحه؟**
+## a
+user:المدرب | users:الفريق | user:اللاعب ;; 1>2:بيدير, 2>3:فيه ;; لو الفريق اتفك، اللاعب لسه موجود
+## analogy
+لو الفريق اتفك اللاعب مبيختفيش، ده aggregation. لكن غرفة النوم في البيت بتروح لما البيت يتهد، ده composition.
+## diagram
+node D 0 0 c Driver drives(car)
+node C 1 0 c Car engine
+node E 2 0 c Engine start()
+node T 0 1 c Team players
+node P 1 1 c Player name
+edge D C use
+edge C E has
+edge T P has
+## parts
+association :: «بيعرف»: بيستخدم object تاني من غير ما يملكه.
+aggregation :: «فيه»: الأجزاء تتبعت من برا وتعيش لوحدها.
+composition :: «مكوّن من»: الكل بيعمل الأجزاء وبتموت معاه.
+lifecycle :: السؤال اللي بيفرق بين التلاتة: مين بيتحكم في عمر الجزء؟
+## steps
+اسأل: هل الجزء له معنى من غير الكل؟
+لو لأ، composition: اعمله جوه الـ constructor.
+لو أيوه، aggregation: خده في الـ constructor من برا.
+لو الاتنين مستقلين وبس بيتعاملوا، association: ابعته كـ parameter للدالة.
+## walk
+`Car` بتعمل `Engine` جوه الـ constructor، فهي المسؤولة عنه.
+`Team` بتاخد list اللاعيبة من برا وبتنسخها.
+لما الفريق اتفك، لسه عندنا اللاعيبة.
+مفيش حد برا بيوصل لـ `Engine` بتاع العربية.
+## use
+عايز تفهم مين المسؤول عن إنشاء ومسح كل object.
+بتصمم diagram للـ classes.
+## avoid
+متحطش composition لحاجة لازم تتشارك بين objects كتير.
+متعملش aggregation لحاجة مالهاش معنى من غير الكل.
+## pros
+مسؤولية واضحة عن عمر كل object.
+الـ diagrams بتبقى مفهومة.
+## cons
+الفرق دقيق، وفي اللغات اللي فيها garbage collector ممكن متحسش بيه.
+اللغات مبتفرضش العلاقة، هي في التصميم مش في الصيغة.
+## challenge
+`Room` فيها `name`. اكتب `House` بتعمل الغرف جواها (composition): بتاخد أسماء الغرف كنصوص وبتعمل منها `Room` بنفسها. دالة `describe()` ترجّع «House has 2 rooms: kitchen, bedroom».
+## hint
+`House` بتاخد list أسماء، مش objects.
+جوه الـ constructor اعمل `Room` لكل اسم.
+`describe` بتعد الغرف وبتجمع أسماءها بفاصلة ومسافة.
+## related
+composition-over-inheritance :: الـ composition بدل الوراثة.
+dependency-injection :: لما بتاخد الجزء من برا (aggregation).
+immutability :: أجزاء مبتتغيرش.
+
+@ composition-over-inheritance | Composition over Inheritance | الـ composition بدل الوراثة | relations | 2
+## intent
+بدل ما ترث سلوك، ركّب object من أجزاء تقدر تبدلها.
+## emblem
+chain | swap | gear,gear
+## p
+user:Duck | user:FlyingDuck, user:SwimmingDuck, user:FlyingSwimmingDuck | question:وبعدين؟ ;; 1>2, 1>3, 1>4 ;; كل مجموعة قدرات class جديد
+## problem
+عندك `Duck`. الأول عملت `FlyingDuck`. وبعدين جه البط اللي بيعوم فعملت `SwimmingDuck`. وبعدين بط بيطير وبيعوم فعملت `FlyingSwimmingDuck`. وبعدين البطة المطاط مبتطيرش.
+
+كل تركيبة قدرات class جديد، والشجرة بتكبر بسرعة. وأي بطة مش هتقدر تغيّر قدرتها وقت التشغيل.
+## s
+user:Duck | swap:FlyBehavior | gear:FlyWithWings, gear:NoFly ;; 1>2:has-a, 2>3, 2>4 ;; البطة بتحتفظ بـ behavior وتغيّره وقت ما تحب
+## solution
+بدل ما تقول «البطة **هي** طيّارة» بالوراثة، قول «البطة **عندها** سلوك طيران». السلوك object مستقل (`FlyBehavior`) والبطة بتشيله كـ field وبتنده عليه.
+
+كده تبدّل السلوك حتى وقت التشغيل (البطة المطاط تعدّي من «مبتطيرش» لـ «تطير» لو ركبنا لها جناحات). ده نفس فكرة الـ **Strategy pattern**.
+## a
+cart:التروس, gear:تروس مختلفة | check:العربية ;; 1>3, 2>3 ;; نفس العربية، تبدل التروس
+## analogy
+بدل ما تشتري عربية جديدة لكل نوع طريق، بتبدّل الإطارات. العربية واحدة والأجزاء بتتغير.
+## diagram
+node D 0 0 c Duck behavior;perform()
+node F 1 0 i FlyBehavior fly()
+node W 0 1 c FlyWithWings fly()
+node N 1 1 c NoFly fly()
+edge D F has
+edge W F impl
+edge N F impl
+## parts
+Duck :: بتحتفظ بـ behavior وبتنده عليه.
+behavior interface :: عقد السلوك (fly).
+concrete behaviors :: تنفيذات مختلفة تقدر تبدّلها.
+has-a vs is-a :: composition بتعبّر عن «عنده»، والوراثة عن «هو».
+## steps
+حدد الجزء اللي بيتغير ومختلف بين الـ classes.
+اعمله interface وكل نسخة class.
+خلّي الـ class الأساسي يشيل reference للـ interface.
+اعمل setter أو constructor parameter لتبديل السلوك.
+## walk
+`Duck` ماعندهاش أي كود طيران، بتسأل الـ behavior.
+`FlyWithWings` و`NoFly` بينفذوا نفس العقد.
+`set_behavior` بتبدل السلوك وقت التشغيل.
+البطة المطاط بقت تطير من غير class جديد.
+## use
+في أكتر من محور بيتغير (طيران، عوم، صوت).
+عايز تبدل السلوك وقت التشغيل.
+## avoid
+العلاقة «is-a» حقيقية وثابتة: الوراثة بسيطة وكفاية.
+متعملش interface لحاجة هتفضل واحدة.
+## pros
+مرونة: بتبدّل وبتركّب.
+الاختبار أسهل: بتستبدل السلوك بنسخة وهمية.
+## cons
+عدد classes أكبر.
+محتاج تمرر الأجزاء وتوصلها.
+## challenge
+`Logger` بتاخد `formatter` في الـ constructor وبتنده `format(msg)` في `log(msg)`. `UpperFormatter` بترجّع الرسالة كابيتال. اكتب `PrefixFormatter` ترجّع «[LOG] msg». اعمل logger بكل واحد واطبع `log("hello")`.
+## hint
+`PrefixFormatter` فيها `format` بنفس الاسم.
+اطبع «[LOG] » وبعدها الرسالة.
+`Logger` جاهزة، متلمسهاش.
+## related
+inheritance :: البديل اللي بنتجنبه لما العلاقة مش «is-a».
+dependency-injection :: بنبعت الأجزاء من برا.
+interfaces :: الـ behavior بيتكتب كـ interface.
+
+@ dependency-injection | Dependency Injection | حقن الاعتماديات | relations | 2
+## intent
+بدل ما الـ class يعمل اللي محتاجه بنفسه، بنديهوله من برا.
+## emblem
+chain | plug | bell,mail
+## p
+user:OrderService | mail:new EmailNotifier() | question:SMS؟ اختبار؟ ;; 1>2:بيعمله بنفسه, 2>3 ;; الـ service مربوط بـ Email، ومفيش طريقة تغيّره
+## problem
+`OrderService` جواها `new EmailNotifier()`. ولما عايز تبعت SMS بدل Email لازم تفتح الـ service وتعدّلها. وعند الاختبار، كل مرة بتشغّل الـ test بيتبعت Email حقيقي!
+
+الـ service مربوطة بالـ class المحدد، مش بالفكرة «حاجة بتبلّغ العميل».
+## s
+user:main | plug:Notifier, bell:OrderService ;; 1>2:بيختار, 1>3:بيديها ;; اللي برا بيقرر، والـ service مبتعرفش
+## solution
+**Dependency Injection** إن الـ class **ياخد** اللي محتاجه (الـ dependencies) من برا، غالبًا في الـ constructor، ومبيعملهاش بنفسه. وبنخليه ياخد **interface** مش class محدد.
+
+كده تبدّل `EmailNotifier` بـ `SmsNotifier` من غير ما تلمس `OrderService`، وفي الاختبار تدّيه نسخة وهمية بتسجّل الرسائل بدل ما تبعتها.
+## a
+user:الزبون | cup:مطعم | user:الطباخ ;; 1>2, 2>3 ;; الزبون بيطلب والمطعم بيجيب الطباخ المناسب
+## analogy
+المحل مبيعملش الشاي بنفسه، الموظف بيدّيله الشاي من برا. ممكن يغيّر النوع من غير ما يغيّر المحل.
+## diagram
+node S 0 0 c OrderService notifier;confirm(id)
+node N 1 0 i Notifier send(msg)
+node E 0 1 c EmailNotifier send(msg)
+node M 1 1 c SmsNotifier send(msg)
+edge S N has
+edge E N impl
+edge M N impl
+## parts
+dependency :: حاجة الـ class محتاجها عشان يشتغل.
+injection :: بنديهاله من برا (constructor أو setter).
+composition root :: المكان اللي بتركب فيه كل الأجزاء، غالبًا في `main`.
+fake / mock :: نسخة وهمية بنستخدمها في الاختبار.
+## steps
+حدد الأجزاء اللي الـ class بيعملها بـ `new` جواه.
+اعمل interface لكل جزء.
+خلّي الـ constructor ياخد الـ interface.
+ركّب الأجزاء الحقيقية في `main`، والوهمية في الـ tests.
+## walk
+`OrderService` بتاخد `notifier` في الـ constructor.
+`confirm` بتنده `notifier.send` من غير ما تعرف نوعه.
+في `main` أعطينا `EmailNotifier` مرة و`SmsNotifier` مرة.
+في الاختبار أعطينا `FakeNotifier` بتسجّل الرسالة وبس.
+## use
+class بيتعامل مع حاجة خارجية (email، database، API).
+عايز تختبر الـ class من غير الحاجة الحقيقية.
+## avoid
+dependency بسيطة ومش هتتبدل (دالة رياضية). متعقّدش.
+متبعتش الـ container كله لأي class: بتخلي الاعتماديات مخفية.
+## pros
+بتبدّل التنفيذ بسهولة.
+الاختبار بقى سهل.
+## cons
+محتاج تفتكر تركيب الأجزاء في مكان واحد.
+frameworks الـ DI ممكن تخبي الشغل وتصعّب القراية.
+## challenge
+`ReportService` بتاخد `source` في الـ constructor، ودالة `total()` بتجمع الأرقام اللي `source.numbers()` بترجّعها. `FixedSource` بترجّع 1 و2 و3، و`RangeSource` بترجّع 1 لحد 4. اطبع `total()` لكل واحد.
+## hint
+`ReportService` متعرفش نوع الـ source، بتنده `numbers()` بس.
+اجمع الأرقام في loop.
+اطبع 6 ثم 10.
+## related
+interfaces :: العقد اللي بنحقنه.
+dip :: المبدأ اللي بيقول نعتمد على interface.
+composition-over-inheritance :: نفس فكرة الأجزاء القابلة للتبديل.
+
+@ exceptions | Exceptions | الأخطاء والـ exceptions | relations | 2
+## intent
+بتفصل كود الشغل العادي عن كود التعامل مع الأخطاء.
+## emblem
+loop | bolt | shield
+## p
+code:withdraw() | question:رجّعت -1؟ | code:if (r == -1) ;; 1>2, 2>3 ;; كل مكان بيستدعي الدالة لازم يفتكر يفحص كود الخطأ
+## problem
+دالة `withdraw` بترجّع `-1` لو الرصيد مش كفاية. فكل مكان بينده الدالة لازم يفتكر يفحص الـ `-1`. واحد نسي، فكمّل بالـ `-1` على إنه رقم عادي، والفلوس اتحسبت غلط.
+
+الخطأ بيعدّي من غير ما حد يلاحظ، ومحدش عارف مين المفروض يعالجه.
+## s
+gear:withdraw() | bolt:throw error | shield:catch ;; 1>2:بترمي, 2>3:بيتمسك ;; الخطأ مبيعدّيش بصمت
+## solution
+**الـ exception** كائن بيمثل خطأ. الدالة اللي مقدرتش تكمل **ترمي** (`throw`) exception، والتنفيذ العادي بيوقف ويطلع لحد أقرب `try/catch` بيمسكه. من غير `catch`، البرنامج بيقف برسالة واضحة.
+
+اعمل **exception خاصة بيك** (`InsufficientFunds`) تحمل معلومات مفيدة. وجوه `finally` حط التنضيف اللي لازم يحصل في الحالتين (قفل ملف، قفل اتصال).
+## a
+bell:إنذار الحريق | user:الأمن | shield:المطافي ;; 1>2:بيرن, 2>3 ;; اللي اكتشف المشكلة مبيطفيش، بيرن والمختص يتصرف
+## analogy
+اللي لقى حريق مبيطفيهوش بنفسه. بيدوّر الإنذار والمختص هو اللي يتصرف.
+## diagram
+node A 0 0 c BankAccount withdraw(n)
+node E 1 0 c InsufficientFunds message
+node C 0 1 c Client try/catch
+edge A E use
+edge C A use
+## parts
+throw :: بترمي exception لما الدالة مقدرتش تكمل.
+try / catch :: بتجرّب الكود وبتمسك الخطأ لو حصل.
+finally :: كود بيتنفذ دايمًا، حصل خطأ ولا لأ.
+custom exception :: class بتورث من Exception وبيحمل معنى تطبيقك.
+## steps
+حدد الأخطاء المتوقعة في الدالة.
+اعمل exception خاصة بكل نوع مهم.
+ارمي exception بدل ما ترجّع كود خطأ.
+امسكها في المكان اللي يعرف يتصرف فيها بس.
+حط التنضيف في `finally`.
+## walk
+`withdraw` بترمي `InsufficientFunds` لو الرصيد مش كفاية.
+أول سحب نجح فمفيش exception.
+تاني سحب رمى exception فالـ `catch` طبع الرسالة.
+`finally` اتنفذ في الحالتين.
+## use
+خطأ مش من الطبيعي إنه يحصل (ملف مش موجود، رصيد ناقص).
+المستوى اللي لقى المشكلة مش هو اللي يعرف يحلها.
+## avoid
+متستخدمهاش للـ flow العادي (خروج من loop).
+متمسكش exception وتسكت (`catch` فاضي). ده بيخفي الـ bugs.
+## pros
+الخطأ مبيعدّيش بصمت.
+كود الشغل العادي نضيف من فحوص الأخطاء.
+## cons
+ممكن تتنسى ومحدش يمسكها.
+تتبع مسار الـ exception أصعب من الـ return العادي.
+## challenge
+اكتب exception اسمها `InvalidAge` ودالة `checkAge(age)` بترميها لو السن أقل من 0 أو أكتر من 150. الكود اللي تحت بيمسكها وبيطبع «ok 20» أو «invalid -1».
+## hint
+اعمل class للـ exception بتورث من الـ Exception الأساسية.
+ارمي الـ exception جوه `checkAge` بشرط.
+الـ catch جاهز في الكود اللي تحت.
+## related
+encapsulation :: الـ class بيحمي نفسه برمي exception.
+value-objects :: الـ constructor بيرمي لو القيمة مش صالحة.
+
+@ generics | Generics | الـ Generics | relations | 3
+## intent
+class أو دالة بتشتغل على أي نوع، والنوع بيتحدد وقت الاستخدام.
+## emblem
+hub | box | box,box,box
+## p
+box:IntBox, box:StringBox, box:UserBox | copy:نفس الكود ;; 1>4, 2>4, 3>4 ;; نفس الـ class مكتوب لكل نوع
+## problem
+عايز class يشيل قيمة واحدة. كتبت `IntBox` للأرقام، وبعدين `StringBox` للنصوص، وبعدين `UserBox`. الكود نفسه بالظبط في التلاتة، النوع بس اللي بيتغير.
+
+الحل البديل إنك تعمل `Box` بيشيل `Object` (أي حاجة). بس كده بتخسر فحص النوع: بتحط رقم وتطلع بتفتكره نص والبرنامج ميعرفش.
+## s
+box:Box<T> | box:Box<int>, box:Box<string> ;; 1>2:T = int, 1>3:T = string ;; class واحد، والنوع بيتحدد وقت الاستخدام
+## solution
+**Generics** بتخليك تكتب class واحد بـ **parameter للنوع** (غالبًا `T`)، وتحدد النوع الفعلي وقت ما تستخدمه: `Box<int>` و`Box<string>`. المترجم يتأكد إنك مش بتحط نوع غلط.
+
+Java و C# و TypeScript و C++ (templates) بيدعموها. أما Python فبتستخدم `Generic[T]` للتلميح بس، و PHP و JavaScript مفيهمش generics حقيقية.
+## a
+box:علبة | cup:شاي, coin:فلوس ;; 1>2, 1>3 ;; نفس العلبة، بتحط فيها أي نوع وبتتكتب عليها المحتوى
+## analogy
+علبة بلاستيك واحدة: بتحط فيها شاي أو سكر. التصميم واحد والمحتوى هو اللي بيتغير.
+## diagram
+node B 0 0 c Box<T> value:T;get():T;describe()
+node I 1 0 c Box<int> T = int
+node S 1 1 c Box<string> T = string
+edge I B inh
+edge S B inh
+## parts
+type parameter :: اسم مؤقت للنوع (`T`) بيتحدد وقت الاستخدام.
+type argument :: النوع الفعلي اللي بتكتبه (`int`).
+constraint :: شرط على النوع (لازم يقارن، لازم يتطبع).
+## steps
+اكتب الـ class بالنوع `T` بدل نوع محدد.
+استخدم `T` في الخصائص والدوال.
+وقت الاستخدام حدد النوع: `Box<int>`.
+لو محتاج دوال معينة، حط constraint على `T`.
+## walk
+`Box<T>` بتحتفظ بقيمة من النوع `T`.
+`Box<int>(5)` و`Box<string>("hi")` بيستخدموا نفس الكود.
+المترجم يمنع تحط نص في `Box<int>`.
+`describe` بتطبع القيمة جوه Box.
+## use
+container بيشيل أي نوع (list، stack، cache).
+دالة بتشتغل على أنواع مختلفة بنفس المنطق.
+## avoid
+لو هتستخدم نوع واحد بس، متعقّدش.
+generics متداخلة بشدة (`Map<List<Set<T>>>`) بتتعب في القراية.
+## pros
+كود واحد لأنواع كتير.
+فحص النوع وقت الترجمة.
+## cons
+الصيغة أعقد.
+مش موجودة في كل اللغات بنفس القوة.
+## challenge
+اكتب `Box<T>` بتشيل قيمة، ودالة `describe()` بترجّع «Box(القيمة)». اعمل `Box` بالرقم 5 وبعدين `Box` بالنص hi، واطبع `describe()` لكل واحد.
+## hint
+في Java و C# و TS و C++ استخدم `<T>`.
+في Python و JS و PHP كتابة عادية بتشتغل.
+الناتج: Box(5) ثم Box(hi).
+## related
+interfaces :: constraint على النوع بيكون interface.
+value-objects :: Box صغيرة ممكن تكون value object.
+
+@ immutability | Immutability | الـ Immutability | relations | 2
+## intent
+object مبيتغيرش بعد ما يتعمل: أي تعديل بيرجّع نسخة جديدة.
+## emblem
+rings | shield | coin
+## p
+coin:price | user:كود 1, user:كود 2 | question:مين غيّره؟ ;; 1>2:بيعدّل, 1>3 ;; الـ object متشارك وأي حد بيعدّله والباقيين يتأثروا
+## problem
+`Money` بتتشارك بين الفاتورة والتقرير. حد في التقرير عمل `money.add(50)` عشان يحسب حاجة، والفاتورة اتغيّر سعرها! محدش عارف إمتى ولا مين.
+
+الـ object المتغير اللي بيتشارك بين أماكن كتير بيخلي الـ bugs صعب تتتبع.
+## s
+coin:Money(100) | gear:add(50) | coin:Money(150) ;; 1>2, 2>3:نسخة جديدة ;; الأصل زي ما هو، والتعديل نتيجته object جديد
+## solution
+**الـ immutable object** مبتتغيرش خصائصه بعد الإنشاء. الخصائص `final`/`readonly`، ومفيش setters. أي دالة «بتعدّل» بترجّع **object جديد** والأصل بيفضل زي ما هو.
+
+ده بيخلي الـ object آمن إنك تتشاركه بين أماكن كتير وبين الـ threads، ويخلي التتبع سهل: لو قيمة اتغيرت فهي في متغير جديد.
+## a
+card:إيصال | copy:صورة | user:حد ;; 1>2:بتنسخ, 2>3 ;; الإيصال الأصلي مبيتغيرش، بتنسخ وتكتب على النسخة
+## analogy
+الإيصال الأصلي مبتشخبطش عليه. لو عايز تعدل بتطبع نسخة جديدة.
+## diagram
+node M 0 0 c Money amount (final);currency (final);add(n)
+node N 1 0 c Money returns new
+edge M N use
+## parts
+final fields :: خصائص مبتتغيرش بعد الـ constructor.
+no setters :: مفيش دوال بتغيّر الحالة.
+copy-on-change :: الدالة بترجّع object جديد بدل ما تعدّل.
+thread-safe :: أمان بين الـ threads من غير locks.
+## steps
+اجعل كل الخصائص `final`/`readonly`/`const`.
+متعملش setters.
+اكتب دوال بترجّع object جديد بالقيم المحدثة.
+لو فيه list جوه، اعمل منها نسخة لما تستلمها وارجّع نسخة.
+## walk
+`add` مبتغيّرش `amount` بتاع الـ object الحالي.
+بتبني `Money` جديد بالمجموع.
+`a` فضلت 100 بعد ما عملنا `b = a.add(50)`.
+أي حد معاه `a` متأكد إنه مش هيتغير.
+## use
+قيم زي الفلوس والتواريخ والإحداثيات.
+object بيتشارك بين أماكن كتير أو threads.
+## avoid
+object ضخم بيتعدل كتير: نسخه كل مرة بتبطّأ.
+متحاولش تعمل immutable كل حاجة، في حاجات طبيعتها حالة.
+## pros
+مفيش تغيير مفاجئ.
+آمن للـ threads.
+اختبار أسهل.
+## cons
+نسخ جديدة كتير لو التعديل كتير.
+في اللغات اللي مفيهاش دعم مباشر، محتاج نظام.
+## challenge
+`Point` ثابتة (x و y مبتتغيرش). اكتب `moved(dx, dy)` بترجّع `Point` جديدة بعد الإزاحة، من غير ما تغيّر الأصلية. اعمل `p = Point(1, 2)` و`q = p.moved(3, 4)` واطبع p وبعدها q وبعدها p تاني.
+## hint
+`moved` بتبني `Point` جديدة بـ `x + dx` و`y + dy`.
+متغيّرش `this.x` ولا `this.y`.
+الناتج: (1, 2) ثم (4, 6) ثم (1, 2).
+## related
+value-objects :: القيم ثابتة غالبًا.
+equality-copy :: الفرق بين النسخ والمرجع.
+
+@ value-objects | Value Objects | الـ Value Objects | relations | 2
+## intent
+object بيتعرّف بقيمته مش بهويته، فاتنين بنفس القيمة يبقوا واحد.
+## emblem
+pair | coin | check,check
+## p
+coin:Money(100), coin:Money(100) | question:متساويين؟ ;; 1>3, 2>3 ;; الاتنين بنفس القيمة لكن اللغة شايفاهم مختلفين
+## problem
+عندك `Money(100, "EGP")` في مكانين. فاتورة وتقرير. عايز تتأكد إنهم نفس المبلغ: `a == b`. اللغة بتقول «لأ» لأن كل واحد object في مكان مختلف في الـ memory.
+
+ومعظم اللغات بتقارن **المرجع** مش القيمة، فبتضطر تفتكر تقارن الخصائص واحدة واحدة في كل مكان.
+## s
+coin:Money(100)/EGP, coin:Money(100)/EGP | scale:equals() | check:متساويين ;; 1>3, 2>3, 3>4 ;; المقارنة بالقيمة داخل الـ class
+## solution
+**Value Object** بيتعرّف بـ **قيمته**: كل خصائصه بتقرر هو مين. اتنين بنفس القيمة هما نفس الشيء. وغالبًا بيكون **immutable**.
+
+اكتب دالة مقارنة **بالقيمة** (`equals` في Java، `Equals` في C#، `==` في C++، `__eq__` في Python) تقارن كل الخصائص. وفي أغلب الأحيان بتشيل validation في الـ constructor.
+## a
+coin:100 جنيه, coin:100 جنيه تانية | check:نفس القيمة ;; 1>3, 2>3 ;; الورقتين نفس الفلوس حتى لو ورقة غير ورقة
+## analogy
+ورقتين 100 جنيه مختلفتين فعليًا، لكن بالنسبة لك هما نفس القيمة. محدش بيهتم بالرقم التسلسلي.
+## diagram
+node M 0 0 c Money amount;currency;equals(other)
+node E 1 0 c Email value;equals(other)
+edge E M use
+## parts
+value equality :: المقارنة بالخصائص مش بالمرجع.
+immutable :: بتتبني مرة ومبتتغيرش.
+self-validating :: الـ constructor بيتأكد إن القيمة صالحة.
+entity :: عكسه: object ليه هوية (id) حتى لو القيم اتغيرت.
+## steps
+اسأل: هل اتنين بنفس القيم يبقوا نفس الشيء؟
+اجعل الخصائص `final` وامنع التعديل.
+اكتب دالة المقارنة بالقيمة.
+حط التحقق من القيم في الـ constructor.
+## walk
+`Email` بتحوّل النص لحروف صغيرة وقت الإنشاء.
+`equals` بتقارن القيمة المخزنة.
+`Mona@Mail.com` و`mona@mail.com` بيتساووا.
+`isValid` بتفحص وجود `@` ونقطة.
+## use
+فلوس، تواريخ، إيميلات، إحداثيات، وحدات.
+عايز تعتمد على القيمة مش المرجع.
+## avoid
+object ليه حالة وهوية (مستخدم، طلب): ده entity مش value.
+متعملش value object لحاجة قيمتها بتتغير كتير.
+## pros
+مفيش لخبطة في المقارنة.
+التحقق في مكان واحد.
+## cons
+محتاج تكتب `equals` (وفي Java كمان `hashCode`).
+اللغات بتختلف في صيغة المقارنة.
+## challenge
+اكتب `Money(amount, currency)` بدالة `equals(other)` بترجّع true لو القيمة والعملة الاتنين متساويين. اعمل Money(100,"EGP") وقارنها بـ Money(100,"EGP") وMoney(100,"USD") وMoney(50,"EGP"). اطبع yes أو no لكل مقارنة.
+## hint
+قارن `amount` و`currency` معًا.
+استخدم `&&` أو `and`.
+الناتج: yes ثم no ثم no.
+## related
+immutability :: الـ value object غالبًا ثابت.
+equality-copy :: الفرق بين المقارنة بالمرجع والقيمة.
+
+@ enums | Enums | الـ Enum | relations | 1
+## intent
+مجموعة قيم ثابتة ليها أسماء، بدل أرقام أو نصوص «سحرية».
+## emblem
+loop | list | check,check,check
+## p
+code:status = 2 | question:يعني إيه 2؟ ;; 1>2 ;; الرقم 2 مش بيقول حاجة، ولو غلط محدش بيكتشف
+## problem
+حالة الطلب مخزنة كرقم: `0` جديد، `1` مدفوع، `2` اتشحن. في مكان كتبت `status = 5` بالغلط ومفيش حد بيعترض. وكل واحد يقرا الكود لازم يرجع للتوثيق يفتكر 2 يعني إيه.
+
+ولو استخدمت نصوص (`"paid"`)، غلطة إملائية (`"paiid"`) بتعدي.
+## s
+list:OrderStatus | check:NEW, check:PAID, check:SHIPPED ;; 1>2, 1>3, 1>4 ;; قيم محددة ومسمّاة، وأي حاجة غيرها خطأ
+## solution
+**الـ enum** نوع بيحدد مجموعة **قيم ثابتة ومسمّاة** (`NEW` و`PAID` و`SHIPPED`). الكود بيقول `OrderStatus.PAID` بدل رقم، والمترجم بيرفض أي قيمة تانية.
+
+في Java و PHP 8.1 و Python الـ enum ممكن يكون فيه دوال كمان. في JS مفيش enum رسمي فبنستخدم object ثابت.
+## a
+list:إشارة المرور | check:أحمر, check:أصفر, check:أخضر ;; 1>2, 1>3, 1>4 ;; التلات حالات بس، ومفيش لون رابع
+## analogy
+إشارة المرور: أحمر أو أصفر أو أخضر. مفيش حد هيقول «لون 7».
+## diagram
+node O 0 0 c OrderStatus NEW;PAID;SHIPPED;next()
+## parts
+member :: قيمة من الـ enum.
+name :: اسم القيمة بنص (`PAID`).
+methods :: بعض اللغات بتسمح بدوال جوه الـ enum.
+exhaustive switch :: المترجم يتأكد إنك غطيت كل القيم.
+## steps
+اكتب كل القيم الممكنة.
+استخدم الـ enum في أي مكان بدل الأرقام والنصوص.
+اكتب دالة التحويل بين القيم (`next`).
+في `switch` غطي كل القيم.
+## walk
+`next` بتحوّل الحالة للي بعدها.
+`SHIPPED` مبيروحش لأي حاجة بعده.
+الـ loop بيمر على كل القيم الممكنة.
+لو أضفت حالة جديدة هتعدّل في `next` بس.
+## use
+مجموعة محدودة ومعروفة من الاختيارات (حالات، أنواع، ألوان).
+عايز المترجم يحميك من القيم الغلط.
+## avoid
+القيم بتتغير من الداتا (مستخدم بيضيف أنواع): استخدم جدول.
+لو القيم مفتوحة وهتزيد دايمًا.
+## pros
+مفيش قيم غلط.
+الكود بيتقري.
+## cons
+إضافة قيمة بتحتاج تعديل في كل `switch`.
+الدعم مختلف بين اللغات.
+## challenge
+اعمل enum اسمه `Color` بـ RED وGREEN وBLUE. اكتب `hex(c)` بترجّع «#f00» للأحمر و«#0f0» للأخضر و«#00f» للأزرق. اطبع «RED #f00» وهكذا لكل لون.
+## hint
+استخدم `switch` أو `match` أو `if`.
+اطبع اسم اللون ومسافة ثم الـ hex.
+الألوان بالترتيب: RED ثم GREEN ثم BLUE.
+## related
+value-objects :: القيم الثابتة.
+immutability :: الـ enum ثابت.
+
+@ equality-copy | Equality & Copying | المقارنة والنسخ | relations | 3
+## intent
+الفرق بين «نفس الـ object» و«نفس القيمة»، وبين مرجع ونسخة.
+## emblem
+pair | copy | user,user
+## p
+user:a | user:b = a | question:اتغيّر ليه؟ ;; 1>2:نفس المرجع ;; b مش نسخة، ده اسم تاني لنفس الـ object
+## problem
+`b = a` وإنت فاكر إنك عملت نسخة. وبعدين غيرت `b.name` فاتغير `a.name` كمان! ده لأن `b` مرجع لنفس الـ object مش نسخة منه.
+
+وحتى لما بتعمل «نسخة»، لو الـ object فيه list جواه، النسخة السطحية (shallow) بتشارك نفس الـ list.
+## s
+user:a | copy:copy() | user:b ;; 1>2, 2>3:object جديد ;; نسخة عميقة بتفصل كل حاجة
+## solution
+- **المرجع (reference)**: `b = a` بيخلي المتغيرين يشاوروا على نفس الـ object.
+- **النسخة السطحية (shallow)**: object جديد، لكن الـ objects الداخلية (list) لسه مشتركة.
+- **النسخة العميقة (deep)**: كل حاجة بتتنسخ، فالنسخة مستقلة تمامًا.
+
+وكمان فيه فرق بين **identity** (نفس الـ object؟) و**equality** (نفس القيمة؟). اكتب دالة `copy()` بتنسخ list الداخل بنفسها.
+## a
+file:ملف Google | copy:رابط, copy:نسخة ;; 1>2:بتشارك, 1>3:بتنسخ ;; الرابط بيفتح نفس الملف، والنسخة ملف جديد
+## analogy
+مشاركة رابط ملف: أي تعديل بيشوفه الكل. وعمل «نسخة»: ملف جديد وأي تعديل عليه مبيأثرش في الأصل.
+## diagram
+node A 0 0 c Profile name;tags[];copy()
+node B 1 0 c alias same object
+node C 1 1 c copy new object
+edge B A use
+edge C A use
+## parts
+identity :: هل هما نفس الـ object بالظبط؟ (`is`, `===`, `==` في Java).
+equality :: هل قيمهم متساوية؟ (`equals`).
+shallow copy :: نسخة بتشارك الـ objects الداخلية.
+deep copy :: نسخة بتنسخ كل حاجة.
+## steps
+اسأل نفسك: عايز نفس الـ object ولا نسخة منه؟
+لو نسخة: اكتب `copy()` بتعمل object جديد.
+انسخ أي list أو object داخلي بنفسك (deep).
+قارن بـ identity لو بتسأل «نفس الـ object؟» وبـ equals لو «نفس القيمة؟».
+## walk
+`alias = original` مبتعملش object جديد.
+`copy()` بتعمل `Profile` جديد وبتنسخ الـ tags كمان.
+تعديل الـ copy مبيغيّرش الأصل.
+مقارنة identity بتفرّق بين الـ alias والـ copy.
+## use
+محتاج تجرّب تعديل من غير ما تبوظ الأصل.
+بتشيل object جوه object تاني وعايز نسخة مستقلة.
+## avoid
+الـ objects الـ immutable: مفيش داعي تنسخها.
+النسخ العميق للـ graph الكبير غالي: فكّر في تصميم تاني.
+## pros
+تتحكم في مين بيشارك مين.
+بتتجنب bugs التعديل الخفي.
+## cons
+النسخ العميق ممكن يبقى غالي.
+بتحتاج تفتكر تنسخ كل حقل جديد بيتضاف.
+## challenge
+`Profile` فيها `name` و`tags` (list). اكتب `copy()` بترجّع `Profile` جديدة بنفس الاسم **ونسخة** من الـ tags. الكود اللي تحت بيعدّل الـ copy ويطبع عدد tags الأصل وعدد tags الـ copy.
+## hint
+انسخ الـ list مش بس الـ reference بتاعها.
+في Python استخدم `list(...)` أو `.copy()`.
+الناتج: 1 ثم 2.
+## related
+immutability :: الـ immutable مبتحتاجش نسخ.
+value-objects :: المقارنة بالقيمة.
+
+@ oop-vs-functional | OOP vs Functional | OOP قصاد Functional | relations | 3
+## intent
+نفس المشكلة بأسلوبين: objects بحالة، أو دوال من غير حالة.
+## emblem
+pair | scale | box,gear
+## p
+box:object بحالة, gear:دالة صافية | question:أنهي أحسن؟ ;; 1>3, 2>3 ;; كل أسلوب له قوته
+## problem
+بتسمع «OOP أحسن» و«Functional أحسن». الحقيقة إن الاتنين أدوات مختلفة وبتحل مشاكل مختلفة، واللغات الحديثة (Python و JS و Java و C# و TypeScript) بتسمح بالاتنين.
+
+لو اتعلمت واحد بس هتحاول تحل كل حاجة بيه، فتتعب في مشاكل كان الأسلوب التاني أبسط ليها.
+## s
+box:Cart/OOP | scale:نفس النتيجة | gear:total()/Functional ;; 1>2, 3>2 ;; اختار الأنسب لكل جزء
+## solution
+- **OOP**: بتجمع **الحالة والسلوك** في object. مناسب لحاجات ليها حياة وحالة بتتغير (حساب بنك، لعبة).
+- **Functional**: **دوال صافية** (pure): نفس المدخل بيدّي نفس المخرج ومفيش آثار جانبية، والبيانات مبتتغيرش (immutable). مناسب لتحويل البيانات (فلتر، map، جمع).
+
+غالبًا أحسن تصميم بيخلط: **objects لتنظيم الحالة، ودوال صافية جوه لحسابات**.
+## a
+user:الكاشير | cart:العربية, calc:الآلة الحاسبة ;; 1>2:بتتغير, 1>3:ثابتة ;; العربية حالتها بتتغير، والآلة نتيجتها ثابتة
+## analogy
+العربية ليها حالة (بنزين، عداد) فهي object. الآلة الحاسبة مدخل ومخرج وبس فهي دالة.
+## diagram
+node O 0 0 c Cart items;add(price);total()
+node F 1 0 c total(prices) pure function
+edge F O use
+## parts
+state :: بيانات بتتغير مع الوقت (OOP بيحتفظ بيها).
+pure function :: مخرج بيعتمد على المدخل بس، ومفيش آثار جانبية.
+side effect :: تغيير حاجة برا الدالة (طباعة، تعديل متغير عام).
+map / filter / reduce :: عمليات أساسية لتحويل القوائم.
+## steps
+اسأل: الحاجة دي ليها حالة بتتغير مع الوقت؟ لو أيوه، object.
+اسأل: هي تحويل بيانات من شكل لشكل؟ لو أيوه، دالة صافية.
+جوه الـ methods اكتب الحسابات كدوال صافية.
+متخبيش side effects جوه دوال بتبان صافية.
+## walk
+النسخة الـ OOP بتحتفظ بالأسعار وبتحسب الإجمالي.
+النسخة الـ Functional بتاخد الأسعار وبترجّع الإجمالي من غير ما تلمس حاجة.
+الاتنين بيطلعوا بنفس الإجمالي.
+الدالة الصافية أسهل في الاختبار.
+## use
+OOP: حالة لها حياة وقواعد.
+Functional: تحويل بيانات واختبار سهل.
+## avoid
+متفرضش أسلوب على كل حاجة (class لدالة بسيطة، أو function لحاجة ليها حالة معقدة).
+## pros
+تختار الأسهل لكل جزء.
+الدوال الصافية سهلة الاختبار.
+## cons
+محتاج تفرّق بين الاتنين في التصميم.
+فريق متعود على أسلوب واحد ممكن يلخبط.
+## challenge
+اكتب دالة `doubleAll(numbers)` ترجّع list جديدة كل رقم فيها ضعف الأصلي، من غير ما تغيّر الـ list الأصلية. اطبع الأصلية وبعدين الجديدة، كل واحدة مفصولة بفاصلة.
+## hint
+اعمل list جديدة (map).
+متعدّلش على الـ input.
+الناتج: 1,2,3 ثم 2,4,6.
+## related
+immutability :: أساس الدوال الصافية.
+composition-over-inheritance :: تجميع أجزاء بدل الوراثة.

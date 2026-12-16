@@ -1,0 +1,1443 @@
+=== overriding php
+<?php
+class Employee {
+    public function __construct(protected int $salary) {}
+
+    public function bonus(): int {
+        return intdiv($this->salary, 10); // 10% من المرتب
+    }
+}
+
+class Manager extends Employee {
+    // override: نفس الاسم، ونسخة الـ Manager هي اللي بتتنده
+    public function bonus(): int {
+        return parent::bonus() * 2 + 500;
+    }
+}
+
+echo "Employee bonus: ", (new Employee(5000))->bonus(), PHP_EOL;
+echo "Manager bonus: ", (new Manager(10000))->bonus(), PHP_EOL;
+=== overriding python
+class Employee:
+    def __init__(self, salary):
+        self.salary = salary
+
+    def bonus(self):
+        return self.salary // 10  # 10% من المرتب
+
+
+class Manager(Employee):
+    # override: نفس الاسم، ونسخة الـ Manager هي اللي بتتنده
+    def bonus(self):
+        return super().bonus() * 2 + 500
+
+
+print("Employee bonus:", Employee(5000).bonus())
+print("Manager bonus:", Manager(10000).bonus())
+=== overriding js
+class Employee {
+  constructor(salary) {
+    this.salary = salary;
+  }
+
+  bonus() {
+    return Math.floor(this.salary / 10); // 10% من المرتب
+  }
+}
+
+class Manager extends Employee {
+  // override: نفس الاسم، ونسخة الـ Manager هي اللي بتتنده
+  bonus() {
+    return super.bonus() * 2 + 500;
+  }
+}
+
+console.log("Employee bonus: " + new Employee(5000).bonus());
+console.log("Manager bonus: " + new Manager(10000).bonus());
+=== overriding ts
+class Employee {
+  salary: number;
+
+  constructor(salary: number) {
+    this.salary = salary;
+  }
+
+  bonus(): number {
+    return Math.floor(this.salary / 10); // 10% من المرتب
+  }
+}
+
+class Manager extends Employee {
+  // override: نفس الاسم، ونسخة الـ Manager هي اللي بتتنده
+  bonus(): number {
+    return super.bonus() * 2 + 500;
+  }
+}
+
+console.log("Employee bonus: " + new Employee(5000).bonus());
+console.log("Manager bonus: " + new Manager(10000).bonus());
+=== overriding java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Employee bonus: " + new Employee(5000).bonus());
+        System.out.println("Manager bonus: " + new Manager(10000).bonus());
+    }
+}
+
+class Employee {
+    protected int salary;
+
+    Employee(int salary) {
+        this.salary = salary;
+    }
+
+    int bonus() {
+        return salary / 10; // 10% من المرتب
+    }
+}
+
+class Manager extends Employee {
+    Manager(int salary) {
+        super(salary);
+    }
+
+    // override: @Override بتخلي المترجم يتأكد إنك فعلًا بتعمل override
+    @Override
+    int bonus() {
+        return super.bonus() * 2 + 500;
+    }
+}
+=== overriding cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Employee bonus: " + new Employee(5000).Bonus());
+        Console.WriteLine("Manager bonus: " + new Manager(10000).Bonus());
+    }
+}
+
+class Employee
+{
+    protected int salary;
+
+    public Employee(int salary)
+    {
+        this.salary = salary;
+    }
+
+    // virtual: مسموح للأبناء يعملوا override
+    public virtual int Bonus()
+    {
+        return salary / 10; // 10% من المرتب
+    }
+}
+
+class Manager : Employee
+{
+    public Manager(int salary) : base(salary) { }
+
+    public override int Bonus()
+    {
+        return base.Bonus() * 2 + 500;
+    }
+}
+=== overriding cpp
+#include <iostream>
+
+class Employee {
+protected:
+    int salary;
+
+public:
+    explicit Employee(int salary) : salary(salary) {}
+    virtual ~Employee() = default;
+
+    // virtual: مسموح للأبناء يعملوا override
+    virtual int bonus() const {
+        return salary / 10; // 10% من المرتب
+    }
+};
+
+class Manager : public Employee {
+public:
+    explicit Manager(int salary) : Employee(salary) {}
+
+    int bonus() const override {
+        return Employee::bonus() * 2 + 500;
+    }
+};
+
+int main() {
+    std::cout << "Employee bonus: " << Employee(5000).bonus() << "\n";
+    std::cout << "Manager bonus: " << Manager(10000).bonus() << "\n";
+}
+=== overriding~ch php
+<?php
+class Animal {
+    public function __construct(protected string $name) {}
+
+    public function speak(): string { return "..."; }
+
+    public function line(): string { return "{$this->name}: " . $this->speak(); }
+}
+
+class Dog extends Animal {
+    public function speak(): string { return "Woof"; }
+}
+
+// >>> اكتب Cat واعمل override لـ speak بترجّع "Meow"
+class Cat extends Animal {
+    public function speak(): string { return "Meow"; }
+}
+// <<<
+
+foreach ([new Animal("Generic"), new Dog("Rex"), new Cat("Tom")] as $a) {
+    echo $a->line(), PHP_EOL;
+}
+=== overriding~ch python
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return "..."
+
+    def line(self):
+        return f"{self.name}: {self.speak()}"
+
+
+class Dog(Animal):
+    def speak(self):
+        return "Woof"
+
+
+# >>> اكتب Cat واعمل override لـ speak بترجّع "Meow"
+class Cat(Animal):
+    def speak(self):
+        return "Meow"
+# <<<
+
+
+for a in [Animal("Generic"), Dog("Rex"), Cat("Tom")]:
+    print(a.line())
+=== overriding~ch js
+class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+
+  speak() { return "..."; }
+
+  line() { return `${this.name}: ${this.speak()}`; }
+}
+
+class Dog extends Animal {
+  speak() { return "Woof"; }
+}
+
+// >>> اكتب Cat واعمل override لـ speak بترجّع "Meow"
+class Cat extends Animal {
+  speak() { return "Meow"; }
+}
+// <<<
+
+for (const a of [new Animal("Generic"), new Dog("Rex"), new Cat("Tom")]) {
+  console.log(a.line());
+}
+=== overriding~ch ts
+class Animal {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  speak(): string { return "..."; }
+
+  line(): string { return `${this.name}: ${this.speak()}`; }
+}
+
+class Dog extends Animal {
+  speak(): string { return "Woof"; }
+}
+
+// >>> اكتب Cat واعمل override لـ speak بترجّع "Meow"
+class Cat extends Animal {
+  speak(): string { return "Meow"; }
+}
+// <<<
+
+for (const a of [new Animal("Generic"), new Dog("Rex"), new Cat("Tom")]) {
+  console.log(a.line());
+}
+=== overriding~ch java
+public class Main {
+    public static void main(String[] args) {
+        Animal[] all = { new Animal("Generic"), new Dog("Rex"), new Cat("Tom") };
+        for (Animal a : all) {
+            System.out.println(a.line());
+        }
+    }
+}
+
+class Animal {
+    protected String name;
+
+    Animal(String name) { this.name = name; }
+
+    String speak() { return "..."; }
+
+    String line() { return name + ": " + speak(); }
+}
+
+class Dog extends Animal {
+    Dog(String name) { super(name); }
+
+    @Override String speak() { return "Woof"; }
+}
+
+// >>> اكتب Cat واعمل override لـ speak بترجّع "Meow"
+class Cat extends Animal {
+    Cat(String name) { super(name); }
+
+    @Override String speak() { return "Meow"; }
+}
+// <<<
+=== overriding~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Animal[] all = { new Animal("Generic"), new Dog("Rex"), new Cat("Tom") };
+        foreach (Animal a in all)
+        {
+            Console.WriteLine(a.Line());
+        }
+    }
+}
+
+class Animal
+{
+    protected string name;
+
+    public Animal(string name) { this.name = name; }
+
+    public virtual string Speak() { return "..."; }
+
+    public string Line() { return name + ": " + Speak(); }
+}
+
+class Dog : Animal
+{
+    public Dog(string name) : base(name) { }
+
+    public override string Speak() { return "Woof"; }
+}
+
+// >>> اكتب Cat واعمل override لـ Speak بترجّع "Meow"
+class Cat : Animal
+{
+    public Cat(string name) : base(name) { }
+
+    public override string Speak() { return "Meow"; }
+}
+// <<<
+=== overriding~ch cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Animal {
+protected:
+    std::string name;
+
+public:
+    explicit Animal(std::string name) : name(name) {}
+    virtual ~Animal() = default;
+
+    virtual std::string speak() const { return "..."; }
+
+    std::string line() const { return name + ": " + speak(); }
+};
+
+class Dog : public Animal {
+public:
+    explicit Dog(std::string name) : Animal(name) {}
+    std::string speak() const override { return "Woof"; }
+};
+
+// >>> اكتب Cat واعمل override لـ speak بترجّع "Meow"
+class Cat : public Animal {
+public:
+    explicit Cat(std::string name) : Animal(name) {}
+    std::string speak() const override { return "Meow"; }
+};
+// <<<
+
+int main() {
+    std::vector<std::unique_ptr<Animal>> all;
+    all.push_back(std::make_unique<Animal>("Generic"));
+    all.push_back(std::make_unique<Dog>("Rex"));
+    all.push_back(std::make_unique<Cat>("Tom"));
+    for (const auto& a : all) {
+        std::cout << a->line() << "\n";
+    }
+}
+=== overloading php
+<?php
+// PHP مفيهوش overloading حقيقي: دالة واحدة بتفحص اللي اتبعت
+class Calc {
+    public function add(int|string ...$args): int|string {
+        if (is_string($args[0])) {
+            return implode("", $args);
+        }
+        return array_sum($args);
+    }
+}
+
+$calc = new Calc();
+echo $calc->add(1, 2), PHP_EOL;
+echo $calc->add(1, 2, 3), PHP_EOL;
+echo $calc->add("a", "b"), PHP_EOL;
+=== overloading python
+# Python مفيهوش overloading حقيقي: دالة واحدة بتفحص اللي اتبعت
+class Calc:
+    def add(self, *args):
+        if isinstance(args[0], str):
+            return "".join(args)
+        return sum(args)
+
+
+calc = Calc()
+print(calc.add(1, 2))
+print(calc.add(1, 2, 3))
+print(calc.add("a", "b"))
+=== overloading js
+// JavaScript مفيهوش overloading حقيقي: دالة واحدة بتفحص اللي اتبعت
+class Calc {
+  add(...args) {
+    if (typeof args[0] === "string") {
+      return args.join("");
+    }
+    return args.reduce((sum, n) => sum + n, 0);
+  }
+}
+
+const calc = new Calc();
+console.log(calc.add(1, 2));
+console.log(calc.add(1, 2, 3));
+console.log(calc.add("a", "b"));
+=== overloading ts
+class Calc {
+  // TypeScript بيسمح بكتابة أكتر من signature، والتنفيذ واحد
+  add(a: number, b: number): number;
+  add(a: number, b: number, c: number): number;
+  add(a: string, b: string): string;
+  add(...args: any[]): any {
+    if (typeof args[0] === "string") {
+      return args.join("");
+    }
+    return args.reduce((sum: number, n: number) => sum + n, 0);
+  }
+}
+
+const calc = new Calc();
+console.log(calc.add(1, 2));
+console.log(calc.add(1, 2, 3));
+console.log(calc.add("a", "b"));
+=== overloading java
+public class Main {
+    public static void main(String[] args) {
+        Calc calc = new Calc();
+        System.out.println(calc.add(1, 2));
+        System.out.println(calc.add(1, 2, 3));
+        System.out.println(calc.add("a", "b"));
+    }
+}
+
+class Calc {
+    // نفس الاسم، parameters مختلفة: المترجم بيختار وقت الترجمة
+    int add(int a, int b) { return a + b; }
+    int add(int a, int b, int c) { return a + b + c; }
+    String add(String a, String b) { return a + b; }
+}
+=== overloading cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Calc calc = new Calc();
+        Console.WriteLine(calc.Add(1, 2));
+        Console.WriteLine(calc.Add(1, 2, 3));
+        Console.WriteLine(calc.Add("a", "b"));
+    }
+}
+
+class Calc
+{
+    // نفس الاسم، parameters مختلفة: المترجم بيختار وقت الترجمة
+    public int Add(int a, int b) { return a + b; }
+    public int Add(int a, int b, int c) { return a + b + c; }
+    public string Add(string a, string b) { return a + b; }
+}
+=== overloading cpp
+#include <iostream>
+#include <string>
+
+class Calc {
+public:
+    // نفس الاسم، parameters مختلفة: المترجم بيختار وقت الترجمة
+    int add(int a, int b) const { return a + b; }
+    int add(int a, int b, int c) const { return a + b + c; }
+    std::string add(const std::string& a, const std::string& b) const { return a + b; }
+};
+
+int main() {
+    Calc calc;
+    std::cout << calc.add(1, 2) << "\n";
+    std::cout << calc.add(1, 2, 3) << "\n";
+    std::cout << calc.add(std::string("a"), std::string("b")) << "\n";
+}
+=== overloading~ch php
+<?php
+// >>> اكتب Greeter.greet بالأشكال التلاتة (PHP: قيم افتراضية)
+class Greeter {
+    public function greet(string $name = "", string $title = ""): string {
+        if ($name === "") {
+            return "Hello";
+        }
+        return $title === "" ? "Hello, $name" : "Hello, $title $name";
+    }
+}
+// <<<
+
+$g = new Greeter();
+echo $g->greet(), PHP_EOL;
+echo $g->greet("Mona"), PHP_EOL;
+echo $g->greet("Mona", "Dr."), PHP_EOL;
+=== overloading~ch python
+# >>> اكتب Greeter.greet بالأشكال التلاتة (Python: قيم افتراضية)
+class Greeter:
+    def greet(self, name="", title=""):
+        if name == "":
+            return "Hello"
+        return f"Hello, {name}" if title == "" else f"Hello, {title} {name}"
+# <<<
+
+
+g = Greeter()
+print(g.greet())
+print(g.greet("Mona"))
+print(g.greet("Mona", "Dr."))
+=== overloading~ch js
+// >>> اكتب Greeter.greet بالأشكال التلاتة (JS: قيم افتراضية)
+class Greeter {
+  greet(name = "", title = "") {
+    if (name === "") {
+      return "Hello";
+    }
+    return title === "" ? `Hello, ${name}` : `Hello, ${title} ${name}`;
+  }
+}
+// <<<
+
+const g = new Greeter();
+console.log(g.greet());
+console.log(g.greet("Mona"));
+console.log(g.greet("Mona", "Dr."));
+=== overloading~ch ts
+// >>> اكتب Greeter.greet بالأشكال التلاتة (TS: قيم افتراضية)
+class Greeter {
+  greet(name: string = "", title: string = ""): string {
+    if (name === "") {
+      return "Hello";
+    }
+    return title === "" ? `Hello, ${name}` : `Hello, ${title} ${name}`;
+  }
+}
+// <<<
+
+const g = new Greeter();
+console.log(g.greet());
+console.log(g.greet("Mona"));
+console.log(g.greet("Mona", "Dr."));
+=== overloading~ch java
+public class Main {
+    public static void main(String[] args) {
+        Greeter g = new Greeter();
+        System.out.println(g.greet());
+        System.out.println(g.greet("Mona"));
+        System.out.println(g.greet("Mona", "Dr."));
+    }
+}
+
+// >>> اكتب Greeter بتلات نسخ من greet
+class Greeter {
+    String greet() { return "Hello"; }
+    String greet(String name) { return "Hello, " + name; }
+    String greet(String name, String title) { return "Hello, " + title + " " + name; }
+}
+// <<<
+=== overloading~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Greeter g = new Greeter();
+        Console.WriteLine(g.Greet());
+        Console.WriteLine(g.Greet("Mona"));
+        Console.WriteLine(g.Greet("Mona", "Dr."));
+    }
+}
+
+// >>> اكتب Greeter بتلات نسخ من Greet
+class Greeter
+{
+    public string Greet() { return "Hello"; }
+    public string Greet(string name) { return "Hello, " + name; }
+    public string Greet(string name, string title) { return "Hello, " + title + " " + name; }
+}
+// <<<
+=== overloading~ch cpp
+#include <iostream>
+#include <string>
+
+// >>> اكتب Greeter بتلات نسخ من greet
+class Greeter {
+public:
+    std::string greet() const { return "Hello"; }
+    std::string greet(const std::string& name) const { return "Hello, " + name; }
+    std::string greet(const std::string& name, const std::string& title) const { return "Hello, " + title + " " + name; }
+};
+// <<<
+
+int main() {
+    Greeter g;
+    std::cout << g.greet() << "\n";
+    std::cout << g.greet("Mona") << "\n";
+    std::cout << g.greet("Mona", "Dr.") << "\n";
+}
+=== abstract-classes php
+<?php
+abstract class Report {
+    // template method: الهيكل ثابت
+    public function render(): string {
+        return "== " . $this->title() . " ==\n" . $this->body();
+    }
+
+    abstract protected function title(): string; // لازم الأبناء يكتبوها
+    abstract protected function body(): string;
+}
+
+class SalesReport extends Report {
+    protected function title(): string { return "Sales"; }
+    protected function body(): string { return "total 5000"; }
+}
+
+class StockReport extends Report {
+    protected function title(): string { return "Stock"; }
+    protected function body(): string { return "items 40"; }
+}
+
+// new Report();  // Error: Cannot instantiate abstract class
+foreach ([new SalesReport(), new StockReport()] as $report) {
+    echo $report->render(), PHP_EOL;
+}
+=== abstract-classes python
+from abc import ABC, abstractmethod
+
+
+class Report(ABC):
+    # template method: الهيكل ثابت
+    def render(self):
+        return f"== {self.title()} ==\n{self.body()}"
+
+    @abstractmethod
+    def title(self):  # لازم الأبناء يكتبوها
+        ...
+
+    @abstractmethod
+    def body(self):
+        ...
+
+
+class SalesReport(Report):
+    def title(self):
+        return "Sales"
+
+    def body(self):
+        return "total 5000"
+
+
+class StockReport(Report):
+    def title(self):
+        return "Stock"
+
+    def body(self):
+        return "items 40"
+
+
+# Report()  # TypeError: Can't instantiate abstract class
+for report in [SalesReport(), StockReport()]:
+    print(report.render())
+=== abstract-classes js
+// JavaScript مفيهوش abstract: بنمنع الـ object ونرمي error في الدوال الناقصة
+class Report {
+  constructor() {
+    if (new.target === Report) {
+      throw new Error("Report is abstract");
+    }
+  }
+
+  // template method: الهيكل ثابت
+  render() {
+    return `== ${this.title()} ==\n${this.body()}`;
+  }
+
+  title() { throw new Error("title() must be implemented"); }
+  body() { throw new Error("body() must be implemented"); }
+}
+
+class SalesReport extends Report {
+  title() { return "Sales"; }
+  body() { return "total 5000"; }
+}
+
+class StockReport extends Report {
+  title() { return "Stock"; }
+  body() { return "items 40"; }
+}
+
+// new Report();  // Error: Report is abstract
+for (const report of [new SalesReport(), new StockReport()]) {
+  console.log(report.render());
+}
+=== abstract-classes ts
+abstract class Report {
+  // template method: الهيكل ثابت
+  render(): string {
+    return `== ${this.title()} ==\n${this.body()}`;
+  }
+
+  abstract title(): string; // لازم الأبناء يكتبوها
+  abstract body(): string;
+}
+
+class SalesReport extends Report {
+  title(): string { return "Sales"; }
+  body(): string { return "total 5000"; }
+}
+
+class StockReport extends Report {
+  title(): string { return "Stock"; }
+  body(): string { return "items 40"; }
+}
+
+// new Report();  // Error: Cannot create an instance of an abstract class
+for (const report of [new SalesReport(), new StockReport()]) {
+  console.log(report.render());
+}
+=== abstract-classes java
+public class Main {
+    public static void main(String[] args) {
+        // new Report();  // Error: Report is abstract
+        Report[] reports = { new SalesReport(), new StockReport() };
+        for (Report report : reports) {
+            System.out.println(report.render());
+        }
+    }
+}
+
+abstract class Report {
+    // template method: الهيكل ثابت
+    String render() {
+        return "== " + title() + " ==\n" + body();
+    }
+
+    abstract String title(); // لازم الأبناء يكتبوها
+    abstract String body();
+}
+
+class SalesReport extends Report {
+    String title() { return "Sales"; }
+    String body() { return "total 5000"; }
+}
+
+class StockReport extends Report {
+    String title() { return "Stock"; }
+    String body() { return "items 40"; }
+}
+=== abstract-classes cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // new Report();  // Error: Cannot create an instance of the abstract class
+        Report[] reports = { new SalesReport(), new StockReport() };
+        foreach (Report report in reports)
+        {
+            Console.WriteLine(report.Render());
+        }
+    }
+}
+
+abstract class Report
+{
+    // template method: الهيكل ثابت
+    public string Render()
+    {
+        return "== " + Title() + " ==\n" + Body();
+    }
+
+    protected abstract string Title(); // لازم الأبناء يكتبوها
+    protected abstract string Body();
+}
+
+class SalesReport : Report
+{
+    protected override string Title() { return "Sales"; }
+    protected override string Body() { return "total 5000"; }
+}
+
+class StockReport : Report
+{
+    protected override string Title() { return "Stock"; }
+    protected override string Body() { return "items 40"; }
+}
+=== abstract-classes cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Report {
+public:
+    virtual ~Report() = default;
+
+    // template method: الهيكل ثابت
+    std::string render() const {
+        return "== " + title() + " ==\n" + body();
+    }
+
+protected:
+    virtual std::string title() const = 0; // pure virtual: لازم الأبناء يكتبوها
+    virtual std::string body() const = 0;
+};
+
+class SalesReport : public Report {
+protected:
+    std::string title() const override { return "Sales"; }
+    std::string body() const override { return "total 5000"; }
+};
+
+class StockReport : public Report {
+protected:
+    std::string title() const override { return "Stock"; }
+    std::string body() const override { return "items 40"; }
+};
+
+int main() {
+    // Report r;  // Error: abstract class
+    std::vector<std::unique_ptr<Report>> reports;
+    reports.push_back(std::make_unique<SalesReport>());
+    reports.push_back(std::make_unique<StockReport>());
+    for (const auto& report : reports) {
+        std::cout << report->render() << "\n";
+    }
+}
+=== abstract-classes~ch php
+<?php
+abstract class Employee {
+    public function __construct(protected string $name) {}
+
+    abstract public function salary(): int;
+
+    public function describe(): string {
+        return "{$this->name}: " . $this->salary();
+    }
+}
+
+class FullTime extends Employee {
+    public function salary(): int { return 8000; }
+}
+
+// >>> اكتب PartTime: salary = hours * rate
+class PartTime extends Employee {
+    public function __construct(string $name, private int $hours, private int $rate) {
+        parent::__construct($name);
+    }
+
+    public function salary(): int { return $this->hours * $this->rate; }
+}
+// <<<
+
+echo (new FullTime("Mona"))->describe(), PHP_EOL;
+echo (new PartTime("Omar", 60, 20))->describe(), PHP_EOL;
+=== abstract-classes~ch python
+from abc import ABC, abstractmethod
+
+
+class Employee(ABC):
+    def __init__(self, name):
+        self.name = name
+
+    @abstractmethod
+    def salary(self):
+        ...
+
+    def describe(self):
+        return f"{self.name}: {self.salary()}"
+
+
+class FullTime(Employee):
+    def salary(self):
+        return 8000
+
+
+# >>> اكتب PartTime: salary = hours * rate
+class PartTime(Employee):
+    def __init__(self, name, hours, rate):
+        super().__init__(name)
+        self.hours = hours
+        self.rate = rate
+
+    def salary(self):
+        return self.hours * self.rate
+# <<<
+
+
+print(FullTime("Mona").describe())
+print(PartTime("Omar", 60, 20).describe())
+=== abstract-classes~ch js
+class Employee {
+  constructor(name) {
+    if (new.target === Employee) {
+      throw new Error("Employee is abstract");
+    }
+    this.name = name;
+  }
+
+  salary() { throw new Error("salary() must be implemented"); }
+
+  describe() {
+    return `${this.name}: ${this.salary()}`;
+  }
+}
+
+class FullTime extends Employee {
+  salary() { return 8000; }
+}
+
+// >>> اكتب PartTime: salary = hours * rate
+class PartTime extends Employee {
+  constructor(name, hours, rate) {
+    super(name);
+    this.hours = hours;
+    this.rate = rate;
+  }
+
+  salary() { return this.hours * this.rate; }
+}
+// <<<
+
+console.log(new FullTime("Mona").describe());
+console.log(new PartTime("Omar", 60, 20).describe());
+=== abstract-classes~ch ts
+abstract class Employee {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  abstract salary(): number;
+
+  describe(): string {
+    return `${this.name}: ${this.salary()}`;
+  }
+}
+
+class FullTime extends Employee {
+  salary(): number { return 8000; }
+}
+
+// >>> اكتب PartTime: salary = hours * rate
+class PartTime extends Employee {
+  hours: number;
+  rate: number;
+
+  constructor(name: string, hours: number, rate: number) {
+    super(name);
+    this.hours = hours;
+    this.rate = rate;
+  }
+
+  salary(): number { return this.hours * this.rate; }
+}
+// <<<
+
+console.log(new FullTime("Mona").describe());
+console.log(new PartTime("Omar", 60, 20).describe());
+=== abstract-classes~ch java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new FullTime("Mona").describe());
+        System.out.println(new PartTime("Omar", 60, 20).describe());
+    }
+}
+
+abstract class Employee {
+    protected String name;
+
+    Employee(String name) { this.name = name; }
+
+    abstract int salary();
+
+    String describe() { return name + ": " + salary(); }
+}
+
+class FullTime extends Employee {
+    FullTime(String name) { super(name); }
+
+    int salary() { return 8000; }
+}
+
+// >>> اكتب PartTime: salary = hours * rate
+class PartTime extends Employee {
+    private int hours, rate;
+
+    PartTime(String name, int hours, int rate) {
+        super(name);
+        this.hours = hours;
+        this.rate = rate;
+    }
+
+    int salary() { return hours * rate; }
+}
+// <<<
+=== abstract-classes~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine(new FullTime("Mona").Describe());
+        Console.WriteLine(new PartTime("Omar", 60, 20).Describe());
+    }
+}
+
+abstract class Employee
+{
+    protected string name;
+
+    protected Employee(string name) { this.name = name; }
+
+    public abstract int Salary();
+
+    public string Describe() { return name + ": " + Salary(); }
+}
+
+class FullTime : Employee
+{
+    public FullTime(string name) : base(name) { }
+
+    public override int Salary() { return 8000; }
+}
+
+// >>> اكتب PartTime: Salary = hours * rate
+class PartTime : Employee
+{
+    private int hours, rate;
+
+    public PartTime(string name, int hours, int rate) : base(name)
+    {
+        this.hours = hours;
+        this.rate = rate;
+    }
+
+    public override int Salary() { return hours * rate; }
+}
+// <<<
+=== abstract-classes~ch cpp
+#include <iostream>
+#include <string>
+
+class Employee {
+protected:
+    std::string name;
+
+public:
+    explicit Employee(std::string name) : name(name) {}
+    virtual ~Employee() = default;
+
+    virtual int salary() const = 0;
+
+    std::string describe() const { return name + ": " + std::to_string(salary()); }
+};
+
+class FullTime : public Employee {
+public:
+    explicit FullTime(std::string name) : Employee(name) {}
+    int salary() const override { return 8000; }
+};
+
+// >>> اكتب PartTime: salary = hours * rate
+class PartTime : public Employee {
+    int hours, rate;
+
+public:
+    PartTime(std::string name, int hours, int rate) : Employee(name), hours(hours), rate(rate) {}
+    int salary() const override { return hours * rate; }
+};
+// <<<
+
+int main() {
+    std::cout << FullTime("Mona").describe() << "\n";
+    std::cout << PartTime("Omar", 60, 20).describe() << "\n";
+}
+=== interfaces php
+<?php
+interface PaymentMethod {
+    public function pay(int $amount): string;
+}
+
+class CardPayment implements PaymentMethod {
+    public function pay(int $amount): string { return "card paid $amount"; }
+}
+
+class WalletPayment implements PaymentMethod {
+    public function pay(int $amount): string { return "wallet paid $amount"; }
+}
+
+// checkout بتتعامل مع العقد (interface) مش مع الـ class
+function checkout(PaymentMethod $method, int $amount): void {
+    echo $method->pay($amount), PHP_EOL;
+}
+
+checkout(new CardPayment(), 500);
+checkout(new WalletPayment(), 500);
+=== interfaces python
+from abc import ABC, abstractmethod
+
+
+class PaymentMethod(ABC):  # interface: دوال من غير تنفيذ
+    @abstractmethod
+    def pay(self, amount):
+        ...
+
+
+class CardPayment(PaymentMethod):
+    def pay(self, amount):
+        return f"card paid {amount}"
+
+
+class WalletPayment(PaymentMethod):
+    def pay(self, amount):
+        return f"wallet paid {amount}"
+
+
+# checkout بتتعامل مع العقد (interface) مش مع الـ class
+def checkout(method, amount):
+    print(method.pay(amount))
+
+
+checkout(CardPayment(), 500)
+checkout(WalletPayment(), 500)
+=== interfaces js
+// JavaScript مفيهوش interface: العقد بالاتفاق (أي object فيه pay() بيشتغل)
+class CardPayment {
+  pay(amount) { return `card paid ${amount}`; }
+}
+
+class WalletPayment {
+  pay(amount) { return `wallet paid ${amount}`; }
+}
+
+// checkout بتتعامل مع العقد (pay) مش مع الـ class
+function checkout(method, amount) {
+  console.log(method.pay(amount));
+}
+
+checkout(new CardPayment(), 500);
+checkout(new WalletPayment(), 500);
+=== interfaces ts
+interface PaymentMethod {
+  pay(amount: number): string;
+}
+
+class CardPayment implements PaymentMethod {
+  pay(amount: number): string { return `card paid ${amount}`; }
+}
+
+class WalletPayment implements PaymentMethod {
+  pay(amount: number): string { return `wallet paid ${amount}`; }
+}
+
+// checkout بتتعامل مع العقد (interface) مش مع الـ class
+function checkout(method: PaymentMethod, amount: number): void {
+  console.log(method.pay(amount));
+}
+
+checkout(new CardPayment(), 500);
+checkout(new WalletPayment(), 500);
+=== interfaces java
+public class Main {
+    // checkout بتتعامل مع العقد (interface) مش مع الـ class
+    static void checkout(PaymentMethod method, int amount) {
+        System.out.println(method.pay(amount));
+    }
+
+    public static void main(String[] args) {
+        checkout(new CardPayment(), 500);
+        checkout(new WalletPayment(), 500);
+    }
+}
+
+interface PaymentMethod {
+    String pay(int amount);
+}
+
+class CardPayment implements PaymentMethod {
+    public String pay(int amount) { return "card paid " + amount; }
+}
+
+class WalletPayment implements PaymentMethod {
+    public String pay(int amount) { return "wallet paid " + amount; }
+}
+=== interfaces cs
+using System;
+
+class Program
+{
+    // Checkout بتتعامل مع العقد (interface) مش مع الـ class
+    static void Checkout(IPaymentMethod method, int amount)
+    {
+        Console.WriteLine(method.Pay(amount));
+    }
+
+    static void Main()
+    {
+        Checkout(new CardPayment(), 500);
+        Checkout(new WalletPayment(), 500);
+    }
+}
+
+interface IPaymentMethod
+{
+    string Pay(int amount);
+}
+
+class CardPayment : IPaymentMethod
+{
+    public string Pay(int amount) { return "card paid " + amount; }
+}
+
+class WalletPayment : IPaymentMethod
+{
+    public string Pay(int amount) { return "wallet paid " + amount; }
+}
+=== interfaces cpp
+#include <iostream>
+#include <string>
+
+// C++ مفيهوش كلمة interface: class كل دواله pure virtual
+class PaymentMethod {
+public:
+    virtual ~PaymentMethod() = default;
+    virtual std::string pay(int amount) const = 0;
+};
+
+class CardPayment : public PaymentMethod {
+public:
+    std::string pay(int amount) const override { return "card paid " + std::to_string(amount); }
+};
+
+class WalletPayment : public PaymentMethod {
+public:
+    std::string pay(int amount) const override { return "wallet paid " + std::to_string(amount); }
+};
+
+// checkout بتتعامل مع العقد مش مع الـ class
+void checkout(const PaymentMethod& method, int amount) {
+    std::cout << method.pay(amount) << "\n";
+}
+
+int main() {
+    checkout(CardPayment(), 500);
+    checkout(WalletPayment(), 500);
+}
+=== interfaces~ch php
+<?php
+interface Flyer {
+    public function fly(): string;
+}
+
+class Bird implements Flyer {
+    public function fly(): string { return "Bird flaps and flies"; }
+}
+
+// >>> اكتب Plane تطبّق Flyer وترجّع "Plane flies with engines"
+class Plane implements Flyer {
+    public function fly(): string { return "Plane flies with engines"; }
+}
+// <<<
+
+foreach ([new Bird(), new Plane()] as $flyer) {
+    echo $flyer->fly(), PHP_EOL;
+}
+=== interfaces~ch python
+from abc import ABC, abstractmethod
+
+
+class Flyer(ABC):
+    @abstractmethod
+    def fly(self):
+        ...
+
+
+class Bird(Flyer):
+    def fly(self):
+        return "Bird flaps and flies"
+
+
+# >>> اكتب Plane تطبّق Flyer وترجّع "Plane flies with engines"
+class Plane(Flyer):
+    def fly(self):
+        return "Plane flies with engines"
+# <<<
+
+
+for flyer in [Bird(), Plane()]:
+    print(flyer.fly())
+=== interfaces~ch js
+class Bird {
+  fly() { return "Bird flaps and flies"; }
+}
+
+// >>> اكتب Plane فيها fly() بترجّع "Plane flies with engines"
+class Plane {
+  fly() { return "Plane flies with engines"; }
+}
+// <<<
+
+for (const flyer of [new Bird(), new Plane()]) {
+  console.log(flyer.fly());
+}
+=== interfaces~ch ts
+interface Flyer {
+  fly(): string;
+}
+
+class Bird implements Flyer {
+  fly(): string { return "Bird flaps and flies"; }
+}
+
+// >>> اكتب Plane تطبّق Flyer وترجّع "Plane flies with engines"
+class Plane implements Flyer {
+  fly(): string { return "Plane flies with engines"; }
+}
+// <<<
+
+const flyers: Flyer[] = [new Bird(), new Plane()];
+for (const flyer of flyers) {
+  console.log(flyer.fly());
+}
+=== interfaces~ch java
+public class Main {
+    public static void main(String[] args) {
+        Flyer[] flyers = { new Bird(), new Plane() };
+        for (Flyer flyer : flyers) {
+            System.out.println(flyer.fly());
+        }
+    }
+}
+
+interface Flyer {
+    String fly();
+}
+
+class Bird implements Flyer {
+    public String fly() { return "Bird flaps and flies"; }
+}
+
+// >>> اكتب Plane تطبّق Flyer وترجّع "Plane flies with engines"
+class Plane implements Flyer {
+    public String fly() { return "Plane flies with engines"; }
+}
+// <<<
+=== interfaces~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        IFlyer[] flyers = { new Bird(), new Plane() };
+        foreach (IFlyer flyer in flyers)
+        {
+            Console.WriteLine(flyer.Fly());
+        }
+    }
+}
+
+interface IFlyer
+{
+    string Fly();
+}
+
+class Bird : IFlyer
+{
+    public string Fly() { return "Bird flaps and flies"; }
+}
+
+// >>> اكتب Plane تطبّق IFlyer وترجّع "Plane flies with engines"
+class Plane : IFlyer
+{
+    public string Fly() { return "Plane flies with engines"; }
+}
+// <<<
+=== interfaces~ch cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Flyer {
+public:
+    virtual ~Flyer() = default;
+    virtual std::string fly() const = 0;
+};
+
+class Bird : public Flyer {
+public:
+    std::string fly() const override { return "Bird flaps and flies"; }
+};
+
+// >>> اكتب Plane تطبّق Flyer وترجّع "Plane flies with engines"
+class Plane : public Flyer {
+public:
+    std::string fly() const override { return "Plane flies with engines"; }
+};
+// <<<
+
+int main() {
+    std::vector<std::unique_ptr<Flyer>> flyers;
+    flyers.push_back(std::make_unique<Bird>());
+    flyers.push_back(std::make_unique<Plane>());
+    for (const auto& flyer : flyers) {
+        std::cout << flyer->fly() << "\n";
+    }
+}

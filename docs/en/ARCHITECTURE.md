@@ -16,12 +16,12 @@ src/visuals.py + style.css   icons, scenes     │                              
 | File | Responsibility |
 |---|---|
 | `src/build.py` | Entry point. Copies fonts and scripts into `site/assets`, renders every page of every course into the shared layout (header, sidebar, search, pager), builds the search index. |
-| `src/course_patterns.py`, `course_sql.py`, `course_refactoring.py` | One module per course. Each loads its content files, defines the page template of a lesson, the sidebar groups and the search entries. They all expose the same interface (`ID`, `ORDER`, `LESSONS`, `render(slug)`, `nav_groups()`, `title_of()`, `description()`, `search_entries()`). |
+| `src/course_oop.py`, `course_patterns.py`, `course_sql.py`, `course_refactoring.py` | One module per course. Each loads its content files, defines the page template of a lesson, the sidebar groups and the search entries. They all expose the same interface (`ID`, `ORDER`, `LESSONS`, `render(slug)`, `nav_groups()`, `title_of()`, `description()`, `search_entries()`). |
 | `src/common.py` | Shared helpers: inline markup (`` `code` ``, `**bold**`, links), point lists, quiz blocks, progress buttons. |
 | `src/visuals.py` | The drawing system: the icon set, the scene renderer (problem / solution / analogy diagrams), the per-point strips, and the per-pattern emblems. |
 | `src/highlight.py` | Syntax highlighting for the PHP, Python, JavaScript, TypeScript, Java, C#, C++ and SQL code blocks, with no dependencies. |
 | `src/home_page.py` | The home page: greeting, two cards, and one cartoon section per course. |
-| `src/cartoons.py` | The three cartoon scenes of the home page (Design Patterns, SQL, Refactoring), drawn as inline SVG with the logo mascot as the character. |
+| `src/cartoons.py` | The four cartoon scenes of the home page (OOP, Design Patterns, SQL, Refactoring), drawn as inline SVG with the logo mascot as the character. |
 | `src/style.css`, `src/app.js`, `src/theme.js` | Styles (light/dark, RTL), behaviour (step-by-step scenes, tabs, quiz, progress, search UI) and theme bootstrap. |
 | `tools/make_engine.py` | Bundles sql.js (SQLite as WebAssembly) with the practice database and MySQL-style helper functions into `src/assets/sqlengine.js`. |
 
@@ -67,3 +67,10 @@ The lesson boxes and the Playground run SQLite compiled to WebAssembly (sql.js).
 ## Output and hosting
 
 `site/` is self-contained: relative links, bundled fonts, no network requests. Progress and theme are stored in `localStorage`. GitHub Pages serves it straight from the `main` branch: the root `index.html` redirects to `site/index.html`.
+
+## OOP course: runner and playground
+
+- `src/example_runner.py` is the shared runner behind `src/patterns/run_examples.py` and `src/oop/run_examples.py`. It runs every example in 7 languages (PHP, Python, JS, TS, Java, C#, C++), fails on any error and, for OOP, on any output that differs from Python. Results go to `examples.json`.
+- OOP code lives in `src/oop/code/*.txt` as `=== slug lang` blocks. A lesson has `slug` (the example) and `slug~ch` (the challenge). Inside `slug~ch`, the lines between `// >>> label` and `// <<<` (`# >>>` in Python) are the part the learner writes: the runner saves the clean solution as `slug~ch` and an auto-made starter with a `TODO` as `slug~st`. The expected output of a challenge is what the solution printed.
+- `src/playground.js` is the `.cbox` component (editor, language tabs, run, hint, solution, auto-check). JavaScript runs in a Worker, TypeScript is transpiled in the browser and Python runs on Pyodide (both from jsDelivr); PHP, Java, C# and C++ go to a public Judge0 CE server, so they need internet.
+- `python src/check_oop.py` validates the course: all sections, quizzes, 7 languages for every example and challenge, related links and icons.

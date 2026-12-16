@@ -1,0 +1,24 @@
+@ class | الـ class | القالب اللي بيعرّف الخصائص والدوال.
+@ object | الـ object | نسخة حقيقية من الـ class لها بياناتها.
+@ instance | الـ instance | نفس معنى object: «instance of Student» يعني object من الـ class ده.
+@ attribute | الخاصية | متغير جوه الـ object بيخزن جزء من حالته.
+@ method | الدالة | دالة معرّفة جوه الـ class بتشتغل على الـ object.
+@ constructor | الـ constructor | دالة بتتنده مع `new` وبتجهّز الـ object.
+@ this | this / self | مرجع للـ object اللي اندهت عليه الدالة.
+@ static | static | حاجة تابعة للـ class كله مش لـ object واحد.
+@ encapsulation | التغليف | تخبي البيانات جوه الـ object ومتسمحش بالتعديل غير من خلال دوال.
+@ abstraction | التجريد | تعرض اللي الناس محتاجاه وتخبي التفاصيل.
+@ inheritance | الوراثة | class يبني على class تاني ويورث منه الخصائص والدوال.
+@ polymorphism | تعدد الأشكال | نفس النداء بيتصرف حسب نوع الـ object.
+@ interface | الـ interface | عقد: قائمة دوال لازم أي class يطبّقها.
+@ abstract | الـ abstract class | class ناقص مينفعش تعمل منه object، بيورّث لغيره.
+@ override | الـ override | subclass يكتب نسخته من دالة ورثها.
+@ overload | الـ overload | أكتر من دالة بنفس الاسم وبـ parameters مختلفة.
+@ composition | الـ composition | object بيحتوي على objects تانية بدل ما يورث منها.
+@ dependency | الـ dependency | حاجة الـ class محتاجها عشان يشتغل (class تاني).
+@ injection | الـ injection | إنك تدّي الـ class اللي محتاجه من برا بدل ما يعمله بنفسه.
+@ exception | الـ exception | خطأ بيوقف التنفيذ العادي وبيتمسك في مكان تاني.
+@ generic | الـ generic | class أو دالة بتشتغل على أي نوع بتحدده وقت الاستخدام.
+@ immutable | الـ immutable | object مبيتغيرش بعد ما يتعمل.
+@ enum | الـ enum | مجموعة ثابتة من القيم المسمّاة.
+@ SOLID | SOLID | خمس مبادئ للتصميم: SRP و OCP و LSP و ISP و DIP.

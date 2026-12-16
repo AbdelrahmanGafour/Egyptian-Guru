@@ -1,0 +1,1357 @@
+=== value-objects php
+<?php
+// Value Object: بيتقارن بالقيمة، مش بالـ identity
+final class Email {
+    private function __construct(private string $value) {}
+
+    public static function tryCreate(string $raw): ?Email {
+        return str_contains($raw, "@") ? new Email(strtolower($raw)) : null; // بيتأكد من الصحة عند الإنشاء
+    }
+
+    public function equals(Email $other): bool { return $this->value === $other->value; }
+
+    public function text(): string { return $this->value; }
+}
+
+foreach (["mona@mail.com", "oops"] as $raw) {
+    $e = Email::tryCreate($raw);
+    echo $e ? "{$e->text()} is valid" : "$raw is invalid", PHP_EOL;
+}
+$a = Email::tryCreate("Mona@Mail.com");
+$b = Email::tryCreate("mona@mail.com");
+$c = Email::tryCreate("omar@mail.com");
+echo "equal: ", $a->equals($b) ? "yes" : "no", PHP_EOL;
+echo "equal: ", $a->equals($c) ? "yes" : "no", PHP_EOL;
+=== value-objects python
+class Email:
+    # Value Object: بيتقارن بالقيمة، مش بالـ identity
+    def __init__(self, value):
+        self.__value = value.lower()
+
+    @staticmethod
+    def try_create(raw):
+        return Email(raw) if "@" in raw else None  # بيتأكد من الصحة عند الإنشاء
+
+    def equals(self, other):
+        return self.__value == other.__value
+
+    def text(self):
+        return self.__value
+
+
+for raw in ["mona@mail.com", "oops"]:
+    e = Email.try_create(raw)
+    print(f"{e.text()} is valid" if e else f"{raw} is invalid")
+
+a = Email.try_create("Mona@Mail.com")
+b = Email.try_create("mona@mail.com")
+c = Email.try_create("omar@mail.com")
+print("equal:", "yes" if a.equals(b) else "no")
+print("equal:", "yes" if a.equals(c) else "no")
+=== value-objects js
+// Value Object: بيتقارن بالقيمة، مش بالـ identity
+class Email {
+  #value;
+
+  constructor(value) { this.#value = value.toLowerCase(); }
+
+  static tryCreate(raw) {
+    return raw.includes("@") ? new Email(raw) : null; // بيتأكد من الصحة عند الإنشاء
+  }
+
+  equals(other) { return this.#value === other.#value; }
+
+  text() { return this.#value; }
+}
+
+for (const raw of ["mona@mail.com", "oops"]) {
+  const e = Email.tryCreate(raw);
+  console.log(e ? `${e.text()} is valid` : `${raw} is invalid`);
+}
+const a = Email.tryCreate("Mona@Mail.com");
+const b = Email.tryCreate("mona@mail.com");
+const c = Email.tryCreate("omar@mail.com");
+console.log("equal: " + (a.equals(b) ? "yes" : "no"));
+console.log("equal: " + (a.equals(c) ? "yes" : "no"));
+=== value-objects ts
+// Value Object: بيتقارن بالقيمة، مش بالـ identity
+class Email {
+  private value: string;
+
+  private constructor(value: string) { this.value = value.toLowerCase(); }
+
+  static tryCreate(raw: string): Email | null {
+    return raw.includes("@") ? new Email(raw) : null; // بيتأكد من الصحة عند الإنشاء
+  }
+
+  equals(other: Email): boolean { return this.value === other.value; }
+
+  text(): string { return this.value; }
+}
+
+for (const raw of ["mona@mail.com", "oops"]) {
+  const e = Email.tryCreate(raw);
+  console.log(e ? `${e.text()} is valid` : `${raw} is invalid`);
+}
+const a = Email.tryCreate("Mona@Mail.com")!;
+const b = Email.tryCreate("mona@mail.com")!;
+const c = Email.tryCreate("omar@mail.com")!;
+console.log("equal: " + (a.equals(b) ? "yes" : "no"));
+console.log("equal: " + (a.equals(c) ? "yes" : "no"));
+=== value-objects java
+public class Main {
+    public static void main(String[] args) {
+        for (String raw : new String[] {"mona@mail.com", "oops"}) {
+            Email e = Email.tryCreate(raw);
+            System.out.println(e != null ? e.text() + " is valid" : raw + " is invalid");
+        }
+        Email a = Email.tryCreate("Mona@Mail.com");
+        Email b = Email.tryCreate("mona@mail.com");
+        Email c = Email.tryCreate("omar@mail.com");
+        System.out.println("equal: " + (a.equals(b) ? "yes" : "no"));
+        System.out.println("equal: " + (a.equals(c) ? "yes" : "no"));
+    }
+}
+
+// Value Object: بيتقارن بالقيمة، مش بالـ identity
+final class Email {
+    private final String value;
+
+    private Email(String value) { this.value = value.toLowerCase(); }
+
+    static Email tryCreate(String raw) {
+        return raw.contains("@") ? new Email(raw) : null; // بيتأكد من الصحة عند الإنشاء
+    }
+
+    boolean equals(Email other) { return value.equals(other.value); }
+
+    String text() { return value; }
+}
+=== value-objects cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        foreach (string raw in new string[] { "mona@mail.com", "oops" })
+        {
+            Email e = Email.TryCreate(raw);
+            Console.WriteLine(e != null ? e.Text() + " is valid" : raw + " is invalid");
+        }
+        Email a = Email.TryCreate("Mona@Mail.com");
+        Email b = Email.TryCreate("mona@mail.com");
+        Email c = Email.TryCreate("omar@mail.com");
+        Console.WriteLine("equal: " + (a.SameAs(b) ? "yes" : "no"));
+        Console.WriteLine("equal: " + (a.SameAs(c) ? "yes" : "no"));
+    }
+}
+
+// Value Object: بيتقارن بالقيمة، مش بالـ identity
+sealed class Email
+{
+    private readonly string value;
+
+    private Email(string value) { this.value = value.ToLower(); }
+
+    public static Email TryCreate(string raw)
+    {
+        return raw.Contains("@") ? new Email(raw) : null; // بيتأكد من الصحة عند الإنشاء
+    }
+
+    public bool SameAs(Email other) { return value == other.value; }
+
+    public string Text() { return value; }
+}
+=== value-objects cpp
+#include <algorithm>
+#include <iostream>
+#include <memory>
+#include <string>
+
+// Value Object: بيتقارن بالقيمة، مش بالـ identity
+class Email {
+    std::string value_;
+
+    explicit Email(std::string value) : value_(value) {
+        std::transform(value_.begin(), value_.end(), value_.begin(),
+                       [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+    }
+
+public:
+    static std::unique_ptr<Email> tryCreate(const std::string& raw) {
+        if (raw.find('@') == std::string::npos) return nullptr; // بيتأكد من الصحة عند الإنشاء
+        return std::unique_ptr<Email>(new Email(raw));
+    }
+
+    bool equals(const Email& other) const { return value_ == other.value_; }
+
+    std::string text() const { return value_; }
+};
+
+int main() {
+    for (std::string raw : {"mona@mail.com", "oops"}) {
+        auto e = Email::tryCreate(raw);
+        std::cout << (e ? e->text() + " is valid" : raw + " is invalid") << "\n";
+    }
+    auto a = Email::tryCreate("Mona@Mail.com");
+    auto b = Email::tryCreate("mona@mail.com");
+    auto c = Email::tryCreate("omar@mail.com");
+    std::cout << "equal: " << (a->equals(*b) ? "yes" : "no") << "\n";
+    std::cout << "equal: " << (a->equals(*c) ? "yes" : "no") << "\n";
+}
+=== value-objects~ch php
+<?php
+final class Money {
+    public function __construct(public readonly int $amount, public readonly string $currency) {}
+
+    // >>> اكتب equals: بترجّع true لو المبلغ والعملة متطابقين
+    public function equals(Money $other): bool {
+        return $this->amount === $other->amount && $this->currency === $other->currency;
+    }
+    // <<<
+}
+
+$a = new Money(100, "EGP");
+$b = new Money(100, "EGP");
+$c = new Money(100, "USD");
+$d = new Money(50, "EGP");
+echo $a->equals($b) ? "yes" : "no", PHP_EOL;
+echo $a->equals($c) ? "yes" : "no", PHP_EOL;
+echo $a->equals($d) ? "yes" : "no", PHP_EOL;
+=== value-objects~ch python
+class Money:
+    def __init__(self, amount, currency):
+        self.amount = amount
+        self.currency = currency
+
+    # >>> اكتب equals: بترجّع True لو المبلغ والعملة متطابقين
+    def equals(self, other):
+        return self.amount == other.amount and self.currency == other.currency
+    # <<<
+
+
+a = Money(100, "EGP")
+b = Money(100, "EGP")
+c = Money(100, "USD")
+d = Money(50, "EGP")
+print("yes" if a.equals(b) else "no")
+print("yes" if a.equals(c) else "no")
+print("yes" if a.equals(d) else "no")
+=== value-objects~ch js
+class Money {
+  constructor(amount, currency) {
+    this.amount = amount;
+    this.currency = currency;
+  }
+
+  // >>> اكتب equals: بترجّع true لو المبلغ والعملة متطابقين
+  equals(other) {
+    return this.amount === other.amount && this.currency === other.currency;
+  }
+  // <<<
+}
+
+const a = new Money(100, "EGP");
+const b = new Money(100, "EGP");
+const c = new Money(100, "USD");
+const d = new Money(50, "EGP");
+console.log(a.equals(b) ? "yes" : "no");
+console.log(a.equals(c) ? "yes" : "no");
+console.log(a.equals(d) ? "yes" : "no");
+=== value-objects~ch ts
+class Money {
+  readonly amount: number;
+  readonly currency: string;
+
+  constructor(amount: number, currency: string) {
+    this.amount = amount;
+    this.currency = currency;
+  }
+
+  // >>> اكتب equals: بترجّع true لو المبلغ والعملة متطابقين
+  equals(other: Money): boolean {
+    return this.amount === other.amount && this.currency === other.currency;
+  }
+  // <<<
+}
+
+const a = new Money(100, "EGP");
+const b = new Money(100, "EGP");
+const c = new Money(100, "USD");
+const d = new Money(50, "EGP");
+console.log(a.equals(b) ? "yes" : "no");
+console.log(a.equals(c) ? "yes" : "no");
+console.log(a.equals(d) ? "yes" : "no");
+=== value-objects~ch java
+public class Main {
+    public static void main(String[] args) {
+        Money a = new Money(100, "EGP");
+        Money b = new Money(100, "EGP");
+        Money c = new Money(100, "USD");
+        Money d = new Money(50, "EGP");
+        System.out.println(a.sameAs(b) ? "yes" : "no");
+        System.out.println(a.sameAs(c) ? "yes" : "no");
+        System.out.println(a.sameAs(d) ? "yes" : "no");
+    }
+}
+
+final class Money {
+    final int amount;
+    final String currency;
+
+    Money(int amount, String currency) {
+        this.amount = amount;
+        this.currency = currency;
+    }
+
+    // >>> اكتب sameAs: بترجّع true لو المبلغ والعملة متطابقين
+    boolean sameAs(Money other) {
+        return amount == other.amount && currency.equals(other.currency);
+    }
+    // <<<
+}
+=== value-objects~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Money a = new Money(100, "EGP");
+        Money b = new Money(100, "EGP");
+        Money c = new Money(100, "USD");
+        Money d = new Money(50, "EGP");
+        Console.WriteLine(a.SameAs(b) ? "yes" : "no");
+        Console.WriteLine(a.SameAs(c) ? "yes" : "no");
+        Console.WriteLine(a.SameAs(d) ? "yes" : "no");
+    }
+}
+
+sealed class Money
+{
+    public readonly int Amount;
+    public readonly string Currency;
+
+    public Money(int amount, string currency)
+    {
+        Amount = amount;
+        Currency = currency;
+    }
+
+    // >>> اكتب SameAs: بترجّع true لو المبلغ والعملة متطابقين
+    public bool SameAs(Money other)
+    {
+        return Amount == other.Amount && Currency == other.Currency;
+    }
+    // <<<
+}
+=== value-objects~ch cpp
+#include <iostream>
+#include <string>
+
+class Money {
+    int amount_;
+    std::string currency_;
+
+public:
+    Money(int amount, std::string currency) : amount_(amount), currency_(currency) {}
+
+    // >>> اكتب equals: بترجّع true لو المبلغ والعملة متطابقين
+    bool equals(const Money& other) const {
+        return amount_ == other.amount_ && currency_ == other.currency_;
+    }
+    // <<<
+};
+
+int main() {
+    Money a(100, "EGP");
+    Money b(100, "EGP");
+    Money c(100, "USD");
+    Money d(50, "EGP");
+    std::cout << (a.equals(b) ? "yes" : "no") << "\n";
+    std::cout << (a.equals(c) ? "yes" : "no") << "\n";
+    std::cout << (a.equals(d) ? "yes" : "no") << "\n";
+}
+=== enums php
+<?php
+enum OrderStatus: string {
+    case New = "NEW";
+    case Paid = "PAID";
+    case Shipped = "SHIPPED";
+
+    // الـ enum ممكن يحمل سلوك
+    public function next(): OrderStatus {
+        return match ($this) {
+            OrderStatus::New => OrderStatus::Paid,
+            OrderStatus::Paid => OrderStatus::Shipped,
+            OrderStatus::Shipped => OrderStatus::Shipped,
+        };
+    }
+}
+
+foreach ([OrderStatus::New, OrderStatus::Paid, OrderStatus::Shipped] as $s) {
+    echo $s->value, " -> ", $s->next()->value, PHP_EOL;
+}
+=== enums python
+from enum import Enum
+
+
+class OrderStatus(Enum):
+    NEW = "NEW"
+    PAID = "PAID"
+    SHIPPED = "SHIPPED"
+
+    # الـ enum ممكن يحمل سلوك
+    def next(self):
+        order = [OrderStatus.NEW, OrderStatus.PAID, OrderStatus.SHIPPED]
+        i = order.index(self)
+        return order[min(i + 1, len(order) - 1)]
+
+
+for s in OrderStatus:
+    print(f"{s.value} -> {s.next().value}")
+=== enums js
+// JavaScript مفيهوش enum: بنعمل واحد بـ class وقيم ثابتة
+class OrderStatus {
+  static NEW = new OrderStatus("NEW");
+  static PAID = new OrderStatus("PAID");
+  static SHIPPED = new OrderStatus("SHIPPED");
+
+  constructor(name) {
+    this.name = name;
+    Object.freeze(this);
+  }
+
+  // الـ enum ممكن يحمل سلوك
+  next() {
+    if (this === OrderStatus.NEW) return OrderStatus.PAID;
+    return OrderStatus.SHIPPED;
+  }
+}
+
+for (const s of [OrderStatus.NEW, OrderStatus.PAID, OrderStatus.SHIPPED]) {
+  console.log(`${s.name} -> ${s.next().name}`);
+}
+=== enums ts
+// as const: الـ object ده بيشتغل كـ enum من غير ما نحتاج enum الخاصة بـ TS
+const OrderStatus = {
+  New: "NEW",
+  Paid: "PAID",
+  Shipped: "SHIPPED",
+} as const;
+
+type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
+
+// الـ سلوك: function بتاخد الحالة وترجّع اللي بعدها
+function next(s: OrderStatus): OrderStatus {
+  switch (s) {
+    case OrderStatus.New: return OrderStatus.Paid;
+    case OrderStatus.Paid: return OrderStatus.Shipped;
+    default: return OrderStatus.Shipped;
+  }
+}
+
+const all: OrderStatus[] = [OrderStatus.New, OrderStatus.Paid, OrderStatus.Shipped];
+for (const s of all) {
+  console.log(`${s} -> ${next(s)}`);
+}
+=== enums java
+public class Main {
+    public static void main(String[] args) {
+        for (OrderStatus s : OrderStatus.values()) {
+            System.out.println(s + " -> " + s.next());
+        }
+    }
+}
+
+enum OrderStatus {
+    NEW, PAID, SHIPPED;
+
+    // الـ enum ممكن يحمل سلوك
+    OrderStatus next() {
+        switch (this) {
+            case NEW: return PAID;
+            case PAID: return SHIPPED;
+            default: return SHIPPED;
+        }
+    }
+}
+=== enums cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        foreach (OrderStatus s in Enum.GetValues(typeof(OrderStatus)))
+        {
+            Console.WriteLine(s.ToString().ToUpper() + " -> " + s.Next().ToString().ToUpper());
+        }
+    }
+}
+
+enum OrderStatus { New, Paid, Shipped }
+
+// الـ enum في C# مبيحملش methods، فبنضيف السلوك بـ extension method
+static class OrderStatusExt
+{
+    public static OrderStatus Next(this OrderStatus s)
+    {
+        switch (s)
+        {
+            case OrderStatus.New: return OrderStatus.Paid;
+            case OrderStatus.Paid: return OrderStatus.Shipped;
+            default: return OrderStatus.Shipped;
+        }
+    }
+}
+=== enums cpp
+#include <iostream>
+#include <string>
+
+// enum class: قيم محددة ومش بتتلخبط مع أي أسماء تانية
+enum class OrderStatus { New, Paid, Shipped };
+
+// السلوك: function بتاخد الحالة وترجّع اللي بعدها
+OrderStatus next(OrderStatus s) {
+    switch (s) {
+        case OrderStatus::New: return OrderStatus::Paid;
+        case OrderStatus::Paid: return OrderStatus::Shipped;
+        case OrderStatus::Shipped: break;
+    }
+    return OrderStatus::Shipped;
+}
+
+std::string name(OrderStatus s) {
+    switch (s) {
+        case OrderStatus::New: return "NEW";
+        case OrderStatus::Paid: return "PAID";
+        case OrderStatus::Shipped: break;
+    }
+    return "SHIPPED";
+}
+
+int main() {
+    for (OrderStatus s : {OrderStatus::New, OrderStatus::Paid, OrderStatus::Shipped}) {
+        std::cout << name(s) << " -> " << name(next(s)) << "\n";
+    }
+}
+=== enums~ch php
+<?php
+enum Color: string {
+    case Red = "RED";
+    case Green = "GREEN";
+    case Blue = "BLUE";
+
+    // >>> اكتب hex(): بترجّع "#f00" للأحمر، "#0f0" للأخضر، "#00f" للأزرق
+    public function hex(): string {
+        return match ($this) {
+            Color::Red => "#f00",
+            Color::Green => "#0f0",
+            Color::Blue => "#00f",
+        };
+    }
+    // <<<
+}
+
+foreach (Color::cases() as $c) {
+    echo $c->value, " ", $c->hex(), PHP_EOL;
+}
+=== enums~ch python
+from enum import Enum
+
+
+class Color(Enum):
+    RED = "RED"
+    GREEN = "GREEN"
+    BLUE = "BLUE"
+
+    # >>> اكتب hex(): بترجّع "#f00" للأحمر، "#0f0" للأخضر، "#00f" للأزرق
+    def hex(self):
+        return {Color.RED: "#f00", Color.GREEN: "#0f0", Color.BLUE: "#00f"}[self]
+    # <<<
+
+
+for c in Color:
+    print(c.value, c.hex())
+=== enums~ch js
+class Color {
+  static RED = new Color("RED");
+  static GREEN = new Color("GREEN");
+  static BLUE = new Color("BLUE");
+
+  constructor(name) {
+    this.name = name;
+    Object.freeze(this);
+  }
+
+  // >>> اكتب hex(): بترجّع "#f00" للأحمر، "#0f0" للأخضر، "#00f" للأزرق
+  hex() {
+    if (this === Color.RED) return "#f00";
+    if (this === Color.GREEN) return "#0f0";
+    return "#00f";
+  }
+  // <<<
+}
+
+for (const c of [Color.RED, Color.GREEN, Color.BLUE]) {
+  console.log(c.name + " " + c.hex());
+}
+=== enums~ch ts
+const Color = {
+  Red: "RED",
+  Green: "GREEN",
+  Blue: "BLUE",
+} as const;
+
+type Color = (typeof Color)[keyof typeof Color];
+
+// >>> اكتب hex(): بترجّع "#f00" للأحمر، "#0f0" للأخضر، "#00f" للأزرق
+function hex(c: Color): string {
+  switch (c) {
+    case Color.Red: return "#f00";
+    case Color.Green: return "#0f0";
+    default: return "#00f";
+  }
+}
+// <<<
+
+const all: Color[] = [Color.Red, Color.Green, Color.Blue];
+for (const c of all) {
+  console.log(c + " " + hex(c));
+}
+=== enums~ch java
+public class Main {
+    public static void main(String[] args) {
+        for (Color c : Color.values()) {
+            System.out.println(c + " " + c.hex());
+        }
+    }
+}
+
+enum Color {
+    RED, GREEN, BLUE;
+
+    // >>> اكتب hex(): بترجّع "#f00" للأحمر، "#0f0" للأخضر، "#00f" للأزرق
+    String hex() {
+        switch (this) {
+            case RED: return "#f00";
+            case GREEN: return "#0f0";
+            default: return "#00f";
+        }
+    }
+    // <<<
+}
+=== enums~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        foreach (Color c in Enum.GetValues(typeof(Color)))
+        {
+            Console.WriteLine(c.ToString().ToUpper() + " " + c.Hex());
+        }
+    }
+}
+
+enum Color { Red, Green, Blue }
+
+static class ColorExt
+{
+    // >>> اكتب Hex(): بترجّع "#f00" للأحمر، "#0f0" للأخضر، "#00f" للأزرق
+    public static string Hex(this Color c)
+    {
+        switch (c)
+        {
+            case Color.Red: return "#f00";
+            case Color.Green: return "#0f0";
+            default: return "#00f";
+        }
+    }
+    // <<<
+}
+=== enums~ch cpp
+#include <iostream>
+#include <string>
+
+enum class Color { Red, Green, Blue };
+
+std::string name(Color c) {
+    switch (c) {
+        case Color::Red: return "RED";
+        case Color::Green: return "GREEN";
+        case Color::Blue: break;
+    }
+    return "BLUE";
+}
+
+// >>> اكتب hex(): بترجّع "#f00" للأحمر، "#0f0" للأخضر، "#00f" للأزرق
+std::string hex(Color c) {
+    switch (c) {
+        case Color::Red: return "#f00";
+        case Color::Green: return "#0f0";
+        case Color::Blue: break;
+    }
+    return "#00f";
+}
+// <<<
+
+int main() {
+    for (Color c : {Color::Red, Color::Green, Color::Blue}) {
+        std::cout << name(c) << " " << hex(c) << "\n";
+    }
+}
+=== equality-copy php
+<?php
+class Profile {
+    public function __construct(public string $name, public array $tags) {}
+}
+
+$original = new Profile("Mona", ["a"]);
+$alias = $original;          // نفس الـ object (PHP بتنسخ الـ handle مش الـ object)
+$alias->name = "Omar";
+echo "alias changed original: ", $original->name, PHP_EOL;
+echo "alias is same object: ", $alias === $original ? "yes" : "no", PHP_EOL;
+
+$copy = clone $original;     // نسخة جديدة
+$copy->name = "Sara";
+$copy->tags[] = "b";         // الـ array بيتنسخ بالقيمة في PHP
+echo "copy is same object: ", $copy === $original ? "yes" : "no", PHP_EOL;
+echo "original after copy edit: ", $original->name, ", ", count($original->tags), " tags", PHP_EOL;
+echo "copy: ", $copy->name, ", ", count($copy->tags), " tags", PHP_EOL;
+=== equality-copy python
+import copy
+
+
+class Profile:
+    def __init__(self, name, tags):
+        self.name = name
+        self.tags = tags
+
+
+original = Profile("Mona", ["a"])
+alias = original              # نفس الـ object
+alias.name = "Omar"
+print("alias changed original:", original.name)
+print("alias is same object:", "yes" if alias is original else "no")
+
+duplicate = copy.deepcopy(original)  # نسخة جديدة بالكامل
+duplicate.name = "Sara"
+duplicate.tags.append("b")
+print("copy is same object:", "yes" if duplicate is original else "no")
+print(f"original after copy edit: {original.name}, {len(original.tags)} tags")
+print(f"copy: {duplicate.name}, {len(duplicate.tags)} tags")
+=== equality-copy js
+class Profile {
+  constructor(name, tags) {
+    this.name = name;
+    this.tags = tags;
+  }
+}
+
+const original = new Profile("Mona", ["a"]);
+const alias = original;            // نفس الـ object
+alias.name = "Omar";
+console.log("alias changed original: " + original.name);
+console.log("alias is same object: " + (alias === original ? "yes" : "no"));
+
+const copy = structuredClone(original); // نسخة جديدة بالكامل (deep copy)
+copy.name = "Sara";
+copy.tags.push("b");
+console.log("copy is same object: " + (copy === original ? "yes" : "no"));
+console.log(`original after copy edit: ${original.name}, ${original.tags.length} tags`);
+console.log(`copy: ${copy.name}, ${copy.tags.length} tags`);
+=== equality-copy ts
+class Profile {
+  name: string;
+  tags: string[];
+
+  constructor(name: string, tags: string[]) {
+    this.name = name;
+    this.tags = tags;
+  }
+}
+
+const original = new Profile("Mona", ["a"]);
+const alias = original;            // نفس الـ object
+alias.name = "Omar";
+console.log("alias changed original: " + original.name);
+console.log("alias is same object: " + (alias === original ? "yes" : "no"));
+
+const copy: Profile = structuredClone(original); // نسخة جديدة بالكامل (deep copy)
+copy.name = "Sara";
+copy.tags.push("b");
+console.log("copy is same object: " + (copy === original ? "yes" : "no"));
+console.log(`original after copy edit: ${original.name}, ${original.tags.length} tags`);
+console.log(`copy: ${copy.name}, ${copy.tags.length} tags`);
+=== equality-copy java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Profile original = new Profile("Mona", new ArrayList<String>(List.of("a")));
+        Profile alias = original;           // نفس الـ object
+        alias.name = "Omar";
+        System.out.println("alias changed original: " + original.name);
+        System.out.println("alias is same object: " + (alias == original ? "yes" : "no"));
+
+        Profile copy = original.deepCopy();  // نسخة جديدة بالكامل
+        copy.name = "Sara";
+        copy.tags.add("b");
+        System.out.println("copy is same object: " + (copy == original ? "yes" : "no"));
+        System.out.println("original after copy edit: " + original.name + ", " + original.tags.size() + " tags");
+        System.out.println("copy: " + copy.name + ", " + copy.tags.size() + " tags");
+    }
+}
+
+class Profile {
+    String name;
+    List<String> tags;
+
+    Profile(String name, List<String> tags) {
+        this.name = name;
+        this.tags = tags;
+    }
+
+    Profile deepCopy() { return new Profile(name, new ArrayList<String>(tags)); }
+}
+=== equality-copy cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Profile original = new Profile("Mona", new List<string> { "a" });
+        Profile alias = original;           // نفس الـ object
+        alias.Name = "Omar";
+        Console.WriteLine("alias changed original: " + original.Name);
+        Console.WriteLine("alias is same object: " + (ReferenceEquals(alias, original) ? "yes" : "no"));
+
+        Profile copy = original.DeepCopy();  // نسخة جديدة بالكامل
+        copy.Name = "Sara";
+        copy.Tags.Add("b");
+        Console.WriteLine("copy is same object: " + (ReferenceEquals(copy, original) ? "yes" : "no"));
+        Console.WriteLine("original after copy edit: " + original.Name + ", " + original.Tags.Count + " tags");
+        Console.WriteLine("copy: " + copy.Name + ", " + copy.Tags.Count + " tags");
+    }
+}
+
+class Profile
+{
+    public string Name;
+    public List<string> Tags;
+
+    public Profile(string name, List<string> tags)
+    {
+        Name = name;
+        Tags = tags;
+    }
+
+    public Profile DeepCopy() { return new Profile(Name, new List<string>(Tags)); }
+}
+=== equality-copy cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+struct Profile {
+    std::string name;
+    std::vector<std::string> tags;
+};
+
+int main() {
+    Profile original{"Mona", {"a"}};
+    Profile& alias = original;          // reference: نفس الـ object
+    alias.name = "Omar";
+    std::cout << "alias changed original: " << original.name << "\n";
+    std::cout << "alias is same object: " << (&alias == &original ? "yes" : "no") << "\n";
+
+    Profile copy = original;            // نسخة جديدة بالكامل (copy constructor)
+    copy.name = "Sara";
+    copy.tags.push_back("b");
+    std::cout << "copy is same object: " << (&copy == &original ? "yes" : "no") << "\n";
+    std::cout << "original after copy edit: " << original.name << ", " << original.tags.size() << " tags\n";
+    std::cout << "copy: " << copy.name << ", " << copy.tags.size() << " tags\n";
+}
+=== equality-copy~ch php
+<?php
+class Box {
+    public function __construct(public array $items) {}
+
+    // >>> اكتب copy(): بترجّع Box جديد بنسخة من الـ items (مش نفس الـ array)
+    public function copy(): Box {
+        return new Box($this->items); // الـ array بتتنسخ بالقيمة في PHP
+    }
+    // <<<
+}
+
+$a = new Box([1]);
+$b = $a->copy();
+$b->items[] = 2;
+echo count($a->items), PHP_EOL;
+echo count($b->items), PHP_EOL;
+=== equality-copy~ch python
+class Box:
+    def __init__(self, items):
+        self.items = items
+
+    # >>> اكتب copy(): بترجّع Box جديد بنسخة من الـ items (مش نفس الـ list)
+    def copy(self):
+        return Box(list(self.items))
+    # <<<
+
+
+a = Box([1])
+b = a.copy()
+b.items.append(2)
+print(len(a.items))
+print(len(b.items))
+=== equality-copy~ch js
+class Box {
+  constructor(items) { this.items = items; }
+
+  // >>> اكتب copy(): بترجّع Box جديد بنسخة من الـ items (مش نفس الـ array)
+  copy() {
+    return new Box([...this.items]);
+  }
+  // <<<
+}
+
+const a = new Box([1]);
+const b = a.copy();
+b.items.push(2);
+console.log(a.items.length);
+console.log(b.items.length);
+=== equality-copy~ch ts
+class Box {
+  items: number[];
+
+  constructor(items: number[]) { this.items = items; }
+
+  // >>> اكتب copy(): بترجّع Box جديد بنسخة من الـ items (مش نفس الـ array)
+  copy(): Box {
+    return new Box([...this.items]);
+  }
+  // <<<
+}
+
+const a = new Box([1]);
+const b = a.copy();
+b.items.push(2);
+console.log(a.items.length);
+console.log(b.items.length);
+=== equality-copy~ch java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Box a = new Box(new ArrayList<Integer>(List.of(1)));
+        Box b = a.copy();
+        b.items.add(2);
+        System.out.println(a.items.size());
+        System.out.println(b.items.size());
+    }
+}
+
+class Box {
+    List<Integer> items;
+
+    Box(List<Integer> items) { this.items = items; }
+
+    // >>> اكتب copy(): بترجّع Box جديد بنسخة من الـ items (مش نفس الـ list)
+    Box copy() {
+        return new Box(new ArrayList<Integer>(items));
+    }
+    // <<<
+}
+=== equality-copy~ch cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Box a = new Box(new List<int> { 1 });
+        Box b = a.Copy();
+        b.Items.Add(2);
+        Console.WriteLine(a.Items.Count);
+        Console.WriteLine(b.Items.Count);
+    }
+}
+
+class Box
+{
+    public List<int> Items;
+
+    public Box(List<int> items) { Items = items; }
+
+    // >>> اكتب Copy(): بترجّع Box جديد بنسخة من الـ items (مش نفس الـ list)
+    public Box Copy()
+    {
+        return new Box(new List<int>(Items));
+    }
+    // <<<
+}
+=== equality-copy~ch cpp
+#include <iostream>
+#include <vector>
+
+class Box {
+public:
+    std::vector<int> items;
+
+    explicit Box(std::vector<int> items) : items(items) {}
+
+    // >>> اكتب copy(): بترجّع Box جديد بنسخة من الـ items (مش نفس الـ vector)
+    Box copy() const {
+        return Box(items); // الـ vector بيتنسخ بالقيمة
+    }
+    // <<<
+};
+
+int main() {
+    Box a({1});
+    Box b = a.copy();
+    b.items.push_back(2);
+    std::cout << a.items.size() << "\n";
+    std::cout << b.items.size() << "\n";
+}
+=== oop-vs-functional php
+<?php
+// الطريقة الـ OOP: object بيشيل الحالة والسلوك مع بعض
+class Cart {
+    private array $prices = [];
+
+    public function add(int $p): void { $this->prices[] = $p; }
+
+    public function total(): int {
+        $sum = 0;
+        foreach ($this->prices as $p) {
+            $sum += $p > 40 ? $p - 10 : $p;
+        }
+        return $sum;
+    }
+}
+
+$cart = new Cart();
+foreach ([100, 50, 30, 20] as $p) { $cart->add($p); }
+echo "OOP total: ", $cart->total(), PHP_EOL;
+
+// الطريقة الـ Functional: data + functions صافية من غير حالة
+$prices = [100, 50, 30, 20];
+$discounted = array_map(fn($p) => $p > 40 ? $p - 10 : $p, $prices);
+echo "Functional total: ", array_sum($discounted), PHP_EOL;
+=== oop-vs-functional python
+# الطريقة الـ OOP: object بيشيل الحالة والسلوك مع بعض
+class Cart:
+    def __init__(self):
+        self.__prices = []
+
+    def add(self, p):
+        self.__prices.append(p)
+
+    def total(self):
+        total = 0
+        for p in self.__prices:
+            total += p - 10 if p > 40 else p
+        return total
+
+
+cart = Cart()
+for p in [100, 50, 30, 20]:
+    cart.add(p)
+print("OOP total:", cart.total())
+
+# الطريقة الـ Functional: data + functions صافية من غير حالة
+prices = [100, 50, 30, 20]
+discounted = map(lambda p: p - 10 if p > 40 else p, prices)
+print("Functional total:", sum(discounted))
+=== oop-vs-functional js
+// الطريقة الـ OOP: object بيشيل الحالة والسلوك مع بعض
+class Cart {
+  #prices = [];
+
+  add(p) { this.#prices.push(p); }
+
+  total() {
+    let sum = 0;
+    for (const p of this.#prices) {
+      sum += p > 40 ? p - 10 : p;
+    }
+    return sum;
+  }
+}
+
+const cart = new Cart();
+for (const p of [100, 50, 30, 20]) { cart.add(p); }
+console.log("OOP total: " + cart.total());
+
+// الطريقة الـ Functional: data + functions صافية من غير حالة
+const prices = [100, 50, 30, 20];
+const total = prices
+  .map((p) => (p > 40 ? p - 10 : p))
+  .reduce((a, b) => a + b, 0);
+console.log("Functional total: " + total);
+=== oop-vs-functional ts
+// الطريقة الـ OOP: object بيشيل الحالة والسلوك مع بعض
+class Cart {
+  private prices: number[] = [];
+
+  add(p: number): void { this.prices.push(p); }
+
+  total(): number {
+    let sum = 0;
+    for (const p of this.prices) {
+      sum += p > 40 ? p - 10 : p;
+    }
+    return sum;
+  }
+}
+
+const cart = new Cart();
+for (const p of [100, 50, 30, 20]) { cart.add(p); }
+console.log("OOP total: " + cart.total());
+
+// الطريقة الـ Functional: data + functions صافية من غير حالة
+const prices: number[] = [100, 50, 30, 20];
+const total = prices
+  .map((p) => (p > 40 ? p - 10 : p))
+  .reduce((a, b) => a + b, 0);
+console.log("Functional total: " + total);
+=== oop-vs-functional java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Cart cart = new Cart();
+        for (int p : new int[] {100, 50, 30, 20}) { cart.add(p); }
+        System.out.println("OOP total: " + cart.total());
+
+        // الطريقة الـ Functional: data + functions صافية من غير حالة
+        List<Integer> prices = List.of(100, 50, 30, 20);
+        int total = prices.stream()
+            .map(p -> p > 40 ? p - 10 : p)
+            .reduce(0, Integer::sum);
+        System.out.println("Functional total: " + total);
+    }
+}
+
+// الطريقة الـ OOP: object بيشيل الحالة والسلوك مع بعض
+class Cart {
+    private final List<Integer> prices = new ArrayList<>();
+
+    void add(int p) { prices.add(p); }
+
+    int total() {
+        int sum = 0;
+        for (int p : prices) {
+            sum += p > 40 ? p - 10 : p;
+        }
+        return sum;
+    }
+}
+=== oop-vs-functional cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        Cart cart = new Cart();
+        foreach (int p in new int[] { 100, 50, 30, 20 }) { cart.Add(p); }
+        Console.WriteLine("OOP total: " + cart.Total());
+
+        // الطريقة الـ Functional: data + functions صافية من غير حالة
+        int[] prices = { 100, 50, 30, 20 };
+        int total = prices.Select(p => p > 40 ? p - 10 : p).Sum();
+        Console.WriteLine("Functional total: " + total);
+    }
+}
+
+// الطريقة الـ OOP: object بيشيل الحالة والسلوك مع بعض
+class Cart
+{
+    private readonly List<int> prices = new List<int>();
+
+    public void Add(int p) { prices.Add(p); }
+
+    public int Total()
+    {
+        int sum = 0;
+        foreach (int p in prices)
+        {
+            sum += p > 40 ? p - 10 : p;
+        }
+        return sum;
+    }
+}
+=== oop-vs-functional cpp
+#include <algorithm>
+#include <iostream>
+#include <numeric>
+#include <vector>
+
+// الطريقة الـ OOP: object بيشيل الحالة والسلوك مع بعض
+class Cart {
+    std::vector<int> prices_;
+
+public:
+    void add(int p) { prices_.push_back(p); }
+
+    int total() const {
+        int sum = 0;
+        for (int p : prices_) {
+            sum += p > 40 ? p - 10 : p;
+        }
+        return sum;
+    }
+};
+
+int main() {
+    Cart cart;
+    for (int p : {100, 50, 30, 20}) { cart.add(p); }
+    std::cout << "OOP total: " << cart.total() << "\n";
+
+    // الطريقة الـ Functional: data + functions صافية من غير حالة
+    std::vector<int> prices = {100, 50, 30, 20};
+    std::vector<int> discounted(prices.size());
+    std::transform(prices.begin(), prices.end(), discounted.begin(),
+                   [](int p) { return p > 40 ? p - 10 : p; });
+    std::cout << "Functional total: " << std::accumulate(discounted.begin(), discounted.end(), 0) << "\n";
+}
+=== oop-vs-functional~ch php
+<?php
+// >>> اكتب doubleAll: بترجّع array جديدة كل عنصر فيها ضعف الأصل (من غير ما تغيّر الأصلية)
+function doubleAll(array $xs): array {
+    return array_map(fn($x) => $x * 2, $xs);
+}
+// <<<
+
+$nums = [1, 2, 3];
+echo implode(",", $nums), PHP_EOL;
+echo implode(",", doubleAll($nums)), PHP_EOL;
+=== oop-vs-functional~ch python
+# >>> اكتب double_all: بترجّع list جديدة كل عنصر فيها ضعف الأصل (من غير ما تغيّر الأصلية)
+def double_all(xs):
+    return [x * 2 for x in xs]
+# <<<
+
+
+nums = [1, 2, 3]
+print(",".join(str(n) for n in nums))
+print(",".join(str(n) for n in double_all(nums)))
+=== oop-vs-functional~ch js
+// >>> اكتب doubleAll: بترجّع array جديدة كل عنصر فيها ضعف الأصل (من غير ما تغيّر الأصلية)
+function doubleAll(xs) {
+  return xs.map((x) => x * 2);
+}
+// <<<
+
+const nums = [1, 2, 3];
+console.log(nums.join(","));
+console.log(doubleAll(nums).join(","));
+=== oop-vs-functional~ch ts
+// >>> اكتب doubleAll: بترجّع array جديدة كل عنصر فيها ضعف الأصل (من غير ما تغيّر الأصلية)
+function doubleAll(xs: number[]): number[] {
+  return xs.map((x) => x * 2);
+}
+// <<<
+
+const nums: number[] = [1, 2, 3];
+console.log(nums.join(","));
+console.log(doubleAll(nums).join(","));
+=== oop-vs-functional~ch java
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class Main {
+    static String show(List<Integer> xs) {
+        return xs.stream().map(String::valueOf).collect(Collectors.joining(","));
+    }
+
+    public static void main(String[] args) {
+        List<Integer> nums = List.of(1, 2, 3);
+        System.out.println(show(nums));
+        System.out.println(show(Fn.doubleAll(nums)));
+    }
+}
+
+class Fn {
+    // >>> اكتب doubleAll: بترجّع list جديدة كل عنصر فيها ضعف الأصل (من غير ما تغيّر الأصلية)
+    static List<Integer> doubleAll(List<Integer> xs) {
+        List<Integer> out = new ArrayList<>();
+        for (int x : xs) { out.add(x * 2); }
+        return out;
+    }
+    // <<<
+}
+=== oop-vs-functional~ch cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static string Show(List<int> xs)
+    {
+        return string.Join(",", xs.Select(x => x.ToString()).ToArray());
+    }
+
+    static void Main()
+    {
+        List<int> nums = new List<int> { 1, 2, 3 };
+        Console.WriteLine(Show(nums));
+        Console.WriteLine(Show(Fn.DoubleAll(nums)));
+    }
+}
+
+static class Fn
+{
+    // >>> اكتب DoubleAll: بترجّع list جديدة كل عنصر فيها ضعف الأصل (من غير ما تغيّر الأصلية)
+    public static List<int> DoubleAll(List<int> xs)
+    {
+        List<int> result = new List<int>();
+        foreach (int x in xs) { result.Add(x * 2); }
+        return result;
+    }
+    // <<<
+}
+=== oop-vs-functional~ch cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+std::string show(const std::vector<int>& xs) {
+    std::string out;
+    for (size_t i = 0; i < xs.size(); i++) {
+        if (i > 0) out += ",";
+        out += std::to_string(xs[i]);
+    }
+    return out;
+}
+
+// >>> اكتب doubleAll: بترجّع vector جديد كل عنصر فيه ضعف الأصل (من غير ما تغيّر الأصلي)
+std::vector<int> doubleAll(const std::vector<int>& xs) {
+    std::vector<int> out;
+    for (int x : xs) out.push_back(x * 2);
+    return out;
+}
+// <<<
+
+int main() {
+    std::vector<int> nums = {1, 2, 3};
+    std::cout << show(nums) << "\n";
+    std::cout << show(doubleAll(nums)) << "\n";
+}

@@ -1,0 +1,1583 @@
+=== encapsulation php
+<?php
+class Cart {
+    private array $prices = []; // مقفولة: محدش برا يلمسها
+
+    public function add(int $price): bool {
+        if ($price <= 0) {
+            return false; // القاعدة في مكان واحد
+        }
+        $this->prices[] = $price;
+        return true;
+    }
+
+    public function total(): int {
+        return array_sum($this->prices);
+    }
+
+    public function count(): int {
+        return count($this->prices);
+    }
+}
+
+$cart = new Cart();
+foreach ([120, -5, 80] as $price) {
+    echo $cart->add($price) ? "added $price" : "rejected $price", PHP_EOL;
+}
+echo $cart->count(), " items, total ", $cart->total(), PHP_EOL;
+=== encapsulation python
+class Cart:
+    def __init__(self):
+        self.__prices = []  # مقفولة: محدش برا يلمسها
+
+    def add(self, price):
+        if price <= 0:
+            return False  # القاعدة في مكان واحد
+        self.__prices.append(price)
+        return True
+
+    def total(self):
+        return sum(self.__prices)
+
+    def count(self):
+        return len(self.__prices)
+
+
+cart = Cart()
+for price in (120, -5, 80):
+    print(f"added {price}" if cart.add(price) else f"rejected {price}")
+print(f"{cart.count()} items, total {cart.total()}")
+=== encapsulation js
+class Cart {
+  #prices = []; // مقفولة: محدش برا يلمسها
+
+  add(price) {
+    if (price <= 0) {
+      return false; // القاعدة في مكان واحد
+    }
+    this.#prices.push(price);
+    return true;
+  }
+
+  total() {
+    return this.#prices.reduce((sum, p) => sum + p, 0);
+  }
+
+  count() {
+    return this.#prices.length;
+  }
+}
+
+const cart = new Cart();
+for (const price of [120, -5, 80]) {
+  console.log(cart.add(price) ? `added ${price}` : `rejected ${price}`);
+}
+console.log(`${cart.count()} items, total ${cart.total()}`);
+=== encapsulation ts
+class Cart {
+  private prices: number[] = []; // مقفولة: محدش برا يلمسها
+
+  add(price: number): boolean {
+    if (price <= 0) {
+      return false; // القاعدة في مكان واحد
+    }
+    this.prices.push(price);
+    return true;
+  }
+
+  total(): number {
+    return this.prices.reduce((sum, p) => sum + p, 0);
+  }
+
+  count(): number {
+    return this.prices.length;
+  }
+}
+
+const cart = new Cart();
+for (const price of [120, -5, 80]) {
+  console.log(cart.add(price) ? `added ${price}` : `rejected ${price}`);
+}
+console.log(`${cart.count()} items, total ${cart.total()}`);
+=== encapsulation java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Cart cart = new Cart();
+        int[] prices = {120, -5, 80};
+        for (int price : prices) {
+            System.out.println(cart.add(price) ? "added " + price : "rejected " + price);
+        }
+        System.out.println(cart.count() + " items, total " + cart.total());
+    }
+}
+
+class Cart {
+    private final List<Integer> prices = new ArrayList<>(); // مقفولة: محدش برا يلمسها
+
+    boolean add(int price) {
+        if (price <= 0) {
+            return false; // القاعدة في مكان واحد
+        }
+        prices.add(price);
+        return true;
+    }
+
+    int total() {
+        int sum = 0;
+        for (int p : prices) {
+            sum += p;
+        }
+        return sum;
+    }
+
+    int count() {
+        return prices.size();
+    }
+}
+=== encapsulation cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Cart cart = new Cart();
+        int[] prices = { 120, -5, 80 };
+        foreach (int price in prices)
+        {
+            Console.WriteLine(cart.Add(price) ? "added " + price : "rejected " + price);
+        }
+        Console.WriteLine(cart.Count() + " items, total " + cart.Total());
+    }
+}
+
+class Cart
+{
+    private readonly List<int> prices = new List<int>(); // مقفولة: محدش برا يلمسها
+
+    public bool Add(int price)
+    {
+        if (price <= 0)
+        {
+            return false; // القاعدة في مكان واحد
+        }
+        prices.Add(price);
+        return true;
+    }
+
+    public int Total()
+    {
+        int sum = 0;
+        foreach (int p in prices)
+        {
+            sum += p;
+        }
+        return sum;
+    }
+
+    public int Count()
+    {
+        return prices.Count;
+    }
+}
+=== encapsulation cpp
+#include <iostream>
+#include <vector>
+
+class Cart {
+    std::vector<int> prices_; // مقفولة: محدش برا يلمسها
+
+public:
+    bool add(int price) {
+        if (price <= 0) {
+            return false; // القاعدة في مكان واحد
+        }
+        prices_.push_back(price);
+        return true;
+    }
+
+    int total() const {
+        int sum = 0;
+        for (int p : prices_) {
+            sum += p;
+        }
+        return sum;
+    }
+
+    int count() const { return static_cast<int>(prices_.size()); }
+};
+
+int main() {
+    Cart cart;
+    for (int price : {120, -5, 80}) {
+        std::cout << (cart.add(price) ? "added " : "rejected ") << price << "\n";
+    }
+    std::cout << cart.count() << " items, total " << cart.total() << "\n";
+}
+=== encapsulation~ch php
+<?php
+// >>> اكتب class اسمه Stack (الـ list private)
+class Stack {
+    private array $items = [];
+
+    public function push(int $n): void {
+        $this->items[] = $n;
+    }
+
+    public function pop(): int {
+        return array_pop($this->items);
+    }
+
+    public function size(): int {
+        return count($this->items);
+    }
+}
+// <<<
+
+$stack = new Stack();
+$stack->push(1);
+$stack->push(2);
+$stack->push(3);
+echo $stack->pop(), PHP_EOL;
+echo $stack->size(), PHP_EOL;
+=== encapsulation~ch python
+# >>> اكتب class اسمه Stack (الـ list private)
+class Stack:
+    def __init__(self):
+        self.__items = []
+
+    def push(self, n):
+        self.__items.append(n)
+
+    def pop(self):
+        return self.__items.pop()
+
+    def size(self):
+        return len(self.__items)
+# <<<
+
+
+stack = Stack()
+stack.push(1)
+stack.push(2)
+stack.push(3)
+print(stack.pop())
+print(stack.size())
+=== encapsulation~ch js
+// >>> اكتب class اسمه Stack (الـ list private)
+class Stack {
+  #items = [];
+
+  push(n) {
+    this.#items.push(n);
+  }
+
+  pop() {
+    return this.#items.pop();
+  }
+
+  size() {
+    return this.#items.length;
+  }
+}
+// <<<
+
+const stack = new Stack();
+stack.push(1);
+stack.push(2);
+stack.push(3);
+console.log(stack.pop());
+console.log(stack.size());
+=== encapsulation~ch ts
+// >>> اكتب class اسمه Stack (الـ list private)
+class Stack {
+  private items: number[] = [];
+
+  push(n: number): void {
+    this.items.push(n);
+  }
+
+  pop(): number | undefined {
+    return this.items.pop();
+  }
+
+  size(): number {
+    return this.items.length;
+  }
+}
+// <<<
+
+const stack = new Stack();
+stack.push(1);
+stack.push(2);
+stack.push(3);
+console.log(stack.pop());
+console.log(stack.size());
+=== encapsulation~ch java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Stack stack = new Stack();
+        stack.push(1);
+        stack.push(2);
+        stack.push(3);
+        System.out.println(stack.pop());
+        System.out.println(stack.size());
+    }
+}
+
+// >>> اكتب class اسمه Stack (الـ list private)
+class Stack {
+    private final List<Integer> items = new ArrayList<>();
+
+    void push(int n) {
+        items.add(n);
+    }
+
+    int pop() {
+        return items.remove(items.size() - 1);
+    }
+
+    int size() {
+        return items.size();
+    }
+}
+// <<<
+=== encapsulation~ch cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Stack stack = new Stack();
+        stack.Push(1);
+        stack.Push(2);
+        stack.Push(3);
+        Console.WriteLine(stack.Pop());
+        Console.WriteLine(stack.Size());
+    }
+}
+
+// >>> اكتب class اسمه Stack (الـ list private)
+class Stack
+{
+    private readonly List<int> items = new List<int>();
+
+    public void Push(int n)
+    {
+        items.Add(n);
+    }
+
+    public int Pop()
+    {
+        int last = items[items.Count - 1];
+        items.RemoveAt(items.Count - 1);
+        return last;
+    }
+
+    public int Size()
+    {
+        return items.Count;
+    }
+}
+// <<<
+=== encapsulation~ch cpp
+#include <iostream>
+#include <vector>
+
+// >>> اكتب class اسمه Stack (الـ list private)
+class Stack {
+    std::vector<int> items_;
+
+public:
+    void push(int n) { items_.push_back(n); }
+
+    int pop() {
+        int last = items_.back();
+        items_.pop_back();
+        return last;
+    }
+
+    int size() const { return static_cast<int>(items_.size()); }
+};
+// <<<
+
+int main() {
+    Stack stack;
+    stack.push(1);
+    stack.push(2);
+    stack.push(3);
+    std::cout << stack.pop() << "\n";
+    std::cout << stack.size() << "\n";
+}
+=== abstraction php
+<?php
+class CoffeeMachine {
+    // الواجهة: دالة واحدة بس
+    public function make(string $kind): string {
+        $steps = [$this->grind(), $this->boil(), $this->pour()];
+        return "$kind: " . implode(", ", $steps);
+    }
+
+    // التفاصيل مخفية
+    private function grind(): string { return "grind"; }
+    private function boil(): string { return "boil"; }
+    private function pour(): string { return "pour"; }
+}
+
+$machine = new CoffeeMachine();
+echo $machine->make("Latte"), PHP_EOL;
+echo $machine->make("Espresso"), PHP_EOL;
+=== abstraction python
+class CoffeeMachine:
+    # الواجهة: دالة واحدة بس
+    def make(self, kind):
+        steps = [self.__grind(), self.__boil(), self.__pour()]
+        return f"{kind}: " + ", ".join(steps)
+
+    # التفاصيل مخفية
+    def __grind(self):
+        return "grind"
+
+    def __boil(self):
+        return "boil"
+
+    def __pour(self):
+        return "pour"
+
+
+machine = CoffeeMachine()
+print(machine.make("Latte"))
+print(machine.make("Espresso"))
+=== abstraction js
+class CoffeeMachine {
+  // الواجهة: دالة واحدة بس
+  make(kind) {
+    const steps = [this.#grind(), this.#boil(), this.#pour()];
+    return `${kind}: ` + steps.join(", ");
+  }
+
+  // التفاصيل مخفية
+  #grind() { return "grind"; }
+  #boil() { return "boil"; }
+  #pour() { return "pour"; }
+}
+
+const machine = new CoffeeMachine();
+console.log(machine.make("Latte"));
+console.log(machine.make("Espresso"));
+=== abstraction ts
+class CoffeeMachine {
+  // الواجهة: دالة واحدة بس
+  make(kind: string): string {
+    const steps = [this.grind(), this.boil(), this.pour()];
+    return `${kind}: ` + steps.join(", ");
+  }
+
+  // التفاصيل مخفية
+  private grind(): string { return "grind"; }
+  private boil(): string { return "boil"; }
+  private pour(): string { return "pour"; }
+}
+
+const machine = new CoffeeMachine();
+console.log(machine.make("Latte"));
+console.log(machine.make("Espresso"));
+=== abstraction java
+public class Main {
+    public static void main(String[] args) {
+        CoffeeMachine machine = new CoffeeMachine();
+        System.out.println(machine.make("Latte"));
+        System.out.println(machine.make("Espresso"));
+    }
+}
+
+class CoffeeMachine {
+    // الواجهة: دالة واحدة بس
+    String make(String kind) {
+        return kind + ": " + String.join(", ", grind(), boil(), pour());
+    }
+
+    // التفاصيل مخفية
+    private String grind() { return "grind"; }
+    private String boil() { return "boil"; }
+    private String pour() { return "pour"; }
+}
+=== abstraction cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        CoffeeMachine machine = new CoffeeMachine();
+        Console.WriteLine(machine.Make("Latte"));
+        Console.WriteLine(machine.Make("Espresso"));
+    }
+}
+
+class CoffeeMachine
+{
+    // الواجهة: دالة واحدة بس
+    public string Make(string kind)
+    {
+        return kind + ": " + string.Join(", ", Grind(), Boil(), Pour());
+    }
+
+    // التفاصيل مخفية
+    private string Grind() { return "grind"; }
+    private string Boil() { return "boil"; }
+    private string Pour() { return "pour"; }
+}
+=== abstraction cpp
+#include <iostream>
+#include <string>
+
+class CoffeeMachine {
+public:
+    // الواجهة: دالة واحدة بس
+    std::string make(const std::string& kind) const {
+        return kind + ": " + grind() + ", " + boil() + ", " + pour();
+    }
+
+private:
+    // التفاصيل مخفية
+    std::string grind() const { return "grind"; }
+    std::string boil() const { return "boil"; }
+    std::string pour() const { return "pour"; }
+};
+
+int main() {
+    CoffeeMachine machine;
+    std::cout << machine.make("Latte") << "\n";
+    std::cout << machine.make("Espresso") << "\n";
+}
+=== abstraction~ch php
+<?php
+class Pizza {
+    // >>> اكتب prepare(): نده الخطوات الأربعة بالترتيب وارجّعهم مفصولين بـ ", "
+    public function prepare(): string {
+        return implode(", ", [$this->knead(), $this->sauce(), $this->cheese(), $this->bake()]);
+    }
+    // <<<
+
+    private function knead(): string { return "knead"; }
+    private function sauce(): string { return "sauce"; }
+    private function cheese(): string { return "cheese"; }
+    private function bake(): string { return "bake"; }
+}
+
+echo (new Pizza())->prepare(), PHP_EOL;
+=== abstraction~ch python
+class Pizza:
+    # >>> اكتب prepare(): نده الخطوات الأربعة بالترتيب وارجّعهم مفصولين بـ ", "
+    def prepare(self):
+        return ", ".join([self.__knead(), self.__sauce(), self.__cheese(), self.__bake()])
+    # <<<
+
+    def __knead(self):
+        return "knead"
+
+    def __sauce(self):
+        return "sauce"
+
+    def __cheese(self):
+        return "cheese"
+
+    def __bake(self):
+        return "bake"
+
+
+print(Pizza().prepare())
+=== abstraction~ch js
+class Pizza {
+  // >>> اكتب prepare(): نده الخطوات الأربعة بالترتيب وارجّعهم مفصولين بـ ", "
+  prepare() {
+    return [this.#knead(), this.#sauce(), this.#cheese(), this.#bake()].join(", ");
+  }
+  // <<<
+
+  #knead() { return "knead"; }
+  #sauce() { return "sauce"; }
+  #cheese() { return "cheese"; }
+  #bake() { return "bake"; }
+}
+
+console.log(new Pizza().prepare());
+=== abstraction~ch ts
+class Pizza {
+  // >>> اكتب prepare(): نده الخطوات الأربعة بالترتيب وارجّعهم مفصولين بـ ", "
+  prepare(): string {
+    return [this.knead(), this.sauce(), this.cheese(), this.bake()].join(", ");
+  }
+  // <<<
+
+  private knead(): string { return "knead"; }
+  private sauce(): string { return "sauce"; }
+  private cheese(): string { return "cheese"; }
+  private bake(): string { return "bake"; }
+}
+
+console.log(new Pizza().prepare());
+=== abstraction~ch java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Pizza().prepare());
+    }
+}
+
+class Pizza {
+    // >>> اكتب prepare(): نده الخطوات الأربعة بالترتيب وارجّعهم مفصولين بـ ", "
+    String prepare() {
+        return String.join(", ", knead(), sauce(), cheese(), bake());
+    }
+    // <<<
+
+    private String knead() { return "knead"; }
+    private String sauce() { return "sauce"; }
+    private String cheese() { return "cheese"; }
+    private String bake() { return "bake"; }
+}
+=== abstraction~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine(new Pizza().Prepare());
+    }
+}
+
+class Pizza
+{
+    // >>> اكتب Prepare(): نده الخطوات الأربعة بالترتيب وارجّعهم مفصولين بـ ", "
+    public string Prepare()
+    {
+        return string.Join(", ", Knead(), Sauce(), Cheese(), Bake());
+    }
+    // <<<
+
+    private string Knead() { return "knead"; }
+    private string Sauce() { return "sauce"; }
+    private string Cheese() { return "cheese"; }
+    private string Bake() { return "bake"; }
+}
+=== abstraction~ch cpp
+#include <iostream>
+#include <string>
+
+class Pizza {
+public:
+    // >>> اكتب prepare(): نده الخطوات الأربعة بالترتيب وارجّعهم مفصولين بـ ", "
+    std::string prepare() const {
+        return knead() + ", " + sauce() + ", " + cheese() + ", " + bake();
+    }
+    // <<<
+
+private:
+    std::string knead() const { return "knead"; }
+    std::string sauce() const { return "sauce"; }
+    std::string cheese() const { return "cheese"; }
+    std::string bake() const { return "bake"; }
+};
+
+int main() {
+    std::cout << Pizza().prepare() << "\n";
+}
+=== inheritance php
+<?php
+class Employee {
+    public function __construct(protected string $name, protected int $salary) {}
+
+    public function info(): string {
+        return "{$this->name} earns {$this->salary}";
+    }
+}
+
+class Manager extends Employee {
+    public function __construct(string $name, int $salary, private int $teamSize) {
+        parent::__construct($name, $salary); // نده constructor الأب
+    }
+
+    public function info(): string {
+        return parent::info() . " and leads {$this->teamSize}";
+    }
+}
+
+$mona = new Employee("Mona", 8000);
+$omar = new Manager("Omar", 15000, 4);
+echo $mona->info(), PHP_EOL;
+echo $omar->info(), PHP_EOL;
+=== inheritance python
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def info(self):
+        return f"{self.name} earns {self.salary}"
+
+
+class Manager(Employee):  # Manager ورث من Employee
+    def __init__(self, name, salary, team_size):
+        super().__init__(name, salary)  # نده constructor الأب
+        self.team_size = team_size
+
+    def info(self):
+        return super().info() + f" and leads {self.team_size}"
+
+
+mona = Employee("Mona", 8000)
+omar = Manager("Omar", 15000, 4)
+print(mona.info())
+print(omar.info())
+=== inheritance js
+class Employee {
+  constructor(name, salary) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info() {
+    return `${this.name} earns ${this.salary}`;
+  }
+}
+
+class Manager extends Employee {
+  constructor(name, salary, teamSize) {
+    super(name, salary); // نده constructor الأب
+    this.teamSize = teamSize;
+  }
+
+  info() {
+    return super.info() + ` and leads ${this.teamSize}`;
+  }
+}
+
+const mona = new Employee("Mona", 8000);
+const omar = new Manager("Omar", 15000, 4);
+console.log(mona.info());
+console.log(omar.info());
+=== inheritance ts
+class Employee {
+  name: string;
+  salary: number;
+
+  constructor(name: string, salary: number) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info(): string {
+    return `${this.name} earns ${this.salary}`;
+  }
+}
+
+class Manager extends Employee {
+  teamSize: number;
+
+  constructor(name: string, salary: number, teamSize: number) {
+    super(name, salary); // نده constructor الأب
+    this.teamSize = teamSize;
+  }
+
+  info(): string {
+    return super.info() + ` and leads ${this.teamSize}`;
+  }
+}
+
+const mona = new Employee("Mona", 8000);
+const omar = new Manager("Omar", 15000, 4);
+console.log(mona.info());
+console.log(omar.info());
+=== inheritance java
+public class Main {
+    public static void main(String[] args) {
+        Employee mona = new Employee("Mona", 8000);
+        Employee omar = new Manager("Omar", 15000, 4);
+        System.out.println(mona.info());
+        System.out.println(omar.info());
+    }
+}
+
+class Employee {
+    protected String name;
+    protected int salary;
+
+    Employee(String name, int salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    String info() {
+        return name + " earns " + salary;
+    }
+}
+
+class Manager extends Employee {
+    private int teamSize;
+
+    Manager(String name, int salary, int teamSize) {
+        super(name, salary); // نده constructor الأب
+        this.teamSize = teamSize;
+    }
+
+    @Override
+    String info() {
+        return super.info() + " and leads " + teamSize;
+    }
+}
+=== inheritance cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Employee mona = new Employee("Mona", 8000);
+        Employee omar = new Manager("Omar", 15000, 4);
+        Console.WriteLine(mona.Info());
+        Console.WriteLine(omar.Info());
+    }
+}
+
+class Employee
+{
+    protected string name;
+    protected int salary;
+
+    public Employee(string name, int salary)
+    {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    public virtual string Info()
+    {
+        return name + " earns " + salary;
+    }
+}
+
+class Manager : Employee
+{
+    private int teamSize;
+
+    public Manager(string name, int salary, int teamSize) : base(name, salary) // نده constructor الأب
+    {
+        this.teamSize = teamSize;
+    }
+
+    public override string Info()
+    {
+        return base.Info() + " and leads " + teamSize;
+    }
+}
+=== inheritance cpp
+#include <iostream>
+#include <string>
+
+class Employee {
+protected:
+    std::string name;
+    int salary;
+
+public:
+    Employee(std::string name, int salary) : name(name), salary(salary) {}
+    virtual ~Employee() = default;
+
+    virtual std::string info() const {
+        return name + " earns " + std::to_string(salary);
+    }
+};
+
+class Manager : public Employee {
+    int teamSize;
+
+public:
+    Manager(std::string name, int salary, int teamSize)
+        : Employee(name, salary), teamSize(teamSize) {} // نده constructor الأب
+
+    std::string info() const override {
+        return Employee::info() + " and leads " + std::to_string(teamSize);
+    }
+};
+
+int main() {
+    Employee mona("Mona", 8000);
+    Manager omar("Omar", 15000, 4);
+    std::cout << mona.info() << "\n";
+    std::cout << omar.info() << "\n";
+}
+=== inheritance~ch php
+<?php
+class Animal {
+    public function __construct(protected string $name) {}
+
+    public function eat(): string {
+        return "{$this->name} is eating";
+    }
+}
+
+// >>> اكتب class اسمه Dog يرث من Animal وفيه bark()
+class Dog extends Animal {
+    public function bark(): string {
+        return "{$this->name} says Woof";
+    }
+}
+// <<<
+
+$rex = new Dog("Rex");
+echo $rex->eat(), PHP_EOL;
+echo $rex->bark(), PHP_EOL;
+=== inheritance~ch python
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        return f"{self.name} is eating"
+
+
+# >>> اكتب class اسمه Dog يرث من Animal وفيه bark()
+class Dog(Animal):
+    def bark(self):
+        return f"{self.name} says Woof"
+# <<<
+
+
+rex = Dog("Rex")
+print(rex.eat())
+print(rex.bark())
+=== inheritance~ch js
+class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+
+  eat() {
+    return `${this.name} is eating`;
+  }
+}
+
+// >>> اكتب class اسمه Dog يرث من Animal وفيه bark()
+class Dog extends Animal {
+  bark() {
+    return `${this.name} says Woof`;
+  }
+}
+// <<<
+
+const rex = new Dog("Rex");
+console.log(rex.eat());
+console.log(rex.bark());
+=== inheritance~ch ts
+class Animal {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  eat(): string {
+    return `${this.name} is eating`;
+  }
+}
+
+// >>> اكتب class اسمه Dog يرث من Animal وفيه bark()
+class Dog extends Animal {
+  bark(): string {
+    return `${this.name} says Woof`;
+  }
+}
+// <<<
+
+const rex = new Dog("Rex");
+console.log(rex.eat());
+console.log(rex.bark());
+=== inheritance~ch java
+public class Main {
+    public static void main(String[] args) {
+        Dog rex = new Dog("Rex");
+        System.out.println(rex.eat());
+        System.out.println(rex.bark());
+    }
+}
+
+class Animal {
+    protected String name;
+
+    Animal(String name) {
+        this.name = name;
+    }
+
+    String eat() {
+        return name + " is eating";
+    }
+}
+
+// >>> اكتب class اسمه Dog يرث من Animal وفيه bark()
+class Dog extends Animal {
+    Dog(String name) {
+        super(name);
+    }
+
+    String bark() {
+        return name + " says Woof";
+    }
+}
+// <<<
+=== inheritance~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Dog rex = new Dog("Rex");
+        Console.WriteLine(rex.Eat());
+        Console.WriteLine(rex.Bark());
+    }
+}
+
+class Animal
+{
+    protected string name;
+
+    public Animal(string name)
+    {
+        this.name = name;
+    }
+
+    public string Eat()
+    {
+        return name + " is eating";
+    }
+}
+
+// >>> اكتب class اسمه Dog يرث من Animal وفيه Bark()
+class Dog : Animal
+{
+    public Dog(string name) : base(name) { }
+
+    public string Bark()
+    {
+        return name + " says Woof";
+    }
+}
+// <<<
+=== inheritance~ch cpp
+#include <iostream>
+#include <string>
+
+class Animal {
+protected:
+    std::string name;
+
+public:
+    Animal(std::string name) : name(name) {}
+
+    std::string eat() const {
+        return name + " is eating";
+    }
+};
+
+// >>> اكتب class اسمه Dog يرث من Animal وفيه bark()
+class Dog : public Animal {
+public:
+    Dog(std::string name) : Animal(name) {}
+
+    std::string bark() const {
+        return name + " says Woof";
+    }
+};
+// <<<
+
+int main() {
+    Dog rex("Rex");
+    std::cout << rex.eat() << "\n";
+    std::cout << rex.bark() << "\n";
+}
+=== polymorphism php
+<?php
+class Shape {
+    public function name(): string { return "Shape"; }
+    public function area(): int { return 0; }
+}
+
+class Rectangle extends Shape {
+    public function __construct(private int $w, private int $h) {}
+    public function name(): string { return "Rectangle"; }
+    public function area(): int { return $this->w * $this->h; }
+}
+
+class Square extends Shape {
+    public function __construct(private int $side) {}
+    public function name(): string { return "Square"; }
+    public function area(): int { return $this->side * $this->side; }
+}
+
+class Triangle extends Shape {
+    public function __construct(private int $base, private int $height) {}
+    public function name(): string { return "Triangle"; }
+    public function area(): int { return intdiv($this->base * $this->height, 2); }
+}
+
+$shapes = [new Rectangle(4, 3), new Square(5), new Triangle(6, 4)];
+$total = 0;
+foreach ($shapes as $shape) { // مفيش if على النوع
+    echo $shape->name(), ": ", $shape->area(), PHP_EOL;
+    $total += $shape->area();
+}
+echo "total area: $total", PHP_EOL;
+=== polymorphism python
+class Shape:
+    def name(self):
+        return "Shape"
+
+    def area(self):
+        return 0
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+
+    def name(self):
+        return "Rectangle"
+
+    def area(self):
+        return self.w * self.h
+
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def name(self):
+        return "Square"
+
+    def area(self):
+        return self.side * self.side
+
+
+class Triangle(Shape):
+    def __init__(self, base, height):
+        self.base, self.height = base, height
+
+    def name(self):
+        return "Triangle"
+
+    def area(self):
+        return self.base * self.height // 2
+
+
+shapes = [Rectangle(4, 3), Square(5), Triangle(6, 4)]
+total = 0
+for shape in shapes:  # مفيش if على النوع
+    print(f"{shape.name()}: {shape.area()}")
+    total += shape.area()
+print(f"total area: {total}")
+=== polymorphism js
+class Shape {
+  name() { return "Shape"; }
+  area() { return 0; }
+}
+
+class Rectangle extends Shape {
+  constructor(w, h) { super(); this.w = w; this.h = h; }
+  name() { return "Rectangle"; }
+  area() { return this.w * this.h; }
+}
+
+class Square extends Shape {
+  constructor(side) { super(); this.side = side; }
+  name() { return "Square"; }
+  area() { return this.side * this.side; }
+}
+
+class Triangle extends Shape {
+  constructor(base, height) { super(); this.base = base; this.height = height; }
+  name() { return "Triangle"; }
+  area() { return (this.base * this.height) / 2; }
+}
+
+const shapes = [new Rectangle(4, 3), new Square(5), new Triangle(6, 4)];
+let total = 0;
+for (const shape of shapes) { // مفيش if على النوع
+  console.log(`${shape.name()}: ${shape.area()}`);
+  total += shape.area();
+}
+console.log(`total area: ${total}`);
+=== polymorphism ts
+class Shape {
+  name(): string { return "Shape"; }
+  area(): number { return 0; }
+}
+
+class Rectangle extends Shape {
+  w: number;
+  h: number;
+  constructor(w: number, h: number) { super(); this.w = w; this.h = h; }
+  name(): string { return "Rectangle"; }
+  area(): number { return this.w * this.h; }
+}
+
+class Square extends Shape {
+  side: number;
+  constructor(side: number) { super(); this.side = side; }
+  name(): string { return "Square"; }
+  area(): number { return this.side * this.side; }
+}
+
+class Triangle extends Shape {
+  base: number;
+  height: number;
+  constructor(base: number, height: number) { super(); this.base = base; this.height = height; }
+  name(): string { return "Triangle"; }
+  area(): number { return (this.base * this.height) / 2; }
+}
+
+const shapes: Shape[] = [new Rectangle(4, 3), new Square(5), new Triangle(6, 4)];
+let total = 0;
+for (const shape of shapes) { // مفيش if على النوع
+  console.log(`${shape.name()}: ${shape.area()}`);
+  total += shape.area();
+}
+console.log(`total area: ${total}`);
+=== polymorphism java
+public class Main {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Rectangle(4, 3), new Square(5), new Triangle(6, 4) };
+        int total = 0;
+        for (Shape shape : shapes) { // مفيش if على النوع
+            System.out.println(shape.name() + ": " + shape.area());
+            total += shape.area();
+        }
+        System.out.println("total area: " + total);
+    }
+}
+
+class Shape {
+    String name() { return "Shape"; }
+    int area() { return 0; }
+}
+
+class Rectangle extends Shape {
+    private int w, h;
+    Rectangle(int w, int h) { this.w = w; this.h = h; }
+    @Override String name() { return "Rectangle"; }
+    @Override int area() { return w * h; }
+}
+
+class Square extends Shape {
+    private int side;
+    Square(int side) { this.side = side; }
+    @Override String name() { return "Square"; }
+    @Override int area() { return side * side; }
+}
+
+class Triangle extends Shape {
+    private int base, height;
+    Triangle(int base, int height) { this.base = base; this.height = height; }
+    @Override String name() { return "Triangle"; }
+    @Override int area() { return base * height / 2; }
+}
+=== polymorphism cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Shape[] shapes = { new Rectangle(4, 3), new Square(5), new Triangle(6, 4) };
+        int total = 0;
+        foreach (Shape shape in shapes) // مفيش if على النوع
+        {
+            Console.WriteLine(shape.Name() + ": " + shape.Area());
+            total += shape.Area();
+        }
+        Console.WriteLine("total area: " + total);
+    }
+}
+
+class Shape
+{
+    public virtual string Name() { return "Shape"; }
+    public virtual int Area() { return 0; }
+}
+
+class Rectangle : Shape
+{
+    private int w, h;
+    public Rectangle(int w, int h) { this.w = w; this.h = h; }
+    public override string Name() { return "Rectangle"; }
+    public override int Area() { return w * h; }
+}
+
+class Square : Shape
+{
+    private int side;
+    public Square(int side) { this.side = side; }
+    public override string Name() { return "Square"; }
+    public override int Area() { return side * side; }
+}
+
+class Triangle : Shape
+{
+    private int baseLength, height;
+    public Triangle(int baseLength, int height) { this.baseLength = baseLength; this.height = height; }
+    public override string Name() { return "Triangle"; }
+    public override int Area() { return baseLength * height / 2; }
+}
+=== polymorphism cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual std::string name() const { return "Shape"; }
+    virtual int area() const { return 0; }
+};
+
+class Rectangle : public Shape {
+    int w, h;
+public:
+    Rectangle(int w, int h) : w(w), h(h) {}
+    std::string name() const override { return "Rectangle"; }
+    int area() const override { return w * h; }
+};
+
+class Square : public Shape {
+    int side;
+public:
+    explicit Square(int side) : side(side) {}
+    std::string name() const override { return "Square"; }
+    int area() const override { return side * side; }
+};
+
+class Triangle : public Shape {
+    int base, height;
+public:
+    Triangle(int base, int height) : base(base), height(height) {}
+    std::string name() const override { return "Triangle"; }
+    int area() const override { return base * height / 2; }
+};
+
+int main() {
+    std::vector<std::unique_ptr<Shape>> shapes;
+    shapes.push_back(std::make_unique<Rectangle>(4, 3));
+    shapes.push_back(std::make_unique<Square>(5));
+    shapes.push_back(std::make_unique<Triangle>(6, 4));
+
+    int total = 0;
+    for (const auto& shape : shapes) { // مفيش if على النوع
+        std::cout << shape->name() << ": " << shape->area() << "\n";
+        total += shape->area();
+    }
+    std::cout << "total area: " << total << "\n";
+}
+=== polymorphism~ch php
+<?php
+class Notifier {
+    public function send(string $msg): string { return $msg; }
+}
+
+class EmailNotifier extends Notifier {
+    public function send(string $msg): string { return "Email: $msg"; }
+}
+
+class SmsNotifier extends Notifier {
+    public function send(string $msg): string { return "SMS: $msg"; }
+}
+
+// >>> اكتب PushNotifier بترجّع "Push: msg"
+class PushNotifier extends Notifier {
+    public function send(string $msg): string { return "Push: $msg"; }
+}
+// <<<
+
+foreach ([new EmailNotifier(), new SmsNotifier(), new PushNotifier()] as $n) {
+    echo $n->send("hi"), PHP_EOL;
+}
+=== polymorphism~ch python
+class Notifier:
+    def send(self, msg):
+        return msg
+
+
+class EmailNotifier(Notifier):
+    def send(self, msg):
+        return f"Email: {msg}"
+
+
+class SmsNotifier(Notifier):
+    def send(self, msg):
+        return f"SMS: {msg}"
+
+
+# >>> اكتب PushNotifier بترجّع "Push: msg"
+class PushNotifier(Notifier):
+    def send(self, msg):
+        return f"Push: {msg}"
+# <<<
+
+
+for n in [EmailNotifier(), SmsNotifier(), PushNotifier()]:
+    print(n.send("hi"))
+=== polymorphism~ch js
+class Notifier {
+  send(msg) { return msg; }
+}
+
+class EmailNotifier extends Notifier {
+  send(msg) { return `Email: ${msg}`; }
+}
+
+class SmsNotifier extends Notifier {
+  send(msg) { return `SMS: ${msg}`; }
+}
+
+// >>> اكتب PushNotifier بترجّع "Push: msg"
+class PushNotifier extends Notifier {
+  send(msg) { return `Push: ${msg}`; }
+}
+// <<<
+
+for (const n of [new EmailNotifier(), new SmsNotifier(), new PushNotifier()]) {
+  console.log(n.send("hi"));
+}
+=== polymorphism~ch ts
+class Notifier {
+  send(msg: string): string { return msg; }
+}
+
+class EmailNotifier extends Notifier {
+  send(msg: string): string { return `Email: ${msg}`; }
+}
+
+class SmsNotifier extends Notifier {
+  send(msg: string): string { return `SMS: ${msg}`; }
+}
+
+// >>> اكتب PushNotifier بترجّع "Push: msg"
+class PushNotifier extends Notifier {
+  send(msg: string): string { return `Push: ${msg}`; }
+}
+// <<<
+
+for (const n of [new EmailNotifier(), new SmsNotifier(), new PushNotifier()]) {
+  console.log(n.send("hi"));
+}
+=== polymorphism~ch java
+public class Main {
+    public static void main(String[] args) {
+        Notifier[] all = { new EmailNotifier(), new SmsNotifier(), new PushNotifier() };
+        for (Notifier n : all) {
+            System.out.println(n.send("hi"));
+        }
+    }
+}
+
+class Notifier {
+    String send(String msg) { return msg; }
+}
+
+class EmailNotifier extends Notifier {
+    @Override String send(String msg) { return "Email: " + msg; }
+}
+
+class SmsNotifier extends Notifier {
+    @Override String send(String msg) { return "SMS: " + msg; }
+}
+
+// >>> اكتب PushNotifier بترجّع "Push: msg"
+class PushNotifier extends Notifier {
+    @Override String send(String msg) { return "Push: " + msg; }
+}
+// <<<
+=== polymorphism~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Notifier[] all = { new EmailNotifier(), new SmsNotifier(), new PushNotifier() };
+        foreach (Notifier n in all)
+        {
+            Console.WriteLine(n.Send("hi"));
+        }
+    }
+}
+
+class Notifier
+{
+    public virtual string Send(string msg) { return msg; }
+}
+
+class EmailNotifier : Notifier
+{
+    public override string Send(string msg) { return "Email: " + msg; }
+}
+
+class SmsNotifier : Notifier
+{
+    public override string Send(string msg) { return "SMS: " + msg; }
+}
+
+// >>> اكتب PushNotifier بترجّع "Push: msg"
+class PushNotifier : Notifier
+{
+    public override string Send(string msg) { return "Push: " + msg; }
+}
+// <<<
+=== polymorphism~ch cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Notifier {
+public:
+    virtual ~Notifier() = default;
+    virtual std::string send(const std::string& msg) const { return msg; }
+};
+
+class EmailNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) const override { return "Email: " + msg; }
+};
+
+class SmsNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) const override { return "SMS: " + msg; }
+};
+
+// >>> اكتب PushNotifier بترجّع "Push: msg"
+class PushNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) const override { return "Push: " + msg; }
+};
+// <<<
+
+int main() {
+    std::vector<std::unique_ptr<Notifier>> all;
+    all.push_back(std::make_unique<EmailNotifier>());
+    all.push_back(std::make_unique<SmsNotifier>());
+    all.push_back(std::make_unique<PushNotifier>());
+    for (const auto& n : all) {
+        std::cout << n->send("hi") << "\n";
+    }
+}

@@ -4,13 +4,13 @@
 
 # Egyptian Guru
 
-**Learn programming in Egyptian Arabic: Design Patterns, SQL and Refactoring, with a drawing, working code and a quiz for every lesson.**
+**Learn programming in Egyptian Arabic: OOP, Design Patterns, SQL and Refactoring, with a drawing, working code and a quiz for every lesson.**
 
 [English](README.md) · [العربية](README.ar.md)
 
 [**Live site**](https://abdelrahmangafour.github.io/Egyptian-Guru/) · [Curriculum](docs/en/CURRICULUM.md) · [Architecture](docs/en/ARCHITECTURE.md) · [Design identity](docs/en/DESIGN.md) · [Content guide](docs/en/CONTENT-GUIDE.md) · [Contributing](CONTRIBUTING.md)
 
-![Courses](https://img.shields.io/badge/courses-3-2b4a9b) ![Lessons](https://img.shields.io/badge/lessons-69-2f7d32) ![Quiz questions](https://img.shields.io/badge/quizzes-69-c2410c) ![Works offline](https://img.shields.io/badge/works-offline-132238) ![Code](https://img.shields.io/badge/code-MIT-blue) ![Content](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey)
+![Courses](https://img.shields.io/badge/courses-4-2b4a9b) ![Lessons](https://img.shields.io/badge/lessons-99-2f7d32) ![Quiz questions](https://img.shields.io/badge/quizzes-99-c2410c) ![Works offline](https://img.shields.io/badge/works-offline-132238) ![Code](https://img.shields.io/badge/code-MIT-blue) ![Content](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey)
 
 <img src="docs/screenshots/home-full.png" alt="Home page of Egyptian Guru: one cartoon section per course" width="900">
 
@@ -34,6 +34,7 @@ Every lesson follows the same rhythm, so you always know where you are:
 
 | Course | Lessons | What it covers |
 |---|---:|---|
+| **OOP** (البرمجة الكائنية) | 30 | Classes to SOLID: basics, the four pillars, relations and design, SOLID. Every lesson has runnable code in 7 languages and a challenge that checks your answer in the built-in playground (a free playground page too). |
 | **Design Patterns** (أنماط التصميم) | 22 | The classic GoF patterns: 5 creational, 7 structural, 10 behavioral. Examples in PHP, Python, JavaScript, TypeScript, Java, C# and C++. |
 | **SQL from zero** (SQL من الصفر) | 33 | From `SELECT` to window functions, indexes, transactions and security, plus an in-browser playground. |
 | **Refactoring** (Refactoring بالمصري) | 14 | Code smells and the techniques that fix them, each with before/after code. |
@@ -120,6 +121,7 @@ This rewrites `site/`. Details, including how the code examples are executed and
 ```text
 site/        the finished website (open site/index.html)
 src/         the generator and all lesson content
+  oop/         30 OOP lessons: text, 7-language code, challenges
   patterns/    22 design-pattern lessons: text, code, diagrams, illustrations
   sql/         33 SQL lessons and the practice database
   refactoring/ 14 refactoring lessons

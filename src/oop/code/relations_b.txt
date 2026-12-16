@@ -1,0 +1,1051 @@
+=== exceptions php
+<?php
+// exception خاصة بيك بتحمل معلومات مفيدة
+class InsufficientFunds extends Exception {
+    public function __construct(int $need, int $have) {
+        parent::__construct("need $need but only $have");
+    }
+}
+
+class BankAccount {
+    public function __construct(private int $balance) {}
+
+    public function withdraw(int $n): int {
+        if ($n > $this->balance) {
+            throw new InsufficientFunds($n, $this->balance); // بنرمي بدل ما نرجّع كود خطأ
+        }
+        $this->balance -= $n;
+        return $this->balance;
+    }
+}
+
+$account = new BankAccount(1000);
+try {
+    echo "withdrew 300, left ", $account->withdraw(300), PHP_EOL;
+    $account->withdraw(1500);
+} catch (InsufficientFunds $e) {
+    echo "error: ", $e->getMessage(), PHP_EOL;
+} finally {
+    echo "cleanup done", PHP_EOL; // بيتنفذ في الحالتين
+}
+=== exceptions python
+# exception خاصة بيك بتحمل معلومات مفيدة
+class InsufficientFunds(Exception):
+    def __init__(self, need, have):
+        super().__init__(f"need {need} but only {have}")
+
+
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    def withdraw(self, n):
+        if n > self.__balance:
+            raise InsufficientFunds(n, self.__balance)  # بنرمي بدل ما نرجّع كود خطأ
+        self.__balance -= n
+        return self.__balance
+
+
+account = BankAccount(1000)
+try:
+    print("withdrew 300, left", account.withdraw(300))
+    account.withdraw(1500)
+except InsufficientFunds as e:
+    print("error:", e)
+finally:
+    print("cleanup done")  # بيتنفذ في الحالتين
+=== exceptions js
+// exception خاصة بيك بتحمل معلومات مفيدة
+class InsufficientFunds extends Error {
+  constructor(need, have) {
+    super(`need ${need} but only ${have}`);
+  }
+}
+
+class BankAccount {
+  #balance;
+
+  constructor(balance) { this.#balance = balance; }
+
+  withdraw(n) {
+    if (n > this.#balance) {
+      throw new InsufficientFunds(n, this.#balance); // بنرمي بدل ما نرجّع كود خطأ
+    }
+    this.#balance -= n;
+    return this.#balance;
+  }
+}
+
+const account = new BankAccount(1000);
+try {
+  console.log("withdrew 300, left " + account.withdraw(300));
+  account.withdraw(1500);
+} catch (e) {
+  if (e instanceof InsufficientFunds) {
+    console.log("error: " + e.message);
+  } else {
+    throw e;
+  }
+} finally {
+  console.log("cleanup done"); // بيتنفذ في الحالتين
+}
+=== exceptions ts
+// exception خاصة بيك بتحمل معلومات مفيدة
+class InsufficientFunds extends Error {
+  constructor(need: number, have: number) {
+    super(`need ${need} but only ${have}`);
+  }
+}
+
+class BankAccount {
+  private balance: number;
+
+  constructor(balance: number) { this.balance = balance; }
+
+  withdraw(n: number): number {
+    if (n > this.balance) {
+      throw new InsufficientFunds(n, this.balance); // بنرمي بدل ما نرجّع كود خطأ
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+
+const account = new BankAccount(1000);
+try {
+  console.log("withdrew 300, left " + account.withdraw(300));
+  account.withdraw(1500);
+} catch (e) {
+  if (e instanceof InsufficientFunds) {
+    console.log("error: " + e.message);
+  } else {
+    throw e;
+  }
+} finally {
+  console.log("cleanup done"); // بيتنفذ في الحالتين
+}
+=== exceptions java
+public class Main {
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount(1000);
+        try {
+            System.out.println("withdrew 300, left " + account.withdraw(300));
+            account.withdraw(1500);
+        } catch (InsufficientFunds e) {
+            System.out.println("error: " + e.getMessage());
+        } finally {
+            System.out.println("cleanup done"); // بيتنفذ في الحالتين
+        }
+    }
+}
+
+// exception خاصة بيك بتحمل معلومات مفيدة
+class InsufficientFunds extends Exception {
+    InsufficientFunds(int need, int have) {
+        super("need " + need + " but only " + have);
+    }
+}
+
+class BankAccount {
+    private int balance;
+
+    BankAccount(int balance) { this.balance = balance; }
+
+    int withdraw(int n) throws InsufficientFunds {
+        if (n > balance) {
+            throw new InsufficientFunds(n, balance); // بنرمي بدل ما نرجّع كود خطأ
+        }
+        balance -= n;
+        return balance;
+    }
+}
+=== exceptions cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        BankAccount account = new BankAccount(1000);
+        try
+        {
+            Console.WriteLine("withdrew 300, left " + account.Withdraw(300));
+            account.Withdraw(1500);
+        }
+        catch (InsufficientFunds e)
+        {
+            Console.WriteLine("error: " + e.Message);
+        }
+        finally
+        {
+            Console.WriteLine("cleanup done"); // بيتنفذ في الحالتين
+        }
+    }
+}
+
+// exception خاصة بيك بتحمل معلومات مفيدة
+class InsufficientFunds : Exception
+{
+    public InsufficientFunds(int need, int have) : base("need " + need + " but only " + have) { }
+}
+
+class BankAccount
+{
+    private int balance;
+
+    public BankAccount(int balance) { this.balance = balance; }
+
+    public int Withdraw(int n)
+    {
+        if (n > balance)
+        {
+            throw new InsufficientFunds(n, balance); // بنرمي بدل ما نرجّع كود خطأ
+        }
+        balance -= n;
+        return balance;
+    }
+}
+=== exceptions cpp
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
+// exception خاصة بيك بتحمل معلومات مفيدة
+class InsufficientFunds : public std::runtime_error {
+public:
+    InsufficientFunds(int need, int have)
+        : std::runtime_error("need " + std::to_string(need) + " but only " + std::to_string(have)) {}
+};
+
+class BankAccount {
+    int balance_;
+
+public:
+    explicit BankAccount(int balance) : balance_(balance) {}
+
+    int withdraw(int n) {
+        if (n > balance_) {
+            throw InsufficientFunds(n, balance_); // بنرمي بدل ما نرجّع كود خطأ
+        }
+        balance_ -= n;
+        return balance_;
+    }
+};
+
+int main() {
+    BankAccount account(1000);
+    try {
+        std::cout << "withdrew 300, left " << account.withdraw(300) << "\n";
+        account.withdraw(1500);
+    } catch (const InsufficientFunds& e) {
+        std::cout << "error: " << e.what() << "\n";
+    }
+    std::cout << "cleanup done\n"; // C++ مفيهوش finally: بنستخدم RAII أو كود بعد الـ catch
+}
+=== exceptions~ch php
+<?php
+// >>> اكتب InvalidAge و checkAge اللي بترميها لو السن أقل من 0 أو أكتر من 150
+class InvalidAge extends Exception {}
+
+function checkAge(int $age): void {
+    if ($age < 0 || $age > 150) {
+        throw new InvalidAge("invalid $age");
+    }
+}
+// <<<
+
+foreach ([20, -1, 200] as $age) {
+    try {
+        checkAge($age);
+        echo "ok $age", PHP_EOL;
+    } catch (InvalidAge $e) {
+        echo "invalid $age", PHP_EOL;
+    }
+}
+=== exceptions~ch python
+# >>> اكتب InvalidAge و check_age اللي بترميها لو السن أقل من 0 أو أكتر من 150
+class InvalidAge(Exception):
+    pass
+
+
+def check_age(age):
+    if age < 0 or age > 150:
+        raise InvalidAge(f"invalid {age}")
+# <<<
+
+
+for age in [20, -1, 200]:
+    try:
+        check_age(age)
+        print(f"ok {age}")
+    except InvalidAge:
+        print(f"invalid {age}")
+=== exceptions~ch js
+// >>> اكتب InvalidAge و checkAge اللي بترميها لو السن أقل من 0 أو أكتر من 150
+class InvalidAge extends Error {}
+
+function checkAge(age) {
+  if (age < 0 || age > 150) {
+    throw new InvalidAge(`invalid ${age}`);
+  }
+}
+// <<<
+
+for (const age of [20, -1, 200]) {
+  try {
+    checkAge(age);
+    console.log(`ok ${age}`);
+  } catch (e) {
+    if (e instanceof InvalidAge) {
+      console.log(`invalid ${age}`);
+    } else {
+      throw e;
+    }
+  }
+}
+=== exceptions~ch ts
+// >>> اكتب InvalidAge و checkAge اللي بترميها لو السن أقل من 0 أو أكتر من 150
+class InvalidAge extends Error {}
+
+function checkAge(age: number): void {
+  if (age < 0 || age > 150) {
+    throw new InvalidAge(`invalid ${age}`);
+  }
+}
+// <<<
+
+for (const age of [20, -1, 200]) {
+  try {
+    checkAge(age);
+    console.log(`ok ${age}`);
+  } catch (e) {
+    if (e instanceof InvalidAge) {
+      console.log(`invalid ${age}`);
+    } else {
+      throw e;
+    }
+  }
+}
+=== exceptions~ch java
+public class Main {
+    public static void main(String[] args) {
+        int[] ages = {20, -1, 200};
+        for (int age : ages) {
+            try {
+                Validator.checkAge(age);
+                System.out.println("ok " + age);
+            } catch (InvalidAge e) {
+                System.out.println("invalid " + age);
+            }
+        }
+    }
+}
+
+// >>> اكتب InvalidAge و checkAge اللي بترميها لو السن أقل من 0 أو أكتر من 150
+class InvalidAge extends Exception {
+    InvalidAge(String message) { super(message); }
+}
+
+class Validator {
+    static void checkAge(int age) throws InvalidAge {
+        if (age < 0 || age > 150) {
+            throw new InvalidAge("invalid " + age);
+        }
+    }
+}
+// <<<
+=== exceptions~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[] ages = { 20, -1, 200 };
+        foreach (int age in ages)
+        {
+            try
+            {
+                Validator.CheckAge(age);
+                Console.WriteLine("ok " + age);
+            }
+            catch (InvalidAge)
+            {
+                Console.WriteLine("invalid " + age);
+            }
+        }
+    }
+}
+
+// >>> اكتب InvalidAge و CheckAge اللي بترميها لو السن أقل من 0 أو أكتر من 150
+class InvalidAge : Exception
+{
+    public InvalidAge(string message) : base(message) { }
+}
+
+static class Validator
+{
+    public static void CheckAge(int age)
+    {
+        if (age < 0 || age > 150)
+        {
+            throw new InvalidAge("invalid " + age);
+        }
+    }
+}
+// <<<
+=== exceptions~ch cpp
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
+// >>> اكتب InvalidAge و checkAge اللي بترميها لو السن أقل من 0 أو أكتر من 150
+class InvalidAge : public std::runtime_error {
+public:
+    explicit InvalidAge(const std::string& message) : std::runtime_error(message) {}
+};
+
+void checkAge(int age) {
+    if (age < 0 || age > 150) {
+        throw InvalidAge("invalid " + std::to_string(age));
+    }
+}
+// <<<
+
+int main() {
+    for (int age : {20, -1, 200}) {
+        try {
+            checkAge(age);
+            std::cout << "ok " << age << "\n";
+        } catch (const InvalidAge&) {
+            std::cout << "invalid " << age << "\n";
+        }
+    }
+}
+=== generics php
+<?php
+// PHP مفيهوش generics حقيقية: الـ docblock بيوصف النوع للأدوات بس
+/**
+ * @template A
+ * @template B
+ */
+class Pair {
+    /** @param A $first  @param B $second */
+    public function __construct(private mixed $first, private mixed $second) {}
+
+    /** @return Pair<B, A> */
+    public function swap(): Pair { return new Pair($this->second, $this->first); }
+
+    public function describe(): string { return "{$this->first} -> {$this->second}"; }
+}
+
+$pair = new Pair("Mona", 3);
+echo $pair->describe(), PHP_EOL;
+echo $pair->swap()->describe(), PHP_EOL;
+=== generics python
+from typing import Generic, TypeVar
+
+A = TypeVar("A")
+B = TypeVar("B")
+
+
+class Pair(Generic[A, B]):  # A و B: parameters للنوع
+    def __init__(self, first: A, second: B):
+        self.first = first
+        self.second = second
+
+    def swap(self) -> "Pair[B, A]":
+        return Pair(self.second, self.first)
+
+    def describe(self):
+        return f"{self.first} -> {self.second}"
+
+
+pair = Pair("Mona", 3)
+print(pair.describe())
+print(pair.swap().describe())
+=== generics js
+// JavaScript مفيهوش generics: النوع بيتحدد وقت التشغيل بالقيمة نفسها
+class Pair {
+  constructor(first, second) {
+    this.first = first;
+    this.second = second;
+  }
+
+  swap() { return new Pair(this.second, this.first); }
+
+  describe() { return `${this.first} -> ${this.second}`; }
+}
+
+const pair = new Pair("Mona", 3);
+console.log(pair.describe());
+console.log(pair.swap().describe());
+=== generics ts
+class Pair<A, B> { // A و B: parameters للنوع
+  first: A;
+  second: B;
+
+  constructor(first: A, second: B) {
+    this.first = first;
+    this.second = second;
+  }
+
+  swap(): Pair<B, A> { return new Pair(this.second, this.first); }
+
+  describe(): string { return `${this.first} -> ${this.second}`; }
+}
+
+const pair = new Pair<string, number>("Mona", 3);
+console.log(pair.describe());
+console.log(pair.swap().describe());
+=== generics java
+public class Main {
+    public static void main(String[] args) {
+        Pair<String, Integer> pair = new Pair<>("Mona", 3);
+        System.out.println(pair.describe());
+        System.out.println(pair.swap().describe());
+    }
+}
+
+class Pair<A, B> { // A و B: parameters للنوع
+    private final A first;
+    private final B second;
+
+    Pair(A first, B second) {
+        this.first = first;
+        this.second = second;
+    }
+
+    Pair<B, A> swap() { return new Pair<>(second, first); }
+
+    String describe() { return first + " -> " + second; }
+}
+=== generics cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Pair<string, int> pair = new Pair<string, int>("Mona", 3);
+        Console.WriteLine(pair.Describe());
+        Console.WriteLine(pair.Swap().Describe());
+    }
+}
+
+class Pair<A, B> // A و B: parameters للنوع
+{
+    private readonly A first;
+    private readonly B second;
+
+    public Pair(A first, B second)
+    {
+        this.first = first;
+        this.second = second;
+    }
+
+    public Pair<B, A> Swap() { return new Pair<B, A>(second, first); }
+
+    public string Describe() { return first + " -> " + second; }
+}
+=== generics cpp
+#include <iostream>
+#include <sstream>
+#include <string>
+
+template <typename A, typename B> // A و B: parameters للنوع
+class Pair {
+    A first_;
+    B second_;
+
+public:
+    Pair(A first, B second) : first_(first), second_(second) {}
+
+    Pair<B, A> swap() const { return Pair<B, A>(second_, first_); }
+
+    std::string describe() const {
+        std::ostringstream out;
+        out << first_ << " -> " << second_;
+        return out.str();
+    }
+};
+
+int main() {
+    Pair<std::string, int> pair("Mona", 3);
+    std::cout << pair.describe() << "\n";
+    std::cout << pair.swap().describe() << "\n";
+}
+=== generics~ch php
+<?php
+// >>> اكتب Box<T> بتشيل قيمة، و describe() بترجّع "Box(القيمة)"
+class Box {
+    public function __construct(private mixed $value) {}
+
+    public function describe(): string { return "Box({$this->value})"; }
+}
+// <<<
+
+echo (new Box(5))->describe(), PHP_EOL;
+echo (new Box("hi"))->describe(), PHP_EOL;
+=== generics~ch python
+from typing import Generic, TypeVar
+
+T = TypeVar("T")
+
+
+# >>> اكتب Box<T> بتشيل قيمة، و describe() بترجّع "Box(القيمة)"
+class Box(Generic[T]):
+    def __init__(self, value: T):
+        self.value = value
+
+    def describe(self):
+        return f"Box({self.value})"
+# <<<
+
+
+print(Box(5).describe())
+print(Box("hi").describe())
+=== generics~ch js
+// >>> اكتب Box<T> بتشيل قيمة، و describe() بترجّع "Box(القيمة)"
+class Box {
+  constructor(value) { this.value = value; }
+
+  describe() { return `Box(${this.value})`; }
+}
+// <<<
+
+console.log(new Box(5).describe());
+console.log(new Box("hi").describe());
+=== generics~ch ts
+// >>> اكتب Box<T> بتشيل قيمة، و describe() بترجّع "Box(القيمة)"
+class Box<T> {
+  value: T;
+
+  constructor(value: T) { this.value = value; }
+
+  describe(): string { return `Box(${this.value})`; }
+}
+// <<<
+
+console.log(new Box<number>(5).describe());
+console.log(new Box<string>("hi").describe());
+=== generics~ch java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Box<Integer>(5).describe());
+        System.out.println(new Box<String>("hi").describe());
+    }
+}
+
+// >>> اكتب Box<T> بتشيل قيمة، و describe() بترجّع "Box(القيمة)"
+class Box<T> {
+    private final T value;
+
+    Box(T value) { this.value = value; }
+
+    String describe() { return "Box(" + value + ")"; }
+}
+// <<<
+=== generics~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine(new Box<int>(5).Describe());
+        Console.WriteLine(new Box<string>("hi").Describe());
+    }
+}
+
+// >>> اكتب Box<T> بتشيل قيمة، و Describe() بترجّع "Box(القيمة)"
+class Box<T>
+{
+    private readonly T value;
+
+    public Box(T value) { this.value = value; }
+
+    public string Describe() { return "Box(" + value + ")"; }
+}
+// <<<
+=== generics~ch cpp
+#include <iostream>
+#include <sstream>
+#include <string>
+
+// >>> اكتب Box<T> بتشيل قيمة، و describe() بترجّع "Box(القيمة)"
+template <typename T>
+class Box {
+    T value_;
+
+public:
+    explicit Box(T value) : value_(value) {}
+
+    std::string describe() const {
+        std::ostringstream out;
+        out << "Box(" << value_ << ")";
+        return out.str();
+    }
+};
+// <<<
+
+int main() {
+    std::cout << Box<int>(5).describe() << "\n";
+    std::cout << Box<std::string>("hi").describe() << "\n";
+}
+=== immutability php
+<?php
+final class Money {
+    // readonly: الخصائص مبتتغيرش بعد الـ constructor
+    public function __construct(public readonly int $amount, public readonly string $currency) {}
+
+    // بترجّع Money جديد، والأصل زي ما هو
+    public function add(int $n): Money {
+        return new Money($this->amount + $n, $this->currency);
+    }
+
+    public function describe(): string { return "{$this->amount} {$this->currency}"; }
+}
+
+$a = new Money(100, "EGP");
+$b = $a->add(50);
+// $a->amount = 5;  // Error: Cannot modify readonly property
+echo "a = ", $a->describe(), PHP_EOL;
+echo "b = ", $b->describe(), PHP_EOL;
+echo "a still = ", $a->describe(), PHP_EOL;
+=== immutability python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)  # frozen: الخصائص مبتتغيرش بعد الإنشاء
+class Money:
+    amount: int
+    currency: str
+
+    # بترجّع Money جديد، والأصل زي ما هو
+    def add(self, n):
+        return Money(self.amount + n, self.currency)
+
+    def describe(self):
+        return f"{self.amount} {self.currency}"
+
+
+a = Money(100, "EGP")
+b = a.add(50)
+# a.amount = 5  # FrozenInstanceError
+print("a =", a.describe())
+print("b =", b.describe())
+print("a still =", a.describe())
+=== immutability js
+class Money {
+  constructor(amount, currency) {
+    this.amount = amount;
+    this.currency = currency;
+    Object.freeze(this); // الخصائص مبتتغيرش بعد كده
+  }
+
+  // بترجّع Money جديد، والأصل زي ما هو
+  add(n) {
+    return new Money(this.amount + n, this.currency);
+  }
+
+  describe() { return `${this.amount} ${this.currency}`; }
+}
+
+const a = new Money(100, "EGP");
+const b = a.add(50);
+// a.amount = 5;  // مش هيتغيّر (ويرمي error في strict mode)
+console.log("a = " + a.describe());
+console.log("b = " + b.describe());
+console.log("a still = " + a.describe());
+=== immutability ts
+class Money {
+  readonly amount: number; // readonly: مبتتغيرش بعد الـ constructor
+  readonly currency: string;
+
+  constructor(amount: number, currency: string) {
+    this.amount = amount;
+    this.currency = currency;
+  }
+
+  // بترجّع Money جديد، والأصل زي ما هو
+  add(n: number): Money {
+    return new Money(this.amount + n, this.currency);
+  }
+
+  describe(): string { return `${this.amount} ${this.currency}`; }
+}
+
+const a = new Money(100, "EGP");
+const b = a.add(50);
+// a.amount = 5;  // Error: Cannot assign to 'amount' because it is a read-only property
+console.log("a = " + a.describe());
+console.log("b = " + b.describe());
+console.log("a still = " + a.describe());
+=== immutability java
+public class Main {
+    public static void main(String[] args) {
+        Money a = new Money(100, "EGP");
+        Money b = a.add(50);
+        // a.amount = 5;  // Error: cannot assign a value to final variable
+        System.out.println("a = " + a.describe());
+        System.out.println("b = " + b.describe());
+        System.out.println("a still = " + a.describe());
+    }
+}
+
+final class Money {
+    final int amount; // final: مبتتغيرش بعد الـ constructor
+    final String currency;
+
+    Money(int amount, String currency) {
+        this.amount = amount;
+        this.currency = currency;
+    }
+
+    // بترجّع Money جديد، والأصل زي ما هو
+    Money add(int n) {
+        return new Money(amount + n, currency);
+    }
+
+    String describe() { return amount + " " + currency; }
+}
+=== immutability cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Money a = new Money(100, "EGP");
+        Money b = a.Add(50);
+        // a.Amount = 5;  // Error: readonly
+        Console.WriteLine("a = " + a.Describe());
+        Console.WriteLine("b = " + b.Describe());
+        Console.WriteLine("a still = " + a.Describe());
+    }
+}
+
+sealed class Money
+{
+    public readonly int Amount; // readonly: مبتتغيرش بعد الـ constructor
+    public readonly string Currency;
+
+    public Money(int amount, string currency)
+    {
+        Amount = amount;
+        Currency = currency;
+    }
+
+    // بترجّع Money جديد، والأصل زي ما هو
+    public Money Add(int n)
+    {
+        return new Money(Amount + n, Currency);
+    }
+
+    public string Describe() { return Amount + " " + Currency; }
+}
+=== immutability cpp
+#include <iostream>
+#include <string>
+
+class Money {
+    const int amount_; // const: مبتتغيرش بعد الـ constructor
+    const std::string currency_;
+
+public:
+    Money(int amount, std::string currency) : amount_(amount), currency_(currency) {}
+
+    // بترجّع Money جديد، والأصل زي ما هو
+    Money add(int n) const {
+        return Money(amount_ + n, currency_);
+    }
+
+    std::string describe() const { return std::to_string(amount_) + " " + currency_; }
+};
+
+int main() {
+    Money a(100, "EGP");
+    Money b = a.add(50);
+    std::cout << "a = " << a.describe() << "\n";
+    std::cout << "b = " << b.describe() << "\n";
+    std::cout << "a still = " << a.describe() << "\n";
+}
+=== immutability~ch php
+<?php
+final class Point {
+    public function __construct(public readonly int $x, public readonly int $y) {}
+
+    // >>> اكتب moved(dx, dy): بترجّع Point جديدة من غير ما تغيّر الأصلية
+    public function moved(int $dx, int $dy): Point {
+        return new Point($this->x + $dx, $this->y + $dy);
+    }
+    // <<<
+
+    public function describe(): string { return "({$this->x}, {$this->y})"; }
+}
+
+$p = new Point(1, 2);
+$q = $p->moved(3, 4);
+echo $p->describe(), PHP_EOL;
+echo $q->describe(), PHP_EOL;
+echo $p->describe(), PHP_EOL;
+=== immutability~ch python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Point:
+    x: int
+    y: int
+
+    # >>> اكتب moved(dx, dy): بترجّع Point جديدة من غير ما تغيّر الأصلية
+    def moved(self, dx, dy):
+        return Point(self.x + dx, self.y + dy)
+    # <<<
+
+    def describe(self):
+        return f"({self.x}, {self.y})"
+
+
+p = Point(1, 2)
+q = p.moved(3, 4)
+print(p.describe())
+print(q.describe())
+print(p.describe())
+=== immutability~ch js
+class Point {
+  constructor(x, y) {
+    this.x = x;
+    this.y = y;
+    Object.freeze(this);
+  }
+
+  // >>> اكتب moved(dx, dy): بترجّع Point جديدة من غير ما تغيّر الأصلية
+  moved(dx, dy) {
+    return new Point(this.x + dx, this.y + dy);
+  }
+  // <<<
+
+  describe() { return `(${this.x}, ${this.y})`; }
+}
+
+const p = new Point(1, 2);
+const q = p.moved(3, 4);
+console.log(p.describe());
+console.log(q.describe());
+console.log(p.describe());
+=== immutability~ch ts
+class Point {
+  readonly x: number;
+  readonly y: number;
+
+  constructor(x: number, y: number) {
+    this.x = x;
+    this.y = y;
+  }
+
+  // >>> اكتب moved(dx, dy): بترجّع Point جديدة من غير ما تغيّر الأصلية
+  moved(dx: number, dy: number): Point {
+    return new Point(this.x + dx, this.y + dy);
+  }
+  // <<<
+
+  describe(): string { return `(${this.x}, ${this.y})`; }
+}
+
+const p = new Point(1, 2);
+const q = p.moved(3, 4);
+console.log(p.describe());
+console.log(q.describe());
+console.log(p.describe());
+=== immutability~ch java
+public class Main {
+    public static void main(String[] args) {
+        Point p = new Point(1, 2);
+        Point q = p.moved(3, 4);
+        System.out.println(p.describe());
+        System.out.println(q.describe());
+        System.out.println(p.describe());
+    }
+}
+
+final class Point {
+    final int x;
+    final int y;
+
+    Point(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    // >>> اكتب moved(dx, dy): بترجّع Point جديدة من غير ما تغيّر الأصلية
+    Point moved(int dx, int dy) {
+        return new Point(x + dx, y + dy);
+    }
+    // <<<
+
+    String describe() { return "(" + x + ", " + y + ")"; }
+}
+=== immutability~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Point p = new Point(1, 2);
+        Point q = p.Moved(3, 4);
+        Console.WriteLine(p.Describe());
+        Console.WriteLine(q.Describe());
+        Console.WriteLine(p.Describe());
+    }
+}
+
+sealed class Point
+{
+    public readonly int X;
+    public readonly int Y;
+
+    public Point(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    // >>> اكتب Moved(dx, dy): بترجّع Point جديدة من غير ما تغيّر الأصلية
+    public Point Moved(int dx, int dy)
+    {
+        return new Point(X + dx, Y + dy);
+    }
+    // <<<
+
+    public string Describe() { return "(" + X + ", " + Y + ")"; }
+}
+=== immutability~ch cpp
+#include <iostream>
+#include <string>
+
+class Point {
+    const int x_;
+    const int y_;
+
+public:
+    Point(int x, int y) : x_(x), y_(y) {}
+
+    // >>> اكتب moved(dx, dy): بترجّع Point جديدة من غير ما تغيّر الأصلية
+    Point moved(int dx, int dy) const {
+        return Point(x_ + dx, y_ + dy);
+    }
+    // <<<
+
+    std::string describe() const { return "(" + std::to_string(x_) + ", " + std::to_string(y_) + ")"; }
+};
+
+int main() {
+    Point p(1, 2);
+    Point q = p.moved(3, 4);
+    std::cout << p.describe() << "\n";
+    std::cout << q.describe() << "\n";
+    std::cout << p.describe() << "\n";
+}

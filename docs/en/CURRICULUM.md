@@ -1,5 +1,54 @@
 # Curriculum
-All 69 lessons, in the order the site presents them. Every lesson has a problem diagram, a solution diagram, an analogy, real code or queries with real output, and a 3-question quiz.
+All 99 lessons, in the order the site presents them. Every lesson has a problem diagram, a solution diagram, an analogy, real code or queries with real output, and a 3-question quiz.
+
+## OOP
+[Open the course](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/index.html)
+
+### Basics
+| # | Lesson | Level |
+|---:|---|:--:|
+| 1 | [Classes & Objects](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/classes-objects.html) | ●○○ |
+| 2 | [Attributes & Methods](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/attributes-methods.html) | ●○○ |
+| 3 | [Constructors](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/constructors.html) | ●○○ |
+| 4 | [this / self](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/this-self.html) | ●○○ |
+| 5 | [Static Members](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/static-members.html) | ●●○ |
+| 6 | [Access Modifiers](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/access-modifiers.html) | ●○○ |
+| 7 | [Getters & Setters](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/getters-setters.html) | ●●○ |
+
+### Pillars
+| # | Lesson | Level |
+|---:|---|:--:|
+| 1 | [Encapsulation](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/encapsulation.html) | ●○○ |
+| 2 | [Abstraction](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/abstraction.html) | ●○○ |
+| 3 | [Inheritance](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/inheritance.html) | ●○○ |
+| 4 | [Polymorphism](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/polymorphism.html) | ●●○ |
+| 5 | [Method Overriding](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/overriding.html) | ●●○ |
+| 6 | [Method Overloading](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/overloading.html) | ●●○ |
+| 7 | [Abstract Classes](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/abstract-classes.html) | ●●○ |
+| 8 | [Interfaces](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/interfaces.html) | ●●○ |
+
+### Relations & design
+| # | Lesson | Level |
+|---:|---|:--:|
+| 1 | [Association, Aggregation, Composition](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/relationships.html) | ●●○ |
+| 2 | [Composition over Inheritance](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/composition-over-inheritance.html) | ●●○ |
+| 3 | [Dependency Injection](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/dependency-injection.html) | ●●○ |
+| 4 | [Exceptions](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/exceptions.html) | ●●○ |
+| 5 | [Generics](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/generics.html) | ●●● |
+| 6 | [Immutability](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/immutability.html) | ●●○ |
+| 7 | [Value Objects](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/value-objects.html) | ●●○ |
+| 8 | [Enums](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/enums.html) | ●○○ |
+| 9 | [Equality & Copying](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/equality-copy.html) | ●●● |
+| 10 | [OOP vs Functional](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/oop-vs-functional.html) | ●●● |
+
+### SOLID
+| # | Lesson | Level |
+|---:|---|:--:|
+| 1 | [Single Responsibility](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/srp.html) | ●●○ |
+| 2 | [Open/Closed](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/ocp.html) | ●●○ |
+| 3 | [Liskov Substitution](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/lsp.html) | ●●● |
+| 4 | [Interface Segregation](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/isp.html) | ●●○ |
+| 5 | [Dependency Inversion](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/dip.html) | ●●● |
 
 ## Design Patterns
 [Open the course](https://abdelrahmangafour.github.io/Egyptian-Guru/site/patterns/index.html)

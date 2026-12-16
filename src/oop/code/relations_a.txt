@@ -1,0 +1,1448 @@
+=== relationships php
+<?php
+class Engine {
+    public function start(): string { return "V6 engine started"; }
+}
+
+class Car {
+    private Engine $engine;
+
+    public function __construct() {
+        $this->engine = new Engine(); // composition: العربية بتعمل المحرك بنفسها
+    }
+
+    public function start(): string { return $this->engine->start(); }
+}
+
+class Player {
+    public function __construct(public string $name) {}
+}
+
+class Team {
+    private array $players;
+
+    public function __construct(public string $name, array $players) {
+        $this->players = $players; // aggregation: اللاعيبة جايين من برا
+    }
+
+    public function size(): int { return count($this->players); }
+    public function disband(): void { $this->players = []; }
+}
+
+$players = [new Player("Ali"), new Player("Hany")];
+$team = new Team("Ahly", $players);
+echo (new Car())->start(), PHP_EOL;
+echo "{$team->name} has {$team->size()} players", PHP_EOL;
+$team->disband();
+echo "after disbanding: {$team->size()} in team, " . count($players) . " players still exist", PHP_EOL;
+=== relationships python
+class Engine:
+    def start(self):
+        return "V6 engine started"
+
+
+class Car:
+    def __init__(self):
+        self.__engine = Engine()  # composition: العربية بتعمل المحرك بنفسها
+
+    def start(self):
+        return self.__engine.start()
+
+
+class Player:
+    def __init__(self, name):
+        self.name = name
+
+
+class Team:
+    def __init__(self, name, players):
+        self.name = name
+        self.__players = list(players)  # aggregation: اللاعيبة جايين من برا
+
+    def size(self):
+        return len(self.__players)
+
+    def disband(self):
+        self.__players.clear()
+
+
+players = [Player("Ali"), Player("Hany")]
+team = Team("Ahly", players)
+print(Car().start())
+print(f"{team.name} has {team.size()} players")
+team.disband()
+print(f"after disbanding: {team.size()} in team, {len(players)} players still exist")
+=== relationships js
+class Engine {
+  start() { return "V6 engine started"; }
+}
+
+class Car {
+  #engine;
+
+  constructor() {
+    this.#engine = new Engine(); // composition: العربية بتعمل المحرك بنفسها
+  }
+
+  start() { return this.#engine.start(); }
+}
+
+class Player {
+  constructor(name) { this.name = name; }
+}
+
+class Team {
+  #players;
+
+  constructor(name, players) {
+    this.name = name;
+    this.#players = [...players]; // aggregation: اللاعيبة جايين من برا
+  }
+
+  size() { return this.#players.length; }
+  disband() { this.#players = []; }
+}
+
+const players = [new Player("Ali"), new Player("Hany")];
+const team = new Team("Ahly", players);
+console.log(new Car().start());
+console.log(`${team.name} has ${team.size()} players`);
+team.disband();
+console.log(`after disbanding: ${team.size()} in team, ${players.length} players still exist`);
+=== relationships ts
+class Engine {
+  start(): string { return "V6 engine started"; }
+}
+
+class Car {
+  private engine: Engine;
+
+  constructor() {
+    this.engine = new Engine(); // composition: العربية بتعمل المحرك بنفسها
+  }
+
+  start(): string { return this.engine.start(); }
+}
+
+class Player {
+  name: string;
+  constructor(name: string) { this.name = name; }
+}
+
+class Team {
+  name: string;
+  private players: Player[];
+
+  constructor(name: string, players: Player[]) {
+    this.name = name;
+    this.players = [...players]; // aggregation: اللاعيبة جايين من برا
+  }
+
+  size(): number { return this.players.length; }
+  disband(): void { this.players = []; }
+}
+
+const players = [new Player("Ali"), new Player("Hany")];
+const team = new Team("Ahly", players);
+console.log(new Car().start());
+console.log(`${team.name} has ${team.size()} players`);
+team.disband();
+console.log(`after disbanding: ${team.size()} in team, ${players.length} players still exist`);
+=== relationships java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Player> players = new ArrayList<>();
+        players.add(new Player("Ali"));
+        players.add(new Player("Hany"));
+        Team team = new Team("Ahly", players);
+        System.out.println(new Car().start());
+        System.out.println(team.name + " has " + team.size() + " players");
+        team.disband();
+        System.out.println("after disbanding: " + team.size() + " in team, " + players.size() + " players still exist");
+    }
+}
+
+class Engine {
+    String start() { return "V6 engine started"; }
+}
+
+class Car {
+    private final Engine engine;
+
+    Car() {
+        this.engine = new Engine(); // composition: العربية بتعمل المحرك بنفسها
+    }
+
+    String start() { return engine.start(); }
+}
+
+class Player {
+    String name;
+    Player(String name) { this.name = name; }
+}
+
+class Team {
+    String name;
+    private List<Player> players;
+
+    Team(String name, List<Player> players) {
+        this.name = name;
+        this.players = new ArrayList<>(players); // aggregation: اللاعيبة جايين من برا
+    }
+
+    int size() { return players.size(); }
+    void disband() { players.clear(); }
+}
+=== relationships cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        List<Player> players = new List<Player> { new Player("Ali"), new Player("Hany") };
+        Team team = new Team("Ahly", players);
+        Console.WriteLine(new Car().Start());
+        Console.WriteLine(team.Name + " has " + team.Size() + " players");
+        team.Disband();
+        Console.WriteLine("after disbanding: " + team.Size() + " in team, " + players.Count + " players still exist");
+    }
+}
+
+class Engine
+{
+    public string Start() { return "V6 engine started"; }
+}
+
+class Car
+{
+    private readonly Engine engine;
+
+    public Car()
+    {
+        engine = new Engine(); // composition: العربية بتعمل المحرك بنفسها
+    }
+
+    public string Start() { return engine.Start(); }
+}
+
+class Player
+{
+    public string Name;
+    public Player(string name) { Name = name; }
+}
+
+class Team
+{
+    public string Name;
+    private List<Player> players;
+
+    public Team(string name, List<Player> players)
+    {
+        Name = name;
+        this.players = new List<Player>(players); // aggregation: اللاعيبة جايين من برا
+    }
+
+    public int Size() { return players.Count; }
+    public void Disband() { players.Clear(); }
+}
+=== relationships cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Engine {
+public:
+    std::string start() const { return "V6 engine started"; }
+};
+
+class Car {
+    Engine engine_; // composition: العربية بتعمل المحرك بنفسها (جواها)
+
+public:
+    std::string start() const { return engine_.start(); }
+};
+
+class Player {
+public:
+    std::string name;
+    explicit Player(std::string name) : name(name) {}
+};
+
+class Team {
+    std::vector<Player> players_;
+
+public:
+    std::string name;
+
+    Team(std::string name, const std::vector<Player>& players)
+        : players_(players), name(name) {} // aggregation: اللاعيبة جايين من برا
+
+    int size() const { return static_cast<int>(players_.size()); }
+    void disband() { players_.clear(); }
+};
+
+int main() {
+    std::vector<Player> players = {Player("Ali"), Player("Hany")};
+    Team team("Ahly", players);
+    std::cout << Car().start() << "\n";
+    std::cout << team.name << " has " << team.size() << " players\n";
+    team.disband();
+    std::cout << "after disbanding: " << team.size() << " in team, " << players.size() << " players still exist\n";
+}
+=== relationships~ch php
+<?php
+class Room {
+    public function __construct(public string $name) {}
+}
+
+// >>> اكتب House: بتعمل Room لكل اسم بنفسها (composition)
+class House {
+    private array $rooms = [];
+
+    public function __construct(array $names) {
+        foreach ($names as $name) {
+            $this->rooms[] = new Room($name);
+        }
+    }
+
+    public function describe(): string {
+        $names = implode(", ", array_map(fn($r) => $r->name, $this->rooms));
+        return "House has " . count($this->rooms) . " rooms: " . $names;
+    }
+}
+// <<<
+
+echo (new House(["kitchen", "bedroom"]))->describe(), PHP_EOL;
+=== relationships~ch python
+class Room:
+    def __init__(self, name):
+        self.name = name
+
+
+# >>> اكتب House: بتعمل Room لكل اسم بنفسها (composition)
+class House:
+    def __init__(self, names):
+        self.__rooms = [Room(n) for n in names]
+
+    def describe(self):
+        names = ", ".join(r.name for r in self.__rooms)
+        return f"House has {len(self.__rooms)} rooms: {names}"
+# <<<
+
+
+print(House(["kitchen", "bedroom"]).describe())
+=== relationships~ch js
+class Room {
+  constructor(name) { this.name = name; }
+}
+
+// >>> اكتب House: بتعمل Room لكل اسم بنفسها (composition)
+class House {
+  #rooms;
+
+  constructor(names) {
+    this.#rooms = names.map((n) => new Room(n));
+  }
+
+  describe() {
+    const names = this.#rooms.map((r) => r.name).join(", ");
+    return `House has ${this.#rooms.length} rooms: ${names}`;
+  }
+}
+// <<<
+
+console.log(new House(["kitchen", "bedroom"]).describe());
+=== relationships~ch ts
+class Room {
+  name: string;
+  constructor(name: string) { this.name = name; }
+}
+
+// >>> اكتب House: بتعمل Room لكل اسم بنفسها (composition)
+class House {
+  private rooms: Room[];
+
+  constructor(names: string[]) {
+    this.rooms = names.map((n) => new Room(n));
+  }
+
+  describe(): string {
+    const names = this.rooms.map((r) => r.name).join(", ");
+    return `House has ${this.rooms.length} rooms: ${names}`;
+  }
+}
+// <<<
+
+console.log(new House(["kitchen", "bedroom"]).describe());
+=== relationships~ch java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new House(new String[] {"kitchen", "bedroom"}).describe());
+    }
+}
+
+class Room {
+    String name;
+    Room(String name) { this.name = name; }
+}
+
+// >>> اكتب House: بتعمل Room لكل اسم بنفسها (composition)
+class House {
+    private final List<Room> rooms = new ArrayList<>();
+
+    House(String[] names) {
+        for (String name : names) {
+            rooms.add(new Room(name));
+        }
+    }
+
+    String describe() {
+        List<String> names = new ArrayList<>();
+        for (Room r : rooms) {
+            names.add(r.name);
+        }
+        return "House has " + rooms.size() + " rooms: " + String.join(", ", names);
+    }
+}
+// <<<
+=== relationships~ch cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine(new House(new string[] { "kitchen", "bedroom" }).Describe());
+    }
+}
+
+class Room
+{
+    public string Name;
+    public Room(string name) { Name = name; }
+}
+
+// >>> اكتب House: بتعمل Room لكل اسم بنفسها (composition)
+class House
+{
+    private readonly List<Room> rooms = new List<Room>();
+
+    public House(string[] names)
+    {
+        foreach (string name in names)
+        {
+            rooms.Add(new Room(name));
+        }
+    }
+
+    public string Describe()
+    {
+        List<string> names = new List<string>();
+        foreach (Room r in rooms)
+        {
+            names.Add(r.Name);
+        }
+        return "House has " + rooms.Count + " rooms: " + string.Join(", ", names);
+    }
+}
+// <<<
+=== relationships~ch cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Room {
+public:
+    std::string name;
+    explicit Room(std::string name) : name(name) {}
+};
+
+// >>> اكتب House: بتعمل Room لكل اسم بنفسها (composition)
+class House {
+    std::vector<Room> rooms_;
+
+public:
+    explicit House(const std::vector<std::string>& names) {
+        for (const auto& name : names) {
+            rooms_.emplace_back(name);
+        }
+    }
+
+    std::string describe() const {
+        std::string names;
+        for (size_t i = 0; i < rooms_.size(); i++) {
+            names += (i ? ", " : "") + rooms_[i].name;
+        }
+        return "House has " + std::to_string(rooms_.size()) + " rooms: " + names;
+    }
+};
+// <<<
+
+int main() {
+    std::cout << House({"kitchen", "bedroom"}).describe() << "\n";
+}
+=== composition-over-inheritance php
+<?php
+interface FlyBehavior {
+    public function fly(): string;
+}
+
+class FlyWithWings implements FlyBehavior {
+    public function fly(): string { return "flies"; }
+}
+
+class NoFly implements FlyBehavior {
+    public function fly(): string { return "can't fly"; }
+}
+
+class Duck {
+    // composition: البطة عندها behavior، مش هي نفسها طيّارة
+    public function __construct(private string $name, private FlyBehavior $behavior) {}
+
+    public function setBehavior(FlyBehavior $behavior): void {
+        $this->behavior = $behavior; // بنبدّله وقت التشغيل
+    }
+
+    public function perform(string $label = ""): string {
+        return ($label ?: $this->name) . ": " . $this->behavior->fly();
+    }
+}
+
+$mallard = new Duck("Mallard", new FlyWithWings());
+$rubber = new Duck("Rubber", new NoFly());
+echo $mallard->perform(), PHP_EOL;
+echo $rubber->perform(), PHP_EOL;
+$rubber->setBehavior(new FlyWithWings());
+echo $rubber->perform("Rubber after upgrade"), PHP_EOL;
+=== composition-over-inheritance python
+class FlyWithWings:
+    def fly(self):
+        return "flies"
+
+
+class NoFly:
+    def fly(self):
+        return "can't fly"
+
+
+class Duck:
+    # composition: البطة عندها behavior، مش هي نفسها طيّارة
+    def __init__(self, name, behavior):
+        self.name = name
+        self.behavior = behavior
+
+    def set_behavior(self, behavior):
+        self.behavior = behavior  # بنبدّله وقت التشغيل
+
+    def perform(self, label=None):
+        return f"{label or self.name}: {self.behavior.fly()}"
+
+
+mallard = Duck("Mallard", FlyWithWings())
+rubber = Duck("Rubber", NoFly())
+print(mallard.perform())
+print(rubber.perform())
+rubber.set_behavior(FlyWithWings())
+print(rubber.perform("Rubber after upgrade"))
+=== composition-over-inheritance js
+class FlyWithWings {
+  fly() { return "flies"; }
+}
+
+class NoFly {
+  fly() { return "can't fly"; }
+}
+
+class Duck {
+  // composition: البطة عندها behavior، مش هي نفسها طيّارة
+  constructor(name, behavior) {
+    this.name = name;
+    this.behavior = behavior;
+  }
+
+  setBehavior(behavior) {
+    this.behavior = behavior; // بنبدّله وقت التشغيل
+  }
+
+  perform(label) {
+    return `${label || this.name}: ${this.behavior.fly()}`;
+  }
+}
+
+const mallard = new Duck("Mallard", new FlyWithWings());
+const rubber = new Duck("Rubber", new NoFly());
+console.log(mallard.perform());
+console.log(rubber.perform());
+rubber.setBehavior(new FlyWithWings());
+console.log(rubber.perform("Rubber after upgrade"));
+=== composition-over-inheritance ts
+interface FlyBehavior {
+  fly(): string;
+}
+
+class FlyWithWings implements FlyBehavior {
+  fly(): string { return "flies"; }
+}
+
+class NoFly implements FlyBehavior {
+  fly(): string { return "can't fly"; }
+}
+
+class Duck {
+  name: string;
+  behavior: FlyBehavior;
+
+  // composition: البطة عندها behavior، مش هي نفسها طيّارة
+  constructor(name: string, behavior: FlyBehavior) {
+    this.name = name;
+    this.behavior = behavior;
+  }
+
+  setBehavior(behavior: FlyBehavior): void {
+    this.behavior = behavior; // بنبدّله وقت التشغيل
+  }
+
+  perform(label?: string): string {
+    return `${label || this.name}: ${this.behavior.fly()}`;
+  }
+}
+
+const mallard = new Duck("Mallard", new FlyWithWings());
+const rubber = new Duck("Rubber", new NoFly());
+console.log(mallard.perform());
+console.log(rubber.perform());
+rubber.setBehavior(new FlyWithWings());
+console.log(rubber.perform("Rubber after upgrade"));
+=== composition-over-inheritance java
+public class Main {
+    public static void main(String[] args) {
+        Duck mallard = new Duck("Mallard", new FlyWithWings());
+        Duck rubber = new Duck("Rubber", new NoFly());
+        System.out.println(mallard.perform(null));
+        System.out.println(rubber.perform(null));
+        rubber.setBehavior(new FlyWithWings());
+        System.out.println(rubber.perform("Rubber after upgrade"));
+    }
+}
+
+interface FlyBehavior {
+    String fly();
+}
+
+class FlyWithWings implements FlyBehavior {
+    public String fly() { return "flies"; }
+}
+
+class NoFly implements FlyBehavior {
+    public String fly() { return "can't fly"; }
+}
+
+class Duck {
+    private final String name;
+    private FlyBehavior behavior;
+
+    // composition: البطة عندها behavior، مش هي نفسها طيّارة
+    Duck(String name, FlyBehavior behavior) {
+        this.name = name;
+        this.behavior = behavior;
+    }
+
+    void setBehavior(FlyBehavior behavior) {
+        this.behavior = behavior; // بنبدّله وقت التشغيل
+    }
+
+    String perform(String label) {
+        return (label != null ? label : name) + ": " + behavior.fly();
+    }
+}
+=== composition-over-inheritance cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Duck mallard = new Duck("Mallard", new FlyWithWings());
+        Duck rubber = new Duck("Rubber", new NoFly());
+        Console.WriteLine(mallard.Perform(null));
+        Console.WriteLine(rubber.Perform(null));
+        rubber.SetBehavior(new FlyWithWings());
+        Console.WriteLine(rubber.Perform("Rubber after upgrade"));
+    }
+}
+
+interface IFlyBehavior
+{
+    string Fly();
+}
+
+class FlyWithWings : IFlyBehavior
+{
+    public string Fly() { return "flies"; }
+}
+
+class NoFly : IFlyBehavior
+{
+    public string Fly() { return "can't fly"; }
+}
+
+class Duck
+{
+    private readonly string name;
+    private IFlyBehavior behavior;
+
+    // composition: البطة عندها behavior، مش هي نفسها طيّارة
+    public Duck(string name, IFlyBehavior behavior)
+    {
+        this.name = name;
+        this.behavior = behavior;
+    }
+
+    public void SetBehavior(IFlyBehavior behavior)
+    {
+        this.behavior = behavior; // بنبدّله وقت التشغيل
+    }
+
+    public string Perform(string label)
+    {
+        return (label ?? name) + ": " + behavior.Fly();
+    }
+}
+=== composition-over-inheritance cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class FlyBehavior {
+public:
+    virtual ~FlyBehavior() = default;
+    virtual std::string fly() const = 0;
+};
+
+class FlyWithWings : public FlyBehavior {
+public:
+    std::string fly() const override { return "flies"; }
+};
+
+class NoFly : public FlyBehavior {
+public:
+    std::string fly() const override { return "can't fly"; }
+};
+
+class Duck {
+    std::string name_;
+    std::unique_ptr<FlyBehavior> behavior_;
+
+public:
+    // composition: البطة عندها behavior، مش هي نفسها طيّارة
+    Duck(std::string name, std::unique_ptr<FlyBehavior> behavior)
+        : name_(name), behavior_(std::move(behavior)) {}
+
+    void setBehavior(std::unique_ptr<FlyBehavior> behavior) {
+        behavior_ = std::move(behavior); // بنبدّله وقت التشغيل
+    }
+
+    std::string perform(const std::string& label = "") const {
+        return (label.empty() ? name_ : label) + ": " + behavior_->fly();
+    }
+};
+
+int main() {
+    Duck mallard("Mallard", std::make_unique<FlyWithWings>());
+    Duck rubber("Rubber", std::make_unique<NoFly>());
+    std::cout << mallard.perform() << "\n";
+    std::cout << rubber.perform() << "\n";
+    rubber.setBehavior(std::make_unique<FlyWithWings>());
+    std::cout << rubber.perform("Rubber after upgrade") << "\n";
+}
+=== composition-over-inheritance~ch php
+<?php
+class UpperFormatter {
+    public function format(string $msg): string { return strtoupper($msg); }
+}
+
+// >>> اكتب PrefixFormatter: format بترجّع "[LOG] msg"
+class PrefixFormatter {
+    public function format(string $msg): string { return "[LOG] " . $msg; }
+}
+// <<<
+
+class Logger {
+    public function __construct(private object $formatter) {}
+
+    public function log(string $msg): string { return $this->formatter->format($msg); }
+}
+
+echo (new Logger(new UpperFormatter()))->log("hello"), PHP_EOL;
+echo (new Logger(new PrefixFormatter()))->log("hello"), PHP_EOL;
+=== composition-over-inheritance~ch python
+class UpperFormatter:
+    def format(self, msg):
+        return msg.upper()
+
+
+# >>> اكتب PrefixFormatter: format بترجّع "[LOG] msg"
+class PrefixFormatter:
+    def format(self, msg):
+        return "[LOG] " + msg
+# <<<
+
+
+class Logger:
+    def __init__(self, formatter):
+        self.formatter = formatter
+
+    def log(self, msg):
+        return self.formatter.format(msg)
+
+
+print(Logger(UpperFormatter()).log("hello"))
+print(Logger(PrefixFormatter()).log("hello"))
+=== composition-over-inheritance~ch js
+class UpperFormatter {
+  format(msg) { return msg.toUpperCase(); }
+}
+
+// >>> اكتب PrefixFormatter: format بترجّع "[LOG] msg"
+class PrefixFormatter {
+  format(msg) { return "[LOG] " + msg; }
+}
+// <<<
+
+class Logger {
+  constructor(formatter) { this.formatter = formatter; }
+
+  log(msg) { return this.formatter.format(msg); }
+}
+
+console.log(new Logger(new UpperFormatter()).log("hello"));
+console.log(new Logger(new PrefixFormatter()).log("hello"));
+=== composition-over-inheritance~ch ts
+interface Formatter {
+  format(msg: string): string;
+}
+
+class UpperFormatter implements Formatter {
+  format(msg: string): string { return msg.toUpperCase(); }
+}
+
+// >>> اكتب PrefixFormatter: format بترجّع "[LOG] msg"
+class PrefixFormatter implements Formatter {
+  format(msg: string): string { return "[LOG] " + msg; }
+}
+// <<<
+
+class Logger {
+  formatter: Formatter;
+  constructor(formatter: Formatter) { this.formatter = formatter; }
+
+  log(msg: string): string { return this.formatter.format(msg); }
+}
+
+console.log(new Logger(new UpperFormatter()).log("hello"));
+console.log(new Logger(new PrefixFormatter()).log("hello"));
+=== composition-over-inheritance~ch java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Logger(new UpperFormatter()).log("hello"));
+        System.out.println(new Logger(new PrefixFormatter()).log("hello"));
+    }
+}
+
+interface Formatter {
+    String format(String msg);
+}
+
+class UpperFormatter implements Formatter {
+    public String format(String msg) { return msg.toUpperCase(); }
+}
+
+// >>> اكتب PrefixFormatter: format بترجّع "[LOG] msg"
+class PrefixFormatter implements Formatter {
+    public String format(String msg) { return "[LOG] " + msg; }
+}
+// <<<
+
+class Logger {
+    private final Formatter formatter;
+
+    Logger(Formatter formatter) { this.formatter = formatter; }
+
+    String log(String msg) { return formatter.format(msg); }
+}
+=== composition-over-inheritance~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine(new Logger(new UpperFormatter()).Log("hello"));
+        Console.WriteLine(new Logger(new PrefixFormatter()).Log("hello"));
+    }
+}
+
+interface IFormatter
+{
+    string Format(string msg);
+}
+
+class UpperFormatter : IFormatter
+{
+    public string Format(string msg) { return msg.ToUpper(); }
+}
+
+// >>> اكتب PrefixFormatter: Format بترجّع "[LOG] msg"
+class PrefixFormatter : IFormatter
+{
+    public string Format(string msg) { return "[LOG] " + msg; }
+}
+// <<<
+
+class Logger
+{
+    private readonly IFormatter formatter;
+
+    public Logger(IFormatter formatter) { this.formatter = formatter; }
+
+    public string Log(string msg) { return formatter.Format(msg); }
+}
+=== composition-over-inheritance~ch cpp
+#include <algorithm>
+#include <cctype>
+#include <iostream>
+#include <string>
+
+class Formatter {
+public:
+    virtual ~Formatter() = default;
+    virtual std::string format(const std::string& msg) const = 0;
+};
+
+class UpperFormatter : public Formatter {
+public:
+    std::string format(const std::string& msg) const override {
+        std::string out = msg;
+        std::transform(out.begin(), out.end(), out.begin(),
+                       [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+        return out;
+    }
+};
+
+// >>> اكتب PrefixFormatter: format بترجّع "[LOG] msg"
+class PrefixFormatter : public Formatter {
+public:
+    std::string format(const std::string& msg) const override { return "[LOG] " + msg; }
+};
+// <<<
+
+class Logger {
+    const Formatter& formatter_;
+
+public:
+    explicit Logger(const Formatter& formatter) : formatter_(formatter) {}
+
+    std::string log(const std::string& msg) const { return formatter_.format(msg); }
+};
+
+int main() {
+    UpperFormatter upper;
+    PrefixFormatter prefix;
+    std::cout << Logger(upper).log("hello") << "\n";
+    std::cout << Logger(prefix).log("hello") << "\n";
+}
+=== dependency-injection php
+<?php
+interface Notifier {
+    public function send(string $msg): string;
+}
+
+class EmailNotifier implements Notifier {
+    public function send(string $msg): string { return "Email: $msg"; }
+}
+
+class SmsNotifier implements Notifier {
+    public function send(string $msg): string { return "SMS: $msg"; }
+}
+
+// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier implements Notifier {
+    public array $sent = [];
+    public function send(string $msg): string { $this->sent[] = $msg; return "fake got: $msg"; }
+}
+
+class OrderService {
+    // الـ dependency بتيجي من برا (constructor injection)
+    public function __construct(private Notifier $notifier) {}
+
+    public function confirm(int $id): string {
+        return $this->notifier->send("order $id confirmed");
+    }
+}
+
+echo (new OrderService(new EmailNotifier()))->confirm(7), PHP_EOL;
+echo (new OrderService(new SmsNotifier()))->confirm(8), PHP_EOL;
+echo (new OrderService(new FakeNotifier()))->confirm(9), PHP_EOL;
+=== dependency-injection python
+class EmailNotifier:
+    def send(self, msg):
+        return f"Email: {msg}"
+
+
+class SmsNotifier:
+    def send(self, msg):
+        return f"SMS: {msg}"
+
+
+# نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier:
+    def __init__(self):
+        self.sent = []
+
+    def send(self, msg):
+        self.sent.append(msg)
+        return f"fake got: {msg}"
+
+
+class OrderService:
+    # الـ dependency بتيجي من برا (constructor injection)
+    def __init__(self, notifier):
+        self.notifier = notifier
+
+    def confirm(self, order_id):
+        return self.notifier.send(f"order {order_id} confirmed")
+
+
+print(OrderService(EmailNotifier()).confirm(7))
+print(OrderService(SmsNotifier()).confirm(8))
+print(OrderService(FakeNotifier()).confirm(9))
+=== dependency-injection js
+class EmailNotifier {
+  send(msg) { return `Email: ${msg}`; }
+}
+
+class SmsNotifier {
+  send(msg) { return `SMS: ${msg}`; }
+}
+
+// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier {
+  sent = [];
+  send(msg) { this.sent.push(msg); return `fake got: ${msg}`; }
+}
+
+class OrderService {
+  // الـ dependency بتيجي من برا (constructor injection)
+  constructor(notifier) { this.notifier = notifier; }
+
+  confirm(id) { return this.notifier.send(`order ${id} confirmed`); }
+}
+
+console.log(new OrderService(new EmailNotifier()).confirm(7));
+console.log(new OrderService(new SmsNotifier()).confirm(8));
+console.log(new OrderService(new FakeNotifier()).confirm(9));
+=== dependency-injection ts
+interface Notifier {
+  send(msg: string): string;
+}
+
+class EmailNotifier implements Notifier {
+  send(msg: string): string { return `Email: ${msg}`; }
+}
+
+class SmsNotifier implements Notifier {
+  send(msg: string): string { return `SMS: ${msg}`; }
+}
+
+// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier implements Notifier {
+  sent: string[] = [];
+  send(msg: string): string { this.sent.push(msg); return `fake got: ${msg}`; }
+}
+
+class OrderService {
+  notifier: Notifier;
+
+  // الـ dependency بتيجي من برا (constructor injection)
+  constructor(notifier: Notifier) { this.notifier = notifier; }
+
+  confirm(id: number): string { return this.notifier.send(`order ${id} confirmed`); }
+}
+
+console.log(new OrderService(new EmailNotifier()).confirm(7));
+console.log(new OrderService(new SmsNotifier()).confirm(8));
+console.log(new OrderService(new FakeNotifier()).confirm(9));
+=== dependency-injection java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new OrderService(new EmailNotifier()).confirm(7));
+        System.out.println(new OrderService(new SmsNotifier()).confirm(8));
+        System.out.println(new OrderService(new FakeNotifier()).confirm(9));
+    }
+}
+
+interface Notifier {
+    String send(String msg);
+}
+
+class EmailNotifier implements Notifier {
+    public String send(String msg) { return "Email: " + msg; }
+}
+
+class SmsNotifier implements Notifier {
+    public String send(String msg) { return "SMS: " + msg; }
+}
+
+// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier implements Notifier {
+    List<String> sent = new ArrayList<>();
+
+    public String send(String msg) {
+        sent.add(msg);
+        return "fake got: " + msg;
+    }
+}
+
+class OrderService {
+    private final Notifier notifier;
+
+    // الـ dependency بتيجي من برا (constructor injection)
+    OrderService(Notifier notifier) { this.notifier = notifier; }
+
+    String confirm(int id) { return notifier.send("order " + id + " confirmed"); }
+}
+=== dependency-injection cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine(new OrderService(new EmailNotifier()).Confirm(7));
+        Console.WriteLine(new OrderService(new SmsNotifier()).Confirm(8));
+        Console.WriteLine(new OrderService(new FakeNotifier()).Confirm(9));
+    }
+}
+
+interface INotifier
+{
+    string Send(string msg);
+}
+
+class EmailNotifier : INotifier
+{
+    public string Send(string msg) { return "Email: " + msg; }
+}
+
+class SmsNotifier : INotifier
+{
+    public string Send(string msg) { return "SMS: " + msg; }
+}
+
+// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier : INotifier
+{
+    public List<string> Sent = new List<string>();
+
+    public string Send(string msg)
+    {
+        Sent.Add(msg);
+        return "fake got: " + msg;
+    }
+}
+
+class OrderService
+{
+    private readonly INotifier notifier;
+
+    // الـ dependency بتيجي من برا (constructor injection)
+    public OrderService(INotifier notifier) { this.notifier = notifier; }
+
+    public string Confirm(int id) { return notifier.Send("order " + id + " confirmed"); }
+}
+=== dependency-injection cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Notifier {
+public:
+    virtual ~Notifier() = default;
+    virtual std::string send(const std::string& msg) = 0;
+};
+
+class EmailNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) override { return "Email: " + msg; }
+};
+
+class SmsNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) override { return "SMS: " + msg; }
+};
+
+// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier : public Notifier {
+public:
+    std::vector<std::string> sent;
+
+    std::string send(const std::string& msg) override {
+        sent.push_back(msg);
+        return "fake got: " + msg;
+    }
+};
+
+class OrderService {
+    Notifier& notifier_;
+
+public:
+    // الـ dependency بتيجي من برا (constructor injection)
+    explicit OrderService(Notifier& notifier) : notifier_(notifier) {}
+
+    std::string confirm(int id) { return notifier_.send("order " + std::to_string(id) + " confirmed"); }
+};
+
+int main() {
+    EmailNotifier email;
+    SmsNotifier sms;
+    FakeNotifier fake;
+    std::cout << OrderService(email).confirm(7) << "\n";
+    std::cout << OrderService(sms).confirm(8) << "\n";
+    std::cout << OrderService(fake).confirm(9) << "\n";
+}
+=== dependency-injection~ch php
+<?php
+interface NumberSource {
+    public function numbers(): array;
+}
+
+class FixedSource implements NumberSource {
+    public function numbers(): array { return [1, 2, 3]; }
+}
+
+class RangeSource implements NumberSource {
+    public function numbers(): array { return range(1, 4); }
+}
+
+// >>> اكتب ReportService: بتاخد source في الـ constructor وبتجمع أرقامه
+class ReportService {
+    public function __construct(private NumberSource $source) {}
+
+    public function total(): int {
+        return array_sum($this->source->numbers());
+    }
+}
+// <<<
+
+echo (new ReportService(new FixedSource()))->total(), PHP_EOL;
+echo (new ReportService(new RangeSource()))->total(), PHP_EOL;
+=== dependency-injection~ch python
+class FixedSource:
+    def numbers(self):
+        return [1, 2, 3]
+
+
+class RangeSource:
+    def numbers(self):
+        return list(range(1, 5))
+
+
+# >>> اكتب ReportService: بتاخد source في الـ constructor وبتجمع أرقامه
+class ReportService:
+    def __init__(self, source):
+        self.source = source
+
+    def total(self):
+        return sum(self.source.numbers())
+# <<<
+
+
+print(ReportService(FixedSource()).total())
+print(ReportService(RangeSource()).total())
+=== dependency-injection~ch js
+class FixedSource {
+  numbers() { return [1, 2, 3]; }
+}
+
+class RangeSource {
+  numbers() { return [1, 2, 3, 4]; }
+}
+
+// >>> اكتب ReportService: بتاخد source في الـ constructor وبتجمع أرقامه
+class ReportService {
+  constructor(source) { this.source = source; }
+
+  total() {
+    return this.source.numbers().reduce((sum, n) => sum + n, 0);
+  }
+}
+// <<<
+
+console.log(new ReportService(new FixedSource()).total());
+console.log(new ReportService(new RangeSource()).total());
+=== dependency-injection~ch ts
+interface NumberSource {
+  numbers(): number[];
+}
+
+class FixedSource implements NumberSource {
+  numbers(): number[] { return [1, 2, 3]; }
+}
+
+class RangeSource implements NumberSource {
+  numbers(): number[] { return [1, 2, 3, 4]; }
+}
+
+// >>> اكتب ReportService: بتاخد source في الـ constructor وبتجمع أرقامه
+class ReportService {
+  source: NumberSource;
+  constructor(source: NumberSource) { this.source = source; }
+
+  total(): number {
+    return this.source.numbers().reduce((sum, n) => sum + n, 0);
+  }
+}
+// <<<
+
+console.log(new ReportService(new FixedSource()).total());
+console.log(new ReportService(new RangeSource()).total());
+=== dependency-injection~ch java
+import java.util.Arrays;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new ReportService(new FixedSource()).total());
+        System.out.println(new ReportService(new RangeSource()).total());
+    }
+}
+
+interface NumberSource {
+    List<Integer> numbers();
+}
+
+class FixedSource implements NumberSource {
+    public List<Integer> numbers() { return Arrays.asList(1, 2, 3); }
+}
+
+class RangeSource implements NumberSource {
+    public List<Integer> numbers() { return Arrays.asList(1, 2, 3, 4); }
+}
+
+// >>> اكتب ReportService: بتاخد source في الـ constructor وبتجمع أرقامه
+class ReportService {
+    private final NumberSource source;
+
+    ReportService(NumberSource source) { this.source = source; }
+
+    int total() {
+        int sum = 0;
+        for (int n : source.numbers()) {
+            sum += n;
+        }
+        return sum;
+    }
+}
+// <<<
+=== dependency-injection~ch cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine(new ReportService(new FixedSource()).Total());
+        Console.WriteLine(new ReportService(new RangeSource()).Total());
+    }
+}
+
+interface INumberSource
+{
+    List<int> Numbers();
+}
+
+class FixedSource : INumberSource
+{
+    public List<int> Numbers() { return new List<int> { 1, 2, 3 }; }
+}
+
+class RangeSource : INumberSource
+{
+    public List<int> Numbers() { return new List<int> { 1, 2, 3, 4 }; }
+}
+
+// >>> اكتب ReportService: بتاخد source في الـ constructor وبتجمع أرقامه
+class ReportService
+{
+    private readonly INumberSource source;
+
+    public ReportService(INumberSource source) { this.source = source; }
+
+    public int Total()
+    {
+        int sum = 0;
+        foreach (int n in source.Numbers())
+        {
+            sum += n;
+        }
+        return sum;
+    }
+}
+// <<<
+=== dependency-injection~ch cpp
+#include <iostream>
+#include <vector>
+
+class NumberSource {
+public:
+    virtual ~NumberSource() = default;
+    virtual std::vector<int> numbers() const = 0;
+};
+
+class FixedSource : public NumberSource {
+public:
+    std::vector<int> numbers() const override { return {1, 2, 3}; }
+};
+
+class RangeSource : public NumberSource {
+public:
+    std::vector<int> numbers() const override { return {1, 2, 3, 4}; }
+};
+
+// >>> اكتب ReportService: بتاخد source في الـ constructor وبتجمع أرقامه
+class ReportService {
+    const NumberSource& source_;
+
+public:
+    explicit ReportService(const NumberSource& source) : source_(source) {}
+
+    int total() const {
+        int sum = 0;
+        for (int n : source_.numbers()) {
+            sum += n;
+        }
+        return sum;
+    }
+};
+// <<<
+
+int main() {
+    FixedSource fixed;
+    RangeSource range;
+    std::cout << ReportService(fixed).total() << "\n";
+    std::cout << ReportService(range).total() << "\n";
+}

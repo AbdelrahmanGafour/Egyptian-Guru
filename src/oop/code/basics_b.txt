@@ -1,0 +1,1102 @@
+=== static-members php
+<?php
+class Ticket {
+    private static int $nextId = 1; // static: نسخة واحدة للـ class كله
+    public int $id;                 // عادية: نسخة لكل object
+
+    public function __construct() {
+        $this->id = self::$nextId++;
+    }
+
+    public static function issued(): int {
+        return self::$nextId - 1;
+    }
+}
+
+for ($i = 0; $i < 3; $i++) {
+    $ticket = new Ticket();
+    echo "Ticket #{$ticket->id}", PHP_EOL;
+}
+echo Ticket::issued(), " tickets issued", PHP_EOL;
+=== static-members python
+class Ticket:
+    next_id = 1  # static: نسخة واحدة للـ class كله
+
+    def __init__(self):
+        self.id = Ticket.next_id  # عادية: نسخة لكل object
+        Ticket.next_id += 1
+
+    @staticmethod
+    def issued():
+        return Ticket.next_id - 1
+
+
+for _ in range(3):
+    ticket = Ticket()
+    print(f"Ticket #{ticket.id}")
+print(f"{Ticket.issued()} tickets issued")
+=== static-members js
+class Ticket {
+  static nextId = 1; // static: نسخة واحدة للـ class كله
+
+  constructor() {
+    this.id = Ticket.nextId++; // عادية: نسخة لكل object
+  }
+
+  static issued() {
+    return Ticket.nextId - 1;
+  }
+}
+
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+console.log(`${Ticket.issued()} tickets issued`);
+=== static-members ts
+class Ticket {
+  private static nextId: number = 1; // static: نسخة واحدة للـ class كله
+  id: number; // عادية: نسخة لكل object
+
+  constructor() {
+    this.id = Ticket.nextId++;
+  }
+
+  static issued(): number {
+    return Ticket.nextId - 1;
+  }
+}
+
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+console.log(`${Ticket.issued()} tickets issued`);
+=== static-members java
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) {
+            Ticket ticket = new Ticket();
+            System.out.println("Ticket #" + ticket.id);
+        }
+        System.out.println(Ticket.issued() + " tickets issued");
+    }
+}
+
+class Ticket {
+    private static int nextId = 1; // static: نسخة واحدة للـ class كله
+    int id;                        // عادية: نسخة لكل object
+
+    Ticket() {
+        this.id = nextId++;
+    }
+
+    static int issued() {
+        return nextId - 1;
+    }
+}
+=== static-members cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            Ticket ticket = new Ticket();
+            Console.WriteLine("Ticket #" + ticket.Id);
+        }
+        Console.WriteLine(Ticket.Issued() + " tickets issued");
+    }
+}
+
+class Ticket
+{
+    private static int nextId = 1; // static: نسخة واحدة للـ class كله
+    public int Id;                 // عادية: نسخة لكل object
+
+    public Ticket()
+    {
+        Id = nextId++;
+    }
+
+    public static int Issued()
+    {
+        return nextId - 1;
+    }
+}
+=== static-members cpp
+#include <iostream>
+
+class Ticket {
+    inline static int nextId = 1; // static: نسخة واحدة للـ class كله
+
+public:
+    int id; // عادية: نسخة لكل object
+
+    Ticket() : id(nextId++) {}
+
+    static int issued() {
+        return nextId - 1;
+    }
+};
+
+int main() {
+    for (int i = 0; i < 3; i++) {
+        Ticket ticket;
+        std::cout << "Ticket #" << ticket.id << "\n";
+    }
+    std::cout << Ticket::issued() << " tickets issued\n";
+}
+=== static-members~ch php
+<?php
+// >>> اكتب class اسمه Ticket (id تلقائي + issued() static)
+class Ticket {
+    private static int $nextId = 1;
+    public int $id;
+
+    public function __construct() {
+        $this->id = self::$nextId++;
+    }
+
+    public static function issued(): int {
+        return self::$nextId - 1;
+    }
+}
+// <<<
+
+new Ticket();
+new Ticket();
+$last = new Ticket();
+echo $last->id, PHP_EOL;
+echo Ticket::issued(), PHP_EOL;
+=== static-members~ch python
+# >>> اكتب class اسمه Ticket (id تلقائي + issued() static)
+class Ticket:
+    next_id = 1
+
+    def __init__(self):
+        self.id = Ticket.next_id
+        Ticket.next_id += 1
+
+    @staticmethod
+    def issued():
+        return Ticket.next_id - 1
+# <<<
+
+
+Ticket()
+Ticket()
+last = Ticket()
+print(last.id)
+print(Ticket.issued())
+=== static-members~ch js
+// >>> اكتب class اسمه Ticket (id تلقائي + issued() static)
+class Ticket {
+  static nextId = 1;
+
+  constructor() {
+    this.id = Ticket.nextId++;
+  }
+
+  static issued() {
+    return Ticket.nextId - 1;
+  }
+}
+// <<<
+
+new Ticket();
+new Ticket();
+const last = new Ticket();
+console.log(last.id);
+console.log(Ticket.issued());
+=== static-members~ch ts
+// >>> اكتب class اسمه Ticket (id تلقائي + issued() static)
+class Ticket {
+  private static nextId: number = 1;
+  id: number;
+
+  constructor() {
+    this.id = Ticket.nextId++;
+  }
+
+  static issued(): number {
+    return Ticket.nextId - 1;
+  }
+}
+// <<<
+
+new Ticket();
+new Ticket();
+const last = new Ticket();
+console.log(last.id);
+console.log(Ticket.issued());
+=== static-members~ch java
+public class Main {
+    public static void main(String[] args) {
+        new Ticket();
+        new Ticket();
+        Ticket last = new Ticket();
+        System.out.println(last.id);
+        System.out.println(Ticket.issued());
+    }
+}
+
+// >>> اكتب class اسمه Ticket (id تلقائي + issued() static)
+class Ticket {
+    private static int nextId = 1;
+    int id;
+
+    Ticket() {
+        this.id = nextId++;
+    }
+
+    static int issued() {
+        return nextId - 1;
+    }
+}
+// <<<
+=== static-members~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        new Ticket();
+        new Ticket();
+        Ticket last = new Ticket();
+        Console.WriteLine(last.Id);
+        Console.WriteLine(Ticket.Issued());
+    }
+}
+
+// >>> اكتب class اسمه Ticket (id تلقائي + Issued() static)
+class Ticket
+{
+    private static int nextId = 1;
+    public int Id;
+
+    public Ticket()
+    {
+        Id = nextId++;
+    }
+
+    public static int Issued()
+    {
+        return nextId - 1;
+    }
+}
+// <<<
+=== static-members~ch cpp
+#include <iostream>
+
+// >>> اكتب class اسمه Ticket (id تلقائي + issued() static)
+class Ticket {
+    inline static int nextId = 1;
+
+public:
+    int id;
+
+    Ticket() : id(nextId++) {}
+
+    static int issued() {
+        return nextId - 1;
+    }
+};
+// <<<
+
+int main() {
+    Ticket a;
+    Ticket b;
+    Ticket last;
+    std::cout << last.id << "\n";
+    std::cout << Ticket::issued() << "\n";
+}
+=== access-modifiers php
+<?php
+class BankAccount {
+    private int $balance; // private: الـ class بس يشوفها
+
+    public function __construct(int $opening) {
+        $this->balance = $opening;
+    }
+
+    public function deposit(int $n): int {
+        $this->balance += $n;
+        return $this->balance;
+    }
+
+    public function withdraw(int $n): bool {
+        if ($n > $this->balance) {
+            return false;
+        }
+        $this->balance -= $n;
+        return true;
+    }
+
+    public function balance(): int {
+        return $this->balance;
+    }
+}
+
+$acc = new BankAccount(1000);
+// $acc->balance = -500;  // Error: الخاصية private
+echo "deposit 500: ", $acc->deposit(500), PHP_EOL;
+echo "withdraw 300: ", $acc->withdraw(300) ? "ok" : "rejected", PHP_EOL;
+echo "withdraw 5000: ", $acc->withdraw(5000) ? "ok" : "rejected", PHP_EOL;
+echo "balance: ", $acc->balance(), PHP_EOL;
+=== access-modifiers python
+class BankAccount:
+    def __init__(self, opening):
+        self.__balance = opening  # __ قبل الاسم: private (الاسم بيتبدّل جوه)
+
+    def deposit(self, n):
+        self.__balance += n
+        return self.__balance
+
+    def withdraw(self, n):
+        if n > self.__balance:
+            return False
+        self.__balance -= n
+        return True
+
+    def balance(self):
+        return self.__balance
+
+
+acc = BankAccount(1000)
+# acc.__balance = -500  # مش هيغيّر الرصيد: الاسم اتبدّل جوه الـ class
+print("deposit 500:", acc.deposit(500))
+print("withdraw 300:", "ok" if acc.withdraw(300) else "rejected")
+print("withdraw 5000:", "ok" if acc.withdraw(5000) else "rejected")
+print("balance:", acc.balance())
+=== access-modifiers js
+class BankAccount {
+  #balance; // # قبل الاسم: private
+
+  constructor(opening) {
+    this.#balance = opening;
+  }
+
+  deposit(n) {
+    this.#balance += n;
+    return this.#balance;
+  }
+
+  withdraw(n) {
+    if (n > this.#balance) {
+      return false;
+    }
+    this.#balance -= n;
+    return true;
+  }
+
+  balance() {
+    return this.#balance;
+  }
+}
+
+const acc = new BankAccount(1000);
+// acc.#balance = -500;  // SyntaxError: الخاصية private
+console.log("deposit 500: " + acc.deposit(500));
+console.log("withdraw 300: " + (acc.withdraw(300) ? "ok" : "rejected"));
+console.log("withdraw 5000: " + (acc.withdraw(5000) ? "ok" : "rejected"));
+console.log("balance: " + acc.balance());
+=== access-modifiers ts
+class BankAccount {
+  private balanceValue: number; // private: الـ class بس يشوفها
+
+  constructor(opening: number) {
+    this.balanceValue = opening;
+  }
+
+  deposit(n: number): number {
+    this.balanceValue += n;
+    return this.balanceValue;
+  }
+
+  withdraw(n: number): boolean {
+    if (n > this.balanceValue) {
+      return false;
+    }
+    this.balanceValue -= n;
+    return true;
+  }
+
+  balance(): number {
+    return this.balanceValue;
+  }
+}
+
+const acc = new BankAccount(1000);
+// acc.balanceValue = -500;  // Error: Property is private
+console.log("deposit 500: " + acc.deposit(500));
+console.log("withdraw 300: " + (acc.withdraw(300) ? "ok" : "rejected"));
+console.log("withdraw 5000: " + (acc.withdraw(5000) ? "ok" : "rejected"));
+console.log("balance: " + acc.balance());
+=== access-modifiers java
+public class Main {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount(1000);
+        // acc.balance = -500;  // Error: الخاصية private
+        System.out.println("deposit 500: " + acc.deposit(500));
+        System.out.println("withdraw 300: " + (acc.withdraw(300) ? "ok" : "rejected"));
+        System.out.println("withdraw 5000: " + (acc.withdraw(5000) ? "ok" : "rejected"));
+        System.out.println("balance: " + acc.balance());
+    }
+}
+
+class BankAccount {
+    private int balance; // private: الـ class بس يشوفها
+
+    BankAccount(int opening) {
+        this.balance = opening;
+    }
+
+    int deposit(int n) {
+        balance += n;
+        return balance;
+    }
+
+    boolean withdraw(int n) {
+        if (n > balance) {
+            return false;
+        }
+        balance -= n;
+        return true;
+    }
+
+    int balance() {
+        return balance;
+    }
+}
+=== access-modifiers cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        BankAccount acc = new BankAccount(1000);
+        // acc.balance = -500;  // Error: الخاصية private
+        Console.WriteLine("deposit 500: " + acc.Deposit(500));
+        Console.WriteLine("withdraw 300: " + (acc.Withdraw(300) ? "ok" : "rejected"));
+        Console.WriteLine("withdraw 5000: " + (acc.Withdraw(5000) ? "ok" : "rejected"));
+        Console.WriteLine("balance: " + acc.Balance());
+    }
+}
+
+class BankAccount
+{
+    private int balance; // private: الـ class بس يشوفها
+
+    public BankAccount(int opening)
+    {
+        balance = opening;
+    }
+
+    public int Deposit(int n)
+    {
+        balance += n;
+        return balance;
+    }
+
+    public bool Withdraw(int n)
+    {
+        if (n > balance)
+        {
+            return false;
+        }
+        balance -= n;
+        return true;
+    }
+
+    public int Balance()
+    {
+        return balance;
+    }
+}
+=== access-modifiers cpp
+#include <iostream>
+
+class BankAccount {
+    int balance_; // private: الـ class بس يشوفها (الافتراضي في class)
+
+public:
+    BankAccount(int opening) : balance_(opening) {}
+
+    int deposit(int n) {
+        balance_ += n;
+        return balance_;
+    }
+
+    bool withdraw(int n) {
+        if (n > balance_) {
+            return false;
+        }
+        balance_ -= n;
+        return true;
+    }
+
+    int balance() const { return balance_; }
+};
+
+int main() {
+    BankAccount acc(1000);
+    // acc.balance_ = -500;  // Error: الخاصية private
+    std::cout << "deposit 500: " << acc.deposit(500) << "\n";
+    std::cout << "withdraw 300: " << (acc.withdraw(300) ? "ok" : "rejected") << "\n";
+    std::cout << "withdraw 5000: " << (acc.withdraw(5000) ? "ok" : "rejected") << "\n";
+    std::cout << "balance: " << acc.balance() << "\n";
+}
+=== access-modifiers~ch php
+<?php
+class BankAccount {
+    private int $balance = 1000;
+
+    // >>> اكتب withdraw: تطرح لو الرصيد يكفي وترجّع true، وإلا false
+    public function withdraw(int $n): bool {
+        if ($n > $this->balance) {
+            return false;
+        }
+        $this->balance -= $n;
+        return true;
+    }
+    // <<<
+
+    public function balance(): int {
+        return $this->balance;
+    }
+}
+
+$acc = new BankAccount();
+echo "withdraw 300: ", $acc->withdraw(300) ? "ok" : "rejected", PHP_EOL;
+echo "withdraw 900: ", $acc->withdraw(900) ? "ok" : "rejected", PHP_EOL;
+echo "balance: ", $acc->balance(), PHP_EOL;
+=== access-modifiers~ch python
+class BankAccount:
+    def __init__(self):
+        self.__balance = 1000
+
+    # >>> اكتب withdraw: تطرح لو الرصيد يكفي وترجّع True، وإلا False
+    def withdraw(self, n):
+        if n > self.__balance:
+            return False
+        self.__balance -= n
+        return True
+    # <<<
+
+    def balance(self):
+        return self.__balance
+
+
+acc = BankAccount()
+print("withdraw 300:", "ok" if acc.withdraw(300) else "rejected")
+print("withdraw 900:", "ok" if acc.withdraw(900) else "rejected")
+print("balance:", acc.balance())
+=== access-modifiers~ch js
+class BankAccount {
+  #balance = 1000;
+
+  // >>> اكتب withdraw: تطرح لو الرصيد يكفي وترجّع true، وإلا false
+  withdraw(n) {
+    if (n > this.#balance) {
+      return false;
+    }
+    this.#balance -= n;
+    return true;
+  }
+  // <<<
+
+  balance() {
+    return this.#balance;
+  }
+}
+
+const acc = new BankAccount();
+console.log("withdraw 300: " + (acc.withdraw(300) ? "ok" : "rejected"));
+console.log("withdraw 900: " + (acc.withdraw(900) ? "ok" : "rejected"));
+console.log("balance: " + acc.balance());
+=== access-modifiers~ch ts
+class BankAccount {
+  private balanceValue: number = 1000;
+
+  // >>> اكتب withdraw: تطرح لو الرصيد يكفي وترجّع true، وإلا false
+  withdraw(n: number): boolean {
+    if (n > this.balanceValue) {
+      return false;
+    }
+    this.balanceValue -= n;
+    return true;
+  }
+  // <<<
+
+  balance(): number {
+    return this.balanceValue;
+  }
+}
+
+const acc = new BankAccount();
+console.log("withdraw 300: " + (acc.withdraw(300) ? "ok" : "rejected"));
+console.log("withdraw 900: " + (acc.withdraw(900) ? "ok" : "rejected"));
+console.log("balance: " + acc.balance());
+=== access-modifiers~ch java
+public class Main {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount();
+        System.out.println("withdraw 300: " + (acc.withdraw(300) ? "ok" : "rejected"));
+        System.out.println("withdraw 900: " + (acc.withdraw(900) ? "ok" : "rejected"));
+        System.out.println("balance: " + acc.balance());
+    }
+}
+
+class BankAccount {
+    private int balance = 1000;
+
+    // >>> اكتب withdraw: تطرح لو الرصيد يكفي وترجّع true، وإلا false
+    boolean withdraw(int n) {
+        if (n > balance) {
+            return false;
+        }
+        balance -= n;
+        return true;
+    }
+    // <<<
+
+    int balance() {
+        return balance;
+    }
+}
+=== access-modifiers~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        BankAccount acc = new BankAccount();
+        Console.WriteLine("withdraw 300: " + (acc.Withdraw(300) ? "ok" : "rejected"));
+        Console.WriteLine("withdraw 900: " + (acc.Withdraw(900) ? "ok" : "rejected"));
+        Console.WriteLine("balance: " + acc.Balance());
+    }
+}
+
+class BankAccount
+{
+    private int balance = 1000;
+
+    // >>> اكتب Withdraw: تطرح لو الرصيد يكفي وترجّع true، وإلا false
+    public bool Withdraw(int n)
+    {
+        if (n > balance)
+        {
+            return false;
+        }
+        balance -= n;
+        return true;
+    }
+    // <<<
+
+    public int Balance()
+    {
+        return balance;
+    }
+}
+=== access-modifiers~ch cpp
+#include <iostream>
+
+class BankAccount {
+    int balance_ = 1000;
+
+public:
+    // >>> اكتب withdraw: تطرح لو الرصيد يكفي وترجّع true، وإلا false
+    bool withdraw(int n) {
+        if (n > balance_) {
+            return false;
+        }
+        balance_ -= n;
+        return true;
+    }
+    // <<<
+
+    int balance() const { return balance_; }
+};
+
+int main() {
+    BankAccount acc;
+    std::cout << "withdraw 300: " << (acc.withdraw(300) ? "ok" : "rejected") << "\n";
+    std::cout << "withdraw 900: " << (acc.withdraw(900) ? "ok" : "rejected") << "\n";
+    std::cout << "balance: " << acc.balance() << "\n";
+}
+=== getters-setters php
+<?php
+class Person {
+    private int $age;
+
+    public function __construct(int $age) {
+        $this->age = $age;
+    }
+
+    public function getAge(): int {
+        return $this->age;
+    }
+
+    // الـ setter بيتحقق قبل ما يخزّن
+    public function setAge(int $value): void {
+        if ($value >= 0 && $value <= 150) {
+            $this->age = $value;
+        }
+    }
+}
+
+$p = new Person(20);
+echo "age = ", $p->getAge(), PHP_EOL;
+$p->setAge(30);
+echo "age = ", $p->getAge(), PHP_EOL;
+$p->setAge(-5); // مرفوض
+echo "age = ", $p->getAge(), PHP_EOL;
+=== getters-setters python
+class Person:
+    def __init__(self, age):
+        self._age = age
+
+    @property
+    def age(self):  # getter
+        return self._age
+
+    @age.setter
+    def age(self, value):  # الـ setter بيتحقق قبل ما يخزّن
+        if 0 <= value <= 150:
+            self._age = value
+
+
+p = Person(20)
+print("age =", p.age)
+p.age = 30
+print("age =", p.age)
+p.age = -5  # مرفوض
+print("age =", p.age)
+=== getters-setters js
+class Person {
+  #age;
+
+  constructor(age) {
+    this.#age = age;
+  }
+
+  get age() {
+    return this.#age;
+  }
+
+  // الـ setter بيتحقق قبل ما يخزّن
+  set age(value) {
+    if (value >= 0 && value <= 150) {
+      this.#age = value;
+    }
+  }
+}
+
+const p = new Person(20);
+console.log("age = " + p.age);
+p.age = 30;
+console.log("age = " + p.age);
+p.age = -5; // مرفوض
+console.log("age = " + p.age);
+=== getters-setters ts
+class Person {
+  private ageValue: number;
+
+  constructor(age: number) {
+    this.ageValue = age;
+  }
+
+  get age(): number {
+    return this.ageValue;
+  }
+
+  // الـ setter بيتحقق قبل ما يخزّن
+  set age(value: number) {
+    if (value >= 0 && value <= 150) {
+      this.ageValue = value;
+    }
+  }
+}
+
+const p = new Person(20);
+console.log("age = " + p.age);
+p.age = 30;
+console.log("age = " + p.age);
+p.age = -5; // مرفوض
+console.log("age = " + p.age);
+=== getters-setters java
+public class Main {
+    public static void main(String[] args) {
+        Person p = new Person(20);
+        System.out.println("age = " + p.getAge());
+        p.setAge(30);
+        System.out.println("age = " + p.getAge());
+        p.setAge(-5); // مرفوض
+        System.out.println("age = " + p.getAge());
+    }
+}
+
+class Person {
+    private int age;
+
+    Person(int age) {
+        this.age = age;
+    }
+
+    int getAge() {
+        return age;
+    }
+
+    // الـ setter بيتحقق قبل ما يخزّن
+    void setAge(int value) {
+        if (value >= 0 && value <= 150) {
+            this.age = value;
+        }
+    }
+}
+=== getters-setters cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Person p = new Person(20);
+        Console.WriteLine("age = " + p.Age);
+        p.Age = 30;
+        Console.WriteLine("age = " + p.Age);
+        p.Age = -5; // مرفوض
+        Console.WriteLine("age = " + p.Age);
+    }
+}
+
+class Person
+{
+    private int age;
+
+    public Person(int age)
+    {
+        this.age = age;
+    }
+
+    // property: getter و setter بشكل خاصية
+    public int Age
+    {
+        get { return age; }
+        set
+        {
+            if (value >= 0 && value <= 150)
+            {
+                age = value;
+            }
+        }
+    }
+}
+=== getters-setters cpp
+#include <iostream>
+
+class Person {
+    int age_;
+
+public:
+    Person(int age) : age_(age) {}
+
+    int age() const { return age_; }
+
+    // الـ setter بيتحقق قبل ما يخزّن
+    void setAge(int value) {
+        if (value >= 0 && value <= 150) {
+            age_ = value;
+        }
+    }
+};
+
+int main() {
+    Person p(20);
+    std::cout << "age = " << p.age() << "\n";
+    p.setAge(30);
+    std::cout << "age = " << p.age() << "\n";
+    p.setAge(-5); // مرفوض
+    std::cout << "age = " << p.age() << "\n";
+}
+=== getters-setters~ch php
+<?php
+class Person {
+    private int $age = 20;
+
+    public function getAge(): int {
+        return $this->age;
+    }
+
+    // >>> اكتب setAge: تقبل القيمة لو بين 0 و 150 بس
+    public function setAge(int $value): void {
+        if ($value >= 0 && $value <= 150) {
+            $this->age = $value;
+        }
+    }
+    // <<<
+}
+
+$p = new Person();
+foreach ([30, -5, 200, 150] as $value) {
+    $p->setAge($value);
+    echo $p->getAge(), PHP_EOL;
+}
+=== getters-setters~ch python
+class Person:
+    def __init__(self):
+        self._age = 20
+
+    @property
+    def age(self):
+        return self._age
+
+    # >>> اكتب الـ setter: يقبل القيمة لو بين 0 و 150 بس
+    @age.setter
+    def age(self, value):
+        if 0 <= value <= 150:
+            self._age = value
+    # <<<
+
+
+p = Person()
+for value in [30, -5, 200, 150]:
+    p.age = value
+    print(p.age)
+=== getters-setters~ch js
+class Person {
+  #age = 20;
+
+  get age() {
+    return this.#age;
+  }
+
+  // >>> اكتب الـ setter: يقبل القيمة لو بين 0 و 150 بس
+  set age(value) {
+    if (value >= 0 && value <= 150) {
+      this.#age = value;
+    }
+  }
+  // <<<
+}
+
+const p = new Person();
+for (const value of [30, -5, 200, 150]) {
+  p.age = value;
+  console.log(p.age);
+}
+=== getters-setters~ch ts
+class Person {
+  private ageValue: number = 20;
+
+  get age(): number {
+    return this.ageValue;
+  }
+
+  // >>> اكتب الـ setter: يقبل القيمة لو بين 0 و 150 بس
+  set age(value: number) {
+    if (value >= 0 && value <= 150) {
+      this.ageValue = value;
+    }
+  }
+  // <<<
+}
+
+const p = new Person();
+for (const value of [30, -5, 200, 150]) {
+  p.age = value;
+  console.log(p.age);
+}
+=== getters-setters~ch java
+public class Main {
+    public static void main(String[] args) {
+        Person p = new Person();
+        int[] values = {30, -5, 200, 150};
+        for (int value : values) {
+            p.setAge(value);
+            System.out.println(p.getAge());
+        }
+    }
+}
+
+class Person {
+    private int age = 20;
+
+    int getAge() {
+        return age;
+    }
+
+    // >>> اكتب setAge: تقبل القيمة لو بين 0 و 150 بس
+    void setAge(int value) {
+        if (value >= 0 && value <= 150) {
+            this.age = value;
+        }
+    }
+    // <<<
+}
+=== getters-setters~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Person p = new Person();
+        int[] values = { 30, -5, 200, 150 };
+        foreach (int value in values)
+        {
+            p.Age = value;
+            Console.WriteLine(p.Age);
+        }
+    }
+}
+
+class Person
+{
+    private int age = 20;
+
+    // >>> اكتب الـ property: get بيرجّع، و set يقبل القيمة لو بين 0 و 150 بس
+    public int Age
+    {
+        get { return age; }
+        set
+        {
+            if (value >= 0 && value <= 150)
+            {
+                age = value;
+            }
+        }
+    }
+    // <<<
+}
+=== getters-setters~ch cpp
+#include <iostream>
+
+class Person {
+    int age_ = 20;
+
+public:
+    int age() const { return age_; }
+
+    // >>> اكتب setAge: تقبل القيمة لو بين 0 و 150 بس
+    void setAge(int value) {
+        if (value >= 0 && value <= 150) {
+            age_ = value;
+        }
+    }
+    // <<<
+};
+
+int main() {
+    Person p;
+    for (int value : {30, -5, 200, 150}) {
+        p.setAge(value);
+        std::cout << p.age() << "\n";
+    }
+}

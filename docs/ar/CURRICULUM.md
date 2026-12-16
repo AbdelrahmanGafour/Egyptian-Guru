@@ -1,5 +1,54 @@
 # المنهج
-كل الـ 69 درس بالترتيب اللي الموقع بيعرضه بيه. كل درس فيه رسمة للمشكلة ورسمة للحل وتشبيه وكود أو queries حقيقية بـ output حقيقي واختبار من 3 أسئلة.
+كل الـ 99 درس بالترتيب اللي الموقع بيعرضه بيه. كل درس فيه رسمة للمشكلة ورسمة للحل وتشبيه وكود أو queries حقيقية بـ output حقيقي واختبار من 3 أسئلة.
+
+## البرمجة الكائنية (OOP)
+[افتح الكورس](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/index.html)
+
+### الأساسيات
+| # | الدرس | الصعوبة |
+|---:|---|:--:|
+| 1 | [الـ Class والـ Object](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/classes-objects.html) | ●○○ |
+| 2 | [الخصائص والدوال](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/attributes-methods.html) | ●○○ |
+| 3 | [الـ Constructor](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/constructors.html) | ●○○ |
+| 4 | [الـ this والـ self](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/this-self.html) | ●○○ |
+| 5 | [الـ static](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/static-members.html) | ●●○ |
+| 6 | [public و private](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/access-modifiers.html) | ●○○ |
+| 7 | [الـ getters والـ setters](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/getters-setters.html) | ●●○ |
+
+### الركائز
+| # | الدرس | الصعوبة |
+|---:|---|:--:|
+| 1 | [التغليف](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/encapsulation.html) | ●○○ |
+| 2 | [التجريد](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/abstraction.html) | ●○○ |
+| 3 | [الوراثة](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/inheritance.html) | ●○○ |
+| 4 | [تعدد الأشكال](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/polymorphism.html) | ●●○ |
+| 5 | [إعادة تعريف الدالة](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/overriding.html) | ●●○ |
+| 6 | [تحميل الدوال](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/overloading.html) | ●●○ |
+| 7 | [الـ abstract class](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/abstract-classes.html) | ●●○ |
+| 8 | [الـ Interface](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/interfaces.html) | ●●○ |
+
+### العلاقات والتصميم
+| # | الدرس | الصعوبة |
+|---:|---|:--:|
+| 1 | [العلاقات بين الـ classes](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/relationships.html) | ●●○ |
+| 2 | [الـ composition بدل الوراثة](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/composition-over-inheritance.html) | ●●○ |
+| 3 | [حقن الاعتماديات](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/dependency-injection.html) | ●●○ |
+| 4 | [الأخطاء والـ exceptions](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/exceptions.html) | ●●○ |
+| 5 | [الـ Generics](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/generics.html) | ●●● |
+| 6 | [الـ Immutability](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/immutability.html) | ●●○ |
+| 7 | [الـ Value Objects](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/value-objects.html) | ●●○ |
+| 8 | [الـ Enum](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/enums.html) | ●○○ |
+| 9 | [المقارنة والنسخ](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/equality-copy.html) | ●●● |
+| 10 | [OOP قصاد Functional](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/oop-vs-functional.html) | ●●● |
+
+### مبادئ SOLID
+| # | الدرس | الصعوبة |
+|---:|---|:--:|
+| 1 | [مسؤولية واحدة (SRP)](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/srp.html) | ●●○ |
+| 2 | [مفتوح للإضافة مقفول للتعديل (OCP)](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/ocp.html) | ●●○ |
+| 3 | [استبدال Liskov (LSP)](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/lsp.html) | ●●● |
+| 4 | [فصل الـ Interfaces (ISP)](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/isp.html) | ●●○ |
+| 5 | [عكس الاعتماديات (DIP)](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/dip.html) | ●●● |
 
 ## أنماط التصميم (Design Patterns)
 [افتح الكورس](https://abdelrahmangafour.github.io/Egyptian-Guru/site/patterns/index.html)

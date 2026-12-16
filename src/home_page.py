@@ -4,6 +4,9 @@ from visuals import icon
 from cartoons import SCENES
 
 COPY = {
+    "oop": ("OOP", "30 درس من الـ class لحد SOLID",
+            "ابدأ من هنا لو الـ OOP لسه مش واضح. كل درس مشكلة في رسمة، وحلها في رسمة بتتشغل، وكود شغال بـ 7 لغات، وتحدي بتحله في الـ playground.",
+            "ابدأ من الصفر", "what-is.html"),
     "patterns": ("Design Patterns", "22 pattern من بتوع الـ OOP",
                  "كل pattern بيبدأ بمشكلة حقيقية، وبعدين الحل في رسمة بتتشغل خطوة خطوة، وdiagram، ومثال شغال بـ PHP و Python و JavaScript و TypeScript و Java و C# و C++.",
                  "ابدأ من الصفر", "what-is.html"),
@@ -29,7 +32,7 @@ def render(courses, all_lessons):
             f'<a class="plain" href="{c.ID}/{first}">{cta}</a></p></div></section>')
     return f"""<header class="hello">
 <h1 dir="ltr">Hello, world!</h1>
-<p class="lead"><strong>Egyptian Guru</strong> بيسهّل عليك تفهم كل اللي محتاج تعرفه عن الـ design patterns والـ SQL والـ refactoring، بالمصري، ومن غير ما تضيع بين الكتب والفيديوهات.</p>
+<p class="lead"><strong>Egyptian Guru</strong> بيسهّل عليك تفهم كل اللي محتاج تعرفه عن الـ OOP والـ design patterns والـ SQL والـ refactoring، بالمصري، ومن غير ما تضيع بين الكتب والفيديوهات.</p>
 <p>الموقع ده بيوريك الصورة الكبيرة: إزاي المواضيع دي بتتقاطع وبتشتغل مع بعض. أغلبها اتخترع من سنين وسنين، ولسه شغال، بس الرابط بينها لسه لغز عند أغلب المبرمجين. وده بالظبط اللي الموقع بيحاول يحله.</p>
 <p class="ps"><b>P.S.</b> المحتوى بيتحدّث باستمرار. كل نقطة ليها رسمة، وكل كود اتجرّب فعلًا، وتقدر تتابع المشروع وتساهم فيه على GitHub.<span class="sign">— Egyptian Guru</span></p>
 </header>
@@ -37,7 +40,7 @@ def render(courses, all_lessons):
 <section class="card progress"><h2>{icon("flag", size=28)} كمّل من حيث وقفت</h2>
 <p>تقدّمك بيتحفظ في المتصفح بتاعك، من غير حساب ولا إيميل. ابدأ من أي كورس تحت.</p>
 <p class="resume" hidden><a class="button" href="#"></a></p><p class="overall" hidden></p>
-<p><a class="cta" href="patterns/what-is.html">ابدأ من الصفر »</a></p></section>
+<p><a class="cta" href="oop/what-is.html">ابدأ من الصفر »</a></p></section>
 <section class="card github"><h2>{icon("code", size=28)} المشروع على GitHub</h2>
 <p>الكود والمحتوى مفتوحين. لو لقيت غلطة أو عايز تضيف درس، افتح issue أو ابعت pull request.</p>
 <p><a class="cta" href="https://github.com/AbdelrahmanGafour/Egyptian-Guru" rel="noopener">افتح الريبو على GitHub »</a></p></section>

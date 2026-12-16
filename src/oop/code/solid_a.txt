@@ -1,0 +1,1521 @@
+=== srp php
+<?php
+// كل class له سبب واحد بس يتغير بسببه
+
+// 1) بيحسب (منطق الفاتورة)
+class Invoice {
+    public function __construct(public int $id, private array $prices) {}
+
+    public function total(): int { return array_sum($this->prices); }
+}
+
+// 2) بيعرض (شكل الطباعة)
+class InvoicePrinter {
+    public function format(Invoice $inv): string { return "Invoice #{$inv->id} -> {$inv->total()} EGP"; }
+}
+
+// 3) بيخزّن (التخزين)
+class InvoiceRepository {
+    private array $saved = [];
+
+    public function save(Invoice $inv): void { $this->saved[] = $inv; }
+
+    public function count(): int { return count($this->saved); }
+}
+
+$invoice = new Invoice(1, [100, 50]);
+$printer = new InvoicePrinter();
+$repo = new InvoiceRepository();
+
+echo "total: ", $invoice->total(), PHP_EOL;
+echo $printer->format($invoice), PHP_EOL;
+$repo->save($invoice);
+echo "saved ", $repo->count(), " invoice(s)", PHP_EOL;
+=== srp python
+# كل class له سبب واحد بس يتغير بسببه
+
+
+# 1) بيحسب (منطق الفاتورة)
+class Invoice:
+    def __init__(self, id, prices):
+        self.id = id
+        self.__prices = prices
+
+    def total(self):
+        return sum(self.__prices)
+
+
+# 2) بيعرض (شكل الطباعة)
+class InvoicePrinter:
+    def format(self, inv):
+        return f"Invoice #{inv.id} -> {inv.total()} EGP"
+
+
+# 3) بيخزّن (التخزين)
+class InvoiceRepository:
+    def __init__(self):
+        self.__saved = []
+
+    def save(self, inv):
+        self.__saved.append(inv)
+
+    def count(self):
+        return len(self.__saved)
+
+
+invoice = Invoice(1, [100, 50])
+printer = InvoicePrinter()
+repo = InvoiceRepository()
+
+print("total:", invoice.total())
+print(printer.format(invoice))
+repo.save(invoice)
+print("saved", repo.count(), "invoice(s)")
+=== srp js
+// كل class له سبب واحد بس يتغير بسببه
+
+// 1) بيحسب (منطق الفاتورة)
+class Invoice {
+  #prices;
+
+  constructor(id, prices) {
+    this.id = id;
+    this.#prices = prices;
+  }
+
+  total() { return this.#prices.reduce((a, b) => a + b, 0); }
+}
+
+// 2) بيعرض (شكل الطباعة)
+class InvoicePrinter {
+  format(inv) { return `Invoice #${inv.id} -> ${inv.total()} EGP`; }
+}
+
+// 3) بيخزّن (التخزين)
+class InvoiceRepository {
+  #saved = [];
+
+  save(inv) { this.#saved.push(inv); }
+
+  count() { return this.#saved.length; }
+}
+
+const invoice = new Invoice(1, [100, 50]);
+const printer = new InvoicePrinter();
+const repo = new InvoiceRepository();
+
+console.log("total: " + invoice.total());
+console.log(printer.format(invoice));
+repo.save(invoice);
+console.log("saved " + repo.count() + " invoice(s)");
+=== srp ts
+// كل class له سبب واحد بس يتغير بسببه
+
+// 1) بيحسب (منطق الفاتورة)
+class Invoice {
+  id: number;
+  private prices: number[];
+
+  constructor(id: number, prices: number[]) {
+    this.id = id;
+    this.prices = prices;
+  }
+
+  total(): number { return this.prices.reduce((a, b) => a + b, 0); }
+}
+
+// 2) بيعرض (شكل الطباعة)
+class InvoicePrinter {
+  format(inv: Invoice): string { return `Invoice #${inv.id} -> ${inv.total()} EGP`; }
+}
+
+// 3) بيخزّن (التخزين)
+class InvoiceRepository {
+  private saved: Invoice[] = [];
+
+  save(inv: Invoice): void { this.saved.push(inv); }
+
+  count(): number { return this.saved.length; }
+}
+
+const invoice = new Invoice(1, [100, 50]);
+const printer = new InvoicePrinter();
+const repo = new InvoiceRepository();
+
+console.log("total: " + invoice.total());
+console.log(printer.format(invoice));
+repo.save(invoice);
+console.log("saved " + repo.count() + " invoice(s)");
+=== srp java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Invoice invoice = new Invoice(1, new int[] {100, 50});
+        InvoicePrinter printer = new InvoicePrinter();
+        InvoiceRepository repo = new InvoiceRepository();
+
+        System.out.println("total: " + invoice.total());
+        System.out.println(printer.format(invoice));
+        repo.save(invoice);
+        System.out.println("saved " + repo.count() + " invoice(s)");
+    }
+}
+
+// كل class له سبب واحد بس يتغير بسببه
+
+// 1) بيحسب (منطق الفاتورة)
+class Invoice {
+    final int id;
+    private final int[] prices;
+
+    Invoice(int id, int[] prices) {
+        this.id = id;
+        this.prices = prices;
+    }
+
+    int total() {
+        int sum = 0;
+        for (int p : prices) { sum += p; }
+        return sum;
+    }
+}
+
+// 2) بيعرض (شكل الطباعة)
+class InvoicePrinter {
+    String format(Invoice inv) { return "Invoice #" + inv.id + " -> " + inv.total() + " EGP"; }
+}
+
+// 3) بيخزّن (التخزين)
+class InvoiceRepository {
+    private final List<Invoice> saved = new ArrayList<>();
+
+    void save(Invoice inv) { saved.add(inv); }
+
+    int count() { return saved.size(); }
+}
+=== srp cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Invoice invoice = new Invoice(1, new int[] { 100, 50 });
+        InvoicePrinter printer = new InvoicePrinter();
+        InvoiceRepository repo = new InvoiceRepository();
+
+        Console.WriteLine("total: " + invoice.Total());
+        Console.WriteLine(printer.Format(invoice));
+        repo.Save(invoice);
+        Console.WriteLine("saved " + repo.Count() + " invoice(s)");
+    }
+}
+
+// كل class له سبب واحد بس يتغير بسببه
+
+// 1) بيحسب (منطق الفاتورة)
+class Invoice
+{
+    public readonly int Id;
+    private readonly int[] prices;
+
+    public Invoice(int id, int[] prices)
+    {
+        Id = id;
+        this.prices = prices;
+    }
+
+    public int Total()
+    {
+        int sum = 0;
+        foreach (int p in prices) { sum += p; }
+        return sum;
+    }
+}
+
+// 2) بيعرض (شكل الطباعة)
+class InvoicePrinter
+{
+    public string Format(Invoice inv) { return "Invoice #" + inv.Id + " -> " + inv.Total() + " EGP"; }
+}
+
+// 3) بيخزّن (التخزين)
+class InvoiceRepository
+{
+    private readonly List<Invoice> saved = new List<Invoice>();
+
+    public void Save(Invoice inv) { saved.Add(inv); }
+
+    public int Count() { return saved.Count; }
+}
+=== srp cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+// كل class له سبب واحد بس يتغير بسببه
+
+// 1) بيحسب (منطق الفاتورة)
+class Invoice {
+    int id_;
+    std::vector<int> prices_;
+
+public:
+    Invoice(int id, std::vector<int> prices) : id_(id), prices_(prices) {}
+
+    int id() const { return id_; }
+
+    int total() const {
+        int sum = 0;
+        for (int p : prices_) { sum += p; }
+        return sum;
+    }
+};
+
+// 2) بيعرض (شكل الطباعة)
+class InvoicePrinter {
+public:
+    std::string format(const Invoice& inv) const {
+        return "Invoice #" + std::to_string(inv.id()) + " -> " + std::to_string(inv.total()) + " EGP";
+    }
+};
+
+// 3) بيخزّن (التخزين)
+class InvoiceRepository {
+    std::vector<Invoice> saved_;
+
+public:
+    void save(const Invoice& inv) { saved_.push_back(inv); }
+
+    int count() const { return static_cast<int>(saved_.size()); }
+};
+
+int main() {
+    Invoice invoice(1, {100, 50});
+    InvoicePrinter printer;
+    InvoiceRepository repo;
+
+    std::cout << "total: " << invoice.total() << "\n";
+    std::cout << printer.format(invoice) << "\n";
+    repo.save(invoice);
+    std::cout << "saved " << repo.count() << " invoice(s)\n";
+}
+=== srp~ch php
+<?php
+class Report {
+    public function __construct(public string $title, public int $lines) {}
+}
+
+// >>> اكتب ReportPrinter: format(Report) بترجّع "Report: العنوان (N lines)"
+class ReportPrinter {
+    public function format(Report $r): string {
+        return "Report: {$r->title} ({$r->lines} lines)";
+    }
+}
+// <<<
+
+$printer = new ReportPrinter();
+echo $printer->format(new Report("Sales", 3)), PHP_EOL;
+echo $printer->format(new Report("Users", 10)), PHP_EOL;
+=== srp~ch python
+class Report:
+    def __init__(self, title, lines):
+        self.title = title
+        self.lines = lines
+
+
+# >>> اكتب ReportPrinter: format(report) بترجّع "Report: العنوان (N lines)"
+class ReportPrinter:
+    def format(self, r):
+        return f"Report: {r.title} ({r.lines} lines)"
+# <<<
+
+
+printer = ReportPrinter()
+print(printer.format(Report("Sales", 3)))
+print(printer.format(Report("Users", 10)))
+=== srp~ch js
+class Report {
+  constructor(title, lines) {
+    this.title = title;
+    this.lines = lines;
+  }
+}
+
+// >>> اكتب ReportPrinter: format(report) بترجّع "Report: العنوان (N lines)"
+class ReportPrinter {
+  format(r) {
+    return `Report: ${r.title} (${r.lines} lines)`;
+  }
+}
+// <<<
+
+const printer = new ReportPrinter();
+console.log(printer.format(new Report("Sales", 3)));
+console.log(printer.format(new Report("Users", 10)));
+=== srp~ch ts
+class Report {
+  title: string;
+  lines: number;
+
+  constructor(title: string, lines: number) {
+    this.title = title;
+    this.lines = lines;
+  }
+}
+
+// >>> اكتب ReportPrinter: format(report) بترجّع "Report: العنوان (N lines)"
+class ReportPrinter {
+  format(r: Report): string {
+    return `Report: ${r.title} (${r.lines} lines)`;
+  }
+}
+// <<<
+
+const printer = new ReportPrinter();
+console.log(printer.format(new Report("Sales", 3)));
+console.log(printer.format(new Report("Users", 10)));
+=== srp~ch java
+public class Main {
+    public static void main(String[] args) {
+        ReportPrinter printer = new ReportPrinter();
+        System.out.println(printer.format(new Report("Sales", 3)));
+        System.out.println(printer.format(new Report("Users", 10)));
+    }
+}
+
+class Report {
+    final String title;
+    final int lines;
+
+    Report(String title, int lines) {
+        this.title = title;
+        this.lines = lines;
+    }
+}
+
+// >>> اكتب ReportPrinter: format(report) بترجّع "Report: العنوان (N lines)"
+class ReportPrinter {
+    String format(Report r) {
+        return "Report: " + r.title + " (" + r.lines + " lines)";
+    }
+}
+// <<<
+=== srp~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        ReportPrinter printer = new ReportPrinter();
+        Console.WriteLine(printer.Format(new Report("Sales", 3)));
+        Console.WriteLine(printer.Format(new Report("Users", 10)));
+    }
+}
+
+class Report
+{
+    public readonly string Title;
+    public readonly int Lines;
+
+    public Report(string title, int lines)
+    {
+        Title = title;
+        Lines = lines;
+    }
+}
+
+// >>> اكتب ReportPrinter: Format(report) بترجّع "Report: العنوان (N lines)"
+class ReportPrinter
+{
+    public string Format(Report r)
+    {
+        return "Report: " + r.Title + " (" + r.Lines + " lines)";
+    }
+}
+// <<<
+=== srp~ch cpp
+#include <iostream>
+#include <string>
+
+class Report {
+public:
+    std::string title;
+    int lines;
+
+    Report(std::string title, int lines) : title(title), lines(lines) {}
+};
+
+// >>> اكتب ReportPrinter: format(report) بترجّع "Report: العنوان (N lines)"
+class ReportPrinter {
+public:
+    std::string format(const Report& r) const {
+        return "Report: " + r.title + " (" + std::to_string(r.lines) + " lines)";
+    }
+};
+// <<<
+
+int main() {
+    ReportPrinter printer;
+    std::cout << printer.format(Report("Sales", 3)) << "\n";
+    std::cout << printer.format(Report("Users", 10)) << "\n";
+}
+=== ocp php
+<?php
+// مفتوح للإضافة (shape جديد)، مقفول للتعديل (AreaCalculator مبيتغيرش)
+interface Shape {
+    public function name(): string;
+    public function area(): int;
+}
+
+class Rectangle implements Shape {
+    public function __construct(private int $w, private int $h) {}
+    public function name(): string { return "Rectangle"; }
+    public function area(): int { return $this->w * $this->h; }
+}
+
+class Square implements Shape {
+    public function __construct(private int $side) {}
+    public function name(): string { return "Square"; }
+    public function area(): int { return $this->side * $this->side; }
+}
+
+// أضفناه بعدين، من غير ما نلمس أي class تاني
+class Triangle implements Shape {
+    public function __construct(private int $base, private int $height) {}
+    public function name(): string { return "Triangle"; }
+    public function area(): int { return intdiv($this->base * $this->height, 2); }
+}
+
+class AreaCalculator {
+    /** @param Shape[] $shapes */
+    public function total(array $shapes): int {
+        $sum = 0;
+        foreach ($shapes as $s) { $sum += $s->area(); }
+        return $sum;
+    }
+}
+
+$shapes = [new Rectangle(4, 5), new Square(3), new Triangle(6, 4)];
+foreach ($shapes as $s) {
+    echo $s->name(), ": ", $s->area(), PHP_EOL;
+}
+echo "total: ", (new AreaCalculator())->total($shapes), PHP_EOL;
+=== ocp python
+from abc import ABC, abstractmethod
+
+
+# مفتوح للإضافة (shape جديد)، مقفول للتعديل (AreaCalculator مبيتغيرش)
+class Shape(ABC):
+    @abstractmethod
+    def name(self): ...
+
+    @abstractmethod
+    def area(self): ...
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.__w = w
+        self.__h = h
+
+    def name(self):
+        return "Rectangle"
+
+    def area(self):
+        return self.__w * self.__h
+
+
+class Square(Shape):
+    def __init__(self, side):
+        self.__side = side
+
+    def name(self):
+        return "Square"
+
+    def area(self):
+        return self.__side * self.__side
+
+
+# أضفناه بعدين، من غير ما نلمس أي class تاني
+class Triangle(Shape):
+    def __init__(self, base, height):
+        self.__base = base
+        self.__height = height
+
+    def name(self):
+        return "Triangle"
+
+    def area(self):
+        return self.__base * self.__height // 2
+
+
+class AreaCalculator:
+    def total(self, shapes):
+        return sum(s.area() for s in shapes)
+
+
+shapes = [Rectangle(4, 5), Square(3), Triangle(6, 4)]
+for s in shapes:
+    print(f"{s.name()}: {s.area()}")
+print("total:", AreaCalculator().total(shapes))
+=== ocp js
+// مفتوح للإضافة (shape جديد)، مقفول للتعديل (AreaCalculator مبيتغيرش)
+class Rectangle {
+  #w; #h;
+  constructor(w, h) { this.#w = w; this.#h = h; }
+  name() { return "Rectangle"; }
+  area() { return this.#w * this.#h; }
+}
+
+class Square {
+  #side;
+  constructor(side) { this.#side = side; }
+  name() { return "Square"; }
+  area() { return this.#side * this.#side; }
+}
+
+// أضفناه بعدين، من غير ما نلمس أي class تاني
+class Triangle {
+  #base; #height;
+  constructor(base, height) { this.#base = base; this.#height = height; }
+  name() { return "Triangle"; }
+  area() { return Math.floor((this.#base * this.#height) / 2); }
+}
+
+class AreaCalculator {
+  total(shapes) {
+    let sum = 0;
+    for (const s of shapes) { sum += s.area(); }
+    return sum;
+  }
+}
+
+const shapes = [new Rectangle(4, 5), new Square(3), new Triangle(6, 4)];
+for (const s of shapes) {
+  console.log(`${s.name()}: ${s.area()}`);
+}
+console.log("total: " + new AreaCalculator().total(shapes));
+=== ocp ts
+// مفتوح للإضافة (shape جديد)، مقفول للتعديل (AreaCalculator مبيتغيرش)
+interface Shape {
+  name(): string;
+  area(): number;
+}
+
+class Rectangle implements Shape {
+  private w: number;
+  private h: number;
+  constructor(w: number, h: number) { this.w = w; this.h = h; }
+  name(): string { return "Rectangle"; }
+  area(): number { return this.w * this.h; }
+}
+
+class Square implements Shape {
+  private side: number;
+  constructor(side: number) { this.side = side; }
+  name(): string { return "Square"; }
+  area(): number { return this.side * this.side; }
+}
+
+// أضفناه بعدين، من غير ما نلمس أي class تاني
+class Triangle implements Shape {
+  private base: number;
+  private height: number;
+  constructor(base: number, height: number) { this.base = base; this.height = height; }
+  name(): string { return "Triangle"; }
+  area(): number { return Math.floor((this.base * this.height) / 2); }
+}
+
+class AreaCalculator {
+  total(shapes: Shape[]): number {
+    let sum = 0;
+    for (const s of shapes) { sum += s.area(); }
+    return sum;
+  }
+}
+
+const shapes: Shape[] = [new Rectangle(4, 5), new Square(3), new Triangle(6, 4)];
+for (const s of shapes) {
+  console.log(`${s.name()}: ${s.area()}`);
+}
+console.log("total: " + new AreaCalculator().total(shapes));
+=== ocp java
+public class Main {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Rectangle(4, 5), new Square(3), new Triangle(6, 4) };
+        for (Shape s : shapes) {
+            System.out.println(s.name() + ": " + s.area());
+        }
+        System.out.println("total: " + new AreaCalculator().total(shapes));
+    }
+}
+
+// مفتوح للإضافة (shape جديد)، مقفول للتعديل (AreaCalculator مبيتغيرش)
+interface Shape {
+    String name();
+    int area();
+}
+
+class Rectangle implements Shape {
+    private final int w, h;
+    Rectangle(int w, int h) { this.w = w; this.h = h; }
+    public String name() { return "Rectangle"; }
+    public int area() { return w * h; }
+}
+
+class Square implements Shape {
+    private final int side;
+    Square(int side) { this.side = side; }
+    public String name() { return "Square"; }
+    public int area() { return side * side; }
+}
+
+// أضفناه بعدين، من غير ما نلمس أي class تاني
+class Triangle implements Shape {
+    private final int base, height;
+    Triangle(int base, int height) { this.base = base; this.height = height; }
+    public String name() { return "Triangle"; }
+    public int area() { return base * height / 2; }
+}
+
+class AreaCalculator {
+    int total(Shape[] shapes) {
+        int sum = 0;
+        for (Shape s : shapes) { sum += s.area(); }
+        return sum;
+    }
+}
+=== ocp cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Shape[] shapes = { new Rectangle(4, 5), new Square(3), new Triangle(6, 4) };
+        foreach (Shape s in shapes)
+        {
+            Console.WriteLine(s.Name() + ": " + s.Area());
+        }
+        Console.WriteLine("total: " + new AreaCalculator().Total(shapes));
+    }
+}
+
+// مفتوح للإضافة (shape جديد)، مقفول للتعديل (AreaCalculator مبيتغيرش)
+interface Shape
+{
+    string Name();
+    int Area();
+}
+
+class Rectangle : Shape
+{
+    private readonly int w, h;
+    public Rectangle(int w, int h) { this.w = w; this.h = h; }
+    public string Name() { return "Rectangle"; }
+    public int Area() { return w * h; }
+}
+
+class Square : Shape
+{
+    private readonly int side;
+    public Square(int side) { this.side = side; }
+    public string Name() { return "Square"; }
+    public int Area() { return side * side; }
+}
+
+// أضفناه بعدين، من غير ما نلمس أي class تاني
+class Triangle : Shape
+{
+    private readonly int baseLen, height;
+    public Triangle(int baseLen, int height) { this.baseLen = baseLen; this.height = height; }
+    public string Name() { return "Triangle"; }
+    public int Area() { return baseLen * height / 2; }
+}
+
+class AreaCalculator
+{
+    public int Total(Shape[] shapes)
+    {
+        int sum = 0;
+        foreach (Shape s in shapes) { sum += s.Area(); }
+        return sum;
+    }
+}
+=== ocp cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+// مفتوح للإضافة (shape جديد)، مقفول للتعديل (AreaCalculator مبيتغيرش)
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual std::string name() const = 0;
+    virtual int area() const = 0;
+};
+
+class Rectangle : public Shape {
+    int w_, h_;
+
+public:
+    Rectangle(int w, int h) : w_(w), h_(h) {}
+    std::string name() const override { return "Rectangle"; }
+    int area() const override { return w_ * h_; }
+};
+
+class Square : public Shape {
+    int side_;
+
+public:
+    explicit Square(int side) : side_(side) {}
+    std::string name() const override { return "Square"; }
+    int area() const override { return side_ * side_; }
+};
+
+// أضفناه بعدين، من غير ما نلمس أي class تاني
+class Triangle : public Shape {
+    int base_, height_;
+
+public:
+    Triangle(int base, int height) : base_(base), height_(height) {}
+    std::string name() const override { return "Triangle"; }
+    int area() const override { return base_ * height_ / 2; }
+};
+
+class AreaCalculator {
+public:
+    int total(const std::vector<std::unique_ptr<Shape>>& shapes) const {
+        int sum = 0;
+        for (const auto& s : shapes) { sum += s->area(); }
+        return sum;
+    }
+};
+
+int main() {
+    std::vector<std::unique_ptr<Shape>> shapes;
+    shapes.push_back(std::unique_ptr<Shape>(new Rectangle(4, 5)));
+    shapes.push_back(std::unique_ptr<Shape>(new Square(3)));
+    shapes.push_back(std::unique_ptr<Shape>(new Triangle(6, 4)));
+    for (const auto& s : shapes) {
+        std::cout << s->name() << ": " << s->area() << "\n";
+    }
+    std::cout << "total: " << AreaCalculator().total(shapes) << "\n";
+}
+=== ocp~ch php
+<?php
+interface Shape {
+    public function area(): int;
+}
+
+class Rectangle implements Shape {
+    public function __construct(private int $w, private int $h) {}
+    public function area(): int { return $this->w * $this->h; }
+}
+
+// >>> اكتب Triangle تنفّذ Shape: area = القاعدة × الارتفاع ÷ 2
+class Triangle implements Shape {
+    public function __construct(private int $base, private int $height) {}
+    public function area(): int { return intdiv($this->base * $this->height, 2); }
+}
+// <<<
+
+class AreaCalculator {
+    public function total(array $shapes): int {
+        $sum = 0;
+        foreach ($shapes as $s) { $sum += $s->area(); }
+        return $sum;
+    }
+}
+
+$a = new Rectangle(2, 3);
+$b = new Triangle(4, 5);
+echo $a->area(), PHP_EOL;
+echo $b->area(), PHP_EOL;
+echo "total: ", (new AreaCalculator())->total([$a, $b]), PHP_EOL;
+=== ocp~ch python
+from abc import ABC, abstractmethod
+
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self): ...
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.__w = w
+        self.__h = h
+
+    def area(self):
+        return self.__w * self.__h
+
+
+# >>> اكتب Triangle تنفّذ Shape: area = القاعدة × الارتفاع ÷ 2
+class Triangle(Shape):
+    def __init__(self, base, height):
+        self.__base = base
+        self.__height = height
+
+    def area(self):
+        return self.__base * self.__height // 2
+# <<<
+
+
+class AreaCalculator:
+    def total(self, shapes):
+        return sum(s.area() for s in shapes)
+
+
+a = Rectangle(2, 3)
+b = Triangle(4, 5)
+print(a.area())
+print(b.area())
+print("total:", AreaCalculator().total([a, b]))
+=== ocp~ch js
+class Rectangle {
+  #w; #h;
+  constructor(w, h) { this.#w = w; this.#h = h; }
+  area() { return this.#w * this.#h; }
+}
+
+// >>> اكتب Triangle تنفّذ Shape: area = القاعدة × الارتفاع ÷ 2
+class Triangle {
+  #base; #height;
+  constructor(base, height) { this.#base = base; this.#height = height; }
+  area() { return Math.floor((this.#base * this.#height) / 2); }
+}
+// <<<
+
+class AreaCalculator {
+  total(shapes) {
+    let sum = 0;
+    for (const s of shapes) { sum += s.area(); }
+    return sum;
+  }
+}
+
+const a = new Rectangle(2, 3);
+const b = new Triangle(4, 5);
+console.log(a.area());
+console.log(b.area());
+console.log("total: " + new AreaCalculator().total([a, b]));
+=== ocp~ch ts
+interface Shape {
+  area(): number;
+}
+
+class Rectangle implements Shape {
+  private w: number;
+  private h: number;
+  constructor(w: number, h: number) { this.w = w; this.h = h; }
+  area(): number { return this.w * this.h; }
+}
+
+// >>> اكتب Triangle تنفّذ Shape: area = القاعدة × الارتفاع ÷ 2
+class Triangle implements Shape {
+  private base: number;
+  private height: number;
+  constructor(base: number, height: number) { this.base = base; this.height = height; }
+  area(): number { return Math.floor((this.base * this.height) / 2); }
+}
+// <<<
+
+class AreaCalculator {
+  total(shapes: Shape[]): number {
+    let sum = 0;
+    for (const s of shapes) { sum += s.area(); }
+    return sum;
+  }
+}
+
+const a = new Rectangle(2, 3);
+const b = new Triangle(4, 5);
+console.log(a.area());
+console.log(b.area());
+console.log("total: " + new AreaCalculator().total([a, b]));
+=== ocp~ch java
+public class Main {
+    public static void main(String[] args) {
+        Shape a = new Rectangle(2, 3);
+        Shape b = new Triangle(4, 5);
+        System.out.println(a.area());
+        System.out.println(b.area());
+        System.out.println("total: " + new AreaCalculator().total(new Shape[] {a, b}));
+    }
+}
+
+interface Shape {
+    int area();
+}
+
+class Rectangle implements Shape {
+    private final int w, h;
+    Rectangle(int w, int h) { this.w = w; this.h = h; }
+    public int area() { return w * h; }
+}
+
+// >>> اكتب Triangle تنفّذ Shape: area = القاعدة × الارتفاع ÷ 2
+class Triangle implements Shape {
+    private final int base, height;
+    Triangle(int base, int height) { this.base = base; this.height = height; }
+    public int area() { return base * height / 2; }
+}
+// <<<
+
+class AreaCalculator {
+    int total(Shape[] shapes) {
+        int sum = 0;
+        for (Shape s : shapes) { sum += s.area(); }
+        return sum;
+    }
+}
+=== ocp~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Shape a = new Rectangle(2, 3);
+        Shape b = new Triangle(4, 5);
+        Console.WriteLine(a.Area());
+        Console.WriteLine(b.Area());
+        Console.WriteLine("total: " + new AreaCalculator().Total(new Shape[] { a, b }));
+    }
+}
+
+interface Shape
+{
+    int Area();
+}
+
+class Rectangle : Shape
+{
+    private readonly int w, h;
+    public Rectangle(int w, int h) { this.w = w; this.h = h; }
+    public int Area() { return w * h; }
+}
+
+// >>> اكتب Triangle تنفّذ Shape: Area = القاعدة × الارتفاع ÷ 2
+class Triangle : Shape
+{
+    private readonly int baseLen, height;
+    public Triangle(int baseLen, int height) { this.baseLen = baseLen; this.height = height; }
+    public int Area() { return baseLen * height / 2; }
+}
+// <<<
+
+class AreaCalculator
+{
+    public int Total(Shape[] shapes)
+    {
+        int sum = 0;
+        foreach (Shape s in shapes) { sum += s.Area(); }
+        return sum;
+    }
+}
+=== ocp~ch cpp
+#include <iostream>
+#include <vector>
+
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual int area() const = 0;
+};
+
+class Rectangle : public Shape {
+    int w_, h_;
+
+public:
+    Rectangle(int w, int h) : w_(w), h_(h) {}
+    int area() const override { return w_ * h_; }
+};
+
+// >>> اكتب Triangle تنفّذ Shape: area = القاعدة × الارتفاع ÷ 2
+class Triangle : public Shape {
+    int base_, height_;
+
+public:
+    Triangle(int base, int height) : base_(base), height_(height) {}
+    int area() const override { return base_ * height_ / 2; }
+};
+// <<<
+
+class AreaCalculator {
+public:
+    int total(const std::vector<const Shape*>& shapes) const {
+        int sum = 0;
+        for (const Shape* s : shapes) { sum += s->area(); }
+        return sum;
+    }
+};
+
+int main() {
+    Rectangle a(2, 3);
+    Triangle b(4, 5);
+    std::cout << a.area() << "\n";
+    std::cout << b.area() << "\n";
+    std::cout << "total: " << AreaCalculator().total({&a, &b}) << "\n";
+}
+=== lsp php
+<?php
+// الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر
+abstract class Bird {
+    abstract public function name(): string;
+
+    public function eat(): string { return $this->name() . " eats"; }
+}
+
+// الطيارة بس هي اللي بتطير
+abstract class FlyingBird extends Bird {
+    public function fly(): string { return $this->name() . " flies"; }
+}
+
+class Sparrow extends FlyingBird {
+    public function name(): string { return "Sparrow"; }
+}
+
+// البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط
+class Penguin extends Bird {
+    public function name(): string { return "Penguin"; }
+}
+
+function feed(Bird $b): void { echo $b->eat(), PHP_EOL; }       // أي Bird
+function launch(FlyingBird $b): void { echo $b->fly(), PHP_EOL; } // الطيارة بس
+
+foreach ([new Sparrow(), new Penguin()] as $bird) { feed($bird); }
+launch(new Sparrow());
+=== lsp python
+from abc import ABC, abstractmethod
+
+
+# الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر
+class Bird(ABC):
+    @abstractmethod
+    def name(self): ...
+
+    def eat(self):
+        return self.name() + " eats"
+
+
+# الطيارة بس هي اللي بتطير
+class FlyingBird(Bird):
+    def fly(self):
+        return self.name() + " flies"
+
+
+class Sparrow(FlyingBird):
+    def name(self):
+        return "Sparrow"
+
+
+# البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط
+class Penguin(Bird):
+    def name(self):
+        return "Penguin"
+
+
+def feed(b):  # أي Bird
+    print(b.eat())
+
+
+def launch(b):  # الطيارة بس
+    print(b.fly())
+
+
+for bird in [Sparrow(), Penguin()]:
+    feed(bird)
+launch(Sparrow())
+=== lsp js
+// الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر
+class Bird {
+  name() { throw new Error("not implemented"); }
+
+  eat() { return this.name() + " eats"; }
+}
+
+// الطيارة بس هي اللي بتطير
+class FlyingBird extends Bird {
+  fly() { return this.name() + " flies"; }
+}
+
+class Sparrow extends FlyingBird {
+  name() { return "Sparrow"; }
+}
+
+// البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط
+class Penguin extends Bird {
+  name() { return "Penguin"; }
+}
+
+function feed(b) { console.log(b.eat()); }       // أي Bird
+function launch(b) { console.log(b.fly()); }     // الطيارة بس
+
+for (const bird of [new Sparrow(), new Penguin()]) { feed(bird); }
+launch(new Sparrow());
+=== lsp ts
+// الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر
+abstract class Bird {
+  abstract name(): string;
+
+  eat(): string { return this.name() + " eats"; }
+}
+
+// الطيارة بس هي اللي بتطير
+abstract class FlyingBird extends Bird {
+  fly(): string { return this.name() + " flies"; }
+}
+
+class Sparrow extends FlyingBird {
+  name(): string { return "Sparrow"; }
+}
+
+// البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط
+class Penguin extends Bird {
+  name(): string { return "Penguin"; }
+}
+
+function feed(b: Bird): void { console.log(b.eat()); }             // أي Bird
+function launch(b: FlyingBird): void { console.log(b.fly()); }     // الطيارة بس
+
+const birds: Bird[] = [new Sparrow(), new Penguin()];
+for (const bird of birds) { feed(bird); }
+launch(new Sparrow());
+=== lsp java
+public class Main {
+    static void feed(Bird b) { System.out.println(b.eat()); }             // أي Bird
+    static void launch(FlyingBird b) { System.out.println(b.fly()); }     // الطيارة بس
+
+    public static void main(String[] args) {
+        Bird[] birds = { new Sparrow(), new Penguin() };
+        for (Bird bird : birds) { feed(bird); }
+        launch(new Sparrow());
+    }
+}
+
+// الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر
+abstract class Bird {
+    abstract String name();
+
+    String eat() { return name() + " eats"; }
+}
+
+// الطيارة بس هي اللي بتطير
+abstract class FlyingBird extends Bird {
+    String fly() { return name() + " flies"; }
+}
+
+class Sparrow extends FlyingBird {
+    String name() { return "Sparrow"; }
+}
+
+// البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط
+class Penguin extends Bird {
+    String name() { return "Penguin"; }
+}
+=== lsp cs
+using System;
+
+class Program
+{
+    static void Feed(Bird b) { Console.WriteLine(b.Eat()); }             // أي Bird
+    static void Launch(FlyingBird b) { Console.WriteLine(b.Fly()); }     // الطيارة بس
+
+    static void Main()
+    {
+        Bird[] birds = { new Sparrow(), new Penguin() };
+        foreach (Bird bird in birds) { Feed(bird); }
+        Launch(new Sparrow());
+    }
+}
+
+// الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر
+abstract class Bird
+{
+    public abstract string Name();
+
+    public string Eat() { return Name() + " eats"; }
+}
+
+// الطيارة بس هي اللي بتطير
+abstract class FlyingBird : Bird
+{
+    public string Fly() { return Name() + " flies"; }
+}
+
+class Sparrow : FlyingBird
+{
+    public override string Name() { return "Sparrow"; }
+}
+
+// البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط
+class Penguin : Bird
+{
+    public override string Name() { return "Penguin"; }
+}
+=== lsp cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+// الـ subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر
+class Bird {
+public:
+    virtual ~Bird() = default;
+    virtual std::string name() const = 0;
+
+    std::string eat() const { return name() + " eats"; }
+};
+
+// الطيارة بس هي اللي بتطير
+class FlyingBird : public Bird {
+public:
+    std::string fly() const { return name() + " flies"; }
+};
+
+class Sparrow : public FlyingBird {
+public:
+    std::string name() const override { return "Sparrow"; }
+};
+
+// البطريق مش FlyingBird، فمفيش كود هيطلب منه يطير بالغلط
+class Penguin : public Bird {
+public:
+    std::string name() const override { return "Penguin"; }
+};
+
+void feed(const Bird& b) { std::cout << b.eat() << "\n"; }             // أي Bird
+void launch(const FlyingBird& b) { std::cout << b.fly() << "\n"; }     // الطيارة بس
+
+int main() {
+    Sparrow sparrow;
+    Penguin penguin;
+    std::vector<const Bird*> birds = {&sparrow, &penguin};
+    for (const Bird* bird : birds) { feed(*bird); }
+    launch(sparrow);
+}
+=== lsp~ch php
+<?php
+abstract class Bird {
+    abstract public function name(): string;
+
+    public function eat(): string { return $this->name() . " eats"; }
+}
+
+abstract class FlyingBird extends Bird {
+    public function fly(): string { return $this->name() . " flies"; }
+}
+
+class Sparrow extends FlyingBird {
+    public function name(): string { return "Sparrow"; }
+}
+
+// >>> اكتب Ostrich (النعامة): مش بتطير، فلازم تورث من Bird مش FlyingBird
+class Ostrich extends Bird {
+    public function name(): string { return "Ostrich"; }
+}
+// <<<
+
+foreach ([new Sparrow(), new Ostrich()] as $bird) {
+    echo $bird->eat(), PHP_EOL;
+}
+echo (new Sparrow())->fly(), PHP_EOL;
+=== lsp~ch python
+from abc import ABC, abstractmethod
+
+
+class Bird(ABC):
+    @abstractmethod
+    def name(self): ...
+
+    def eat(self):
+        return self.name() + " eats"
+
+
+class FlyingBird(Bird):
+    def fly(self):
+        return self.name() + " flies"
+
+
+class Sparrow(FlyingBird):
+    def name(self):
+        return "Sparrow"
+
+
+# >>> اكتب Ostrich (النعامة): مش بتطير، فلازم تورث من Bird مش FlyingBird
+class Ostrich(Bird):
+    def name(self):
+        return "Ostrich"
+# <<<
+
+
+for bird in [Sparrow(), Ostrich()]:
+    print(bird.eat())
+print(Sparrow().fly())
+=== lsp~ch js
+class Bird {
+  name() { throw new Error("not implemented"); }
+
+  eat() { return this.name() + " eats"; }
+}
+
+class FlyingBird extends Bird {
+  fly() { return this.name() + " flies"; }
+}
+
+class Sparrow extends FlyingBird {
+  name() { return "Sparrow"; }
+}
+
+// >>> اكتب Ostrich (النعامة): مش بتطير، فلازم تورث من Bird مش FlyingBird
+class Ostrich extends Bird {
+  name() { return "Ostrich"; }
+}
+// <<<
+
+for (const bird of [new Sparrow(), new Ostrich()]) {
+  console.log(bird.eat());
+}
+console.log(new Sparrow().fly());
+=== lsp~ch ts
+abstract class Bird {
+  abstract name(): string;
+
+  eat(): string { return this.name() + " eats"; }
+}
+
+abstract class FlyingBird extends Bird {
+  fly(): string { return this.name() + " flies"; }
+}
+
+class Sparrow extends FlyingBird {
+  name(): string { return "Sparrow"; }
+}
+
+// >>> اكتب Ostrich (النعامة): مش بتطير، فلازم تورث من Bird مش FlyingBird
+class Ostrich extends Bird {
+  name(): string { return "Ostrich"; }
+}
+// <<<
+
+const birds: Bird[] = [new Sparrow(), new Ostrich()];
+for (const bird of birds) {
+  console.log(bird.eat());
+}
+console.log(new Sparrow().fly());
+=== lsp~ch java
+public class Main {
+    public static void main(String[] args) {
+        Bird[] birds = { new Sparrow(), new Ostrich() };
+        for (Bird bird : birds) {
+            System.out.println(bird.eat());
+        }
+        System.out.println(new Sparrow().fly());
+    }
+}
+
+abstract class Bird {
+    abstract String name();
+
+    String eat() { return name() + " eats"; }
+}
+
+abstract class FlyingBird extends Bird {
+    String fly() { return name() + " flies"; }
+}
+
+class Sparrow extends FlyingBird {
+    String name() { return "Sparrow"; }
+}
+
+// >>> اكتب Ostrich (النعامة): مش بتطير، فلازم تورث من Bird مش FlyingBird
+class Ostrich extends Bird {
+    String name() { return "Ostrich"; }
+}
+// <<<
+=== lsp~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Bird[] birds = { new Sparrow(), new Ostrich() };
+        foreach (Bird bird in birds)
+        {
+            Console.WriteLine(bird.Eat());
+        }
+        Console.WriteLine(new Sparrow().Fly());
+    }
+}
+
+abstract class Bird
+{
+    public abstract string Name();
+
+    public string Eat() { return Name() + " eats"; }
+}
+
+abstract class FlyingBird : Bird
+{
+    public string Fly() { return Name() + " flies"; }
+}
+
+class Sparrow : FlyingBird
+{
+    public override string Name() { return "Sparrow"; }
+}
+
+// >>> اكتب Ostrich (النعامة): مش بتطير، فلازم تورث من Bird مش FlyingBird
+class Ostrich : Bird
+{
+    public override string Name() { return "Ostrich"; }
+}
+// <<<
+=== lsp~ch cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Bird {
+public:
+    virtual ~Bird() = default;
+    virtual std::string name() const = 0;
+
+    std::string eat() const { return name() + " eats"; }
+};
+
+class FlyingBird : public Bird {
+public:
+    std::string fly() const { return name() + " flies"; }
+};
+
+class Sparrow : public FlyingBird {
+public:
+    std::string name() const override { return "Sparrow"; }
+};
+
+// >>> اكتب Ostrich (النعامة): مش بتطير، فلازم تورث من Bird مش FlyingBird
+class Ostrich : public Bird {
+public:
+    std::string name() const override { return "Ostrich"; }
+};
+// <<<
+
+int main() {
+    Sparrow sparrow;
+    Ostrich ostrich;
+    std::vector<const Bird*> birds = {&sparrow, &ostrich};
+    for (const Bird* bird : birds) {
+        std::cout << bird->eat() << "\n";
+    }
+    std::cout << sparrow.fly() << "\n";
+}

@@ -1,0 +1,1265 @@
+=== classes-objects php
+<?php
+class Student {
+    public function __construct(public string $name, public int $grade) {}
+
+    public function describe(): string {
+        return "{$this->name} is in grade {$this->grade}";
+    }
+}
+
+$mona = new Student("Mona", 3);
+$omar = new Student("Omar", 5);
+echo $mona->describe(), PHP_EOL;
+echo $omar->describe(), PHP_EOL;
+
+$omar->grade = 6; // بيغيّر omar بس
+echo $omar->describe(), PHP_EOL;
+echo $mona->grade, PHP_EOL;
+=== classes-objects python
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+    def describe(self):
+        return f"{self.name} is in grade {self.grade}"
+
+
+mona = Student("Mona", 3)
+omar = Student("Omar", 5)
+print(mona.describe())
+print(omar.describe())
+
+omar.grade = 6  # بيغيّر omar بس
+print(omar.describe())
+print(mona.grade)
+=== classes-objects js
+class Student {
+  constructor(name, grade) {
+    this.name = name;
+    this.grade = grade;
+  }
+
+  describe() {
+    return `${this.name} is in grade ${this.grade}`;
+  }
+}
+
+const mona = new Student("Mona", 3);
+const omar = new Student("Omar", 5);
+console.log(mona.describe());
+console.log(omar.describe());
+
+omar.grade = 6; // بيغيّر omar بس
+console.log(omar.describe());
+console.log(mona.grade);
+=== classes-objects ts
+class Student {
+  name: string;
+  grade: number;
+
+  constructor(name: string, grade: number) {
+    this.name = name;
+    this.grade = grade;
+  }
+
+  describe(): string {
+    return `${this.name} is in grade ${this.grade}`;
+  }
+}
+
+const mona = new Student("Mona", 3);
+const omar = new Student("Omar", 5);
+console.log(mona.describe());
+console.log(omar.describe());
+
+omar.grade = 6; // بيغيّر omar بس
+console.log(omar.describe());
+console.log(mona.grade);
+=== classes-objects java
+public class Main {
+    public static void main(String[] args) {
+        Student mona = new Student("Mona", 3);
+        Student omar = new Student("Omar", 5);
+        System.out.println(mona.describe());
+        System.out.println(omar.describe());
+
+        omar.grade = 6; // بيغيّر omar بس
+        System.out.println(omar.describe());
+        System.out.println(mona.grade);
+    }
+}
+
+class Student {
+    String name;
+    int grade;
+
+    Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    String describe() {
+        return name + " is in grade " + grade;
+    }
+}
+=== classes-objects cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Student mona = new Student("Mona", 3);
+        Student omar = new Student("Omar", 5);
+        Console.WriteLine(mona.Describe());
+        Console.WriteLine(omar.Describe());
+
+        omar.Grade = 6; // بيغيّر omar بس
+        Console.WriteLine(omar.Describe());
+        Console.WriteLine(mona.Grade);
+    }
+}
+
+class Student
+{
+    public string Name;
+    public int Grade;
+
+    public Student(string name, int grade)
+    {
+        Name = name;
+        Grade = grade;
+    }
+
+    public string Describe()
+    {
+        return Name + " is in grade " + Grade;
+    }
+}
+=== classes-objects cpp
+#include <iostream>
+#include <string>
+
+class Student {
+public:
+    std::string name;
+    int grade;
+
+    Student(std::string name, int grade) : name(name), grade(grade) {}
+
+    std::string describe() const {
+        return name + " is in grade " + std::to_string(grade);
+    }
+};
+
+int main() {
+    Student mona("Mona", 3);
+    Student omar("Omar", 5);
+    std::cout << mona.describe() << "\n";
+    std::cout << omar.describe() << "\n";
+
+    omar.grade = 6; // بيغيّر omar بس
+    std::cout << omar.describe() << "\n";
+    std::cout << mona.grade << "\n";
+}
+=== classes-objects~ch php
+<?php
+// >>> اكتب class اسمه Book
+class Book {
+    public function __construct(public string $title, public int $pages) {}
+
+    public function summary(): string {
+        return "{$this->title} ({$this->pages} pages)";
+    }
+}
+// <<<
+
+$books = [new Book("Clean Code", 464), new Book("SQL Basics", 220)];
+foreach ($books as $book) {
+    echo $book->summary(), PHP_EOL;
+}
+=== classes-objects~ch python
+# >>> اكتب class اسمه Book
+class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+
+    def summary(self):
+        return f"{self.title} ({self.pages} pages)"
+# <<<
+
+
+for book in [Book("Clean Code", 464), Book("SQL Basics", 220)]:
+    print(book.summary())
+=== classes-objects~ch js
+// >>> اكتب class اسمه Book
+class Book {
+  constructor(title, pages) {
+    this.title = title;
+    this.pages = pages;
+  }
+
+  summary() {
+    return `${this.title} (${this.pages} pages)`;
+  }
+}
+// <<<
+
+for (const book of [new Book("Clean Code", 464), new Book("SQL Basics", 220)]) {
+  console.log(book.summary());
+}
+=== classes-objects~ch ts
+// >>> اكتب class اسمه Book
+class Book {
+  title: string;
+  pages: number;
+
+  constructor(title: string, pages: number) {
+    this.title = title;
+    this.pages = pages;
+  }
+
+  summary(): string {
+    return `${this.title} (${this.pages} pages)`;
+  }
+}
+// <<<
+
+for (const book of [new Book("Clean Code", 464), new Book("SQL Basics", 220)]) {
+  console.log(book.summary());
+}
+=== classes-objects~ch java
+public class Main {
+    public static void main(String[] args) {
+        Book[] books = { new Book("Clean Code", 464), new Book("SQL Basics", 220) };
+        for (Book book : books) {
+            System.out.println(book.summary());
+        }
+    }
+}
+
+// >>> اكتب class اسمه Book
+class Book {
+    String title;
+    int pages;
+
+    Book(String title, int pages) {
+        this.title = title;
+        this.pages = pages;
+    }
+
+    String summary() {
+        return title + " (" + pages + " pages)";
+    }
+}
+// <<<
+=== classes-objects~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Book[] books = { new Book("Clean Code", 464), new Book("SQL Basics", 220) };
+        foreach (Book book in books)
+        {
+            Console.WriteLine(book.Summary());
+        }
+    }
+}
+
+// >>> اكتب class اسمه Book
+class Book
+{
+    public string Title;
+    public int Pages;
+
+    public Book(string title, int pages)
+    {
+        Title = title;
+        Pages = pages;
+    }
+
+    public string Summary()
+    {
+        return Title + " (" + Pages + " pages)";
+    }
+}
+// <<<
+=== classes-objects~ch cpp
+#include <iostream>
+#include <string>
+
+// >>> اكتب class اسمه Book
+class Book {
+public:
+    std::string title;
+    int pages;
+
+    Book(std::string title, int pages) : title(title), pages(pages) {}
+
+    std::string summary() const {
+        return title + " (" + std::to_string(pages) + " pages)";
+    }
+};
+// <<<
+
+int main() {
+    Book books[] = {Book("Clean Code", 464), Book("SQL Basics", 220)};
+    for (const Book& book : books) {
+        std::cout << book.summary() << "\n";
+    }
+}
+=== attributes-methods php
+<?php
+class Product {
+    public function __construct(
+        public string $name,
+        public int $price,
+        public int $stock,
+    ) {}
+
+    // بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+    public function sell(int $qty): bool {
+        if ($qty > $this->stock) {
+            return false;
+        }
+        $this->stock -= $qty;
+        return true;
+    }
+
+    // بتقرا الحالة من غير ما تغيّرها
+    public function label(): string {
+        return "{$this->name}: {$this->price} EGP, {$this->stock} left";
+    }
+}
+
+$laptop = new Product("Laptop", 18000, 10);
+echo $laptop->sell(3) ? "sold" : "not enough stock", PHP_EOL;
+echo $laptop->label(), PHP_EOL;
+echo $laptop->sell(20) ? "sold" : "not enough stock", PHP_EOL;
+echo $laptop->label(), PHP_EOL;
+=== attributes-methods python
+class Product:
+    def __init__(self, name, price, stock):
+        self.name = name
+        self.price = price
+        self.stock = stock
+
+    # بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+    def sell(self, qty):
+        if qty > self.stock:
+            return False
+        self.stock -= qty
+        return True
+
+    # بتقرا الحالة من غير ما تغيّرها
+    def label(self):
+        return f"{self.name}: {self.price} EGP, {self.stock} left"
+
+
+laptop = Product("Laptop", 18000, 10)
+print("sold" if laptop.sell(3) else "not enough stock")
+print(laptop.label())
+print("sold" if laptop.sell(20) else "not enough stock")
+print(laptop.label())
+=== attributes-methods js
+class Product {
+  constructor(name, price, stock) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+
+  // بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+  sell(qty) {
+    if (qty > this.stock) {
+      return false;
+    }
+    this.stock -= qty;
+    return true;
+  }
+
+  // بتقرا الحالة من غير ما تغيّرها
+  label() {
+    return `${this.name}: ${this.price} EGP, ${this.stock} left`;
+  }
+}
+
+const laptop = new Product("Laptop", 18000, 10);
+console.log(laptop.sell(3) ? "sold" : "not enough stock");
+console.log(laptop.label());
+console.log(laptop.sell(20) ? "sold" : "not enough stock");
+console.log(laptop.label());
+=== attributes-methods ts
+class Product {
+  name: string;
+  price: number;
+  stock: number;
+
+  constructor(name: string, price: number, stock: number) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+
+  // بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+  sell(qty: number): boolean {
+    if (qty > this.stock) {
+      return false;
+    }
+    this.stock -= qty;
+    return true;
+  }
+
+  // بتقرا الحالة من غير ما تغيّرها
+  label(): string {
+    return `${this.name}: ${this.price} EGP, ${this.stock} left`;
+  }
+}
+
+const laptop = new Product("Laptop", 18000, 10);
+console.log(laptop.sell(3) ? "sold" : "not enough stock");
+console.log(laptop.label());
+console.log(laptop.sell(20) ? "sold" : "not enough stock");
+console.log(laptop.label());
+=== attributes-methods java
+public class Main {
+    public static void main(String[] args) {
+        Product laptop = new Product("Laptop", 18000, 10);
+        System.out.println(laptop.sell(3) ? "sold" : "not enough stock");
+        System.out.println(laptop.label());
+        System.out.println(laptop.sell(20) ? "sold" : "not enough stock");
+        System.out.println(laptop.label());
+    }
+}
+
+class Product {
+    String name;
+    int price;
+    int stock;
+
+    Product(String name, int price, int stock) {
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
+    }
+
+    // بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+    boolean sell(int qty) {
+        if (qty > stock) {
+            return false;
+        }
+        stock -= qty;
+        return true;
+    }
+
+    // بتقرا الحالة من غير ما تغيّرها
+    String label() {
+        return name + ": " + price + " EGP, " + stock + " left";
+    }
+}
+=== attributes-methods cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Product laptop = new Product("Laptop", 18000, 10);
+        Console.WriteLine(laptop.Sell(3) ? "sold" : "not enough stock");
+        Console.WriteLine(laptop.Label());
+        Console.WriteLine(laptop.Sell(20) ? "sold" : "not enough stock");
+        Console.WriteLine(laptop.Label());
+    }
+}
+
+class Product
+{
+    public string Name;
+    public int Price;
+    public int Stock;
+
+    public Product(string name, int price, int stock)
+    {
+        Name = name;
+        Price = price;
+        Stock = stock;
+    }
+
+    // بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+    public bool Sell(int qty)
+    {
+        if (qty > Stock)
+        {
+            return false;
+        }
+        Stock -= qty;
+        return true;
+    }
+
+    // بتقرا الحالة من غير ما تغيّرها
+    public string Label()
+    {
+        return Name + ": " + Price + " EGP, " + Stock + " left";
+    }
+}
+=== attributes-methods cpp
+#include <iostream>
+#include <string>
+
+class Product {
+public:
+    std::string name;
+    int price;
+    int stock;
+
+    Product(std::string name, int price, int stock) : name(name), price(price), stock(stock) {}
+
+    // بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+    bool sell(int qty) {
+        if (qty > stock) {
+            return false;
+        }
+        stock -= qty;
+        return true;
+    }
+
+    // بتقرا الحالة من غير ما تغيّرها
+    std::string label() const {
+        return name + ": " + std::to_string(price) + " EGP, " + std::to_string(stock) + " left";
+    }
+};
+
+int main() {
+    Product laptop("Laptop", 18000, 10);
+    std::cout << (laptop.sell(3) ? "sold" : "not enough stock") << "\n";
+    std::cout << laptop.label() << "\n";
+    std::cout << (laptop.sell(20) ? "sold" : "not enough stock") << "\n";
+    std::cout << laptop.label() << "\n";
+}
+=== attributes-methods~ch php
+<?php
+// >>> اكتب class اسمه Counter
+class Counter {
+    public int $count = 0;
+
+    public function increment(): void {
+        $this->count++;
+    }
+
+    public function reset(): void {
+        $this->count = 0;
+    }
+}
+// <<<
+
+$counter = new Counter();
+$counter->increment();
+$counter->increment();
+$counter->increment();
+echo $counter->count, PHP_EOL;
+$counter->reset();
+echo $counter->count, PHP_EOL;
+=== attributes-methods~ch python
+# >>> اكتب class اسمه Counter
+class Counter:
+    def __init__(self):
+        self.count = 0
+
+    def increment(self):
+        self.count += 1
+
+    def reset(self):
+        self.count = 0
+# <<<
+
+
+counter = Counter()
+counter.increment()
+counter.increment()
+counter.increment()
+print(counter.count)
+counter.reset()
+print(counter.count)
+=== attributes-methods~ch js
+// >>> اكتب class اسمه Counter
+class Counter {
+  constructor() {
+    this.count = 0;
+  }
+
+  increment() {
+    this.count++;
+  }
+
+  reset() {
+    this.count = 0;
+  }
+}
+// <<<
+
+const counter = new Counter();
+counter.increment();
+counter.increment();
+counter.increment();
+console.log(counter.count);
+counter.reset();
+console.log(counter.count);
+=== attributes-methods~ch ts
+// >>> اكتب class اسمه Counter
+class Counter {
+  count: number = 0;
+
+  increment(): void {
+    this.count++;
+  }
+
+  reset(): void {
+    this.count = 0;
+  }
+}
+// <<<
+
+const counter = new Counter();
+counter.increment();
+counter.increment();
+counter.increment();
+console.log(counter.count);
+counter.reset();
+console.log(counter.count);
+=== attributes-methods~ch java
+public class Main {
+    public static void main(String[] args) {
+        Counter counter = new Counter();
+        counter.increment();
+        counter.increment();
+        counter.increment();
+        System.out.println(counter.count);
+        counter.reset();
+        System.out.println(counter.count);
+    }
+}
+
+// >>> اكتب class اسمه Counter
+class Counter {
+    int count = 0;
+
+    void increment() {
+        count++;
+    }
+
+    void reset() {
+        count = 0;
+    }
+}
+// <<<
+=== attributes-methods~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Counter counter = new Counter();
+        counter.Increment();
+        counter.Increment();
+        counter.Increment();
+        Console.WriteLine(counter.Count);
+        counter.Reset();
+        Console.WriteLine(counter.Count);
+    }
+}
+
+// >>> اكتب class اسمه Counter
+class Counter
+{
+    public int Count = 0;
+
+    public void Increment()
+    {
+        Count++;
+    }
+
+    public void Reset()
+    {
+        Count = 0;
+    }
+}
+// <<<
+=== attributes-methods~ch cpp
+#include <iostream>
+
+// >>> اكتب class اسمه Counter
+class Counter {
+public:
+    int count = 0;
+
+    void increment() { count++; }
+    void reset() { count = 0; }
+};
+// <<<
+
+int main() {
+    Counter counter;
+    counter.increment();
+    counter.increment();
+    counter.increment();
+    std::cout << counter.count << "\n";
+    counter.reset();
+    std::cout << counter.count << "\n";
+}
+=== constructors php
+<?php
+class Coffee {
+    // sugar له قيمة افتراضية 1
+    public function __construct(public string $name, public int $sugar = 1) {}
+
+    public function describe(): string {
+        return "{$this->name} with {$this->sugar} sugar";
+    }
+}
+
+$espresso = new Coffee("Espresso");
+$latte = new Coffee("Latte", 2);
+echo $espresso->describe(), PHP_EOL;
+echo $latte->describe(), PHP_EOL;
+=== constructors python
+class Coffee:
+    # sugar له قيمة افتراضية 1
+    def __init__(self, name, sugar=1):
+        self.name = name
+        self.sugar = sugar
+
+    def describe(self):
+        return f"{self.name} with {self.sugar} sugar"
+
+
+espresso = Coffee("Espresso")
+latte = Coffee("Latte", 2)
+print(espresso.describe())
+print(latte.describe())
+=== constructors js
+class Coffee {
+  // sugar له قيمة افتراضية 1
+  constructor(name, sugar = 1) {
+    this.name = name;
+    this.sugar = sugar;
+  }
+
+  describe() {
+    return `${this.name} with ${this.sugar} sugar`;
+  }
+}
+
+const espresso = new Coffee("Espresso");
+const latte = new Coffee("Latte", 2);
+console.log(espresso.describe());
+console.log(latte.describe());
+=== constructors ts
+class Coffee {
+  name: string;
+  sugar: number;
+
+  // sugar له قيمة افتراضية 1
+  constructor(name: string, sugar: number = 1) {
+    this.name = name;
+    this.sugar = sugar;
+  }
+
+  describe(): string {
+    return `${this.name} with ${this.sugar} sugar`;
+  }
+}
+
+const espresso = new Coffee("Espresso");
+const latte = new Coffee("Latte", 2);
+console.log(espresso.describe());
+console.log(latte.describe());
+=== constructors java
+public class Main {
+    public static void main(String[] args) {
+        Coffee espresso = new Coffee("Espresso");
+        Coffee latte = new Coffee("Latte", 2);
+        System.out.println(espresso.describe());
+        System.out.println(latte.describe());
+    }
+}
+
+class Coffee {
+    String name;
+    int sugar;
+
+    Coffee(String name, int sugar) {
+        this.name = name;
+        this.sugar = sugar;
+    }
+
+    // constructor تاني بيدّي sugar قيمة افتراضية 1
+    Coffee(String name) {
+        this(name, 1);
+    }
+
+    String describe() {
+        return name + " with " + sugar + " sugar";
+    }
+}
+=== constructors cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Coffee espresso = new Coffee("Espresso");
+        Coffee latte = new Coffee("Latte", 2);
+        Console.WriteLine(espresso.Describe());
+        Console.WriteLine(latte.Describe());
+    }
+}
+
+class Coffee
+{
+    public string Name;
+    public int Sugar;
+
+    // sugar له قيمة افتراضية 1
+    public Coffee(string name, int sugar = 1)
+    {
+        Name = name;
+        Sugar = sugar;
+    }
+
+    public string Describe()
+    {
+        return Name + " with " + Sugar + " sugar";
+    }
+}
+=== constructors cpp
+#include <iostream>
+#include <string>
+
+class Coffee {
+public:
+    std::string name;
+    int sugar;
+
+    // sugar له قيمة افتراضية 1
+    Coffee(std::string name, int sugar = 1) : name(name), sugar(sugar) {}
+
+    std::string describe() const {
+        return name + " with " + std::to_string(sugar) + " sugar";
+    }
+};
+
+int main() {
+    Coffee espresso("Espresso");
+    Coffee latte("Latte", 2);
+    std::cout << espresso.describe() << "\n";
+    std::cout << latte.describe() << "\n";
+}
+=== constructors~ch php
+<?php
+class Student {
+    // >>> اكتب الـ constructor (grade الافتراضي 1)
+    public function __construct(public string $name, public int $grade = 1) {}
+    // <<<
+}
+
+$mona = new Student("Mona", 3);
+$omar = new Student("Omar");
+echo "{$mona->name}: {$mona->grade}", PHP_EOL;
+echo "{$omar->name}: {$omar->grade}", PHP_EOL;
+=== constructors~ch python
+class Student:
+    # >>> اكتب الـ constructor (grade الافتراضي 1)
+    def __init__(self, name, grade=1):
+        self.name = name
+        self.grade = grade
+    # <<<
+
+
+mona = Student("Mona", 3)
+omar = Student("Omar")
+print(f"{mona.name}: {mona.grade}")
+print(f"{omar.name}: {omar.grade}")
+=== constructors~ch js
+class Student {
+  // >>> اكتب الـ constructor (grade الافتراضي 1)
+  constructor(name, grade = 1) {
+    this.name = name;
+    this.grade = grade;
+  }
+  // <<<
+}
+
+const mona = new Student("Mona", 3);
+const omar = new Student("Omar");
+console.log(`${mona.name}: ${mona.grade}`);
+console.log(`${omar.name}: ${omar.grade}`);
+=== constructors~ch ts
+class Student {
+  name: string;
+  grade: number;
+
+  // >>> اكتب الـ constructor (grade الافتراضي 1)
+  constructor(name: string, grade: number = 1) {
+    this.name = name;
+    this.grade = grade;
+  }
+  // <<<
+}
+
+const mona = new Student("Mona", 3);
+const omar = new Student("Omar");
+console.log(`${mona.name}: ${mona.grade}`);
+console.log(`${omar.name}: ${omar.grade}`);
+=== constructors~ch java
+public class Main {
+    public static void main(String[] args) {
+        Student mona = new Student("Mona", 3);
+        Student omar = new Student("Omar");
+        System.out.println(mona.name + ": " + mona.grade);
+        System.out.println(omar.name + ": " + omar.grade);
+    }
+}
+
+class Student {
+    String name;
+    int grade;
+
+    // >>> اكتب الـ constructors (grade الافتراضي 1)
+    Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    Student(String name) {
+        this(name, 1);
+    }
+    // <<<
+}
+=== constructors~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Student mona = new Student("Mona", 3);
+        Student omar = new Student("Omar");
+        Console.WriteLine(mona.Name + ": " + mona.Grade);
+        Console.WriteLine(omar.Name + ": " + omar.Grade);
+    }
+}
+
+class Student
+{
+    public string Name;
+    public int Grade;
+
+    // >>> اكتب الـ constructor (Grade الافتراضي 1)
+    public Student(string name, int grade = 1)
+    {
+        Name = name;
+        Grade = grade;
+    }
+    // <<<
+}
+=== constructors~ch cpp
+#include <iostream>
+#include <string>
+
+class Student {
+public:
+    std::string name;
+    int grade;
+
+    // >>> اكتب الـ constructor (grade الافتراضي 1)
+    Student(std::string name, int grade = 1) : name(name), grade(grade) {}
+    // <<<
+};
+
+int main() {
+    Student mona("Mona", 3);
+    Student omar("Omar");
+    std::cout << mona.name << ": " << mona.grade << "\n";
+    std::cout << omar.name << ": " << omar.grade << "\n";
+}
+=== this-self php
+<?php
+class Counter {
+    public function __construct(public int $total) {}
+
+    public function add(int $n): static {
+        $this->total += $n; // $this->total الخاصية، و $n الـ parameter
+        return $this;       // بنرجّع الـ object نفسه
+    }
+}
+
+$a = new Counter(0);
+$b = new Counter(0);
+$a->add(2)->add(3); // chaining
+$b->add(3);
+echo $a->total, PHP_EOL;
+echo $b->total, PHP_EOL;
+=== this-self python
+class Counter:
+    def __init__(self, total):
+        self.total = total  # self.total الخاصية، و total الـ parameter
+
+    def add(self, n):
+        self.total += n
+        return self  # بنرجّع الـ object نفسه
+
+
+a = Counter(0)
+b = Counter(0)
+a.add(2).add(3)  # chaining
+b.add(3)
+print(a.total)
+print(b.total)
+=== this-self js
+class Counter {
+  constructor(total) {
+    this.total = total; // this.total الخاصية، و total الـ parameter
+  }
+
+  add(n) {
+    this.total += n;
+    return this; // بنرجّع الـ object نفسه
+  }
+}
+
+const a = new Counter(0);
+const b = new Counter(0);
+a.add(2).add(3); // chaining
+b.add(3);
+console.log(a.total);
+console.log(b.total);
+=== this-self ts
+class Counter {
+  total: number;
+
+  constructor(total: number) {
+    this.total = total; // this.total الخاصية، و total الـ parameter
+  }
+
+  add(n: number): this {
+    this.total += n;
+    return this; // بنرجّع الـ object نفسه
+  }
+}
+
+const a = new Counter(0);
+const b = new Counter(0);
+a.add(2).add(3); // chaining
+b.add(3);
+console.log(a.total);
+console.log(b.total);
+=== this-self java
+public class Main {
+    public static void main(String[] args) {
+        Counter a = new Counter(0);
+        Counter b = new Counter(0);
+        a.add(2).add(3); // chaining
+        b.add(3);
+        System.out.println(a.total);
+        System.out.println(b.total);
+    }
+}
+
+class Counter {
+    int total;
+
+    Counter(int total) {
+        this.total = total; // this.total الخاصية، و total الـ parameter
+    }
+
+    Counter add(int n) {
+        this.total += n;
+        return this; // بنرجّع الـ object نفسه
+    }
+}
+=== this-self cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Counter a = new Counter(0);
+        Counter b = new Counter(0);
+        a.Add(2).Add(3); // chaining
+        b.Add(3);
+        Console.WriteLine(a.Total);
+        Console.WriteLine(b.Total);
+    }
+}
+
+class Counter
+{
+    public int Total;
+
+    public Counter(int total)
+    {
+        this.Total = total; // this.Total الخاصية، و total الـ parameter
+    }
+
+    public Counter Add(int n)
+    {
+        this.Total += n;
+        return this; // بنرجّع الـ object نفسه
+    }
+}
+=== this-self cpp
+#include <iostream>
+
+class Counter {
+public:
+    int total;
+
+    Counter(int total) : total(total) {}
+
+    Counter& add(int n) {
+        this->total += n;
+        return *this; // بنرجّع الـ object نفسه
+    }
+};
+
+int main() {
+    Counter a(0);
+    Counter b(0);
+    a.add(2).add(3); // chaining
+    b.add(3);
+    std::cout << a.total << "\n";
+    std::cout << b.total << "\n";
+}
+=== this-self~ch php
+<?php
+class Counter {
+    public int $total = 0;
+
+    // >>> اكتب دالة add اللي بترجّع الـ object نفسه
+    public function add(int $n): static {
+        $this->total += $n;
+        return $this;
+    }
+    // <<<
+}
+
+$counter = new Counter();
+$counter->add(2)->add(3)->add(5);
+echo $counter->total, PHP_EOL;
+=== this-self~ch python
+class Counter:
+    def __init__(self):
+        self.total = 0
+
+    # >>> اكتب دالة add اللي بترجّع الـ object نفسه
+    def add(self, n):
+        self.total += n
+        return self
+    # <<<
+
+
+counter = Counter()
+counter.add(2).add(3).add(5)
+print(counter.total)
+=== this-self~ch js
+class Counter {
+  total = 0;
+
+  // >>> اكتب دالة add اللي بترجّع الـ object نفسه
+  add(n) {
+    this.total += n;
+    return this;
+  }
+  // <<<
+}
+
+const counter = new Counter();
+counter.add(2).add(3).add(5);
+console.log(counter.total);
+=== this-self~ch ts
+class Counter {
+  total: number = 0;
+
+  // >>> اكتب دالة add اللي بترجّع الـ object نفسه
+  add(n: number): this {
+    this.total += n;
+    return this;
+  }
+  // <<<
+}
+
+const counter = new Counter();
+counter.add(2).add(3).add(5);
+console.log(counter.total);
+=== this-self~ch java
+public class Main {
+    public static void main(String[] args) {
+        Counter counter = new Counter();
+        counter.add(2).add(3).add(5);
+        System.out.println(counter.total);
+    }
+}
+
+class Counter {
+    int total = 0;
+
+    // >>> اكتب دالة add اللي بترجّع الـ object نفسه
+    Counter add(int n) {
+        this.total += n;
+        return this;
+    }
+    // <<<
+}
+=== this-self~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Counter counter = new Counter();
+        counter.Add(2).Add(3).Add(5);
+        Console.WriteLine(counter.Total);
+    }
+}
+
+class Counter
+{
+    public int Total = 0;
+
+    // >>> اكتب دالة Add اللي بترجّع الـ object نفسه
+    public Counter Add(int n)
+    {
+        this.Total += n;
+        return this;
+    }
+    // <<<
+}
+=== this-self~ch cpp
+#include <iostream>
+
+class Counter {
+public:
+    int total = 0;
+
+    // >>> اكتب دالة add اللي بترجّع الـ object نفسه
+    Counter& add(int n) {
+        this->total += n;
+        return *this;
+    }
+    // <<<
+};
+
+int main() {
+    Counter counter;
+    counter.add(2).add(3).add(5);
+    std::cout << counter.total << "\n";
+}

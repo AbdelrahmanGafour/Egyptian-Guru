@@ -1,0 +1,507 @@
+@ encapsulation | Encapsulation | التغليف | pillars | 1
+## intent
+تقفل البيانات جوه الـ object، ومحدش يغيّرها غير من خلال دوال بتحمي القواعد.
+## emblem
+rings | lock | box
+## p
+user:كود 1, user:كود 2 | table:prices[ ] | question:سعر سالب؟ ;; 1>3:بيضيف, 2>3:بيمسح ;; كل كود بيلعب في الـ list مباشرة
+## problem
+`Cart` فيها `prices` كـ list مفتوحة. فريق الـ checkout بيضيف فيها، وفريق الخصومات بيعدّل، وواحد حط سعر `-5` بالغلط. مفيش قاعدة بتمنع، لأن كل واحد بيلعب في الـ list مباشرة.
+
+وبعد أسبوع قررت تخزن الأسعار بالقرش بدل الجنيه. لازم تلف على كل الكود اللي لمس الـ list وتعدّله.
+## s
+user:كود | gear:add(price)/public | lock:prices/private ;; 1>2:بيطلب, 2>3:بعد التحقق ;; القاعدة في الباب، والـ list ورا الباب
+## solution
+**Encapsulation** معناها إنك **تقفل** البيانات جوه الـ object وتفتح دوال عامة بس. البيانات `private`، والدوال هي اللي تقرر إيه يدخل وإيه لأ.
+
+كده القاعدة (مفيش سعر سالب) مكتوبة في مكان واحد، وتقدر تغيّر طريقة التخزين من جوه من غير ما تلمس أي كود برا.
+## a
+user:إنت | hotel:الاستقبال | key:الغرف ;; 1>2:بتطلب, 2>3:هو اللي يفتح ;; مبتدخلش المخزن، بتطلب من الاستقبال
+## analogy
+زي الفندق: مبتدخلش المخزن ولا بتعدّل الحجز بإيدك. بتكلم الاستقبال، وهو يعرف القواعد.
+## diagram
+node C 0 0 c Cart -prices;+add(price);+total();+count()
+node U 1 0 c Client
+edge U C use
+## parts
+private state :: البيانات المقفولة، محدش برا بيوصلها.
+public methods :: الواجهة اللي بتتعامل مع الـ object.
+invariant :: القاعدة اللي لازم تفضل صح دايمًا (السعر أكبر من صفر).
+## steps
+خلّي كل الخصائص `private`.
+اكتب دوال عامة بأسماء بتعبّر عن العملية.
+حط القواعد جوه الدوال دي.
+متسيبش مرجع للبيانات الداخلية يخرج برا (متعملش return للـ list نفسها).
+## walk
+`prices` private، فمفيش حد برا يقدر يلمسها.
+`add` بترفض أي سعر صفر أو أقل وبترجّع false.
+`total` و`count` بيحسبوا من الـ list من جوه.
+اللي بيستخدم `Cart` مبيعرفش هي list ولا غيرها.
+## use
+أي object ليه قواعد لازم تفضل صح.
+عايز تحتفظ بحرية تغيير التخزين بعدين.
+## avoid
+متقفلش حاجة مش محتاجة حماية (data بسيطة بتتنقل بس).
+متعملش getter و setter لكل خاصية من غير تفكير: ده فتح للباب من غير فايدة.
+## pros
+الـ object بيحمي نفسه من الاستخدام الغلط.
+تغيير التنفيذ مبيكسرش الكود اللي برا.
+## cons
+دوال أكتر في الكود.
+لو رجّعت الـ list نفسها من دالة، الحماية بتضيع. رجّع نسخة.
+## challenge
+اكتب `Stack` لأعداد صحيحة. المخزن (list) يبقى private. فيه `push(n)` و`pop()` (بترجّع آخر رقم وتشيله) و`size()`. اعمل push لـ 1 و2 و3، واطبع نتيجة `pop()` ثم `size()`.
+## hint
+الـ list الداخلية private ومحدش برا بيلمسها.
+`pop` بتاخد آخر عنصر وبتشيله.
+بعد pop واحدة الحجم بيبقى 2.
+## related
+access-modifiers :: الأساس: أنواع الوصول.
+getters-setters :: إزاي تفتح خاصية بحذر.
+abstraction :: التغليف بيخبي البيانات، التجريد بيخبي التعقيد.
+
+@ abstraction | Abstraction | التجريد | pillars | 1
+## intent
+تعرض للمستخدم اللي محتاجه بس، وتخبي خطوات التنفيذ ورا دالة واحدة.
+## emblem
+funnel | layers | gear
+## p
+user:إنت | gear:grind(), gear:boil(), gear:pour() | question:الترتيب إيه؟ ;; 1>2:لازم تنده كلهم, 2>3 ;; عشان تعمل قهوة لازم تحفظ الخطوات
+## problem
+ماكينة قهوة، وعشان تعمل فنجان لازم تنده `grind()` وبعدين `boil()` وبعدين `pour()` بالترتيب الصح. كل واحد بيستخدم الماكينة لازم يفتكر الخطوات دي.
+
+واحد نسي `boil()` والقهوة خرجت باردة. وبعدها الشركة ضافت خطوة `filter()` فكل الكود لازم يتعدل.
+## s
+user:إنت | bolt:make() | gear:grind, gear:boil, gear:pour ;; 1>2:بتضغط, 2>3 ;; زرار واحد بيخفي الخطوات
+## solution
+**Abstraction** إنك تعرض **ماذا** الـ object بيعمله وتخبي **إزاي**. الواجهة دالة واحدة `make()`، والخطوات الصغيرة `private` جوه الـ class.
+
+لو الخطوات اتغيرت، الكود اللي بيستخدم الماكينة مبيحسش.
+## a
+car:العربية | user:السواق | gear:المحرك ;; 1>2:بتسوق, 2>3 ;; بتدوس بنزين من غير ما تعرف الإشعال
+## analogy
+السواق بيدوس بنزين وبيلف الدريكسيون. مش محتاج يعرف إزاي المحرك بيشتغل.
+## diagram
+node M 0 0 c CoffeeMachine +make(type);-grind();-boil();-pour()
+node U 1 0 c Client
+edge U M use
+## parts
+public interface :: الدوال اللي المستخدم بينده، قليلة وواضحة.
+hidden steps :: دوال `private` بتنفذ الشغل.
+level of detail :: كل مستوى بيتكلم بمصطلحات مستواه.
+## steps
+اسأل المستخدم عايز إيه بالظبط (فنجان قهوة).
+اعمل دالة عامة باسم بيعبّر عن اللي عايزه.
+اكتب الخطوات كدوال `private` وانده عليها بالترتيب.
+متكشفش التفاصيل لو المستخدم مش محتاجها.
+## walk
+`make()` هي الدالة الوحيدة اللي بتتنده من برا.
+جواها `grind` و`boil` و`pour` بالترتيب.
+لو ضفنا `filter` هنعدلها في مكان واحد.
+الناتج نص بيوصف الخطوات اللي حصلت.
+## use
+عملية من خطوات بترتيب ثابت.
+عايز تخلّي المستخدم يركز في الهدف.
+## avoid
+متخبيش حاجة المستخدم محتاجها (مثلًا نوع القهوة).
+متعملش طبقات تجريد كتير من غير داعي.
+## pros
+الاستخدام أبسط.
+تعدّل الخطوات في مكان واحد.
+## cons
+التجريد الغلط بيخبي حاجة ضرورية.
+تتبّع الـ bug بيحتاج تنزل جوه الطبقات.
+## challenge
+اكتب `Pizza` فيها دوال `private` جاهزة: `knead` و`sauce` و`cheese` و`bake` (كل واحدة بترجّع كلمتها). اكتب دالة عامة `prepare()` بترجّع الأربع مفصولين بـ «, » بالترتيب. اطبع `prepare()`.
+## hint
+نده الدوال الخاصة جوه `prepare()`.
+اربطهم بفاصلة ومسافة.
+الترتيب: knead ثم sauce ثم cheese ثم bake.
+## related
+encapsulation :: بتخبي البيانات، والتجريد بيخبي التعقيد.
+interfaces :: الواجهة الرسمية اللي بتعبّر عن التجريد.
+
+@ inheritance | Inheritance | الوراثة | pillars | 1
+## intent
+class جديد بياخد كل حاجة من class موجود، ويزود عليه اللي يخصه.
+## emblem
+fan | family | user,user
+## p
+user:Employee, user:Manager | copy:نفس name وsalary | question:تعديل؟ ;; 1>3:متكرر, 2>3 ;; Manager نسخة من Employee بزيادة، وأي تعديل بيتعمل مرتين
+## problem
+`Employee` فيها `name` و`salary` ودالة `info()`. وبعدين جه `Manager` وهو موظف زي أي حد، بس عنده فريق. نسخت الكود كله وضفت `teamSize`.
+
+الآن لو غيرت طريقة عرض `info()` لازم تفتكر تغيّرها في الاتنين، وبعد شهر هتلاقيهم مختلفين من غير ما تقصد.
+## s
+user:Employee | family:Manager extends | plus:teamSize ;; 1>2:بيورث, 2>3:بيزود ;; الـ Manager بياخد كل شيء وبيزود
+## solution
+**Inheritance** إن class (الـ **subclass**) يقول `extends` على class تاني (الـ **superclass**) فيورث خصائصه ودوالّه. بعدها بتزود اللي يخص الـ subclass بس.
+
+والـ subclass ينده كود الأب بـ `super` (أو `parent` في PHP). والعلاقة دي اسمها «is-a»: Manager هو Employee.
+## a
+user:أب | family:ابن | key:الصفات ;; 1>2:بيورّث, 2>3 ;; الابن بياخد ملامح أبوه وبيتميز بحاجات تخصه
+## analogy
+الابن بياخد ملامح من أبوه وبيتميز بصفات تخصه هو.
+## diagram
+node E 0.5 0 c Employee name;salary;info()
+node M 0.5 1 c Manager teamSize;info()
+edge M E inh
+## parts
+superclass :: الـ class الأصلي اللي بيتورث منه.
+subclass :: الـ class الجديد بيورث ويزود.
+extends :: الكلمة اللي بتعمل الوراثة (في Python بتتحط الأب بين الأقواس).
+super / parent :: مرجع لكود الأب جوه الابن.
+## steps
+اتأكد إن العلاقة «is-a» فعلًا (Manager is an Employee).
+اعمل subclass بـ `extends`.
+نده constructor الأب بـ `super(...)`.
+ضيف الخصائص والدوال الخاصة بالـ subclass.
+## walk
+`Manager` مش بيكرر `name` و`salary`، بياخدهم من `Employee`.
+`super` بينده constructor الأب.
+`info()` بتاعت الـ Manager بتبني على نص الأب وبتزود عليه.
+الـ Employee مبيعرفش حاجة عن الـ Manager.
+## use
+علاقة «is-a» حقيقية بين الأنواع.
+عايز تشارك كود بين classes شبه بعض.
+## avoid
+لو العلاقة «has-a» (السيارة بيها محرك): استخدم composition.
+تسلسل وراثة طويل (5 مستويات) بيبقى صعب في الفهم.
+## pros
+مفيش تكرار للكود المشترك.
+تعديل في الأب بيوصل لكل الأبناء.
+## cons
+الابن مربوط بالأب: تغيير الأب ممكن يبوظ الأبناء.
+وراثة غلط بتعمل تصميم متشابك.
+## challenge
+عندك `Animal` فيها `name` و`eat()` بترجّع «name is eating». اكتب `Dog` ترث منها وتزود `bark()` بترجّع «name says Woof». اعمل `Dog` اسمه Rex واطبع `eat()` وبعدها `bark()`.
+## hint
+`Dog` بتبعت الاسم لـ constructor الأب.
+`bark()` دالة جديدة في الـ Dog بس.
+`eat()` متاحة للـ Dog من غير ما تكتبها.
+## related
+composition-over-inheritance :: إمتى متورثش.
+overriding :: الابن يغيّر دالة ورثها.
+polymorphism :: التعامل مع الأبناء كأنهم الأب.
+
+@ polymorphism | Polymorphism | تعدد الأشكال | pillars | 2
+## intent
+نفس النداء، وكل object بيتصرف بطريقته.
+## emblem
+fan | hub | shield,shield,shield
+## p
+code:if type == "rect" | code:if type == "circle" | question:شكل جديد؟ ;; 1>2:وكمان, 2>3:تعدّل ;; كل شكل جديد معناه تعديل في الحساب
+## problem
+عندك قائمة أشكال، وعايز تحسب مجموع مساحاتها. عملت دالة فيها `if` لكل نوع: مستطيل، مربع، مثلث.
+
+لما ضافوا شكل جديد لازم ترجع تعدل الدالة دي. وكل دالة تانية فيها `if` بنفس الأنواع (الرسم، الحفظ) لازم تتعدل برضه.
+## s
+user:كود | list:أشكال | gear:area() | check:كل شكل بيحسب بطريقته ;; 1>2:بيلف, 2>3:بينده, 3>4 ;; مفيش if، والـ object هو اللي يقرر
+## solution
+**Polymorphism** معناها «أشكال كتير». بتعرّف دالة `area()` في الـ class الأب، وكل subclass بيكتبها بطريقته. الكود اللي بيلف على القائمة بينده `shape.area()` من غير ما يعرف الشكل إيه.
+
+الـ runtime هو اللي يختار النسخة الصح حسب نوع الـ object الفعلي. لما يجي شكل جديد بتضيف class، ومتلمسش الكود القديم.
+## a
+megaphone:«اتفضلوا» | user:تلميذ, user:مدرس, user:سواق | check:كل واحد بيتحرك بطريقته ;; 1>2, 1>3, 1>4, 2>5 ;; نفس الكلمة، وكل واحد يتصرف حسب دوره
+## analogy
+لما المدير يقول «اتفضلوا»، المدرس بيدخل الفصل والسواق بيشغل العربية. نفس الكلمة وتصرف مختلف.
+## diagram
+node S 0.5 0 a Shape area();name()
+node R 0 1 c Rectangle area()
+node Q 1 1 c Square area()
+node T 2 1 c Triangle area()
+edge R S inh
+edge Q S inh
+edge T S inh
+## parts
+base type :: النوع العام اللي بيعرّف الدالة (Shape).
+override :: كل subclass بيكتب نسخته من الدالة.
+dynamic dispatch :: اللغة بتختار النسخة وقت التشغيل حسب نوع الـ object الحقيقي.
+client code :: الكود اللي بيتعامل مع النوع العام ومبيعرفش الأنواع.
+## steps
+عرّف الدالة المشتركة في الـ class الأب.
+اكتب نسخة منها في كل subclass.
+خزّن الـ objects في list بنوع الأب.
+نده الدالة على كل عنصر من غير `if` على النوع.
+## walk
+`Shape` بيعرّف `area()` و`name()`.
+كل شكل بيكتب `area()` بقانونه.
+الـ loop بينده `shape.area()` مرة واحدة لكل شكل.
+شكل جديد = class جديد، والـ loop زي ما هو.
+## use
+عندك `if/switch` على النوع بتتكرر.
+عايز تضيف أنواع من غير ما تعدل الكود القديم.
+## avoid
+لو في نوعين ثابتين ومش هيزيدوا، `if` بسيط ممكن يكفي.
+متورثش بس عشان تعمل polymorphism: ممكن تستخدم interface.
+## pros
+مفيش `if` على النوع.
+إضافة نوع جديد من غير تعديل القديم.
+## cons
+لازم تعرف أنهي نسخة اتنفذت وإنت بتقرا الكود.
+تصميم الأب الغلط بيجبر الأبناء على حاجات مش بتاعتهم.
+## challenge
+عندك `Notifier` بدالة `send(msg)`. `EmailNotifier` بترجّع «Email: msg» و`SmsNotifier` بترجّع «SMS: msg». اكتب `PushNotifier` بترجّع «Push: msg». الـ loop اللي في الآخر بينده `send("hi")` على التلاتة.
+## hint
+`PushNotifier` ترث من `Notifier`.
+اكتب `send` بنفس الاسم والـ parameter.
+الـ loop مش محتاج تعديل.
+## related
+overriding :: الدالة اللي كل subclass بيكتبها.
+interfaces :: polymorphism من غير وراثة.
+abstract-classes :: أب مبيتعملش منه object.
+
+@ overriding | Method Overriding | إعادة تعريف الدالة | pillars | 2
+## intent
+subclass بيكتب نسخته من دالة ورثها، وممكن يبني على نسخة الأب.
+## emblem
+chain | crown | gear,gear
+## p
+user:Employee | gear:bonus() = 10% | user:Manager | question:بونص أكبر؟ ;; 1>2, 3>2:نفس الدالة ;; المدير ليه معادلة مختلفة، والدالة الموروثة غلط بالنسبة له
+## problem
+`Employee` بيحسب البونص 10% من المرتب. `Manager` بيورث الدالة دي بس بونصه مختلف: ضعف الـ 10% وزيادة ثابتة. لو سبت الدالة الموروثة، المدير هيخد بونص غلط.
+
+وبدل ما تغيّر الأب وتبوّظ الباقيين، عايز تغيّر عند المدير بس.
+## s
+user:Employee | gear:bonus()/10% | crown:Manager | gear:bonus()/override ;; 1>2, 3>4:بيغيّر ;; الابن بيكتب نسخته، والأب زي ما هو
+## solution
+**Override** إنك تكتب في الـ subclass دالة **بنفس الاسم والـ parameters** اللي في الأب، فنسختك هي اللي تتنده. وممكن تنده نسخة الأب بـ `super` وتبني عليها.
+
+في Java كتابة `@Override` بتخلي المترجم يتأكد إنك فعلًا بتعمل override. وفي C# الأب بيكتب `virtual` والابن `override`. وفي C++ `virtual` و`override`.
+## a
+user:وصفة الجدة | cup:وصفتك | check:نفس الاسم، طعم مختلف ;; 1>2:بتعدّلها ;; بتحافظ على الاسم وتغيّر الطريقة
+## analogy
+وصفة الكُشري بتاعة جدتك: بتعمل نفس الاسم لكن بتحط لمستك بدل الطريقة الأصلية.
+## diagram
+node E 0.5 0 c Employee salary;bonus()
+node M 0.5 1 c Manager bonus()
+edge M E inh
+## parts
+override :: نسخة الـ subclass من دالة الأب بنفس التوقيع (signature).
+super.bonus() :: بتنده نسخة الأب جوه نسختك.
+virtual / @Override :: كلمات بتأكد المترجم إنك فعلًا بتعمل override.
+## steps
+حدد الدالة اللي عايز تغيّرها في الأب.
+اكتبها بنفس الاسم والـ parameters في الـ subclass.
+لو محتاج سلوك الأب، ندهه بـ `super`.
+اتأكد إن نتيجتها متوافقة مع اللي المتوقع من الأب (مبدأ LSP).
+## walk
+`Employee.bonus()` بترجّع 10% من 5000 يعني 500.
+`Manager` بتنده `super.bonus()` (1000) وتضربه في 2 وتزود 500.
+فالمدير بيرجّع 2500.
+الاتنين بيتنده عليهم بنفس الاسم.
+## use
+subclass محتاج يغيّر سلوك موروث.
+عايز تبني على سلوك الأب مش تستبدله بالكامل.
+## avoid
+لو بتعمل override وبتتجاهل الأب بالكامل، يمكن العلاقة مش «is-a».
+متغيّرش المعنى: دالة `bonus` لازم تفضل بترجّع بونص.
+## pros
+تخصيص السلوك من غير تعديل الأب.
+الكود اللي بينده الأب بيشتغل مع الابن.
+## cons
+الابن ممكن يكسر اللي الأب بيوعد بيه.
+لو الأب اتغير، الابن ممكن يتأثر.
+## challenge
+`Animal` فيها `speak()` بترجّع «...». `Dog` بتعمل override وترجّع «Woof». اكتب `Cat` بتعمل override وترجّع «Meow». الـ loop في الآخر بيطبع اسم كل حيوان وصوته.
+## hint
+`Cat` ترث من `Animal`.
+اكتب `speak` بنفس الاسم وارجع «Meow».
+الـ loop جاهز، شغّله بس.
+## related
+polymorphism :: الـ override هو اللي بيحقق تعدد الأشكال.
+inheritance :: الأساس.
+
+@ overloading | Method Overloading | تحميل الدوال | pillars | 2
+## intent
+أكتر من دالة بنفس الاسم وبمدخلات مختلفة، واللغة بتختار المناسبة.
+## emblem
+hub | gear | list,list,list
+## p
+code:addTwo(), code:addThree(), code:addText() | question:اسم لكل شكل؟ ;; 1>4, 2>4, 3>4 ;; نفس العملية بأسامي مختلفة بس عشان المدخلات اختلفت
+## problem
+عندك عملية «اجمع». لما تجمع رقمين اسمها `addTwo`، وتلاتة `addThree`، ونصين `addText`. كلهم نفس الفكرة بس اضطريت تحفظ ثلاث أسامي.
+
+وكل ما زاد شكل جديد زاد اسم جديد.
+## s
+user:كود | gear:add() | list:رقمين, list:تلاتة, list:نصين ;; 1>2, 2>3, 2>4, 2>5 ;; اسم واحد، واللغة بتختار النسخة المناسبة
+## solution
+**Overloading** إنك تكتب أكتر من دالة بنفس الاسم لكن **بقائمة parameters مختلفة** (عددها أو أنواعها). اللغة بتختار النسخة المناسبة **وقت الترجمة** حسب اللي بعتّه.
+
+Java و C# و C++ و TypeScript بيدعموها. أما Python و JavaScript و PHP فمفيش overloading حقيقي، فبتستخدم **قيم افتراضية** أو **variadic parameters** وتفحص النوع جوه الدالة.
+## a
+user:كاشير | coin:فلوس, card:كارت, phone:محفظة | check:ادفع ;; 1>2, 1>3, 1>4:ادفع ;; نفس الكلمة «ادفع»، والطريقة تختلف
+## analogy
+كلمة «ادفع» عند الكاشير: كاش أو كارت أو محفظة. نفس الفعل، والوسيلة هي اللي بتفرق.
+## diagram
+node C 0 0 c Calc add(a,b);add(a,b,c);add(text,text)
+node U 1 0 c Client
+edge U C use
+## parts
+same name :: كل النسخ بنفس اسم الدالة.
+different parameters :: عدد أو نوع مختلف، ومينفعش الاختلاف يبقى في نوع الـ return بس.
+compile-time :: الاختيار بيتم وقت الترجمة (static)، عكس الـ override اللي بيتم وقت التشغيل.
+default / variadic :: بديل في اللغات اللي مفيهاش overloading.
+## steps
+حدد العملية اللي ليها أكتر من شكل.
+اكتب نسخة لكل قائمة parameters مختلفة.
+احرص إن النسخ كلها بتعمل نفس المعنى.
+في Python و JS و PHP استخدم قيم افتراضية أو `*args` وافحص النوع.
+## walk
+`add(1, 2)` بتروح لنسخة الرقمين وبترجّع 3.
+`add(1, 2, 3)` بتروح لنسخة التلاتة وبترجّع 6.
+`add("a", "b")` بتروح لنسخة النصوص وبترجّع «ab».
+في اللغات الديناميكية دالة واحدة بتفحص المدخلات.
+## use
+نفس العملية بمدخلات مختلفة.
+عايز واجهة بسيطة بدل أسماء كتير.
+## avoid
+النسخ بتعمل حاجات مختلفة تمامًا (الاسم بيضلل).
+فيه أكتر من 3-4 نسخ: ممكن يكون الأحسن parameter object.
+## pros
+اسم واحد سهل يتحفظ.
+الكود بيتقري طبيعي.
+## cons
+لو النسخ كتير ممكن تتلخبط في الاختيار.
+مش موجودة في كل اللغات بنفس الشكل.
+## challenge
+اكتب `Greeter.greet` بـ 3 أشكال: من غير مدخلات ترجّع «Hello»، ومعاها الاسم ترجّع «Hello, Mona»، ومعاها الاسم واللقب ترجّع «Hello, Dr. Mona». اطبع الثلاثة.
+## hint
+في Python و JS و PHP استخدم قيم افتراضية.
+في Java و C# و C++ اكتب ثلاث نسخ.
+اللقب الافتراضي فاضي، والاسم الافتراضي فاضي.
+## related
+overriding :: متلخبطش بينهم: override بين الأب والابن، overload جوه class واحد.
+constructors :: الـ constructor كمان ممكن يتحمّل.
+
+@ abstract-classes | Abstract Classes | الـ abstract class | pillars | 2
+## intent
+class ناقص مينفعش تعمل منه object، بيحط الهيكل والـ subclasses تكمّل الباقي.
+## emblem
+funnel | blueprint | box,box
+## p
+user:Report | question:body()؟ | user:Sales, user:Stock ;; 1>2, 2>3, 2>4 ;; الأب مش عارف body، والأبناء كل واحد بيعرف
+## problem
+عندك تقارير: مبيعات ومخزون. كلها ليها نفس الشكل: عنوان وبعده المحتوى. المحتوى بس هو اللي بيختلف. لو كتبت الشكل في كل report، هتكرره. ولو عملت class `Report` عادي، حد ممكن يعمل منه object ويطبع تقرير فاضي.
+
+محتاج class يضمن الهيكل ويجبر كل تقرير على كتابة المحتوى بتاعه.
+## s
+blueprint:Report/abstract | gear:body()/abstract | box:Sales و Stock ;; 1>2:ناقصة, 2>3:بيكمّلوا ;; الأب فيه الهيكل، والأبناء بيكمّلوا
+## solution
+**Abstract class** فيه **كود حقيقي** (الهيكل) و**دوال abstract** من غير تنفيذ. مينفعش تعمل منه object، وأي subclass لازم يكتب الدوال الناقصة.
+
+ده بيعمل **Template Method**: الأب فيه `render()` بتنده `body()`، وكل subclass بيكتب `body()`. في C++ بنسميها «pure virtual» (`= 0`)، وفي Python بنستخدم `ABC`، وفي JavaScript مفيش abstract فبنرمي error.
+## a
+blueprint:رسمة العربية | car:موديل 1, car:موديل 2 | check:تصنيع ;; 1>2, 1>3 ;; الهيكل ثابت، والتفاصيل كل موديل بيكمّلها
+## analogy
+مخطط العربية فيه الهيكل، لكن مفيهوش اللون والمحرك. كل موديل بيكمّل.
+## diagram
+node R 0.5 0 a Report render();body()
+node S 0 1 c SalesReport body()
+node T 1 1 c StockReport body()
+edge S R inh
+edge T R inh
+## parts
+abstract class :: class مبيتعملش منه object مباشرة.
+abstract method :: دالة من غير جسم، الـ subclass لازم يكتبها.
+template method :: دالة في الأب بتنده الـ abstract methods بترتيب معين.
+concrete subclass :: class بيكمّل كل الدوال الناقصة ويتعمل منه object.
+## steps
+حدد الهيكل الثابت المشترك.
+اكتب الدوال اللي بتختلف كـ abstract.
+اكتب في الأب دالة بتنده عليهم بالترتيب.
+اعمل subclass ينفّذ الدوال الناقصة.
+## walk
+`Report.render()` بترجّع العنوان وبعده `body()`.
+`body()` abstract: الأب مش عارف إيه المحتوى.
+`SalesReport` و`StockReport` بيكتبوا `body()`.
+محاولة عمل `Report` مباشرة ممنوعة.
+## use
+عندك هيكل مشترك وجزء بيختلف.
+عايز تجبر الـ subclasses تكتب دالة معينة.
+## avoid
+لو الأب مفيهوش أي كود مشترك، الأحسن interface.
+وراثة متعددة المستويات من غير داعي.
+## pros
+الهيكل مكتوب مرة واحدة.
+الـ subclass مش هيفوته جزء.
+## cons
+تربط الـ subclass بالأب.
+لغات كتير بتسمح بوراثة class واحد بس.
+## challenge
+`Employee` abstract فيها `name` ودالة `salary()` abstract ودالة `describe()` بترجّع «name: salary». `FullTime` (Mona) بترجّع 8000. اكتب `PartTime` (Omar) ترجّع `hours * rate` (60 ساعة بـ 20). اطبع `describe()` لكل واحد.
+## hint
+`PartTime` ترث `Employee`.
+`salary` بترجّع 60 * 20 = 1200.
+`describe` جاهزة في الأب.
+## related
+interfaces :: الفرق بين abstract class و interface.
+inheritance :: الأساس.
+polymorphism :: الدوال الـ abstract بتتنفذ بأشكال.
+
+@ interfaces | Interfaces | الـ Interface | pillars | 2
+## intent
+عقد: قائمة دوال أي class لازم يطبقها، من غير ما يهم هو ورث من مين.
+## emblem
+chain | puzzle | box,box
+## p
+user:CardPayment, user:WalletPayment | question:Checkout بيستخدم مين؟ ;; 1>3, 2>3 ;; كل class ليه شكله، فـ Checkout محتاج if على كل نوع
+## problem
+نظام دفع بيقبل كارت ومحفظة. `Checkout` بيفحص النوع بـ `if` ويقرر ينده أنهي دالة. لما جت Fawry لازم تعدل `Checkout` تاني.
+
+وكمان الـ classes دي مبتورثش من أي أب مشترك، فمفيش حاجة تجمعهم.
+## s
+user:Checkout | puzzle:PaymentMethod/pay() | card:Card, coin:Wallet ;; 1>2:بيطلب, 3>2:بيطبّق, 4>2 ;; Checkout بيتعامل مع العقد، والأنواع بتطبقه
+## solution
+**Interface** بتعرّف **أسماء الدوال** وتوقيعها من غير كود. أي class يقول إنه `implements` الـ interface لازم يكتب كل دوالها. والكود اللي بيستخدم يتعامل مع الـ interface مش مع الـ class المحدد.
+
+الـ class الواحد ممكن يطبق **أكتر من interface**، عكس الوراثة اللي غالبًا من أب واحد. في C++ بنستخدم abstract class بدوال pure virtual، وفي Python نستخدم ABC أو Protocol، وفي JavaScript بنعتمد على الاتفاق (duck typing).
+## a
+plug:فيشة | hub:الكهربا | cup:أجهزة ;; 1>2, 3>1 ;; أي جهاز بفيشة صح بيشتغل
+## analogy
+مقبس الكهربا: أي جهاز بفيشة مناسبة بيشتغل، سواء غسالة أو شاحن. المقبس مبيسألش إنت إيه.
+## diagram
+node P 0.5 0 i PaymentMethod pay(amount)
+node C 0 1 c CardPayment pay(amount)
+node W 1 1 c WalletPayment pay(amount)
+node K 1.5 0 c Checkout
+edge C P impl
+edge W P impl
+edge K P use
+## parts
+interface :: عقد من أسماء الدوال بدون تنفيذ.
+implements :: الـ class بيوعد إنه يكتب كل الدوال.
+client :: الكود اللي بيتعامل مع الـ interface فقط.
+multiple interfaces :: class واحد يطبق أكتر من عقد.
+## steps
+حدد الدوال اللي الكود اللي بيستخدم محتاجها.
+اكتبها في interface باسم بيعبر عن الدور.
+خلّي كل class بيقدم الدور يطبّق الـ interface.
+اكتب الكود الأساسي بحيث ياخد الـ interface مش الـ class.
+## walk
+`PaymentMethod` فيها دالة `pay(amount)` بس.
+`CardPayment` و`WalletPayment` بيطبقوها بطريقتهم.
+`checkout` بتاخد أي `PaymentMethod` وبتنده `pay`.
+إضافة Fawry = class جديد، ومفيش تعديل في الباقي.
+## use
+عايز classes مختلفة تتعامل بنفس الطريقة.
+عايز تفصل اللي بيستخدم عن التنفيذ.
+## avoid
+لو في تنفيذ واحد بس ومش هيزيد: ممكن تستنى.
+interface ضخمة فيها 20 دالة: قسمها (ISP).
+## pros
+مرونة: تبدّل التنفيذ من غير تعديل الكود.
+الاختبار أسهل (mock).
+## cons
+كود زيادة.
+في Python و JS الـ interface بالاتفاق، المترجم مبيفحصش.
+## challenge
+عندك `Flyer` فيها `fly()`. `Bird` بترجّع «Bird flaps and flies». اكتب `Plane` تطبق `Flyer` وترجّع «Plane flies with engines». الـ loop في الآخر بينده `fly()` على الاتنين.
+## hint
+`Plane` تطبق نفس الـ interface اللي `Bird` بتطبقها.
+اكتب `fly()` بنفس الاسم.
+الـ loop جاهز.
+## related
+abstract-classes :: الفرق بينهم.
+polymorphism :: الـ interface بتعمل polymorphism من غير وراثة.
+dependency-injection :: بنبعت الـ interface للـ class من برا.

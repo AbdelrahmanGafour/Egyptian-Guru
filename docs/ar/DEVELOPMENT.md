@@ -37,6 +37,8 @@ python src/build.py
 </div>
 
 ```text
+python src/oop/run_examples.py            # بيكتب src/oop/examples.json (محتاج php و node و java و dotnet و g++)
+python src/check_oop.py                       # بيفحص كورس الـ OOP
 python src/patterns/run_examples.py       # بيكتب src/patterns/examples.json
 python src/refactoring/run_examples.py    # بيكتب src/refactoring/examples.json
 python src/sql/run_examples.py            # بيكتب src/sql/results.json (محتاج MariaDB)

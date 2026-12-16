@@ -16,8 +16,13 @@ try:
     COURSES.append(course_refactoring)
 except ModuleNotFoundError:
     pass
+try:
+    import course_oop
+    COURSES.insert(0, course_oop)  # the foundation comes first
+except FileNotFoundError:
+    pass
 BY_ID = {c.ID: c for c in COURSES}
-COLORS = {"patterns": "#2b4a9b", "sql": "#2f7d32", "refactoring": "#c2410c"}
+COLORS = {"patterns": "#2b4a9b", "sql": "#2f7d32", "refactoring": "#c2410c", "oop": "#6b3fa0"}
 
 QUIZ = {c.ID: parse_quiz(SRC / "quizzes" / f"{c.ID}.txt") for c in COURSES}
 ALL_LESSONS = [f"{c.ID}/{s}" for c in COURSES for s in c.LESSONS]
@@ -67,6 +72,8 @@ def layout(cid, slug, title, main, cls="", desc=""):
         pager += "</nav>"
     full = SITE + ": تعلّم البرمجة بالمصري" if cid is None else (f"{BY_ID[cid].TITLE_AR}" if slug == "index" else f"{title} | {BY_ID[cid].TITLE_AR} | {SITE}")
     page_id = "" if cid is None else f"{cid}/{slug}"
+    js = getattr(BY_ID.get(cid), "EXTRA_JS", None) if cid else None
+    extra_js = f'<script src="{base}assets/{js}"></script>\n' if js else ""
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -99,7 +106,7 @@ def layout(cid, slug, title, main, cls="", desc=""):
 <script src="{base}assets/search.js"></script>
 <script src="{base}assets/meta.js"></script>
 <script src="{base}assets/app.js"></script>
-</body>
+{extra_js}</body>
 </html>
 """
 
@@ -126,8 +133,11 @@ def assets():
     (a / "style.css").write_text("\n".join(faces) + "\n" + (SRC / "style.css").read_text())
     (a / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#132238"/>'
                                 '<path d="M12 9l-6 7 6 7M20 9l6 7-6 7" fill="none" stroke="#ffd45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    for f in ("theme.js", "app.js"):
+    for f in ("theme.js", "app.js", "playground.js"):
         shutil.copy(SRC / f, a / f)
+    for c in COURSES:
+        if hasattr(c, "write_assets"):
+            c.write_assets(a)
     index = []
     for c in COURSES:
         index += c.search_entries()

@@ -1,0 +1,789 @@
+=== isp php
+<?php
+// بدل interface كبير: interfaces صغيرة، وكل class ياخد اللي محتاجه بس
+interface Workable { public function work(): string; }
+interface Eatable { public function eat(): string; }
+
+class Human implements Workable, Eatable {
+    public function work(): string { return "Human works"; }
+    public function eat(): string { return "Human eats"; }
+}
+
+// الروبوت مبياكلش، فمش مجبر يكتب eat() فاضية
+class Robot implements Workable {
+    public function work(): string { return "Robot works"; }
+}
+
+function startShift(Workable $w): void { echo $w->work(), PHP_EOL; }
+
+$human = new Human();
+$robot = new Robot();
+startShift($human);
+echo $human->eat(), PHP_EOL;
+startShift($robot);
+=== isp python
+from abc import ABC, abstractmethod
+
+
+# بدل interface كبير: interfaces صغيرة، وكل class ياخد اللي محتاجه بس
+class Workable(ABC):
+    @abstractmethod
+    def work(self): ...
+
+
+class Eatable(ABC):
+    @abstractmethod
+    def eat(self): ...
+
+
+class Human(Workable, Eatable):
+    def work(self):
+        return "Human works"
+
+    def eat(self):
+        return "Human eats"
+
+
+# الروبوت مبياكلش، فمش مجبر يكتب eat() فاضية
+class Robot(Workable):
+    def work(self):
+        return "Robot works"
+
+
+def start_shift(w):
+    print(w.work())
+
+
+human = Human()
+robot = Robot()
+start_shift(human)
+print(human.eat())
+start_shift(robot)
+=== isp js
+// JavaScript مفيهوش interface: كل class بيقدّم الـ methods اللي يحتاجها بس (duck typing)
+class Human {
+  work() { return "Human works"; }
+  eat() { return "Human eats"; }
+}
+
+// الروبوت مبياكلش، فمش مجبر يكتب eat() فاضية
+class Robot {
+  work() { return "Robot works"; }
+}
+
+function startShift(w) { console.log(w.work()); }
+
+const human = new Human();
+const robot = new Robot();
+startShift(human);
+console.log(human.eat());
+startShift(robot);
+=== isp ts
+// بدل interface كبير: interfaces صغيرة، وكل class ياخد اللي محتاجه بس
+interface Workable { work(): string; }
+interface Eatable { eat(): string; }
+
+class Human implements Workable, Eatable {
+  work(): string { return "Human works"; }
+  eat(): string { return "Human eats"; }
+}
+
+// الروبوت مبياكلش، فمش مجبر يكتب eat() فاضية
+class Robot implements Workable {
+  work(): string { return "Robot works"; }
+}
+
+function startShift(w: Workable): void { console.log(w.work()); }
+
+const human = new Human();
+const robot = new Robot();
+startShift(human);
+console.log(human.eat());
+startShift(robot);
+=== isp java
+public class Main {
+    static void startShift(Workable w) { System.out.println(w.work()); }
+
+    public static void main(String[] args) {
+        Human human = new Human();
+        Robot robot = new Robot();
+        startShift(human);
+        System.out.println(human.eat());
+        startShift(robot);
+    }
+}
+
+// بدل interface كبير: interfaces صغيرة، وكل class ياخد اللي محتاجه بس
+interface Workable { String work(); }
+interface Eatable { String eat(); }
+
+class Human implements Workable, Eatable {
+    public String work() { return "Human works"; }
+    public String eat() { return "Human eats"; }
+}
+
+// الروبوت مبياكلش، فمش مجبر يكتب eat() فاضية
+class Robot implements Workable {
+    public String work() { return "Robot works"; }
+}
+=== isp cs
+using System;
+
+class Program
+{
+    static void StartShift(Workable w) { Console.WriteLine(w.Work()); }
+
+    static void Main()
+    {
+        Human human = new Human();
+        Robot robot = new Robot();
+        StartShift(human);
+        Console.WriteLine(human.Eat());
+        StartShift(robot);
+    }
+}
+
+// بدل interface كبير: interfaces صغيرة، وكل class ياخد اللي محتاجه بس
+interface Workable { string Work(); }
+interface Eatable { string Eat(); }
+
+class Human : Workable, Eatable
+{
+    public string Work() { return "Human works"; }
+    public string Eat() { return "Human eats"; }
+}
+
+// الروبوت مبياكلش، فمش مجبر يكتب Eat() فاضية
+class Robot : Workable
+{
+    public string Work() { return "Robot works"; }
+}
+=== isp cpp
+#include <iostream>
+#include <string>
+
+// بدل interface كبير: interfaces صغيرة، وكل class ياخد اللي محتاجه بس
+class Workable {
+public:
+    virtual ~Workable() = default;
+    virtual std::string work() const = 0;
+};
+
+class Eatable {
+public:
+    virtual ~Eatable() = default;
+    virtual std::string eat() const = 0;
+};
+
+class Human : public Workable, public Eatable {
+public:
+    std::string work() const override { return "Human works"; }
+    std::string eat() const override { return "Human eats"; }
+};
+
+// الروبوت مبياكلش، فمش مجبر يكتب eat() فاضية
+class Robot : public Workable {
+public:
+    std::string work() const override { return "Robot works"; }
+};
+
+void startShift(const Workable& w) { std::cout << w.work() << "\n"; }
+
+int main() {
+    Human human;
+    Robot robot;
+    startShift(human);
+    std::cout << human.eat() << "\n";
+    startShift(robot);
+}
+=== isp~ch php
+<?php
+interface Printable { public function print(): string; }
+interface Scannable { public function scan(): string; }
+
+// >>> اكتب AllInOne تنفّذ Printable و Scannable: print ترجّع "printing" و scan ترجّع "scanning"
+class AllInOne implements Printable, Scannable {
+    public function print(): string { return "printing"; }
+    public function scan(): string { return "scanning"; }
+}
+// <<<
+
+function doPrint(Printable $p): void { echo $p->print(), PHP_EOL; }
+function doScan(Scannable $s): void { echo $s->scan(), PHP_EOL; }
+
+$device = new AllInOne();
+doPrint($device);
+doScan($device);
+=== isp~ch python
+from abc import ABC, abstractmethod
+
+
+class Printable(ABC):
+    @abstractmethod
+    def print(self): ...
+
+
+class Scannable(ABC):
+    @abstractmethod
+    def scan(self): ...
+
+
+# >>> اكتب AllInOne تنفّذ Printable و Scannable: print ترجّع "printing" و scan ترجّع "scanning"
+class AllInOne(Printable, Scannable):
+    def print(self):
+        return "printing"
+
+    def scan(self):
+        return "scanning"
+# <<<
+
+
+def do_print(p):
+    print(p.print())
+
+
+def do_scan(s):
+    print(s.scan())
+
+
+device = AllInOne()
+do_print(device)
+do_scan(device)
+=== isp~ch js
+// >>> اكتب AllInOne بـ print() ترجّع "printing" و scan() ترجّع "scanning"
+class AllInOne {
+  print() { return "printing"; }
+  scan() { return "scanning"; }
+}
+// <<<
+
+function doPrint(p) { console.log(p.print()); }
+function doScan(s) { console.log(s.scan()); }
+
+const device = new AllInOne();
+doPrint(device);
+doScan(device);
+=== isp~ch ts
+interface Printable { print(): string; }
+interface Scannable { scan(): string; }
+
+// >>> اكتب AllInOne تنفّذ Printable و Scannable: print ترجّع "printing" و scan ترجّع "scanning"
+class AllInOne implements Printable, Scannable {
+  print(): string { return "printing"; }
+  scan(): string { return "scanning"; }
+}
+// <<<
+
+function doPrint(p: Printable): void { console.log(p.print()); }
+function doScan(s: Scannable): void { console.log(s.scan()); }
+
+const device = new AllInOne();
+doPrint(device);
+doScan(device);
+=== isp~ch java
+public class Main {
+    static void doPrint(Printable p) { System.out.println(p.print()); }
+    static void doScan(Scannable s) { System.out.println(s.scan()); }
+
+    public static void main(String[] args) {
+        AllInOne device = new AllInOne();
+        doPrint(device);
+        doScan(device);
+    }
+}
+
+interface Printable { String print(); }
+interface Scannable { String scan(); }
+
+// >>> اكتب AllInOne تنفّذ Printable و Scannable: print ترجّع "printing" و scan ترجّع "scanning"
+class AllInOne implements Printable, Scannable {
+    public String print() { return "printing"; }
+    public String scan() { return "scanning"; }
+}
+// <<<
+=== isp~ch cs
+using System;
+
+class Program
+{
+    static void DoPrint(Printable p) { Console.WriteLine(p.Print()); }
+    static void DoScan(Scannable s) { Console.WriteLine(s.Scan()); }
+
+    static void Main()
+    {
+        AllInOne device = new AllInOne();
+        DoPrint(device);
+        DoScan(device);
+    }
+}
+
+interface Printable { string Print(); }
+interface Scannable { string Scan(); }
+
+// >>> اكتب AllInOne تنفّذ Printable و Scannable: Print ترجّع "printing" و Scan ترجّع "scanning"
+class AllInOne : Printable, Scannable
+{
+    public string Print() { return "printing"; }
+    public string Scan() { return "scanning"; }
+}
+// <<<
+=== isp~ch cpp
+#include <iostream>
+#include <string>
+
+class Printable {
+public:
+    virtual ~Printable() = default;
+    virtual std::string print() const = 0;
+};
+
+class Scannable {
+public:
+    virtual ~Scannable() = default;
+    virtual std::string scan() const = 0;
+};
+
+// >>> اكتب AllInOne تنفّذ Printable و Scannable: print ترجّع "printing" و scan ترجّع "scanning"
+class AllInOne : public Printable, public Scannable {
+public:
+    std::string print() const override { return "printing"; }
+    std::string scan() const override { return "scanning"; }
+};
+// <<<
+
+void doPrint(const Printable& p) { std::cout << p.print() << "\n"; }
+void doScan(const Scannable& s) { std::cout << s.scan() << "\n"; }
+
+int main() {
+    AllInOne device;
+    doPrint(device);
+    doScan(device);
+}
+=== dip php
+<?php
+// الـ high-level (Switch) بيعتمد على abstraction (Switchable)، مش على Bulb أو Fan مباشرة
+interface Switchable {
+    public function turnOn(): string;
+    public function turnOff(): string;
+}
+
+class Bulb implements Switchable {
+    public function turnOn(): string { return "Bulb on"; }
+    public function turnOff(): string { return "Bulb off"; }
+}
+
+class Fan implements Switchable {
+    public function turnOn(): string { return "Fan on"; }
+    public function turnOff(): string { return "Fan off"; }
+}
+
+class LightSwitch {
+    private bool $on = false;
+
+    public function __construct(private Switchable $device) {} // بيجيله من برا
+
+    public function press(): string {
+        $this->on = !$this->on;
+        return $this->on ? $this->device->turnOn() : $this->device->turnOff();
+    }
+}
+
+$bulbSwitch = new LightSwitch(new Bulb());
+echo $bulbSwitch->press(), PHP_EOL;
+echo $bulbSwitch->press(), PHP_EOL;
+$fanSwitch = new LightSwitch(new Fan());
+echo $fanSwitch->press(), PHP_EOL;
+=== dip python
+from abc import ABC, abstractmethod
+
+
+# الـ high-level (LightSwitch) بيعتمد على abstraction (Switchable)، مش على Bulb أو Fan مباشرة
+class Switchable(ABC):
+    @abstractmethod
+    def turn_on(self): ...
+
+    @abstractmethod
+    def turn_off(self): ...
+
+
+class Bulb(Switchable):
+    def turn_on(self):
+        return "Bulb on"
+
+    def turn_off(self):
+        return "Bulb off"
+
+
+class Fan(Switchable):
+    def turn_on(self):
+        return "Fan on"
+
+    def turn_off(self):
+        return "Fan off"
+
+
+class LightSwitch:
+    def __init__(self, device):  # بيجيله من برا
+        self.__device = device
+        self.__on = False
+
+    def press(self):
+        self.__on = not self.__on
+        return self.__device.turn_on() if self.__on else self.__device.turn_off()
+
+
+bulb_switch = LightSwitch(Bulb())
+print(bulb_switch.press())
+print(bulb_switch.press())
+fan_switch = LightSwitch(Fan())
+print(fan_switch.press())
+=== dip js
+// الـ high-level (LightSwitch) بيعتمد على أي device عنده turnOn/turnOff، مش على Bulb أو Fan مباشرة
+class Bulb {
+  turnOn() { return "Bulb on"; }
+  turnOff() { return "Bulb off"; }
+}
+
+class Fan {
+  turnOn() { return "Fan on"; }
+  turnOff() { return "Fan off"; }
+}
+
+class LightSwitch {
+  #device;
+  #on = false;
+
+  constructor(device) { this.#device = device; } // بيجيله من برا
+
+  press() {
+    this.#on = !this.#on;
+    return this.#on ? this.#device.turnOn() : this.#device.turnOff();
+  }
+}
+
+const bulbSwitch = new LightSwitch(new Bulb());
+console.log(bulbSwitch.press());
+console.log(bulbSwitch.press());
+const fanSwitch = new LightSwitch(new Fan());
+console.log(fanSwitch.press());
+=== dip ts
+// الـ high-level (LightSwitch) بيعتمد على abstraction (Switchable)، مش على Bulb أو Fan مباشرة
+interface Switchable {
+  turnOn(): string;
+  turnOff(): string;
+}
+
+class Bulb implements Switchable {
+  turnOn(): string { return "Bulb on"; }
+  turnOff(): string { return "Bulb off"; }
+}
+
+class Fan implements Switchable {
+  turnOn(): string { return "Fan on"; }
+  turnOff(): string { return "Fan off"; }
+}
+
+class LightSwitch {
+  private device: Switchable;
+  private on: boolean = false;
+
+  constructor(device: Switchable) { this.device = device; } // بيجيله من برا
+
+  press(): string {
+    this.on = !this.on;
+    return this.on ? this.device.turnOn() : this.device.turnOff();
+  }
+}
+
+const bulbSwitch = new LightSwitch(new Bulb());
+console.log(bulbSwitch.press());
+console.log(bulbSwitch.press());
+const fanSwitch = new LightSwitch(new Fan());
+console.log(fanSwitch.press());
+=== dip java
+public class Main {
+    public static void main(String[] args) {
+        LightSwitch bulbSwitch = new LightSwitch(new Bulb());
+        System.out.println(bulbSwitch.press());
+        System.out.println(bulbSwitch.press());
+        LightSwitch fanSwitch = new LightSwitch(new Fan());
+        System.out.println(fanSwitch.press());
+    }
+}
+
+// الـ high-level (LightSwitch) بيعتمد على abstraction (Switchable)، مش على Bulb أو Fan مباشرة
+interface Switchable {
+    String turnOn();
+    String turnOff();
+}
+
+class Bulb implements Switchable {
+    public String turnOn() { return "Bulb on"; }
+    public String turnOff() { return "Bulb off"; }
+}
+
+class Fan implements Switchable {
+    public String turnOn() { return "Fan on"; }
+    public String turnOff() { return "Fan off"; }
+}
+
+class LightSwitch {
+    private final Switchable device;
+    private boolean on = false;
+
+    LightSwitch(Switchable device) { this.device = device; } // بيجيله من برا
+
+    String press() {
+        on = !on;
+        return on ? device.turnOn() : device.turnOff();
+    }
+}
+=== dip cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        LightSwitch bulbSwitch = new LightSwitch(new Bulb());
+        Console.WriteLine(bulbSwitch.Press());
+        Console.WriteLine(bulbSwitch.Press());
+        LightSwitch fanSwitch = new LightSwitch(new Fan());
+        Console.WriteLine(fanSwitch.Press());
+    }
+}
+
+// الـ high-level (LightSwitch) بيعتمد على abstraction (Switchable)، مش على Bulb أو Fan مباشرة
+interface Switchable
+{
+    string TurnOn();
+    string TurnOff();
+}
+
+class Bulb : Switchable
+{
+    public string TurnOn() { return "Bulb on"; }
+    public string TurnOff() { return "Bulb off"; }
+}
+
+class Fan : Switchable
+{
+    public string TurnOn() { return "Fan on"; }
+    public string TurnOff() { return "Fan off"; }
+}
+
+class LightSwitch
+{
+    private readonly Switchable device;
+    private bool on = false;
+
+    public LightSwitch(Switchable device) { this.device = device; } // بيجيله من برا
+
+    public string Press()
+    {
+        on = !on;
+        return on ? device.TurnOn() : device.TurnOff();
+    }
+}
+=== dip cpp
+#include <iostream>
+#include <string>
+
+// الـ high-level (LightSwitch) بيعتمد على abstraction (Switchable)، مش على Bulb أو Fan مباشرة
+class Switchable {
+public:
+    virtual ~Switchable() = default;
+    virtual std::string turnOn() const = 0;
+    virtual std::string turnOff() const = 0;
+};
+
+class Bulb : public Switchable {
+public:
+    std::string turnOn() const override { return "Bulb on"; }
+    std::string turnOff() const override { return "Bulb off"; }
+};
+
+class Fan : public Switchable {
+public:
+    std::string turnOn() const override { return "Fan on"; }
+    std::string turnOff() const override { return "Fan off"; }
+};
+
+class LightSwitch {
+    const Switchable& device_;
+    bool on_ = false;
+
+public:
+    explicit LightSwitch(const Switchable& device) : device_(device) {} // بيجيله من برا
+
+    std::string press() {
+        on_ = !on_;
+        return on_ ? device_.turnOn() : device_.turnOff();
+    }
+};
+
+int main() {
+    Bulb bulb;
+    Fan fan;
+    LightSwitch bulbSwitch(bulb);
+    std::cout << bulbSwitch.press() << "\n";
+    std::cout << bulbSwitch.press() << "\n";
+    LightSwitch fanSwitch(fan);
+    std::cout << fanSwitch.press() << "\n";
+}
+=== dip~ch php
+<?php
+interface Notifier { public function send(string $msg): string; }
+
+// >>> اكتب SmsNotifier تنفّذ Notifier: send ترجّع "SMS: " + الرسالة
+class SmsNotifier implements Notifier {
+    public function send(string $msg): string { return "SMS: " . $msg; }
+}
+// <<<
+
+class Service {
+    public function __construct(private Notifier $notifier) {}
+
+    public function run(): string { return $this->notifier->send("done"); }
+}
+
+echo (new Service(new SmsNotifier()))->run(), PHP_EOL;
+=== dip~ch python
+from abc import ABC, abstractmethod
+
+
+class Notifier(ABC):
+    @abstractmethod
+    def send(self, msg): ...
+
+
+# >>> اكتب SmsNotifier تنفّذ Notifier: send ترجّع "SMS: " + الرسالة
+class SmsNotifier(Notifier):
+    def send(self, msg):
+        return "SMS: " + msg
+# <<<
+
+
+class Service:
+    def __init__(self, notifier):
+        self.__notifier = notifier
+
+    def run(self):
+        return self.__notifier.send("done")
+
+
+print(Service(SmsNotifier()).run())
+=== dip~ch js
+// >>> اكتب SmsNotifier بـ send(msg) بترجّع "SMS: " + الرسالة
+class SmsNotifier {
+  send(msg) { return "SMS: " + msg; }
+}
+// <<<
+
+class Service {
+  #notifier;
+
+  constructor(notifier) { this.#notifier = notifier; }
+
+  run() { return this.#notifier.send("done"); }
+}
+
+console.log(new Service(new SmsNotifier()).run());
+=== dip~ch ts
+interface Notifier { send(msg: string): string; }
+
+// >>> اكتب SmsNotifier تنفّذ Notifier: send ترجّع "SMS: " + الرسالة
+class SmsNotifier implements Notifier {
+  send(msg: string): string { return "SMS: " + msg; }
+}
+// <<<
+
+class Service {
+  private notifier: Notifier;
+
+  constructor(notifier: Notifier) { this.notifier = notifier; }
+
+  run(): string { return this.notifier.send("done"); }
+}
+
+console.log(new Service(new SmsNotifier()).run());
+=== dip~ch java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Service(new SmsNotifier()).run());
+    }
+}
+
+interface Notifier { String send(String msg); }
+
+// >>> اكتب SmsNotifier تنفّذ Notifier: send ترجّع "SMS: " + الرسالة
+class SmsNotifier implements Notifier {
+    public String send(String msg) { return "SMS: " + msg; }
+}
+// <<<
+
+class Service {
+    private final Notifier notifier;
+
+    Service(Notifier notifier) { this.notifier = notifier; }
+
+    String run() { return notifier.send("done"); }
+}
+=== dip~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine(new Service(new SmsNotifier()).Run());
+    }
+}
+
+interface Notifier { string Send(string msg); }
+
+// >>> اكتب SmsNotifier تنفّذ Notifier: Send ترجّع "SMS: " + الرسالة
+class SmsNotifier : Notifier
+{
+    public string Send(string msg) { return "SMS: " + msg; }
+}
+// <<<
+
+class Service
+{
+    private readonly Notifier notifier;
+
+    public Service(Notifier notifier) { this.notifier = notifier; }
+
+    public string Run() { return notifier.Send("done"); }
+}
+=== dip~ch cpp
+#include <iostream>
+#include <string>
+
+class Notifier {
+public:
+    virtual ~Notifier() = default;
+    virtual std::string send(const std::string& msg) const = 0;
+};
+
+// >>> اكتب SmsNotifier تنفّذ Notifier: send ترجّع "SMS: " + الرسالة
+class SmsNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) const override { return "SMS: " + msg; }
+};
+// <<<
+
+class Service {
+    const Notifier& notifier_;
+
+public:
+    explicit Service(const Notifier& notifier) : notifier_(notifier) {}
+
+    std::string run() const { return notifier_.send("done"); }
+};
+
+int main() {
+    SmsNotifier sms;
+    std::cout << Service(sms).run() << "\n";
+}

@@ -29,6 +29,8 @@ The build wipes and recreates `site/`, then prints the page and scene counts and
 Do this only when you change code in `src/*/code/` or SQL in a lesson.
 
 ```text
+python src/oop/run_examples.py            # writes src/oop/examples.json (needs php, node, java, dotnet, g++)
+python src/check_oop.py                       # validates the OOP course
 python src/patterns/run_examples.py       # writes src/patterns/examples.json
 python src/refactoring/run_examples.py    # writes src/refactoring/examples.json
 python src/sql/run_examples.py            # writes src/sql/results.json (needs MariaDB)

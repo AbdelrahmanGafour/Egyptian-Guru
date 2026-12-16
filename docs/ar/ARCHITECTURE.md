@@ -79,3 +79,10 @@ hero (emblem والاسم والـ intent)
 فولدر `site/` مكتفي بنفسه: روابط نسبية وخطوط متضمّنة ومفيش أي طلبات شبكة. التقدّم والثيم بيتحفظوا في `localStorage`. وGitHub Pages بيعرضه مباشرة من فرع `main`: ملف `index.html` اللي في الجذر بيحوّل لـ `site/index.html`.
 
 </div>
+
+## كورس OOP: الـ runner والـ playground
+
+- `src/example_runner.py` هو الـ runner المشترك بين `src/patterns/run_examples.py` و `src/oop/run_examples.py`. بيشغّل كل مثال بـ 7 لغات (PHP و Python و JS و TS و Java و C# و C++)، ويفشل لو أي واحدة فيها error، وفي الـ OOP يفشل لو الناتج اختلف عن Python. النتايج بتتكتب في `examples.json`.
+- كود الـ OOP في `src/oop/code/*.txt` على شكل blocks `=== slug lang`. الدرس ليه `slug` (المثال) و `slug~ch` (التحدي). جوه `slug~ch` الأسطر بين `// >>> label` و `// <<<` (أو `# >>>` في Python) هي الجزء اللي الطالب بيكتبه: الـ runner بيحفظ الحل كامل كـ `slug~ch` وبيعمل starter فيه `TODO` كـ `slug~st`. الناتج المتوقع للتحدي هو اللي الحل طبعه.
+- `src/playground.js` هو الـ component `.cbox` (editor وtabs اللغات وتشغيل وتلميح وحل وفحص تلقائي). JavaScript بيشتغل في Worker، وTypeScript بيتحوّل في المتصفح، وPython على Pyodide (الاتنين من jsDelivr). PHP و Java و C# و C++ بتروح لسيرفر Judge0 CE عام، فمحتاجين إنترنت.
+- `python src/check_oop.py` بيفحص الكورس: كل الأقسام والاختبارات و7 لغات لكل مثال وتحدي والـ related links والأيقونات.

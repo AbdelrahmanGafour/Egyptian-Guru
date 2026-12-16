@@ -1,0 +1,152 @@
+"""Shared example runner: executes every code example of a course and saves its real output.
+
+Usage from a course folder:  python run_examples.py [slug ...] [--show] [--jobs N]
+Entries named `<slug>~st` are starter code for challenges: they are stored but never run.
+"""
+import json, os, pathlib, re, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+
+LANGS = ("php", "python", "js", "ts", "java", "cs", "cpp")
+EXT = {"php": "php", "python": "py", "js": "js", "ts": "ts", "java": "java", "cs": "cs", "cpp": "cpp"}
+CSPROJ = """<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <LangVersion>{lang}</LangVersion>
+  </PropertyGroup>
+</Project>
+"""
+TOOL = {"php": "php", "node": "node", "java": "java", "dotnet": "dotnet", "g++": "g++"}
+
+
+MARK = re.compile(r"^(\s*)(?:#|//)\s*(>>>|<<<)\s*(.*)$")
+
+
+def split_challenge(code, lang):
+    """A challenge solution marks the part the learner writes between `>>> label` and `<<<` comments.
+    Returns (clean solution, starter) where the starter has that part replaced by one TODO comment."""
+    token = "#" if lang == "python" else "//"
+    solution, starter, inside = [], [], False
+    for line in code.split("\n"):
+        m = MARK.match(line)
+        if m and m[2] == ">>>":
+            inside = True
+            starter.append(f"{m[1]}{token} TODO: {m[3] or 'اكتب الكود هنا'}")
+        elif m and m[2] == "<<<":
+            inside = False
+        else:
+            solution.append(line)
+            if not inside:
+                starter.append(line)
+    return "\n".join(solution), "\n".join(starter)
+
+
+def run(cmd, cwd=None, timeout=120):
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", timeout=timeout)
+
+
+def execute(lang, path, work, python_exe, opts):
+    """One example -> CompletedProcess, or None when its toolchain is missing."""
+    if lang == "php":
+        return run(["php", "-d", "error_reporting=E_ALL", "-d", "display_errors=1", str(path)]) if shutil.which("php") else None
+    if lang == "python":
+        return run([python_exe, str(path)])
+    if lang in ("js", "ts"):
+        return run([shutil.which("node"), str(path)]) if shutil.which("node") else None
+    if lang == "java":
+        return run([shutil.which("java"), str(path)]) if shutil.which("java") else None
+    work.mkdir(parents=True, exist_ok=True)
+    if lang == "cs":
+        dotnet = shutil.which("dotnet")
+        if not dotnet:
+            return None
+        (work / "app.csproj").write_text(CSPROJ.replace("{lang}", opts["cs"]))
+        (work / "Program.cs").write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+        built = run([dotnet, "build", "-c", "Release", "-o", str(work / "out"), "--nologo", "-v", "q"], cwd=work, timeout=300)
+        return built if built.returncode else run([dotnet, str(work / "out" / "app.dll")], timeout=60)
+    gxx = shutil.which("g++")
+    if not gxx:
+        return None
+    exe = work / (path.stem + ".exe")
+    built = run([gxx, "-std=" + opts["cpp"], "-Wall", "-Wextra", "-static", str(path), "-o", str(exe)])
+    return built if built.returncode or built.stderr else run([str(exe)], timeout=60)
+
+
+def main(src, argv=None, cs="latest", cpp="c++20"):
+    opts = {"cs": cs, "cpp": cpp}
+    src = pathlib.Path(src)
+    argv = sys.argv[1:] if argv is None else argv
+    only = [a for a in argv if not a.startswith("--")]
+    jobs = int(argv[argv.index("--jobs") + 1]) if "--jobs" in argv else 4
+    only = [a for a in only if not a.isdigit()]
+
+    codes = {}
+    for f in sorted((src / "code").glob("*.txt")):
+        parts = re.split(r"^=== (\S+) (php|python|js|ts|java|cs|cpp)\n", f.read_text(encoding="utf-8"), flags=re.M)[1:]
+        for slug, lang, code in zip(parts[::3], parts[1::3], parts[2::3]):
+            code = code.rstrip() + "\n"
+            if slug.endswith("~ch"):
+                code, starter = split_challenge(code, lang)
+                codes.setdefault(slug[:-3] + "~st", {})[lang] = starter.rstrip() + "\n"
+                code = code.rstrip() + "\n"
+            codes.setdefault(slug, {})[lang] = code
+
+    saved = src / "examples.json"
+    old = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() and only else {"out": {}}
+    outputs = {k: v for k, v in old.get("out", {}).items() if k in codes}
+    failures, skipped = [], set()
+    tmp = pathlib.Path(os.environ.get("TEMP") or os.environ.get("TMPDIR") or "/tmp") / f"egyptian-guru-{src.name}"
+    tmp.mkdir(parents=True, exist_ok=True)
+
+    tasks = [(slug, lang, code) for slug, langs in codes.items() for lang, code in langs.items()
+             if not slug.endswith("~st") and (not only or any(slug == o or slug.split("~")[0] == o for o in only))]
+
+    def job(task):
+        slug, lang, code = task
+        safe = slug.replace("~", "_")
+        folder = tmp / f"{safe}-{lang}"
+        folder.mkdir(exist_ok=True)
+        # Java's source launcher and Judge0 both want the first class; the file name is free
+        path = folder / f"{safe.replace('-', '_')}.{EXT[lang]}"
+        path.write_text(code, encoding="utf-8")
+        try:
+            return task, execute(lang, path, folder / "build", sys.executable, opts)
+        except subprocess.TimeoutExpired:
+            return task, subprocess.CompletedProcess([], 99, "", "timeout")
+
+    with ThreadPoolExecutor(jobs) as pool:
+        for (slug, lang, _), res in pool.map(job, tasks):
+            if res is None:
+                skipped.add(lang)
+                continue
+            bad = res.returncode or (res.stderr and lang in ("php", "python", "cpp")) or "Warning:" in res.stdout or "Deprecated:" in res.stdout
+            if bad:
+                failures.append((slug, lang, (res.stdout + res.stderr)[:1500]))
+            outputs.setdefault(slug, {})[lang] = res.stdout.rstrip().replace("\r\n", "\n")
+
+    saved.write_text(json.dumps({"code": codes, "out": outputs}, ensure_ascii=False), encoding="utf-8")
+    print(len(codes), "entries,", sum(map(len, codes.values())), "files,", len(failures), "failures")
+    if skipped:
+        print("skipped (toolchain missing):", ", ".join(sorted(skipped)))
+    for item in failures:
+        print(*item)
+
+    norm = lambda s: re.sub(r"\b(True|False)\b", lambda m: m.group().lower(), s or "")
+    diffs = 0
+    for slug, o in outputs.items():
+        ref = o.get("python")
+        for lang, out in o.items():
+            if lang != "python" and norm(out) != norm(ref):
+                if lang in ("php",) and src.name == "patterns":
+                    continue  # the pattern course allows PHP to differ from Python
+                diffs += 1
+                print(f"DIFF {slug} {lang}: {out!r} != python {ref!r}")
+    if "--show" in argv:
+        for slug, o in outputs.items():
+            print(f"--- {slug}")
+            for lang, out in o.items():
+                print(f"  {lang}: {out!r}")
+    return len(failures) + diffs

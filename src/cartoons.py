@@ -8,6 +8,7 @@ from visuals import icon
 
 O = "#2b1a16"  # outline (kohl)
 GOLD, SAND, PAPER, TERRA, LAPIS, TURQ, MALA = "#e8a945", "#f2d8a4", "#fff1c9", "#c85338", "#1d4f9c", "#2fb5b0", "#138a72"
+PURPLE = "#6b3fa0"
 
 
 def _r(x, y, w, h, fill, rx=7, sw=3, extra=""):
@@ -178,4 +179,40 @@ def refactoring(base=""):
     return _svg("".join(b), "رسمة كارتون: كود متلخبط بيتحول لهرم مترتب", "Refactoring", TERRA, 220)
 
 
-SCENES = {"patterns": patterns, "sql": sql, "refactoring": refactoring}
+def _cube(x, y, s, fill, top):
+    """A little isometric cube: one object stamped out of the class."""
+    d = s * 0.38
+    return (_p(f"M{x} {y}L{x + d} {y - d}H{x + s + d}L{x + s} {y}Z", top)
+            + _p(f"M{x + s} {y}L{x + s + d} {y - d}V{y + s - d}L{x + s} {y + s}Z", fill, 3, 'opacity=".85"')
+            + _r(x, y, s, s, fill, 4))
+
+
+def _t(x, y, text, size=13, fill=O, anchor="middle"):
+    return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" direction="ltr" font-family="JetMono,monospace" '
+            f'font-weight="700" font-size="{size}" fill="{fill}">{text}</text>')
+
+
+def oop(base=""):
+    b = [_shadow(230, 292, 190)]
+    # the class: a blueprint card with name, fields and methods
+    b.append(_r(168, 56, 170, 150, "#b8864a", 8, 0, 'transform="translate(7 8)" opacity=".25"'))
+    b.append(_r(168, 56, 170, 150, PAPER, 8))
+    b.append(_r(168, 56, 170, 32, PURPLE, 8) + _r(168, 76, 170, 12, PURPLE, 0, 0))
+    b.append(_t(253, 78, "class Car", 16, "#fff9ea"))
+    b.append(_r(182, 100, 142, 24, "#e7dcf7", 4, 2.5) + _t(253, 117, "color, speed", 12))
+    b.append(_r(182, 132, 142, 24, "#fbd98a", 4, 2.5) + _t(253, 149, "drive()", 12))
+    b.append(_r(182, 164, 142, 24, "#bcd2f6", 4, 2.5) + _t(253, 181, "stop()", 12))
+    # three objects stamped from it
+    for y, fill, top in ((86, TERRA, "#e89a86"), (158, TURQ, "#8fe0dc"), (230, GOLD, "#f6cf86")):
+        b.append(_cube(384, y, 38, fill, top))
+    b.append(_p("M346 110Q360 100 380 100M346 130Q364 150 380 170M346 150Q364 210 380 242", "none", 3, 'stroke-dasharray="2 8"'))
+    b.append(_gear(120, 24, 17, 7, TURQ))
+    b.append(_mascot(14, 142, 142, base))
+    b.append(_bubble(10, 52, 128, 50, "new Car()", 70, 150))
+    b.append(_star(300, 20, 9, TERRA))
+    b.append(_star(440, 40, 9))
+    b.append(_star(150, 250, 7, TURQ))
+    return _svg("".join(b), "رسمة كارتون: class على هيئة كارت تصميم بيطلّع ثلاث objects", "OOP", PURPLE, 150)
+
+
+SCENES = {"patterns": patterns, "sql": sql, "refactoring": refactoring, "oop": oop}

@@ -1,0 +1,334 @@
+@ srp | Single Responsibility | مسؤولية واحدة (SRP) | solid | 2
+## intent
+كل class له سبب واحد بس يتغير بسببه.
+## emblem
+fan | scale | file,gear,db
+## p
+file:Invoice | calc:بيحسب, papyrus:بيطبع, db:بيخزّن | bell:أي تغيير بيكسر الباقي ;; 1>2, 1>3, 1>4 ;; class واحد شايل ٣ شغلانات
+## problem
+عندك `Invoice` بتحسب الإجمالي، وبتطبعه بشكل معين، وبتحفظه في الـ database. كله في class واحد.
+
+النهارده المدير عايز الطباعة تبقى PDF، وبكرة عايز تخزن في cloud. كل مرة بتفتح نفس الـ class اللي فيه الحساب وبتخاطر تكسره، والـ test بتاعه محتاج database عشان تختبر معادلة بسيطة.
+## s
+file:Invoice | papyrus:InvoicePrinter, db:InvoiceRepository ;; 1>2:بيتطبع, 1>3:بيتخزّن ;; كل class له شغلانة واحدة وسبب واحد يتغير
+## solution
+وزّع الشغلانات: `Invoice` تحسب بس، `InvoicePrinter` تطبع بس، `InvoiceRepository` تخزّن بس.
+
+السؤال اللي تسأله لنفسك: **«مين اللي ممكن يطلب مني أغيّر الـ class ده؟»**. لو الإجابة أكتر من شخص أو سبب (المحاسب، مصمم الطباعة، الـ DBA) يبقى الـ class بيعمل أكتر من شغلة.
+## a
+users:المحاسب, users:مصمم الطباعة | file:الفاتورة ;; 1>3, 2>3 ;; لو الاتنين بيطلبوا تغييرات في نفس الـ class هيتخانقوا عليه
+## analogy
+في المطعم الطباخ بيطبخ، والكاشير بيحاسب، والجرسون بيقدّم. لو شخص واحد عمل الكل أي زحمة هتوقف المطعم كله.
+## diagram
+node I 0 0 c Invoice id;total()
+node P 1 0 c InvoicePrinter format(invoice)
+node R 2 0 c InvoiceRepository save(invoice)
+edge P I use
+edge R I use
+## parts
+Invoice :: منطق الشغل: بيحسب الإجمالي.
+InvoicePrinter :: العرض: بيحوّل الفاتورة لنص.
+InvoiceRepository :: التخزين: بيحفظ الفواتير.
+reason to change :: السبب الوحيد اللي يخلّيك تفتح الـ class.
+## steps
+اكتب كل اللي الـ class بيعمله في جمل قصيرة.
+لو لقيت «و» كتير (بيحسب وبيطبع وبيخزّن) يبقى محتاج تقسيم.
+اعمل class لكل مسؤولية بإسم يوضحها.
+خلّي الـ classes بتنده على بعض بدل ما تتداخل.
+## walk
+`Invoice` مبتعرفش حاجة عن الطباعة ولا التخزين.
+`InvoicePrinter.format` بتاخد الفاتورة وبتبني النص.
+`InvoiceRepository.save` بتحفظ من غير ما تحسب حاجة.
+تغيير شكل الطباعة بيلمس class واحد بس.
+## use
+class بدأ يكبر وبيتغير لأسباب مختلفة.
+عايز تختبر المنطق من غير database أو شاشة.
+## avoid
+متقسمش لدرجة إن كل دالة تبقى class لوحدها.
+لو الأجزاء بتتغير دايماً مع بعض، سيبهم مع بعض.
+## pros
+تغيير واحد بيلمس مكان واحد.
+اختبار أسهل لأن كل class صغير.
+## cons
+عدد الـ classes بيزيد.
+لازم تقرر الحدود صح: «مسؤولية واحدة» مش معناها «دالة واحدة».
+## challenge
+عندك `Report` فيها `title` و`lines`. اكتب `ReportPrinter` مسؤوليتها الطباعة بس: دالة `format(report)` ترجّع «Report: Sales (3 lines)» (العنوان وعدد السطور).
+## hint
+`ReportPrinter` مفيهاش بيانات، دالة واحدة بس.
+استخدم `title` و`lines` بتوع الـ report اللي جاي.
+الشكل: `Report: ` + العنوان + ` (` + العدد + ` lines)`.
+## related
+encapsulation :: كل class يخبّي تفاصيله.
+ocp :: المبدأ التاني: إضافة من غير تعديل.
+abstraction :: تفصل «إيه» عن «إزاي».
+
+@ ocp | Open/Closed | مفتوح للإضافة مقفول للتعديل (OCP) | solid | 2
+## intent
+ضيف سلوك جديد بكود جديد، من غير ما تعدّل كود شغال.
+## emblem
+chain | puzzle | shield,plus
+## p
+calc:AreaCalculator | question:if circle... else if square... | bolt:كل shape جديد = تعديل ;; 1>2, 2>3 ;; كل مرة تضيف نوع تفتح الكود الشغال
+## problem
+`AreaCalculator` فيها `if` لكل نوع shape: لو مستطيل كذا، لو مربع كذا. عايز تضيف مثلث؟ تفتح الدالة وتضيف فرع جديد.
+
+كل تعديل في كود شغال معناه احتمال تكسر حاجة اتختبرت قبل كده. ومع الوقت الدالة بتبقى سلسلة `if` ضخمة.
+## s
+puzzle:Shape | calc:AreaCalculator | plus:Triangle جديد ;; 1>2:بيستخدمه, 3>1:بينفّذه ;; نضيف class جديد والـ calculator مبتتغيرش
+## solution
+اعمل `Shape` interface فيه `area()`. كل shape بيعرف يحسب مساحته لوحده. `AreaCalculator` بيدور على القائمة وينده `area()` من غير ما يعرف النوع.
+
+عايز مثلث؟ اكتب `Triangle implements Shape` وخلاص. مفيش سطر اتغيّر في `AreaCalculator`. ده الـ **polymorphism** شغال لصالحك.
+## a
+plug:الشاحن | plus:جهاز جديد ;; 1>2 ;; الفيشة واحدة وبتشغل أي جهاز
+## analogy
+مقبس الكهربا مبيتغيرش لما تشتري جهاز جديد: بتحط الفيشة وخلاص. المقبس «مقفول للتعديل» و«مفتوح للأجهزة».
+## diagram
+node S 0 0 i Shape name();area()
+node R 1 0 c Rectangle w;h
+node Q 2 0 c Square side
+node T 1 1 c Triangle base;height
+node A 0 1 c AreaCalculator total(shapes)
+edge R S impl
+edge Q S impl
+edge T S impl
+edge A S use
+## parts
+Shape :: العقد: كل شكل لازم يقدر يرجّع مساحته.
+concrete shapes :: Rectangle وSquare وTriangle، كل واحد بيحسب بطريقته.
+AreaCalculator :: بيتعامل مع Shape بس، فمبيتغيرش.
+extension point :: المكان اللي بتضيف منه سلوك جديد من غير تعديل.
+## steps
+حدد الحاجة اللي بتتغير (نوع الـ shape).
+اعمل abstraction ليها (interface).
+خلّي كل نوع class ينفّذ الـ interface.
+خلّي الكود الأساسي يتعامل مع الـ interface بس.
+## walk
+`AreaCalculator.total` بتلف على `Shape` وبتجمع `area()`.
+`Rectangle` و`Square` بيحسبوا بطريقتهم.
+`Triangle` اتضاف بعدين وشغال فوراً.
+مفيش `if` على النوع في أي مكان.
+## use
+عندك `if/switch` على نوع، وكل شوية بيزيد نوع جديد.
+عايز تضيف features من غير ما تخاطر بالكود القديم.
+## avoid
+متعملش abstraction لحاجة عمرها ما هتتغير: ده over-engineering.
+استنى لحد ما تشوف التغيير التاني قبل ما تعمل التجريد.
+## pros
+إضافة نوع جديد من غير تعديل كود شغال.
+الكود القديم يفضل مختبر.
+## cons
+محتاج تتوقع نقطة التغيير صح.
+عدد الـ classes بيزيد.
+## challenge
+`Rectangle` و`AreaCalculator` جاهزين. اكتب `Triangle` تنفّذ `Shape`، ومساحتها = القاعدة × الارتفاع ÷ 2 (قسمة صحيحة). من غير ما تلمس `AreaCalculator`.
+## hint
+`Triangle` بتاخد `base` و`height` في الـ constructor.
+`area()` بترجّع `base * height / 2`.
+`Triangle(4, 5)` مساحتها 10.
+## related
+polymorphism :: اللي بيخلّي الـ OCP يشتغل.
+interfaces :: العقد اللي الكل بينفّذه.
+lsp :: الـ subclass لازم يتحط مكان الـ parent.
+
+@ lsp | Liskov Substitution | استبدال Liskov (LSP) | solid | 3
+## intent
+أي subclass لازم يتحط مكان الـ parent من غير ما أي حاجة تتكسر.
+## emblem
+pair | swap | bolt,check
+## p
+user:Bird | user:Penguin | bolt:fly() ;; 1>2, 2>3:طلبنا منه يطير ;; البطريق ورث fly بس مبيعرفش يطير
+## problem
+عملت `Bird` فيها `fly()`. وبعدين جه `Penguin extends Bird`. البطريق مبيطيرش، فكتبت `fly()` بتاعته بترمي error أو مبتعمل حاجة.
+
+دلوقتي أي كود بياخد `Bird` وينده `fly()` لازم يتأكد الأول مش بطريق؟ ده معناه إن الـ subclass مش بديل حقيقي للـ parent، والوراثة هنا غلط.
+## s
+user:Bird | user:FlyingBird, user:Penguin | user:Sparrow ;; 1>2:بتطير, 1>3:لأ, 2>4 ;; fly موجودة في الطيارة بس
+## solution
+القاعدة: **لو الكود بيشتغل مع `Bird`، لازم يشتغل بنفس الشكل مع أي subclass منها.**
+
+الحل إن `fly()` متبقاش في `Bird`. اعمل `FlyingBird extends Bird` فيها `fly()`. `Sparrow` ترث `FlyingBird`، و`Penguin` ترث `Bird` وبس. كده مفيش كود هيطلب من بطريق يطير بالغلط، والمترجم نفسه هيمنعك.
+## a
+user:الضابط | user:المجنّد | question:ينفّذ الأمر؟ ;; 1>2, 2>3 ;; لو المجنّد مش بيقدر ينفّذ يبقى مش «مجنّد» بالمعنى ده
+## analogy
+لو طلبت من «سواق» يسوق وبعت لك واحد مبيعرفش، هو مش بديل صح. اللقب لازم يعني نفس القدرات.
+## diagram
+node B 0 0 a Bird name();eat()
+node F 1 0 a FlyingBird fly()
+node S 2 0 c Sparrow name()
+node P 0 1 c Penguin name()
+edge F B inh
+edge S F inh
+edge P B inh
+## parts
+Bird :: القدرات اللي كل الطيور بتشترك فيها (eat).
+FlyingBird :: الطيور اللي بتطير فعلاً (fly).
+Penguin :: طير بس مبيطيرش، فمبيورثش fly.
+substitutability :: أي subclass يتحط مكان الـ parent بنفس السلوك المتوقع.
+## steps
+اسأل: هل الـ subclass يقدر يعمل كل اللي الـ parent بيوعد بيه؟
+لو لأ، الوراثة في المكان ده غلط.
+اقسم الـ hierarchy: حط القدرات المشتركة في الـ parent بس.
+حط القدرات الإضافية في subclass وسيط (FlyingBird).
+## walk
+`feed` بتاخد أي `Bird` وتنده `eat()`، وبتشتغل مع الاتنين.
+`launch` بتاخد `FlyingBird` بس.
+`Penguin` مش `FlyingBird`، فمش هيوصل لـ `launch` أصلاً.
+مفيش `if (bird is Penguin)` في أي مكان.
+## use
+قبل ما تعمل subclass: اسأل «هل أقدر أستبدله مكان الـ parent؟».
+لو لقيت subclass بيرمي error أو بيسيب method فاضية.
+## avoid
+متحطش في الـ parent method مش كل الـ children بيعرفوها.
+متقوّيش الشروط في الـ subclass (يطلب input أضيق من الـ parent).
+## pros
+الكود اللي بيستخدم الـ parent بيشتغل مع كل الـ children من غير checks.
+الـ hierarchy بتبقى صادقة.
+## cons
+محتاج تفكير أكتر وقت تصميم الـ hierarchy.
+ممكن تحتاج مستويات وسيطة زيادة.
+## challenge
+`Bird` و`FlyingBird` و`Sparrow` جاهزين. اكتب `Ostrich` (النعامة) اللي مبتطيرش: ترث من `Bird` مش `FlyingBird`، و`name()` ترجّع «Ostrich».
+## hint
+`Ostrich` ترث `Bird` مباشرة.
+عرّف `name()` بس، متعرّفش `fly`.
+`eat()` ورثتها جاهزة من `Bird`.
+## related
+inheritance :: الأساس اللي LSP بيضبطه.
+polymorphism :: عشان الـ substitution يشتغل.
+composition-over-inheritance :: لما الوراثة مش مناسبة.
+
+@ isp | Interface Segregation | فصل الـ Interfaces (ISP) | solid | 2
+## intent
+interfaces صغيرة ومحددة أحسن من interface كبير بيجبر الكل على كل حاجة.
+## emblem
+fan | plug | wrench,gear,puzzle
+## p
+puzzle:Worker | user:Human, robot:Robot | question:eat()? ;; 1>2, 1>3, 3>4 ;; الروبوت لازم يكتب eat() وهو مبياكلش
+## problem
+عملت `Worker` interface فيه `work()` و`eat()`. الإنسان بينفّذه تمام. بس لما جه الروبوت اضطريت يكتب `eat()` فاضية أو بترمي error.
+
+كل class بيتجبر يعتمد على methods مش بيحتاجها، وأي تغيير في `eat()` بيأثر على الروبوت مع إنه مالوش دعوة بيها.
+## s
+puzzle:Workable | puzzle:Eatable | user:Human, robot:Robot ;; 3>1, 3>2, 4>1 ;; الروبوت بينفّذ Workable بس
+## solution
+قسّم الـ interface الكبير لحاجات صغيرة: `Workable` (`work`) و`Eatable` (`eat`). الإنسان بينفّذ الاتنين، والروبوت بينفّذ `Workable` بس.
+
+وكمان الكود اللي محتاج «يشغّل» بس بياخد `Workable`، مش `Worker` كامل: بياخد أقل حاجة يحتاجها.
+## a
+users:موظف | puzzle:كارنيه صغير | puzzle:كارنيه المدير ;; 1>2 ;; كل واحد بياخد صلاحية اللي يحتاجه بس
+## analogy
+مش لازم تدي كل موظف مفتاح المبنى كله. بتدي كل واحد مفتاح غرفته بس، وأمين المخزن مفتاح المخزن.
+## diagram
+node W 0 0 i Workable work()
+node E 1 0 i Eatable eat()
+node H 0 1 c Human work();eat()
+node R 1 1 c Robot work()
+edge H W impl
+edge H E impl
+edge R W impl
+## parts
+Workable :: عقد صغير: بيشتغل.
+Eatable :: عقد صغير: بياكل.
+Human :: بينفّذ الاتنين.
+Robot :: بينفّذ Workable بس.
+## steps
+شوف interface كبير فيه methods مش كل الـ classes محتاجاها.
+قسّمه حسب الاستخدام (مين بيحتاج إيه).
+خلّي كل class ينفّذ اللي يخصه بس.
+خلّي كل function تطلب أصغر interface تحتاجه.
+## walk
+`startShift` بتاخد `Workable` فبتشتغل مع الإنسان والروبوت.
+`Human` بينفّذ `Workable` و`Eatable`.
+`Robot` ماعندوش `eat()` أصلاً.
+مفيش methods فاضية ولا بترمي error.
+## use
+classes بتكتب methods فاضية أو بترمي «not supported».
+interface بيكبر وكل مرة بتضيف له method.
+## avoid
+متقسمش لدرجة interface لكل method.
+لو الـ methods دايماً بتتستخدم مع بعض، سيبهم مع بعض.
+## pros
+كل class بينفّذ اللي محتاجه فعلاً.
+تغيير interface مبيكسرش classes مالهاش دعوة بيه.
+## cons
+عدد الـ interfaces بيزيد.
+محتاج تسمّيهم صح عشان الكود يفضل مقروء.
+## challenge
+عندك `Printable` (`print`) و`Scannable` (`scan`). اكتب `AllInOne` تنفّذ الاتنين: `print()` ترجّع «printing»، و`scan()` ترجّع «scanning».
+## hint
+`AllInOne` تنفّذ الـ interface الاتنين مع بعض.
+عرّف `print` وبعدين `scan`.
+الدوال بترجّع نص، مش بتطبع.
+## related
+interfaces :: الأساس اللي ISP بيقسّمه.
+srp :: نفس الفكرة بس على مستوى الـ classes.
+abstraction :: العقد الصغير بيعبّر عن فكرة واحدة.
+
+@ dip | Dependency Inversion | عكس الاعتماديات (DIP) | solid | 3
+## intent
+الكود المهم يعتمد على abstraction، مش على تفاصيل.
+## emblem
+stack | key | bulb,plug
+## p
+user:LightSwitch | bulb:Bulb | question:وبعدين المروحة؟ ;; 1>2:بيعرف Bulb, 2>3 ;; الـ switch مربوط بالمصباح بالتحديد
+## problem
+`LightSwitch` جواها `new Bulb()` مباشرة. شغالة كويس، لحد ما حد يقولك: «عايزين نفس الـ switch يشغّل المروحة».
+
+لازم تفتح `LightSwitch` وتغيّرها، وتختبرها ماينفعش من غير `Bulb` حقيقي. الـ class المهم (الـ switch) بقى أسير للتفصيلة (المصباح).
+## s
+user:LightSwitch | plug:Switchable | bulb:Bulb, gear:Fan ;; 1>2:بيعتمد على, 3>2:بينفّذه, 4>2:بينفّذه ;; الاتنين بيعتمدوا على الـ abstraction
+## solution
+اعمل `Switchable` interface فيه `turnOn()` و`turnOff()`. `LightSwitch` تاخد `Switchable` في الـ constructor ومتعرفش هو مصباح ولا مروحة. `Bulb` و`Fan` بينفّذوا الـ interface.
+
+كده الاعتماد **اتعكس**: بدل ما الـ switch يعتمد على المصباح، المصباح هو اللي بينفّذ عقد الـ switch. ده الأساس اللي بيشتغل عليه **dependency injection**.
+## a
+plug:الفيشة | bulb:مصباح, gear:مروحة ;; 1>2, 1>3 ;; المقبس بيستحمل أي جهاز بنفس الفيشة
+## analogy
+المقبس مبيعرفش إيه الجهاز اللي هيتوصل بيه: المهم الفيشة تركب. لو كان لحام مباشر في المصباح كنت هتغيّر الدنيا كلها عشان تبدّل جهاز.
+## diagram
+node L 0 0 c LightSwitch device;press()
+node S 1 0 i Switchable turnOn();turnOff()
+node B 2 0 c Bulb turnOn()
+node F 2 1 c Fan turnOn()
+edge L S has
+edge B S impl
+edge F S impl
+## parts
+LightSwitch :: الـ high-level: بيتحكم، ومبيعرفش التفاصيل.
+Switchable :: الـ abstraction اللي الاتنين بيتفقوا عليها.
+Bulb / Fan :: الـ low-level: تفاصيل بتنفّذ العقد.
+injection :: الجهاز بيتبعت من برا للـ constructor.
+## steps
+حدد الـ class المهم والـ class التفصيلي.
+اعمل interface يعبّر عن اللي الـ class المهم محتاجه.
+خلّي التفصيلي ينفّذ الـ interface.
+ابعت التفصيلي للمهم من برا (constructor).
+## walk
+`LightSwitch` بتخزّن `Switchable` وبتنده `turnOn` أو `turnOff` حسب الحالة.
+`Bulb` و`Fan` بينفّذوا نفس العقد.
+`main` بتختار مين يتوصل بمين.
+تغيير الجهاز مبيلمسش `LightSwitch`.
+## use
+class مهم بيعمل `new` لتفصيلة (database، email، payment).
+عايز تختبر من غير النسخة الحقيقية (mock).
+## avoid
+متعملش interface لكل class: بس للحاجات اللي ممكن تتبدل.
+متفتكرش DIP = framework: مجرد interface وبتبعت الـ object من برا.
+## pros
+تبديل التفاصيل من غير لمس الـ class المهم.
+اختبار سهل بنسخ مزيفة.
+## cons
+بيزيد عدد الـ interfaces.
+لازم حد يركّب الأجزاء مع بعض (composition root).
+## challenge
+`Notifier` و`Service` جاهزين. اكتب `SmsNotifier` تنفّذ `Notifier`: `send(msg)` ترجّع «SMS: » وبعدها الرسالة. بعدين `Service` هتشتغل معاها من غير ما تتغيّر.
+## hint
+`SmsNotifier` تنفّذ `Notifier`.
+`send` بتاخد نص وبترجّع نص جديد.
+`"SMS: " + msg`.
+## related
+dependency-injection :: الطريقة العملية لتطبيق DIP.
+interfaces :: الـ abstraction اللي الاتنين بيتفقوا عليها.
+ocp :: DIP بيخلّي OCP ممكن.
