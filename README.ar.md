@@ -83,6 +83,14 @@
 
 <img src="docs/screenshots/refactoring-solution.png" alt="درس Extract Method" width="900">
 
+### OOP وتحديات بتجرّبها
+
+<img src="docs/screenshots/oop-solution.png" alt="درس Liskov Substitution والحل مرسوم" width="900">
+
+<img src="docs/screenshots/oop-challenge.png" alt="تحدي فيه editor وتابات اللغات وفحص تلقائي" width="900">
+
+<img src="docs/screenshots/oop-playground.png" alt="Playground حر لـ 7 لغات" width="900">
+
 ### الوضع الداكن والموبايل
 
 <p>

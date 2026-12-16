@@ -85,6 +85,14 @@ Progress and quiz results are saved in your browser, and the sidebar shows how f
 
 <img src="docs/screenshots/refactoring-solution.png" alt="Refactoring lesson: Extract Method" width="900">
 
+### OOP with runnable challenges
+
+<img src="docs/screenshots/oop-solution.png" alt="OOP lesson: Liskov Substitution, solution drawn step by step" width="900">
+
+<img src="docs/screenshots/oop-challenge.png" alt="Challenge with a code editor, language tabs and automatic checking" width="900">
+
+<img src="docs/screenshots/oop-playground.png" alt="Free playground for 7 languages" width="900">
+
 ### Dark mode and mobile
 
 <p>
