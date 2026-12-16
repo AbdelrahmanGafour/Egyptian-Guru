@@ -80,16 +80,22 @@ def layout(cid, slug, title, main, cls="", desc=""):
 </head>
 <body class="{cls} {'c-' + cid if cid else ''}" data-base="{base}" data-page="{page_id}">
 <a class="skip" href="#main">روح للمحتوى</a>
+<div class="shell">
+<nav id="side" aria-label="المحتويات">
+<a class="brand" href="{base}index.html"><img src="{base}assets/logo.png" alt="" width="38" height="52"><span>Egyptian Guru</span></a>
+<div class="side-scroll">{nav(cid, slug, base)}</div>
+</nav>
+<div class="content">
 <header class="top">
 <button id="menu" aria-expanded="false" aria-controls="side">المنيو</button>
-<a class="brand" href="{base}index.html"><img src="{base}assets/logo.png" alt="" width="38" height="52"><span>Egyptian Guru</span></a>
+<a class="brand brand-m" href="{base}index.html"><img src="{base}assets/logo.png" alt="" width="38" height="52"><span>Egyptian Guru</span></a>
 <div class="search"><input id="q" type="search" placeholder="دوّر على pattern أو أمر SQL أو مشكلة" aria-label="بحث" autocomplete="off"><ul id="results" hidden></ul></div>
 <button id="theme">Dark mode</button>
 </header>
-<div class="shell">
-<nav id="side" aria-label="المحتويات">{nav(cid, slug, base)}</nav>
 <main id="main">{main}{pager}</main>
 </div>
+</div>
+<div id="scrim" hidden></div>
 <script src="{base}assets/search.js"></script>
 <script src="{base}assets/meta.js"></script>
 <script src="{base}assets/app.js"></script>

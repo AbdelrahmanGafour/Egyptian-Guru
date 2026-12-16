@@ -21,12 +21,17 @@
   });
   label();
 
-  var menu = $('#menu'), side = $('#side');
-  menu.addEventListener('click', function () {
-    menu.setAttribute('aria-expanded', side.classList.toggle('open'));
-  });
+  var menu = $('#menu'), side = $('#side'), scrim = $('#scrim'), scroller = $('.side-scroll', side);
+  function toggleSide(open) {
+    side.classList.toggle('open', open);
+    scrim.hidden = !open;
+    menu.setAttribute('aria-expanded', open);
+  }
+  menu.addEventListener('click', function () { toggleSide(!side.classList.contains('open')); });
+  scrim.addEventListener('click', function () { toggleSide(false); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') toggleSide(false); });
   var current = $('[aria-current]', side);
-  if (current && side.scrollHeight > side.clientHeight) side.scrollTop = Math.max(0, current.offsetTop - side.clientHeight / 2);
+  if (current && scroller.scrollHeight > scroller.clientHeight) scroller.scrollTop = Math.max(0, current.offsetTop - scroller.clientHeight / 2);
 
   /* ---------- code: language tabs + copy ---------- */
   function pick(lang) {
