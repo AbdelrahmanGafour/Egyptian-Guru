@@ -36,7 +36,7 @@
 <section id="structure"><h2>الـ Structure</h2><div class="figure" tabindex="0" dir="ltr"><svg class="diagram" viewBox="0 0 740 282" style="max-width:740px" role="img" aria-label="Class diagram: State"><line class="edge" x1="222.0" y1="58.7" x2="392.0" y2="61.3"/><polygon class="head solid" points="222.0,58.7 229.9,63.8 238.0,58.9 230.1,53.8"/><polyline class="edge" points="381.9,67.2 392.0,61.3 382.1,55.2"/><line class="edge dashed" x1="218.3" y1="182.0" x2="392.0" y2="107.6"/><polygon class="head hollow" points="392.0,107.6 382.8,119.1 377.3,106.3"/><line class="edge dashed" x1="403.4" y1="182.0" x2="457.9" y2="112.0"/><polygon class="head hollow" points="457.9,112.0 455.4,126.6 444.4,118.0"/><line class="edge dashed" x1="588.6" y1="182.0" x2="534.1" y2="112.0"/><polygon class="head hollow" points="534.1,112.0 547.6,118.0 536.6,126.6"/><line class="edge dashed" x1="222.0" y1="225.0" x2="266.0" y2="225.0"/><polyline class="edge" points="256.0,231.0 266.0,225.0 256.0,219.0"/><line class="edge dashed" x1="474.0" y1="225.0" x2="518.0" y2="225.0"/><polyline class="edge" points="508.0,231.0 518.0,225.0 508.0,219.0"/><rect class="box k-c" x="14.0" y="14" width="208" height="86" rx="3"/><text class="name" x="118.0" y="38">Order</text><line class="rule" x1="14.0" y1="49" x2="222.0" y2="49"/><text class="member" x="26.0" y="68">pay()</text><text class="member" x="26.0" y="87">ship()</text><rect class="box k-i" x="392.0" y="14" width="208" height="98" rx="3"/><text class="stereo" x="496.0" y="31">«interface»</text><text class="name" x="496.0" y="50">OrderState</text><line class="rule" x1="392.0" y1="61" x2="600.0" y2="61"/><text class="member" x="404.0" y="80">pay()</text><text class="member" x="404.0" y="99">ship()</text><rect class="box k-c" x="14.0" y="182" width="208" height="86" rx="3"/><text class="name" x="118.0" y="206">Fresh</text><line class="rule" x1="14.0" y1="217" x2="222.0" y2="217"/><text class="member" x="26.0" y="236">pay()</text><text class="member" x="26.0" y="255">ship()</text><rect class="box k-c" x="266.0" y="182" width="208" height="86" rx="3"/><text class="name" x="370.0" y="206">Paid</text><line class="rule" x1="266.0" y1="217" x2="474.0" y2="217"/><text class="member" x="278.0" y="236">pay()</text><text class="member" x="278.0" y="255">ship()</text><rect class="box k-c" x="518.0" y="182" width="208" height="86" rx="3"/><text class="name" x="622.0" y="206">Shipped</text><line class="rule" x1="518.0" y1="217" x2="726.0" y2="217"/><text class="member" x="530.0" y="236">pay()</text><text class="member" x="530.0" y="255">ship()</text></svg></div><p class="hint">اسحب الـ diagram يمين وشمال عشان تشوف الباقي.</p>
 <h3>مين بيعمل إيه</h3><ul class="points parts"><li><span class="pa"><svg viewBox="0 0 219 71" width="219" height="71" aria-hidden="true"><g class="a"><path d="M157.2 26H143.2"/><path d="M148.2 21l-5 5 5 5"/></g><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="189.2" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="175.2" y="12.0" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg><text x="189.2" y="63" direction="ltr">Order</text></g><g class="n"><circle cx="109.6" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="95.6" y="12.0" aria-hidden="true"><rect class="f" x="4" y="17" width="24" height="14" rx="7"/><rect class="w" x="20" y="17" width="24" height="14" rx="7"/><path class="l" d="M17 24h14"/></svg><text x="109.6" y="63" direction="ltr">delegate</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg><text x="30.0" y="63" direction="ltr">state</text></g></svg></span><span><b dir="ltr">Order</b>الـ Context، بيـ delegate للـ state</span></li><li><span class="pa"><svg viewBox="0 0 154 71" width="154" height="71" aria-hidden="true"><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="115.9" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="101.9" y="12.0" aria-hidden="true"><path class="f" d="M8 14h10c-3-10 14-10 11 0h11v10c10-3 10 14 0 11v8H8z"/></svg><text x="115.9" y="63" direction="ltr">OrderState</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg><text x="30.0" y="63" direction="rtl">عمليات</text></g></svg></span><span><b dir="ltr">OrderState</b>العمليات اللي سلوكها بيتغير</span></li><li><span class="pa"><svg viewBox="0 0 216 71" width="216" height="71" aria-hidden="true"><g class="a"><path d="M154.0 26H140.0"/><path d="M145.0 21l-5 5 5 5"/></g><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="186.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="172.0" y="12.0" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg><text x="186.0" y="63" direction="ltr">Fresh</text></g><g class="n"><circle cx="108.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="94.0" y="12.0" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg><text x="108.0" y="63" direction="ltr">Paid</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><rect class="f" x="3" y="13" width="26" height="21" rx="3"/><path class="f" d="M29 20h9l7 8v6H29z"/><circle class="w" cx="12" cy="36" r="5"/><circle class="w" cx="36" cy="36" r="5"/></svg><text x="30.0" y="63" direction="ltr">Shipped</text></g></svg></span><span><b dir="ltr">Fresh, Paid, Shipped</b>الـ states والـ transitions بتاعتها</span></li></ul>
 <h3>تطبقه إزاي</h3><ol class="points steps"><li><span class="pa"><svg viewBox="0 0 216 71" width="216" height="71" aria-hidden="true"><g class="a"><path d="M154.0 26H140.0"/><path d="M145.0 21l-5 5 5 5"/></g><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="186.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="172.0" y="12.0" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg><text x="186.0" y="63" direction="ltr">Fresh</text></g><g class="n"><circle cx="108.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="94.0" y="12.0" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg><text x="108.0" y="63" direction="ltr">Paid</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><rect class="f" x="3" y="13" width="26" height="21" rx="3"/><path class="f" d="M29 20h9l7 8v6H29z"/><circle class="w" cx="12" cy="36" r="5"/><circle class="w" cx="36" cy="36" r="5"/></svg><text x="30.0" y="63" direction="ltr">Shipped</text></g></svg></span><span>ارسم الـ state diagram والـ transitions الأول.</span></li><li><span class="pa"><svg viewBox="0 0 147 84" width="147" height="84" aria-hidden="true"><g class="a"><path d="M76.0 26H62.0"/><path d="M67.0 21l-5 5 5 5"/></g><g class="n"><circle cx="112.5" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="98.5" y="12.0" aria-hidden="true"><path class="f" d="M8 14h10c-3-10 14-10 11 0h11v10c10-3 10 14 0 11v8H8z"/></svg><text x="112.5" y="63" direction="ltr">interface</text></g><g class="n"><circle cx="30.0" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="16.0" y="12.0" aria-hidden="true"><path class="f" d="M20 4h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z"/><circle class="w" cx="24" cy="25" r="7"/></svg><text x="30.0" y="63" direction="rtl">عمليات</text><text x="30.0" y="76" direction="rtl">متأثرة</text></g></svg></span><span>اكتب interface بالعمليات المتأثرة.</span></li><li><span class="pa"><svg viewBox="0 0 159 71" width="159" height="71" aria-hidden="true"><g class="a"><path d="M91.0 26H77.0"/><path d="M82.0 21l-5 5 5 5"/></g><g class="n"><circle cx="125.9" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="111.9" y="12.0" aria-hidden="true"><path class="f" d="M12 7h26l-7 9 7 9H12z"/><path class="l" d="M12 4v40"/></svg><text x="125.9" y="63" direction="rtl">كل ⁦state⁩</text></g><g class="n"><circle cx="37.5" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="23.5" y="12.0" aria-hidden="true"><rect class="f" x="4" y="17" width="24" height="14" rx="7"/><rect class="w" x="20" y="17" width="24" height="14" rx="7"/><path class="l" d="M17 24h14"/></svg><text x="37.5" y="63" direction="ltr">transition</text></g></svg></span><span>class لكل state، وحدد فيه الـ transition.</span></li><li><span class="pa"><svg viewBox="0 0 235 71" width="235" height="71" aria-hidden="true"><g class="a"><path d="M172.8 26H158.8"/><path d="M163.8 21l-5 5 5 5"/></g><g class="a"><path d="M91.6 26H77.6"/><path d="M82.6 21l-5 5 5 5"/></g><g class="n"><circle cx="204.8" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="190.8" y="12.0" aria-hidden="true"><path class="f" d="M24 5l18 9v20l-18 9-18-9V14z"/><path class="l" d="M6 14l18 9 18-9M24 23v20"/></svg><text x="204.8" y="63" direction="ltr">Context</text></g><g class="n"><circle cx="125.2" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="111.2" y="12.0" aria-hidden="true"><rect class="f" x="4" y="17" width="24" height="14" rx="7"/><rect class="w" x="20" y="17" width="24" height="14" rx="7"/><path class="l" d="M17 24h14"/></svg><text x="125.2" y="63" direction="ltr">delegate</text></g><g class="n"><circle cx="37.8" cy="26" r="22"/><svg class="ic" viewBox="0 0 48 48" width="28" height="28" x="23.8" y="12.0" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="l" d="M16 16l16 16M32 16L16 32"/></svg><text x="37.8" y="63" direction="rtl">من غير ⁦if⁩</text></g></svg></span><span>خلّي الـ Context يـ delegate من غير ما يعمل check.</span></li></ol></section>
-<section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" data-lang="php" aria-selected="true">PHP</button><button role="tab" data-lang="python" aria-selected="false">Python</button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
+<section id="code"><h2>الكود</h2><div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال"><button role="tab" data-lang="php" aria-selected="true">PHP</button><button role="tab" data-lang="python" aria-selected="false">Python</button><button role="tab" data-lang="js" aria-selected="false">JavaScript</button><button role="tab" data-lang="ts" aria-selected="false">TypeScript</button><button role="tab" data-lang="java" aria-selected="false">Java</button><button class="copy">Copy الكود</button></div><div role="tabpanel" data-lang="php"><pre dir="ltr" tabindex="0"><code>&lt;?php
 <span class="k">interface</span> <span class="t">OrderState</span> {
     <span class="k">public</span> <span class="k">function</span> pay(<span class="t">Order</span> <span class="v">$order</span>): <span class="k">string</span>;
     <span class="k">public</span> <span class="k">function</span> ship(<span class="t">Order</span> <span class="v">$order</span>): <span class="k">string</span>;
@@ -115,6 +115,109 @@ order = <span class="t">Order</span>()
 <span class="k">print</span>(order.pay())
 <span class="k">print</span>(order.ship())
 <span class="k">print</span>(order.pay())
+</code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>cannot ship before payment
+payment received
+shipped
+already paid</code></pre></div><div role="tabpanel" data-lang="js" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Fresh</span> {
+  pay(order) { order.state = <span class="k">new</span> <span class="t">Paid</span>(); <span class="k">return</span> <span class="s">"payment received"</span>; }
+  ship() { <span class="k">return</span> <span class="s">"cannot ship before payment"</span>; }
+}
+<span class="k">class</span> <span class="t">Paid</span> {
+  pay() { <span class="k">return</span> <span class="s">"already paid"</span>; }
+  ship(order) { order.state = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="k">return</span> <span class="s">"shipped"</span>; }
+}
+<span class="k">class</span> <span class="t">Shipped</span> {
+  pay() { <span class="k">return</span> <span class="s">"already paid"</span>; }
+  ship() { <span class="k">return</span> <span class="s">"already shipped"</span>; }
+}
+
+<span class="k">class</span> <span class="t">Order</span> {
+  state = <span class="k">new</span> <span class="t">Fresh</span>();
+
+  <span class="c"><bdi>// الـ order بيـ delegate للـ state الحالية</bdi></span>
+  pay() { <span class="k">return</span> <span class="k">this</span>.state.pay(<span class="k">this</span>); }
+  ship() { <span class="k">return</span> <span class="k">this</span>.state.ship(<span class="k">this</span>); }
+}
+
+<span class="k">const</span> order = <span class="k">new</span> <span class="t">Order</span>();
+console.log(order.ship());
+console.log(order.pay());
+console.log(order.ship());
+console.log(order.pay());
+</code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>cannot ship before payment
+payment received
+shipped
+already paid</code></pre></div><div role="tabpanel" data-lang="ts" hidden><pre dir="ltr" tabindex="0"><code><span class="k">interface</span> <span class="t">State</span> {
+  pay(order: <span class="t">Order</span>): <span class="k">string</span>;
+  ship(order: <span class="t">Order</span>): <span class="k">string</span>;
+}
+
+<span class="k">class</span> <span class="t">Fresh</span> <span class="k">implements</span> <span class="t">State</span> {
+  pay(order: <span class="t">Order</span>): <span class="k">string</span> { order.state = <span class="k">new</span> <span class="t">Paid</span>(); <span class="k">return</span> <span class="s">"payment received"</span>; }
+  ship(_order: <span class="t">Order</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"cannot ship before payment"</span>; }
+}
+<span class="k">class</span> <span class="t">Paid</span> <span class="k">implements</span> <span class="t">State</span> {
+  pay(_order: <span class="t">Order</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"already paid"</span>; }
+  ship(order: <span class="t">Order</span>): <span class="k">string</span> { order.state = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="k">return</span> <span class="s">"shipped"</span>; }
+}
+<span class="k">class</span> <span class="t">Shipped</span> <span class="k">implements</span> <span class="t">State</span> {
+  pay(_order: <span class="t">Order</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"already paid"</span>; }
+  ship(_order: <span class="t">Order</span>): <span class="k">string</span> { <span class="k">return</span> <span class="s">"already shipped"</span>; }
+}
+
+<span class="k">class</span> <span class="t">Order</span> {
+  state: <span class="t">State</span> = <span class="k">new</span> <span class="t">Fresh</span>();
+
+  <span class="c"><bdi>// الـ order بيـ delegate للـ state الحالية</bdi></span>
+  pay(): <span class="k">string</span> { <span class="k">return</span> <span class="k">this</span>.state.pay(<span class="k">this</span>); }
+  ship(): <span class="k">string</span> { <span class="k">return</span> <span class="k">this</span>.state.ship(<span class="k">this</span>); }
+}
+
+<span class="k">const</span> order = <span class="k">new</span> <span class="t">Order</span>();
+console.log(order.ship());
+console.log(order.pay());
+console.log(order.ship());
+console.log(order.pay());
+</code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>cannot ship before payment
+payment received
+shipped
+already paid</code></pre></div><div role="tabpanel" data-lang="java" hidden><pre dir="ltr" tabindex="0"><code><span class="k">class</span> <span class="t">Main</span> {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+        <span class="t">Order</span> order = <span class="k">new</span> <span class="t">Order</span>();
+        <span class="t">System</span>.out.println(order.ship());
+        <span class="t">System</span>.out.println(order.pay());
+        <span class="t">System</span>.out.println(order.ship());
+        <span class="t">System</span>.out.println(order.pay());
+    }
+}
+
+<span class="k">interface</span> <span class="t">State</span> {
+    <span class="t">String</span> pay(<span class="t">Order</span> order);
+    <span class="t">String</span> ship(<span class="t">Order</span> order);
+}
+
+<span class="k">class</span> <span class="t">Fresh</span> <span class="k">implements</span> <span class="t">State</span> {
+    <span class="k">public</span> <span class="t">String</span> pay(<span class="t">Order</span> order) { order.state = <span class="k">new</span> <span class="t">Paid</span>(); <span class="k">return</span> <span class="s">"payment received"</span>; }
+    <span class="k">public</span> <span class="t">String</span> ship(<span class="t">Order</span> order) { <span class="k">return</span> <span class="s">"cannot ship before payment"</span>; }
+}
+
+<span class="k">class</span> <span class="t">Paid</span> <span class="k">implements</span> <span class="t">State</span> {
+    <span class="k">public</span> <span class="t">String</span> pay(<span class="t">Order</span> order) { <span class="k">return</span> <span class="s">"already paid"</span>; }
+    <span class="k">public</span> <span class="t">String</span> ship(<span class="t">Order</span> order) { order.state = <span class="k">new</span> <span class="t">Shipped</span>(); <span class="k">return</span> <span class="s">"shipped"</span>; }
+}
+
+<span class="k">class</span> <span class="t">Shipped</span> <span class="k">implements</span> <span class="t">State</span> {
+    <span class="k">public</span> <span class="t">String</span> pay(<span class="t">Order</span> order) { <span class="k">return</span> <span class="s">"already paid"</span>; }
+    <span class="k">public</span> <span class="t">String</span> ship(<span class="t">Order</span> order) { <span class="k">return</span> <span class="s">"already shipped"</span>; }
+}
+
+<span class="k">class</span> <span class="t">Order</span> {
+    <span class="t">State</span> state = <span class="k">new</span> <span class="t">Fresh</span>();
+
+    <span class="c"><bdi>// الـ order بيـ delegate للـ state الحالية</bdi></span>
+    <span class="t">String</span> pay() { <span class="k">return</span> state.pay(<span class="k">this</span>); }
+    <span class="t">String</span> ship() { <span class="k">return</span> state.ship(<span class="k">this</span>); }
+}
 </code></pre><p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>cannot ship before payment
 payment received
 shipped

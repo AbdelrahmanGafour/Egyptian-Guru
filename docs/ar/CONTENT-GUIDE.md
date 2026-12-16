@@ -65,9 +65,13 @@ edge N C use
 <?php ...
 === factory-method python
 ...
+=== factory-method js
+...
 ```
 
 <div dir="rtl">
+
+اللغات: `php` و`python` و`js` و`ts` و`java`. أي لغة زيادة لازم تطبع نفس اللي نسخة Python بتطبعه بالظبط (الـ runner بيعرض `DIFF` لو فيه اختلاف). **TypeScript** بيشتغل بـ type stripping بتاع Node، فاستخدم syntax يتشال بس: من غير `enum` ولا parameter properties. **Java** بتشتغل كملف واحد (`java File.java`)، فأول class في الملف لازم يبقى `Main` فيه `main`، والباقي تحته من غير `public`.
 
 بعدين شغّل `python src/patterns/run_examples.py`. اللي كودك بيطبعه بيبقى مربع «الـ Output» في الصفحة.
 

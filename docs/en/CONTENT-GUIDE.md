@@ -53,7 +53,14 @@ edge N C use
 <?php ...
 === factory-method python
 ...
+=== factory-method js
+...
 ```
+
+Languages: `php`, `python`, `js`, `ts`, `java`. A pattern may have any subset, but every other language should print exactly what the Python version prints (the runner reports a `DIFF` otherwise). Rules that keep the examples runnable:
+
+- **TypeScript** runs through Node's type stripping, so use only erasable syntax: no `enum`, no parameter properties (`constructor(private x: T)`), no namespaces.
+- **Java** runs as a single source file (`java File.java`), so the **first** top-level class must be `Main` with `main`; helper classes and interfaces go below it, with no `public` modifier.
 
 Then run `python src/patterns/run_examples.py`. The output printed by your code becomes the "Output" box on the page.
 

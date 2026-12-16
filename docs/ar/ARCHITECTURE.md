@@ -25,7 +25,7 @@ src/visuals.py + style.css   الأيقونات والرسمات  │           
 | `src/course_patterns.py` و`course_sql.py` و`course_refactoring.py` | موديول لكل كورس. بيحمّل ملفات المحتوى، وبيعرّف قالب صفحة الدرس ومجموعات الـ sidebar ونتايج البحث. ليهم كلهم نفس الواجهة (`ID` و`ORDER` و`LESSONS` و`render(slug)` و`nav_groups()` و`title_of()` و`description()` و`search_entries()`). |
 | `src/common.py` | أدوات مشتركة: الـ markup داخل النص (`` `code` `` و`**bold**` والروابط) وقوائم النقاط وبلوكات الاختبار وأزرار التقدّم. |
 | `src/visuals.py` | نظام الرسم: مجموعة الأيقونات، ورسم الـ scenes (المشكلة والحل والتشبيه)، والشرائط الصغيرة لكل نقطة، والـ emblem لكل pattern. |
-| `src/highlight.py` | تلوين الكود (PHP و Python و SQL) من غير أي مكتبات. |
+| `src/highlight.py` | تلوين الكود (PHP و Python و JavaScript و TypeScript و Java و SQL) من غير أي مكتبات. |
 | `src/home_page.py` | الصفحة الرئيسية: ترحيب وكارتين وقسم بالكارتون لكل كورس. |
 | `src/cartoons.py` | رسمات الكارتون الأصلية التلاتة في الصفحة الرئيسية (Design Patterns و SQL و Refactoring)، SVG جوه الصفحة وفيها شخصية اللوجو. |
 | `src/style.css` و`src/app.js` و`src/theme.js` | الـ styles (فاتح/داكن وRTL) والسلوك (تشغيل الـ scenes خطوة خطوة والتابات والاختبار والتقدّم وواجهة البحث) وتهيئة الثيم. |
@@ -42,7 +42,7 @@ hero (emblem والاسم والـ intent)
 ├─ المشكلة       scene "<slug>.p" + فقرات
 ├─ الحل          scene "<slug>.s" (بتتشغّل) + فقرات + scene التشبيه "<slug>.a"
 ├─ الـ Structure  UML class diagram + نقاط «مين بيعمل إيه» + خطوات «تطبقه إزاي»
-├─ الكود         تابات PHP / Python بالـ output الحقيقي + نقاط «الكود شغال إزاي»
+├─ الكود         تابات PHP / Python / JavaScript / TypeScript / Java بالـ output الحقيقي + نقاط «الكود شغال إزاي»
 ├─ تستخدمه إمتى  نقاط use / avoid / pros / cons
 ├─ قريبة         روابط للـ patterns القريبة
 └─ الاختبار + زر «علّم الدرس إنه خلص»
@@ -68,7 +68,7 @@ hero (emblem والاسم والـ intent)
 
 ## الكود حقيقي
 
-`src/patterns/run_examples.py` و`src/refactoring/run_examples.py` بيشغّلوا كل أمثلة PHP و Python (وفي refactoring بيتأكدوا إن نسخة *قبل* ونسخة *بعد* بيطبعوا نفس الحاجة). و`src/sql/run_examples.py` بيشغّل كل دروس SQL على سيرفر MariaDB مؤقت. النتايج بتتحفظ JSON جنب المحتوى والـ build بيحطها في الصفحات. عشان كده الـ output اللي تحت كل مثال هو اللي الكود طبعه فعلًا.
+`src/patterns/run_examples.py` و`src/refactoring/run_examples.py` بيشغّلوا كل أمثلة الكود (PHP و Python، ومعاهم JavaScript و TypeScript و Java في الـ patterns) (وفي refactoring بيتأكدوا إن نسخة *قبل* ونسخة *بعد* بيطبعوا نفس الحاجة). و`src/sql/run_examples.py` بيشغّل كل دروس SQL على سيرفر MariaDB مؤقت. النتايج بتتحفظ JSON جنب المحتوى والـ build بيحطها في الصفحات. عشان كده الـ output اللي تحت كل مثال هو اللي الكود طبعه فعلًا.
 
 ## محرك SQL في المتصفح
 

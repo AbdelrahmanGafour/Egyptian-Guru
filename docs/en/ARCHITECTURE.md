@@ -19,7 +19,7 @@ src/visuals.py + style.css   icons, scenes     │                              
 | `src/course_patterns.py`, `course_sql.py`, `course_refactoring.py` | One module per course. Each loads its content files, defines the page template of a lesson, the sidebar groups and the search entries. They all expose the same interface (`ID`, `ORDER`, `LESSONS`, `render(slug)`, `nav_groups()`, `title_of()`, `description()`, `search_entries()`). |
 | `src/common.py` | Shared helpers: inline markup (`` `code` ``, `**bold**`, links), point lists, quiz blocks, progress buttons. |
 | `src/visuals.py` | The drawing system: the icon set, the scene renderer (problem / solution / analogy diagrams), the per-point strips, and the per-pattern emblems. |
-| `src/highlight.py` | Syntax highlighting for the PHP, Python and SQL code blocks, with no dependencies. |
+| `src/highlight.py` | Syntax highlighting for the PHP, Python, JavaScript, TypeScript, Java and SQL code blocks, with no dependencies. |
 | `src/home_page.py` | The home page: greeting, two cards, and one cartoon section per course. |
 | `src/cartoons.py` | The three original cartoon scenes of the home page (Design Patterns, SQL, Refactoring), drawn as inline SVG with the logo mascot as the character. |
 | `src/style.css`, `src/app.js`, `src/theme.js` | Styles (light/dark, RTL), behaviour (step-by-step scenes, tabs, quiz, progress, search UI) and theme bootstrap. |
@@ -34,7 +34,7 @@ hero (emblem, name, intent)
 ├─ Problem        scene "<slug>.p" + paragraphs
 ├─ Solution       scene "<slug>.s" (playable) + paragraphs + analogy scene "<slug>.a"
 ├─ Structure      UML class diagram + "who does what" points + "how to apply" steps
-├─ Code           PHP / Python tabs with real output + "how the code works" points
+├─ Code           PHP / Python / JavaScript / TypeScript / Java tabs with real output + "how the code works" points
 ├─ When           use / avoid / pros / cons points
 ├─ Related        links to neighbouring patterns
 └─ Quiz + "mark lesson as done"
@@ -58,7 +58,7 @@ If a point has no hand-made strip, the build falls back to a single icon picked 
 
 ## Code examples are real
 
-`src/patterns/run_examples.py` and `src/refactoring/run_examples.py` run every PHP and Python example (and, for refactoring, check that the *before* and *after* versions print the same thing). `src/sql/run_examples.py` runs every SQL lesson on a throw-away MariaDB server. The results are saved as JSON next to the content, and the build embeds those saved outputs. That is why the output you see under each example is what the code really printed.
+`src/patterns/run_examples.py` and `src/refactoring/run_examples.py` run every code example (PHP, Python, plus JavaScript, TypeScript and Java for patterns) (and, for refactoring, check that the *before* and *after* versions print the same thing). `src/sql/run_examples.py` runs every SQL lesson on a throw-away MariaDB server. The results are saved as JSON next to the content, and the build embeds those saved outputs. That is why the output you see under each example is what the code really printed.
 
 ## The in-browser SQL engine
 

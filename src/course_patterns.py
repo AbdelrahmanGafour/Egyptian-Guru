@@ -1,4 +1,4 @@
-"""Design Patterns course: 22 patterns, diagrams, PHP + Python examples."""
+"""Design Patterns course: 22 patterns, diagrams, PHP / Python / JavaScript / TypeScript / Java examples."""
 import json, math, pathlib, re
 from common import e, inline, paragraphs, points, markdown, level, parse_pages, art
 from highlight import highlight
@@ -10,7 +10,7 @@ EX = json.loads((SRC / "examples.json").read_text())
 TITLE = "Design Patterns"
 TITLE_AR = "Design Patterns"
 TITLE_SIDE = TITLE_AR
-BLURB = "22 pattern من بتوع الـ OOP: لكل واحد المشكلة والحل و diagram ومثال PHP و Python شغال."
+BLURB = "22 pattern من بتوع الـ OOP: لكل واحد المشكلة والحل و diagram ومثال شغال بـ PHP و Python و JavaScript و TypeScript و Java."
 ICON = "pyramid"
 
 FAMILIES = {
@@ -153,12 +153,16 @@ def cards(fam):
         for s, p in patterns.items() if p["family"] == fam) + "</ul>"
 
 
+LANGS = (("php", "PHP"), ("python", "Python"), ("js", "JavaScript"), ("ts", "TypeScript"), ("java", "Java"))
+
+
 def code_block(slug):
+    have = [(l, n) for l, n in LANGS if l in EX["code"][slug]]
     out = ['<div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال">']
-    for lang, label in (("php", "PHP"), ("python", "Python")):
+    for lang, label in have:
         out.append(f'<button role="tab" data-lang="{lang}" aria-selected="{str(lang == "php").lower()}">{label}</button>')
     out.append('<button class="copy">Copy الكود</button></div>')
-    for lang in ("php", "python"):
+    for lang, _ in have:
         hidden = "" if lang == "php" else " hidden"
         out.append(f'<div role="tabpanel" data-lang="{lang}"{hidden}><pre dir="ltr" tabindex="0"><code>{highlight(EX["code"][slug][lang], lang)}</code></pre>'
                    f'<p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>{e(EX["out"][slug][lang])}</code></pre></div>')
@@ -219,7 +223,7 @@ def nav_groups():
 
 
 def description(slug):
-    return patterns[slug]["intent"] if slug in patterns else "شرح الـ Design Patterns بالمصري بأمثلة PHP و Python."
+    return patterns[slug]["intent"] if slug in patterns else "شرح الـ Design Patterns بالمصري بأمثلة PHP و Python و JavaScript و TypeScript و Java."
 
 
 def search_entries():

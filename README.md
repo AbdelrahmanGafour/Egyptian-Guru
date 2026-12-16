@@ -34,7 +34,7 @@ Every lesson follows the same rhythm, so you always know where you are:
 
 | Course | Lessons | What it covers |
 |---|---:|---|
-| **Design Patterns** (أنماط التصميم) | 22 | The classic GoF patterns: 5 creational, 7 structural, 10 behavioral. PHP and Python examples. |
+| **Design Patterns** (أنماط التصميم) | 22 | The classic GoF patterns: 5 creational, 7 structural, 10 behavioral. examples in PHP, Python, JavaScript, TypeScript and Java. |
 | **SQL from zero** (SQL من الصفر) | 33 | From `SELECT` to window functions, indexes, transactions and security, plus an in-browser playground. |
 | **Refactoring** (Refactoring بالمصري) | 14 | Code smells and the techniques that fix them, each with before/after code. |
 
@@ -62,9 +62,9 @@ Each item in "who does what", "how to apply it", "how the code works", "when to 
 
 <img src="docs/screenshots/pattern-structure.png" alt="UML class diagram of the Observer pattern" width="900">
 
-<img src="docs/screenshots/pattern-code.png" alt="PHP and Python tabs with real code and its real output" width="900">
+<img src="docs/screenshots/pattern-code.png" alt="Language tabs (PHP, Python, JavaScript, TypeScript, Java) with real code and its real output" width="900">
 
-The code has PHP and Python tabs, a copy button, and the output that the code really printed when the site was built.
+The code has tabs for PHP, Python, JavaScript, TypeScript and Java (your choice is remembered), a copy button, and the output that the code really printed when the site was built.
 
 ### Test yourself
 

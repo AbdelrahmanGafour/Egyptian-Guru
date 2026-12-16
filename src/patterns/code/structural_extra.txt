@@ -1,0 +1,647 @@
+=== adapter js
+// library خارجية قديمة مش هنقدر نعدّلها
+class LegacySmsApi {
+  push(payload) { return payload.txt ? 200 : 400; }
+}
+
+// الـ interface اللي الـ system بتاعنا معتمد عليه: send(phone, message)
+class LegacySmsAdapter {
+  #api;
+  constructor(api) { this.#api = api; }
+
+  send(phone, message) {
+    const status = this.#api.push({ msisdn: "2" + phone, txt: message });
+    return status === 200 ? `sent to ${phone}` : `failed for ${phone}`;
+  }
+}
+
+function remind(sender) {
+  return sender.send("01000000000", "Meeting at 10");
+}
+
+console.log(remind(new LegacySmsAdapter(new LegacySmsApi())));
+=== adapter ts
+// الـ interface اللي الـ system بتاعنا معتمد عليه
+interface SmsSender {
+  send(phone: string, message: string): string;
+}
+
+// library خارجية قديمة مش هنقدر نعدّلها
+class LegacySmsApi {
+  push(payload: { msisdn: string; txt: string }): number {
+    return payload.txt ? 200 : 400;
+  }
+}
+
+class LegacySmsAdapter implements SmsSender {
+  private api: LegacySmsApi;
+  constructor(api: LegacySmsApi) { this.api = api; }
+
+  send(phone: string, message: string): string {
+    const status = this.api.push({ msisdn: "2" + phone, txt: message });
+    return status === 200 ? `sent to ${phone}` : `failed for ${phone}`;
+  }
+}
+
+function remind(sender: SmsSender): string {
+  return sender.send("01000000000", "Meeting at 10");
+}
+
+console.log(remind(new LegacySmsAdapter(new LegacySmsApi())));
+=== adapter java
+import java.util.Map;
+
+class Main {
+    static String remind(SmsSender sender) {
+        return sender.send("01000000000", "Meeting at 10");
+    }
+
+    public static void main(String[] args) {
+        System.out.println(remind(new LegacySmsAdapter(new LegacySmsApi())));
+    }
+}
+
+// الـ interface اللي الـ system بتاعنا معتمد عليه
+interface SmsSender {
+    String send(String phone, String message);
+}
+
+// library خارجية قديمة مش هنقدر نعدّلها
+class LegacySmsApi {
+    int push(Map<String, String> payload) {
+        return payload.get("txt").isEmpty() ? 400 : 200;
+    }
+}
+
+class LegacySmsAdapter implements SmsSender {
+    private final LegacySmsApi api;
+
+    LegacySmsAdapter(LegacySmsApi api) { this.api = api; }
+
+    public String send(String phone, String message) {
+        int status = api.push(Map.of("msisdn", "2" + phone, "txt", message));
+        return status == 200 ? "sent to " + phone : "failed for " + phone;
+    }
+}
+=== bridge js
+// الناحية الأولى: الـ output هيطلع إزاي
+class TextRenderer {
+  render(title, rows) { return `${title}: ` + rows.join(" | "); }
+}
+class HtmlRenderer {
+  render(title, rows) {
+    const items = rows.map((row) => `<li>${row}</li>`).join("");
+    return `<h1>${title}</h1><ul>${items}</ul>`;
+  }
+}
+
+// الناحية التانية: نوع الـ report، وشايل reference (الـ bridge) للـ renderer
+class Report {
+  constructor(renderer) { this.renderer = renderer; }
+  show() { throw new Error("subclass must implement"); }
+}
+class SalesReport extends Report {
+  show() { return this.renderer.render("Sales", ["Jan 40", "Feb 55"]); }
+}
+class LeadsReport extends Report {
+  show() { return this.renderer.render("Leads", ["Web 12", "Ads 30"]); }
+}
+
+console.log(new SalesReport(new TextRenderer()).show());
+console.log(new LeadsReport(new HtmlRenderer()).show());
+=== bridge ts
+// الناحية الأولى: الـ output هيطلع إزاي
+interface Renderer {
+  render(title: string, rows: string[]): string;
+}
+class TextRenderer implements Renderer {
+  render(title: string, rows: string[]): string { return `${title}: ` + rows.join(" | "); }
+}
+class HtmlRenderer implements Renderer {
+  render(title: string, rows: string[]): string {
+    const items = rows.map((row) => `<li>${row}</li>`).join("");
+    return `<h1>${title}</h1><ul>${items}</ul>`;
+  }
+}
+
+// الناحية التانية: نوع الـ report، وشايل reference (الـ bridge) للـ renderer
+abstract class Report {
+  protected renderer: Renderer;
+  constructor(renderer: Renderer) { this.renderer = renderer; }
+  abstract show(): string;
+}
+class SalesReport extends Report {
+  show(): string { return this.renderer.render("Sales", ["Jan 40", "Feb 55"]); }
+}
+class LeadsReport extends Report {
+  show(): string { return this.renderer.render("Leads", ["Web 12", "Ads 30"]); }
+}
+
+console.log(new SalesReport(new TextRenderer()).show());
+console.log(new LeadsReport(new HtmlRenderer()).show());
+=== bridge java
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        System.out.println(new SalesReport(new TextRenderer()).show());
+        System.out.println(new LeadsReport(new HtmlRenderer()).show());
+    }
+}
+
+// الناحية الأولى: الـ output هيطلع إزاي
+interface Renderer {
+    String render(String title, List<String> rows);
+}
+
+class TextRenderer implements Renderer {
+    public String render(String title, List<String> rows) {
+        return title + ": " + String.join(" | ", rows);
+    }
+}
+
+class HtmlRenderer implements Renderer {
+    public String render(String title, List<String> rows) {
+        StringBuilder items = new StringBuilder();
+        for (String row : rows) items.append("<li>").append(row).append("</li>");
+        return "<h1>" + title + "</h1><ul>" + items + "</ul>";
+    }
+}
+
+// الناحية التانية: نوع الـ report، وشايل reference (الـ bridge) للـ renderer
+abstract class Report {
+    protected final Renderer renderer;
+
+    Report(Renderer renderer) { this.renderer = renderer; }
+
+    abstract String show();
+}
+
+class SalesReport extends Report {
+    SalesReport(Renderer renderer) { super(renderer); }
+
+    String show() { return renderer.render("Sales", List.of("Jan 40", "Feb 55")); }
+}
+
+class LeadsReport extends Report {
+    LeadsReport(Renderer renderer) { super(renderer); }
+
+    String show() { return renderer.render("Leads", List.of("Web 12", "Ads 30")); }
+}
+=== composite js
+class Task {
+  constructor(hours) { this._hours = hours; }
+  hours() { return this._hours; }
+}
+
+// الـ Group شايلة نفس النوع: tasks أو groups تانية
+class Group {
+  constructor(...children) { this.children = children; }
+  hours() { return this.children.reduce((sum, child) => sum + child.hours(), 0); }
+}
+
+const design = new Group(new Task(8), new Task(5));
+const project = new Group(design, new Task(20));
+
+console.log(`Design: ${design.hours()}h`);
+console.log(`Project: ${project.hours()}h`);
+=== composite ts
+interface WorkItem {
+  hours(): number;
+}
+
+class Task implements WorkItem {
+  private value: number;
+  constructor(hours: number) { this.value = hours; }
+  hours(): number { return this.value; }
+}
+
+// الـ Group شايلة نفس النوع: tasks أو groups تانية
+class Group implements WorkItem {
+  private children: WorkItem[];
+  constructor(...children: WorkItem[]) { this.children = children; }
+  hours(): number { return this.children.reduce((sum, child) => sum + child.hours(), 0); }
+}
+
+const design = new Group(new Task(8), new Task(5));
+const project = new Group(design, new Task(20));
+
+console.log(`Design: ${design.hours()}h`);
+console.log(`Project: ${project.hours()}h`);
+=== composite java
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        Group design = new Group(new Task(8), new Task(5));
+        Group project = new Group(design, new Task(20));
+
+        System.out.println("Design: " + design.hours() + "h");
+        System.out.println("Project: " + project.hours() + "h");
+    }
+}
+
+interface WorkItem {
+    int hours();
+}
+
+class Task implements WorkItem {
+    private final int hours;
+
+    Task(int hours) { this.hours = hours; }
+
+    public int hours() { return hours; }
+}
+
+// الـ Group شايلة نفس النوع: tasks أو groups تانية
+class Group implements WorkItem {
+    private final List<WorkItem> children;
+
+    Group(WorkItem... children) { this.children = List.of(children); }
+
+    public int hours() {
+        return children.stream().mapToInt(WorkItem::hours).sum();
+    }
+}
+=== decorator js
+class Room {
+  price() { return 2000; }
+  label() { return "Room"; }
+}
+
+// الـ base: بيغلّف booking وليه نفس الـ interface
+class BookingExtra {
+  constructor(inner) { this.inner = inner; }
+}
+class Breakfast extends BookingExtra {
+  price() { return this.inner.price() + 250; }
+  label() { return this.inner.label() + " + breakfast"; }
+}
+class AirportPickup extends BookingExtra {
+  price() { return this.inner.price() + 400; }
+  label() { return this.inner.label() + " + pickup"; }
+}
+
+const booking = new AirportPickup(new Breakfast(new Room()));
+
+console.log(`${booking.label()} = ${booking.price()}`);
+=== decorator ts
+interface Booking {
+  price(): number;
+  label(): string;
+}
+
+class Room implements Booking {
+  price(): number { return 2000; }
+  label(): string { return "Room"; }
+}
+
+// الـ base: بيغلّف booking وليه نفس الـ interface
+abstract class BookingExtra implements Booking {
+  protected inner: Booking;
+  constructor(inner: Booking) { this.inner = inner; }
+  abstract price(): number;
+  abstract label(): string;
+}
+class Breakfast extends BookingExtra {
+  price(): number { return this.inner.price() + 250; }
+  label(): string { return this.inner.label() + " + breakfast"; }
+}
+class AirportPickup extends BookingExtra {
+  price(): number { return this.inner.price() + 400; }
+  label(): string { return this.inner.label() + " + pickup"; }
+}
+
+const booking: Booking = new AirportPickup(new Breakfast(new Room()));
+
+console.log(`${booking.label()} = ${booking.price()}`);
+=== decorator java
+class Main {
+    public static void main(String[] args) {
+        Booking booking = new AirportPickup(new Breakfast(new Room()));
+
+        System.out.println(booking.label() + " = " + booking.price());
+    }
+}
+
+interface Booking {
+    int price();
+    String label();
+}
+
+class Room implements Booking {
+    public int price() { return 2000; }
+    public String label() { return "Room"; }
+}
+
+// الـ base: بيغلّف booking وليه نفس الـ interface
+abstract class BookingExtra implements Booking {
+    protected final Booking inner;
+
+    BookingExtra(Booking inner) { this.inner = inner; }
+}
+
+class Breakfast extends BookingExtra {
+    Breakfast(Booking inner) { super(inner); }
+
+    public int price() { return inner.price() + 250; }
+    public String label() { return inner.label() + " + breakfast"; }
+}
+
+class AirportPickup extends BookingExtra {
+    AirportPickup(Booking inner) { super(inner); }
+
+    public int price() { return inner.price() + 400; }
+    public String label() { return inner.label() + " + pickup"; }
+}
+=== facade js
+class Accounts {
+  create(name) { return `account for ${name}`; }
+}
+class Billing {
+  openSubscription(plan) { return `${plan} plan opened`; }
+}
+class Mailer {
+  welcome(name) { return `welcome mail to ${name}`; }
+}
+
+// الـ Facade: method واحدة بتنسق التلات systems
+class Onboarding {
+  #accounts = new Accounts();
+  #billing = new Billing();
+  #mailer = new Mailer();
+
+  register(name, plan) {
+    return [
+      this.#accounts.create(name),
+      this.#billing.openSubscription(plan),
+      this.#mailer.welcome(name),
+    ];
+  }
+}
+
+console.log(new Onboarding().register("Nile Co", "Pro").join("\n"));
+=== facade ts
+class Accounts {
+  create(name: string): string { return `account for ${name}`; }
+}
+class Billing {
+  openSubscription(plan: string): string { return `${plan} plan opened`; }
+}
+class Mailer {
+  welcome(name: string): string { return `welcome mail to ${name}`; }
+}
+
+// الـ Facade: method واحدة بتنسق التلات systems
+class Onboarding {
+  private accounts = new Accounts();
+  private billing = new Billing();
+  private mailer = new Mailer();
+
+  register(name: string, plan: string): string[] {
+    return [
+      this.accounts.create(name),
+      this.billing.openSubscription(plan),
+      this.mailer.welcome(name),
+    ];
+  }
+}
+
+console.log(new Onboarding().register("Nile Co", "Pro").join("\n"));
+=== facade java
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        System.out.println(String.join("\n", new Onboarding().register("Nile Co", "Pro")));
+    }
+}
+
+class Accounts {
+    String create(String name) { return "account for " + name; }
+}
+
+class Billing {
+    String openSubscription(String plan) { return plan + " plan opened"; }
+}
+
+class Mailer {
+    String welcome(String name) { return "welcome mail to " + name; }
+}
+
+// الـ Facade: method واحدة بتنسق التلات systems
+class Onboarding {
+    private final Accounts accounts = new Accounts();
+    private final Billing billing = new Billing();
+    private final Mailer mailer = new Mailer();
+
+    List<String> register(String name, String plan) {
+        return List.of(
+            accounts.create(name),
+            billing.openSubscription(plan),
+            mailer.welcome(name));
+    }
+}
+=== flyweight js
+// الـ shared state: تقيلة ومبتتغيرش من marker للتاني
+class MarkerStyle {
+  constructor(icon, color) {
+    this.icon = icon;
+    this.color = color;
+    Object.freeze(this);
+  }
+}
+
+const cache = new Map();
+function markerStyle(icon, color) {
+  const key = `${icon}/${color}`;
+  if (!cache.has(key)) cache.set(key, new MarkerStyle(icon, color));
+  return cache.get(key);
+}
+
+const markers = [];
+for (let i = 0; i < 10_000; i++) {
+  // الـ location خاصة بكل marker، والـ style مشترك
+  const style = i % 2 === 0 ? markerStyle("bed", "blue") : markerStyle("fork", "red");
+  markers.push({ location: 30 + i / 10_000, style });
+}
+
+const styles = new Set(markers.map((marker) => marker.style));
+console.log(`${markers.length} markers, ${styles.size} style objects`);
+=== flyweight ts
+// الـ shared state: تقيلة ومبتتغيرش من marker للتاني
+class MarkerStyle {
+  readonly icon: string;
+  readonly color: string;
+  constructor(icon: string, color: string) {
+    this.icon = icon;
+    this.color = color;
+  }
+}
+
+const cache = new Map<string, MarkerStyle>();
+function markerStyle(icon: string, color: string): MarkerStyle {
+  const key = `${icon}/${color}`;
+  let style = cache.get(key);
+  if (!style) {
+    style = new MarkerStyle(icon, color);
+    cache.set(key, style);
+  }
+  return style;
+}
+
+interface Marker {
+  location: number;
+  style: MarkerStyle;
+}
+
+const markers: Marker[] = [];
+for (let i = 0; i < 10_000; i++) {
+  // الـ location خاصة بكل marker، والـ style مشترك
+  const style = i % 2 === 0 ? markerStyle("bed", "blue") : markerStyle("fork", "red");
+  markers.push({ location: 30 + i / 10_000, style });
+}
+
+const styles = new Set(markers.map((marker) => marker.style));
+console.log(`${markers.length} markers, ${styles.size} style objects`);
+=== flyweight java
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+class Main {
+    public static void main(String[] args) {
+        List<Marker> markers = new ArrayList<>();
+        for (int i = 0; i < 10_000; i++) {
+            // الـ location خاصة بكل marker، والـ style مشترك
+            MarkerStyle style = i % 2 == 0 ? MarkerStyle.of("bed", "blue") : MarkerStyle.of("fork", "red");
+            markers.add(new Marker(30 + i / 10_000.0, style));
+        }
+
+        Set<MarkerStyle> styles = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (Marker marker : markers) styles.add(marker.style());
+        System.out.println(markers.size() + " markers, " + styles.size() + " style objects");
+    }
+}
+
+record Marker(double location, MarkerStyle style) {}
+
+// الـ shared state: تقيلة ومبتتغيرش من marker للتاني
+final class MarkerStyle {
+    private static final Map<String, MarkerStyle> CACHE = new HashMap<>();
+
+    final String icon;
+    final String color;
+
+    private MarkerStyle(String icon, String color) {
+        this.icon = icon;
+        this.color = color;
+    }
+
+    static MarkerStyle of(String icon, String color) {
+        return CACHE.computeIfAbsent(icon + "/" + color, key -> new MarkerStyle(icon, color));
+    }
+}
+=== proxy js
+class RemoteRates {
+  calls = 0;
+
+  usdToEgp() {
+    this.calls += 1; // تخيل هنا network request بطيء
+    return 50.0;     // رقم للتجربة بس
+  }
+}
+
+// الـ Proxy: نفس الـ interface، وبيزود cache قدام المصدر الحقيقي
+class CachedRates {
+  #source;
+  #cached = null;
+
+  constructor(source) { this.#source = source; }
+
+  usdToEgp() {
+    if (this.#cached === null) this.#cached = this.#source.usdToEgp();
+    return this.#cached;
+  }
+}
+
+const remote = new RemoteRates();
+const rates = new CachedRates(remote);
+
+console.log((rates.usdToEgp() * 10).toFixed(1));
+console.log((rates.usdToEgp() * 25).toFixed(1));
+console.log(`remote calls: ${remote.calls}`);
+=== proxy ts
+interface Rates {
+  usdToEgp(): number;
+}
+
+class RemoteRates implements Rates {
+  calls = 0;
+
+  usdToEgp(): number {
+    this.calls += 1; // تخيل هنا network request بطيء
+    return 50.0;     // رقم للتجربة بس
+  }
+}
+
+// الـ Proxy: نفس الـ interface، وبيزود cache قدام المصدر الحقيقي
+class CachedRates implements Rates {
+  private source: Rates;
+  private cached: number | null = null;
+
+  constructor(source: Rates) { this.source = source; }
+
+  usdToEgp(): number {
+    if (this.cached === null) this.cached = this.source.usdToEgp();
+    return this.cached;
+  }
+}
+
+const remote = new RemoteRates();
+const rates = new CachedRates(remote);
+
+console.log((rates.usdToEgp() * 10).toFixed(1));
+console.log((rates.usdToEgp() * 25).toFixed(1));
+console.log(`remote calls: ${remote.calls}`);
+=== proxy java
+class Main {
+    public static void main(String[] args) {
+        RemoteRates remote = new RemoteRates();
+        Rates rates = new CachedRates(remote);
+
+        System.out.println(rates.usdToEgp() * 10);
+        System.out.println(rates.usdToEgp() * 25);
+        System.out.println("remote calls: " + remote.calls);
+    }
+}
+
+interface Rates {
+    double usdToEgp();
+}
+
+class RemoteRates implements Rates {
+    int calls = 0;
+
+    public double usdToEgp() {
+        calls += 1; // تخيل هنا network request بطيء
+        return 50.0; // رقم للتجربة بس
+    }
+}
+
+// الـ Proxy: نفس الـ interface، وبيزود cache قدام المصدر الحقيقي
+class CachedRates implements Rates {
+    private final Rates source;
+    private Double cached = null;
+
+    CachedRates(Rates source) { this.source = source; }
+
+    public double usdToEgp() {
+        if (cached == null) cached = source.usdToEgp();
+        return cached;
+    }
+}

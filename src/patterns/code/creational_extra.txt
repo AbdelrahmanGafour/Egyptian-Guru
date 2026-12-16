@@ -1,0 +1,471 @@
+=== factory-method js
+class EmailChannel {
+  send(to, text) { return `Email to ${to}: ${text}`; }
+}
+class SmsChannel {
+  send(to, text) { return `SMS to ${to}: ${text}`; }
+}
+
+class Notifier {
+  // Factory Method: كل subclass يقرر هيعمل أنهي channel
+  createChannel() { throw new Error("subclass must implement"); }
+
+  notify(to, text) {
+    return this.createChannel().send(to, text);
+  }
+}
+class EmailNotifier extends Notifier {
+  createChannel() { return new EmailChannel(); }
+}
+class SmsNotifier extends Notifier {
+  createChannel() { return new SmsChannel(); }
+}
+
+for (const notifier of [new EmailNotifier(), new SmsNotifier()]) {
+  console.log(notifier.notify("Mona", "Your invoice is ready"));
+}
+=== factory-method ts
+interface Channel {
+  send(to: string, text: string): string;
+}
+class EmailChannel implements Channel {
+  send(to: string, text: string): string { return `Email to ${to}: ${text}`; }
+}
+class SmsChannel implements Channel {
+  send(to: string, text: string): string { return `SMS to ${to}: ${text}`; }
+}
+
+abstract class Notifier {
+  // Factory Method: كل subclass يقرر هيعمل أنهي channel
+  protected abstract createChannel(): Channel;
+
+  notify(to: string, text: string): string {
+    return this.createChannel().send(to, text);
+  }
+}
+class EmailNotifier extends Notifier {
+  protected createChannel(): Channel { return new EmailChannel(); }
+}
+class SmsNotifier extends Notifier {
+  protected createChannel(): Channel { return new SmsChannel(); }
+}
+
+for (const notifier of [new EmailNotifier(), new SmsNotifier()]) {
+  console.log(notifier.notify("Mona", "Your invoice is ready"));
+}
+=== factory-method java
+class Main {
+    public static void main(String[] args) {
+        for (Notifier notifier : new Notifier[]{new EmailNotifier(), new SmsNotifier()}) {
+            System.out.println(notifier.notify("Mona", "Your invoice is ready"));
+        }
+    }
+}
+
+interface Channel {
+    String send(String to, String text);
+}
+
+class EmailChannel implements Channel {
+    public String send(String to, String text) { return "Email to " + to + ": " + text; }
+}
+
+class SmsChannel implements Channel {
+    public String send(String to, String text) { return "SMS to " + to + ": " + text; }
+}
+
+abstract class Notifier {
+    // Factory Method: كل subclass يقرر هيعمل أنهي channel
+    protected abstract Channel createChannel();
+
+    String notify(String to, String text) {
+        return createChannel().send(to, text);
+    }
+}
+
+class EmailNotifier extends Notifier {
+    protected Channel createChannel() { return new EmailChannel(); }
+}
+
+class SmsNotifier extends Notifier {
+    protected Channel createChannel() { return new SmsChannel(); }
+}
+=== abstract-factory js
+class Fawry {
+  charge(amount) { return `Fawry charged ${amount.toFixed(2)} EGP`; }
+}
+class EgyptInvoice {
+  total(amount) { return Math.round(amount * 1.14 * 100) / 100; }
+}
+class Mada {
+  charge(amount) { return `Mada charged ${amount.toFixed(2)} SAR`; }
+}
+class SaudiInvoice {
+  total(amount) { return Math.round(amount * 1.15 * 100) / 100; }
+}
+
+// Abstract Factory: بيعمل عيلة كاملة من objects متوافقة
+class EgyptFactory {
+  gateway() { return new Fawry(); }
+  invoice() { return new EgyptInvoice(); }
+}
+class SaudiFactory {
+  gateway() { return new Mada(); }
+  invoice() { return new SaudiInvoice(); }
+}
+
+function checkout(market, amount) {
+  const total = market.invoice().total(amount);
+  return market.gateway().charge(total);
+}
+
+console.log(checkout(new EgyptFactory(), 1000));
+console.log(checkout(new SaudiFactory(), 1000));
+=== abstract-factory ts
+interface Gateway { charge(amount: number): string; }
+interface Invoice { total(amount: number): number; }
+
+class Fawry implements Gateway {
+  charge(amount: number): string { return `Fawry charged ${amount.toFixed(2)} EGP`; }
+}
+class EgyptInvoice implements Invoice {
+  total(amount: number): number { return Math.round(amount * 1.14 * 100) / 100; }
+}
+class Mada implements Gateway {
+  charge(amount: number): string { return `Mada charged ${amount.toFixed(2)} SAR`; }
+}
+class SaudiInvoice implements Invoice {
+  total(amount: number): number { return Math.round(amount * 1.15 * 100) / 100; }
+}
+
+// Abstract Factory: بيعمل عيلة كاملة من objects متوافقة
+interface MarketFactory {
+  gateway(): Gateway;
+  invoice(): Invoice;
+}
+class EgyptFactory implements MarketFactory {
+  gateway(): Gateway { return new Fawry(); }
+  invoice(): Invoice { return new EgyptInvoice(); }
+}
+class SaudiFactory implements MarketFactory {
+  gateway(): Gateway { return new Mada(); }
+  invoice(): Invoice { return new SaudiInvoice(); }
+}
+
+function checkout(market: MarketFactory, amount: number): string {
+  const total = market.invoice().total(amount);
+  return market.gateway().charge(total);
+}
+
+console.log(checkout(new EgyptFactory(), 1000));
+console.log(checkout(new SaudiFactory(), 1000));
+=== abstract-factory java
+class Main {
+    static String checkout(MarketFactory market, double amount) {
+        double total = market.invoice().total(amount);
+        return market.gateway().charge(total);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(checkout(new EgyptFactory(), 1000));
+        System.out.println(checkout(new SaudiFactory(), 1000));
+    }
+}
+
+interface Gateway { String charge(double amount); }
+interface Invoice { double total(double amount); }
+
+class Fawry implements Gateway {
+    public String charge(double amount) { return String.format("Fawry charged %.2f EGP", amount); }
+}
+class EgyptInvoice implements Invoice {
+    public double total(double amount) { return Math.round(amount * 1.14 * 100) / 100.0; }
+}
+class Mada implements Gateway {
+    public String charge(double amount) { return String.format("Mada charged %.2f SAR", amount); }
+}
+class SaudiInvoice implements Invoice {
+    public double total(double amount) { return Math.round(amount * 1.15 * 100) / 100.0; }
+}
+
+// Abstract Factory: بيعمل عيلة كاملة من objects متوافقة
+interface MarketFactory {
+    Gateway gateway();
+    Invoice invoice();
+}
+class EgyptFactory implements MarketFactory {
+    public Gateway gateway() { return new Fawry(); }
+    public Invoice invoice() { return new EgyptInvoice(); }
+}
+class SaudiFactory implements MarketFactory {
+    public Gateway gateway() { return new Mada(); }
+    public Invoice invoice() { return new SaudiInvoice(); }
+}
+=== builder js
+class Quote {
+  constructor(client, items, total) {
+    this.client = client;
+    this.items = Object.freeze([...items]);
+    this.total = total;
+    Object.freeze(this);
+  }
+}
+
+class QuoteBuilder {
+  #client;
+  #items = [];
+  #total = 0;
+
+  constructor(client) { this.#client = client; }
+
+  flight(price) { return this.#add("Flight", price); }
+  hotel(nights, perNight) { return this.#add(`Hotel x${nights}`, nights * perNight); }
+  transfer(price) { return this.#add("Transfer", price); }
+
+  #add(label, price) {
+    this.#items.push(label);
+    this.#total += price;
+    return this;
+  }
+
+  // العرض مبيطلعش غير لما نتأكد إنه كامل
+  build() {
+    if (this.#items.length === 0) throw new Error("Quote has no items");
+    return new Quote(this.#client, this.#items, this.#total);
+  }
+}
+
+const quote = new QuoteBuilder("Omar").flight(9000).hotel(4, 2500).transfer(600).build();
+console.log(`${quote.client}: ${quote.items.join(", ")} = ${quote.total}`);
+=== builder ts
+class Quote {
+  readonly client: string;
+  readonly items: readonly string[];
+  readonly total: number;
+
+  constructor(client: string, items: readonly string[], total: number) {
+    this.client = client;
+    this.items = items;
+    this.total = total;
+  }
+}
+
+class QuoteBuilder {
+  private items: string[] = [];
+  private total = 0;
+  private client: string;
+
+  constructor(client: string) { this.client = client; }
+
+  flight(price: number): this { return this.add("Flight", price); }
+  hotel(nights: number, perNight: number): this { return this.add(`Hotel x${nights}`, nights * perNight); }
+  transfer(price: number): this { return this.add("Transfer", price); }
+
+  private add(label: string, price: number): this {
+    this.items.push(label);
+    this.total += price;
+    return this;
+  }
+
+  // العرض مبيطلعش غير لما نتأكد إنه كامل
+  build(): Quote {
+    if (this.items.length === 0) throw new Error("Quote has no items");
+    return new Quote(this.client, [...this.items], this.total);
+  }
+}
+
+const quote = new QuoteBuilder("Omar").flight(9000).hotel(4, 2500).transfer(600).build();
+console.log(`${quote.client}: ${quote.items.join(", ")} = ${quote.total}`);
+=== builder java
+import java.util.ArrayList;
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        Quote quote = new QuoteBuilder("Omar").flight(9000).hotel(4, 2500).transfer(600).build();
+        System.out.println(quote.client() + ": " + String.join(", ", quote.items()) + " = " + String.format("%.0f", quote.total()));
+    }
+}
+
+record Quote(String client, List<String> items, double total) {}
+
+class QuoteBuilder {
+    private final String client;
+    private final List<String> items = new ArrayList<>();
+    private double total = 0;
+
+    QuoteBuilder(String client) { this.client = client; }
+
+    QuoteBuilder flight(double price) { return add("Flight", price); }
+    QuoteBuilder hotel(int nights, double perNight) { return add("Hotel x" + nights, nights * perNight); }
+    QuoteBuilder transfer(double price) { return add("Transfer", price); }
+
+    private QuoteBuilder add(String label, double price) {
+        items.add(label);
+        total += price;
+        return this;
+    }
+
+    // العرض مبيطلعش غير لما نتأكد إنه كامل
+    Quote build() {
+        if (items.isEmpty()) throw new IllegalStateException("Quote has no items");
+        return new Quote(client, List.copyOf(items), total);
+    }
+}
+=== prototype js
+class Audience {
+  constructor(cities) { this.cities = cities; }
+}
+
+class Campaign {
+  constructor(title, body, audience) {
+    this.title = title;
+    this.body = body;
+    this.audience = audience;
+  }
+
+  clone() {
+    // deep copy: كل نسخة ليها Audience لوحدها
+    return new Campaign(this.title, this.body, new Audience([...this.audience.cities]));
+  }
+}
+
+const template = new Campaign("Ramadan offer", "Save 20% this week", new Audience(["Cairo"]));
+
+const duplicate = template.clone();
+duplicate.title = "Eid offer";
+duplicate.audience.cities.push("Alexandria");
+
+for (const campaign of [template, duplicate]) {
+  console.log(`${campaign.title} -> ${campaign.audience.cities.join(", ")}`);
+}
+=== prototype ts
+class Audience {
+  cities: string[];
+  constructor(cities: string[]) { this.cities = cities; }
+}
+
+class Campaign {
+  title: string;
+  body: string;
+  audience: Audience;
+
+  constructor(title: string, body: string, audience: Audience) {
+    this.title = title;
+    this.body = body;
+    this.audience = audience;
+  }
+
+  clone(): Campaign {
+    // deep copy: كل نسخة ليها Audience لوحدها
+    return new Campaign(this.title, this.body, new Audience([...this.audience.cities]));
+  }
+}
+
+const template = new Campaign("Ramadan offer", "Save 20% this week", new Audience(["Cairo"]));
+
+const duplicate = template.clone();
+duplicate.title = "Eid offer";
+duplicate.audience.cities.push("Alexandria");
+
+for (const campaign of [template, duplicate]) {
+  console.log(`${campaign.title} -> ${campaign.audience.cities.join(", ")}`);
+}
+=== prototype java
+import java.util.ArrayList;
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        Campaign template = new Campaign("Ramadan offer", "Save 20% this week", new Audience(new ArrayList<>(List.of("Cairo"))));
+
+        Campaign duplicate = template.copy();
+        duplicate.title = "Eid offer";
+        duplicate.audience.cities.add("Alexandria");
+
+        for (Campaign campaign : List.of(template, duplicate)) {
+            System.out.println(campaign.title + " -> " + String.join(", ", campaign.audience.cities));
+        }
+    }
+}
+
+class Audience {
+    final List<String> cities;
+    Audience(List<String> cities) { this.cities = cities; }
+}
+
+class Campaign {
+    String title;
+    String body;
+    Audience audience;
+
+    Campaign(String title, String body, Audience audience) {
+        this.title = title;
+        this.body = body;
+        this.audience = audience;
+    }
+
+    Campaign copy() {
+        // deep copy: كل نسخة ليها Audience لوحدها
+        return new Campaign(title, body, new Audience(new ArrayList<>(audience.cities)));
+    }
+}
+=== singleton js
+class Config {
+  static #instance = null;
+
+  constructor() {
+    // لو فيه instance جاهز، رجّعه بدل ما تعمل واحد جديد
+    if (Config.#instance) return Config.#instance;
+    this.values = {};
+    Config.#instance = this;
+  }
+}
+
+new Config().values.currency = "EGP";
+
+console.log(new Config().values.currency);
+console.log(new Config() === new Config());
+=== singleton ts
+class Config {
+  private static instance: Config | null = null;
+  readonly values: Record<string, string> = {};
+
+  private constructor() {}
+
+  // الوحيد اللي يقدر يعمل instance هو الـ method دي
+  static getInstance(): Config {
+    if (Config.instance === null) Config.instance = new Config();
+    return Config.instance;
+  }
+}
+
+Config.getInstance().values["currency"] = "EGP";
+
+console.log(Config.getInstance().values["currency"]);
+console.log(Config.getInstance() === Config.getInstance());
+=== singleton java
+import java.util.HashMap;
+import java.util.Map;
+
+class Main {
+    public static void main(String[] args) {
+        Config.getInstance().values.put("currency", "EGP");
+
+        System.out.println(Config.getInstance().values.get("currency"));
+        System.out.println(Config.getInstance() == Config.getInstance());
+    }
+}
+
+class Config {
+    final Map<String, String> values = new HashMap<>();
+
+    private Config() {}
+
+    // الـ holder بيتحمّل مرة واحدة بس والـ JVM بتضمن إنه thread-safe
+    private static class Holder {
+        static final Config INSTANCE = new Config();
+    }
+
+    static Config getInstance() { return Holder.INSTANCE; }
+}

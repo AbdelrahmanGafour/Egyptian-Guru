@@ -36,7 +36,7 @@
 
 | الكورس | الدروس | بيغطي إيه |
 |---|---:|---|
-| **أنماط التصميم** (Design Patterns) | 22 | الـ GoF patterns الكلاسيكية: 5 creational و7 structural و10 behavioral. أمثلة PHP و Python. |
+| **أنماط التصميم** (Design Patterns) | 22 | الـ GoF patterns الكلاسيكية: 5 creational و7 structural و10 behavioral. أمثلة بـ PHP و Python و JavaScript و TypeScript و Java. |
 | **SQL من الصفر** | 33 | من `SELECT` لحد الـ window functions والـ indexes والـ transactions والأمان، ومعاهم playground في المتصفح. |
 | **Refactoring بالمصري** | 14 | ريحة الكود (code smells) والتقنيات اللي بتعالجها، وكل تقنية قبل وبعد. |
 
@@ -62,7 +62,7 @@
 
 <img src="docs/screenshots/pattern-structure.png" alt="الـ class diagram للـ Observer" width="900">
 
-<img src="docs/screenshots/pattern-code.png" alt="تابات PHP و Python بالكود والـ output الحقيقي" width="900">
+<img src="docs/screenshots/pattern-code.png" alt="تابات اللغات (PHP و Python و JavaScript و TypeScript و Java) بالكود والـ output الحقيقي" width="900">
 
 ### اختبر نفسك
 

@@ -7,7 +7,7 @@
 | المهمة | محتاج إيه |
 |---|---|
 | تبني الموقع (`src/build.py`) | Python 3.10+ ومفيش أي مكتبات خارجية. |
-| تعيد تشغيل أمثلة الكود | PHP 8+ (لأمثلة PHP) و Python 3. أمثلة SQL محتاجة MariaDB 10.11 و`pymysql`. |
+| تعيد تشغيل أمثلة الكود | PHP 8+ (لأمثلة PHP) و Python 3 و Node.js 22.6+ (لأمثلة JavaScript و TypeScript، والـ TypeScript بيشتغل بـ type stripping بتاع Node) و JDK 11+ (لأمثلة Java كملف واحد). لو أداة ناقصة بيتخطاها مع تنبيه. أمثلة SQL محتاجة MariaDB 10.11 و`pymysql`. |
 | تعيد بناء محرك SQL | Node.js وأمر `npm install` جوه `tools/` (بينزّل `sql.js`). |
 | تشغّل فحوصات الموقع | `pip install playwright` ثم `playwright install chromium`. |
 

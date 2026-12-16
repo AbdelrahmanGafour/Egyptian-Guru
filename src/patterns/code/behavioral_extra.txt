@@ -1,0 +1,1005 @@
+=== chain-of-responsibility js
+class SupportLevel {
+  maxSeverity = 0;
+
+  constructor(nextLevel = null) { this.nextLevel = nextLevel; }
+
+  // يا أحل الـ request يا أعدّيه للي بعدي
+  handle(severity) {
+    if (severity <= this.maxSeverity) {
+      return `${this.constructor.name} solved severity ${severity}`;
+    }
+    if (this.nextLevel) return this.nextLevel.handle(severity);
+    return `no one can handle ${severity}`;
+  }
+}
+
+class Bot extends SupportLevel { maxSeverity = 1; }
+class Agent extends SupportLevel { maxSeverity = 3; }
+class Engineer extends SupportLevel { maxSeverity = 5; }
+
+const first = new Bot(new Agent(new Engineer()));
+
+for (const severity of [1, 3, 5, 9]) {
+  console.log(first.handle(severity));
+}
+=== chain-of-responsibility ts
+abstract class SupportLevel {
+  protected abstract maxSeverity: number;
+
+  private nextLevel: SupportLevel | null;
+
+  constructor(nextLevel: SupportLevel | null = null) { this.nextLevel = nextLevel; }
+
+  // يا أحل الـ request يا أعدّيه للي بعدي
+  handle(severity: number): string {
+    if (severity <= this.maxSeverity) {
+      return `${this.constructor.name} solved severity ${severity}`;
+    }
+    if (this.nextLevel) return this.nextLevel.handle(severity);
+    return `no one can handle ${severity}`;
+  }
+}
+
+class Bot extends SupportLevel { protected maxSeverity = 1; }
+class Agent extends SupportLevel { protected maxSeverity = 3; }
+class Engineer extends SupportLevel { protected maxSeverity = 5; }
+
+const first = new Bot(new Agent(new Engineer()));
+
+for (const severity of [1, 3, 5, 9]) {
+  console.log(first.handle(severity));
+}
+=== chain-of-responsibility java
+class Main {
+    public static void main(String[] args) {
+        SupportLevel first = new Bot(new Agent(new Engineer(null)));
+
+        for (int severity : new int[]{1, 3, 5, 9}) {
+            System.out.println(first.handle(severity));
+        }
+    }
+}
+
+abstract class SupportLevel {
+    private final SupportLevel next;
+
+    SupportLevel(SupportLevel next) { this.next = next; }
+
+    abstract int maxSeverity();
+
+    // يا أحل الـ request يا أعدّيه للي بعدي
+    String handle(int severity) {
+        if (severity <= maxSeverity()) {
+            return getClass().getSimpleName() + " solved severity " + severity;
+        }
+        if (next != null) return next.handle(severity);
+        return "no one can handle " + severity;
+    }
+}
+
+class Bot extends SupportLevel {
+    Bot(SupportLevel next) { super(next); }
+    int maxSeverity() { return 1; }
+}
+
+class Agent extends SupportLevel {
+    Agent(SupportLevel next) { super(next); }
+    int maxSeverity() { return 3; }
+}
+
+class Engineer extends SupportLevel {
+    Engineer(SupportLevel next) { super(next); }
+    int maxSeverity() { return 5; }
+}
+=== command js
+class Lead {
+  status = "New";
+}
+
+// الطلب نفسه بقى object عارف ينفذ ويعمل undo
+class ChangeStatus {
+  constructor(lead, status) {
+    this.lead = lead;
+    this.status = status;
+    this.previous = null;
+  }
+
+  execute() {
+    this.previous = this.lead.status;
+    this.lead.status = this.status;
+  }
+
+  undo() {
+    this.lead.status = this.previous;
+  }
+}
+
+class History {
+  #done = [];
+
+  run(command) {
+    command.execute();
+    this.#done.push(command);
+  }
+
+  undo() {
+    this.#done.pop()?.undo();
+  }
+}
+
+const lead = new Lead();
+const history = new History();
+
+history.run(new ChangeStatus(lead, "Contacted"));
+history.run(new ChangeStatus(lead, "Won"));
+console.log(lead.status);
+
+history.undo();
+console.log(lead.status);
+=== command ts
+class Lead {
+  status = "New";
+}
+
+// الطلب نفسه بقى object عارف ينفذ ويعمل undo
+interface Command {
+  execute(): void;
+  undo(): void;
+}
+
+class ChangeStatus implements Command {
+  private previous = "";
+  private lead: Lead;
+  private status: string;
+
+  constructor(lead: Lead, status: string) {
+    this.lead = lead;
+    this.status = status;
+  }
+
+  execute(): void {
+    this.previous = this.lead.status;
+    this.lead.status = this.status;
+  }
+
+  undo(): void {
+    this.lead.status = this.previous;
+  }
+}
+
+class History {
+  private done: Command[] = [];
+
+  run(command: Command): void {
+    command.execute();
+    this.done.push(command);
+  }
+
+  undo(): void {
+    this.done.pop()?.undo();
+  }
+}
+
+const lead = new Lead();
+const history = new History();
+
+history.run(new ChangeStatus(lead, "Contacted"));
+history.run(new ChangeStatus(lead, "Won"));
+console.log(lead.status);
+
+history.undo();
+console.log(lead.status);
+=== command java
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+class Main {
+    public static void main(String[] args) {
+        Lead lead = new Lead();
+        History history = new History();
+
+        history.run(new ChangeStatus(lead, "Contacted"));
+        history.run(new ChangeStatus(lead, "Won"));
+        System.out.println(lead.status);
+
+        history.undo();
+        System.out.println(lead.status);
+    }
+}
+
+class Lead {
+    String status = "New";
+}
+
+// الطلب نفسه بقى object عارف ينفذ ويعمل undo
+interface Command {
+    void execute();
+    void undo();
+}
+
+class ChangeStatus implements Command {
+    private final Lead lead;
+    private final String status;
+    private String previous;
+
+    ChangeStatus(Lead lead, String status) {
+        this.lead = lead;
+        this.status = status;
+    }
+
+    public void execute() {
+        previous = lead.status;
+        lead.status = status;
+    }
+
+    public void undo() {
+        lead.status = previous;
+    }
+}
+
+class History {
+    private final Deque<Command> done = new ArrayDeque<>();
+
+    void run(Command command) {
+        command.execute();
+        done.push(command);
+    }
+
+    void undo() {
+        if (!done.isEmpty()) done.pop().undo();
+    }
+}
+=== iterator js
+class Contacts {
+  #all;
+  #pageSize;
+  requests = 0;
+
+  constructor(everyone, pageSize = 2) {
+    this.#all = everyone;
+    this.#pageSize = pageSize;
+  }
+
+  // بيجيب page بس لما يحتاجها، والـ client مش شايف pages
+  *[Symbol.iterator]() {
+    for (let offset = 0; offset < this.#all.length; offset += this.#pageSize) {
+      this.requests += 1;
+      yield* this.#all.slice(offset, offset + this.#pageSize);
+    }
+  }
+}
+
+const contacts = new Contacts(["Aya", "Bassem", "Claudia", "Dina", "Emad"]);
+
+for (const name of contacts) {
+  process.stdout.write(name + " ");
+}
+console.log(`\npage requests: ${contacts.requests}`);
+=== iterator ts
+class Contacts implements Iterable<string> {
+  requests = 0;
+  private all: string[];
+  private pageSize: number;
+
+  constructor(everyone: string[], pageSize = 2) {
+    this.all = everyone;
+    this.pageSize = pageSize;
+  }
+
+  // بيجيب page بس لما يحتاجها، والـ client مش شايف pages
+  *[Symbol.iterator](): Iterator<string> {
+    for (let offset = 0; offset < this.all.length; offset += this.pageSize) {
+      this.requests += 1;
+      yield* this.all.slice(offset, offset + this.pageSize);
+    }
+  }
+}
+
+const contacts = new Contacts(["Aya", "Bassem", "Claudia", "Dina", "Emad"]);
+
+for (const name of contacts) {
+  process.stdout.write(name + " ");
+}
+console.log(`\npage requests: ${contacts.requests}`);
+=== iterator java
+import java.util.Iterator;
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        Contacts contacts = new Contacts(List.of("Aya", "Bassem", "Claudia", "Dina", "Emad"), 2);
+
+        for (String name : contacts) {
+            System.out.print(name + " ");
+        }
+        System.out.println("\npage requests: " + contacts.requests);
+    }
+}
+
+class Contacts implements Iterable<String> {
+    private final List<String> all;
+    private final int pageSize;
+    int requests = 0;
+
+    Contacts(List<String> everyone, int pageSize) {
+        this.all = everyone;
+        this.pageSize = pageSize;
+    }
+
+    // بيجيب page بس لما يحتاجها، والـ client مش شايف pages
+    public Iterator<String> iterator() {
+        return new Iterator<>() {
+            private int offset = 0;
+            private Iterator<String> page = List.<String>of().iterator();
+
+            public boolean hasNext() {
+                if (!page.hasNext() && offset < all.size()) {
+                    requests += 1;
+                    page = all.subList(offset, Math.min(offset + pageSize, all.size())).iterator();
+                    offset += pageSize;
+                }
+                return page.hasNext();
+            }
+
+            public String next() {
+                hasNext();
+                return page.next();
+            }
+        };
+    }
+}
+=== mediator js
+// الـ Mediator: المكان الوحيد اللي عارف rules الـ fields
+class BookingForm {
+  constructor() {
+    this.trip = new Field(this, "one-way");
+    this.returnDate = new Field(this, "");
+    this.submit = new Field(this, "ready");
+  }
+
+  changed(field) {
+    const roundTrip = this.trip.value === "round";
+    this.returnDate.enabled = roundTrip;
+    this.submit.enabled = !roundTrip || this.returnDate.value !== "";
+  }
+}
+
+// الـ field ميعرفش الباقي، بيبلّغ الـ mediator بس
+class Field {
+  enabled = true;
+
+  constructor(form, value) {
+    this.form = form;
+    this.value = value;
+  }
+
+  set(value) {
+    this.value = value;
+    this.form.changed(this);
+  }
+}
+
+const form = new BookingForm();
+form.trip.set("round");
+console.log(form.submit.enabled);
+form.returnDate.set("2027-01-10");
+console.log(form.submit.enabled);
+=== mediator ts
+interface Mediator {
+  changed(field: Field): void;
+}
+
+// الـ Mediator: المكان الوحيد اللي عارف rules الـ fields
+class BookingForm implements Mediator {
+  trip = new Field(this, "one-way");
+  returnDate = new Field(this, "");
+  submit = new Field(this, "ready");
+
+  changed(_field: Field): void {
+    const roundTrip = this.trip.value === "round";
+    this.returnDate.enabled = roundTrip;
+    this.submit.enabled = !roundTrip || this.returnDate.value !== "";
+  }
+}
+
+// الـ field ميعرفش الباقي، بيبلّغ الـ mediator بس
+class Field {
+  enabled = true;
+  value: string;
+  private form: Mediator;
+
+  constructor(form: Mediator, value: string) {
+    this.form = form;
+    this.value = value;
+  }
+
+  set(value: string): void {
+    this.value = value;
+    this.form.changed(this);
+  }
+}
+
+const form = new BookingForm();
+form.trip.set("round");
+console.log(form.submit.enabled);
+form.returnDate.set("2027-01-10");
+console.log(form.submit.enabled);
+=== mediator java
+class Main {
+    public static void main(String[] args) {
+        BookingForm form = new BookingForm();
+        form.trip.set("round");
+        System.out.println(form.submit.enabled);
+        form.returnDate.set("2027-01-10");
+        System.out.println(form.submit.enabled);
+    }
+}
+
+interface Mediator {
+    void changed(Field field);
+}
+
+// الـ Mediator: المكان الوحيد اللي عارف rules الـ fields
+class BookingForm implements Mediator {
+    final Field trip = new Field(this, "one-way");
+    final Field returnDate = new Field(this, "");
+    final Field submit = new Field(this, "ready");
+
+    public void changed(Field field) {
+        boolean roundTrip = trip.value.equals("round");
+        returnDate.enabled = roundTrip;
+        submit.enabled = !roundTrip || !returnDate.value.isEmpty();
+    }
+}
+
+// الـ field ميعرفش الباقي، بيبلّغ الـ mediator بس
+class Field {
+    boolean enabled = true;
+    String value;
+    private final Mediator form;
+
+    Field(Mediator form, String value) {
+        this.form = form;
+        this.value = value;
+    }
+
+    void set(String value) {
+        this.value = value;
+        form.changed(this);
+    }
+}
+=== memento js
+// الـ snapshot: مبيتعدلش
+class Snapshot {
+  constructor(price, discount) {
+    this.price = price;
+    this.discount = discount;
+    Object.freeze(this);
+  }
+}
+
+class QuoteDraft {
+  #price = 0;
+  #discount = 0;
+
+  edit(price, discount) {
+    this.#price = price;
+    this.#discount = discount;
+  }
+
+  save() { return new Snapshot(this.#price, this.#discount); }
+  restore(snapshot) { this.edit(snapshot.price, snapshot.discount); }
+  total() { return this.#price - this.#discount; }
+}
+
+const draft = new QuoteDraft();
+const history = []; // الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها
+
+draft.edit(10000, 500);
+history.push(draft.save());
+
+draft.edit(10000, 4000);
+console.log(draft.total());
+
+draft.restore(history.pop());
+console.log(draft.total());
+=== memento ts
+// الـ snapshot: مبيتعدلش
+class Snapshot {
+  readonly price: number;
+  readonly discount: number;
+
+  constructor(price: number, discount: number) {
+    this.price = price;
+    this.discount = discount;
+  }
+}
+
+class QuoteDraft {
+  private price = 0;
+  private discount = 0;
+
+  edit(price: number, discount: number): void {
+    this.price = price;
+    this.discount = discount;
+  }
+
+  save(): Snapshot { return new Snapshot(this.price, this.discount); }
+  restore(snapshot: Snapshot): void { this.edit(snapshot.price, snapshot.discount); }
+  total(): number { return this.price - this.discount; }
+}
+
+const draft = new QuoteDraft();
+const history: Snapshot[] = []; // الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها
+
+draft.edit(10000, 500);
+history.push(draft.save());
+
+draft.edit(10000, 4000);
+console.log(draft.total());
+
+draft.restore(history.pop()!);
+console.log(draft.total());
+=== memento java
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+class Main {
+    public static void main(String[] args) {
+        QuoteDraft draft = new QuoteDraft();
+        Deque<Snapshot> history = new ArrayDeque<>(); // الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها
+
+        draft.edit(10000, 500);
+        history.push(draft.save());
+
+        draft.edit(10000, 4000);
+        System.out.println(draft.total());
+
+        draft.restore(history.pop());
+        System.out.println(draft.total());
+    }
+}
+
+// الـ snapshot: مبيتعدلش
+record Snapshot(int price, int discount) {}
+
+class QuoteDraft {
+    private int price = 0;
+    private int discount = 0;
+
+    void edit(int price, int discount) {
+        this.price = price;
+        this.discount = discount;
+    }
+
+    Snapshot save() { return new Snapshot(price, discount); }
+    void restore(Snapshot snapshot) { edit(snapshot.price(), snapshot.discount()); }
+    int total() { return price - discount; }
+}
+=== observer js
+class Lead {
+  #listeners = [];
+
+  constructor(name) { this.name = name; }
+
+  subscribe(listener) { this.#listeners.push(listener); }
+
+  // الـ publisher ميعرفش الـ subscribers هيعملوا إيه
+  setStatus(status) {
+    for (const listener of this.#listeners) listener(this.name, status);
+  }
+}
+
+const salesAlert = (lead, status) => console.log(`alert sales: ${lead} is ${status}`);
+const auditLog = (lead, status) => console.log(`log: ${lead} -> ${status}`);
+
+const lead = new Lead("Delta Trading");
+lead.subscribe(salesAlert);
+lead.subscribe(auditLog);
+lead.setStatus("Qualified");
+=== observer ts
+type Listener = (lead: string, status: string) => void;
+
+class Lead {
+  private listeners: Listener[] = [];
+  private name: string;
+
+  constructor(name: string) { this.name = name; }
+
+  subscribe(listener: Listener): void { this.listeners.push(listener); }
+
+  // الـ publisher ميعرفش الـ subscribers هيعملوا إيه
+  setStatus(status: string): void {
+    for (const listener of this.listeners) listener(this.name, status);
+  }
+}
+
+const salesAlert: Listener = (lead, status) => console.log(`alert sales: ${lead} is ${status}`);
+const auditLog: Listener = (lead, status) => console.log(`log: ${lead} -> ${status}`);
+
+const lead = new Lead("Delta Trading");
+lead.subscribe(salesAlert);
+lead.subscribe(auditLog);
+lead.setStatus("Qualified");
+=== observer java
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiConsumer;
+
+class Main {
+    public static void main(String[] args) {
+        Lead lead = new Lead("Delta Trading");
+        lead.subscribe((name, status) -> System.out.println("alert sales: " + name + " is " + status));
+        lead.subscribe((name, status) -> System.out.println("log: " + name + " -> " + status));
+        lead.setStatus("Qualified");
+    }
+}
+
+class Lead {
+    private final String name;
+    private final List<BiConsumer<String, String>> listeners = new ArrayList<>();
+
+    Lead(String name) { this.name = name; }
+
+    void subscribe(BiConsumer<String, String> listener) { listeners.add(listener); }
+
+    // الـ publisher ميعرفش الـ subscribers هيعملوا إيه
+    void setStatus(String status) {
+        for (BiConsumer<String, String> listener : listeners) listener.accept(name, status);
+    }
+}
+=== state js
+class Fresh {
+  pay(order) { order.state = new Paid(); return "payment received"; }
+  ship() { return "cannot ship before payment"; }
+}
+class Paid {
+  pay() { return "already paid"; }
+  ship(order) { order.state = new Shipped(); return "shipped"; }
+}
+class Shipped {
+  pay() { return "already paid"; }
+  ship() { return "already shipped"; }
+}
+
+class Order {
+  state = new Fresh();
+
+  // الـ order بيـ delegate للـ state الحالية
+  pay() { return this.state.pay(this); }
+  ship() { return this.state.ship(this); }
+}
+
+const order = new Order();
+console.log(order.ship());
+console.log(order.pay());
+console.log(order.ship());
+console.log(order.pay());
+=== state ts
+interface State {
+  pay(order: Order): string;
+  ship(order: Order): string;
+}
+
+class Fresh implements State {
+  pay(order: Order): string { order.state = new Paid(); return "payment received"; }
+  ship(_order: Order): string { return "cannot ship before payment"; }
+}
+class Paid implements State {
+  pay(_order: Order): string { return "already paid"; }
+  ship(order: Order): string { order.state = new Shipped(); return "shipped"; }
+}
+class Shipped implements State {
+  pay(_order: Order): string { return "already paid"; }
+  ship(_order: Order): string { return "already shipped"; }
+}
+
+class Order {
+  state: State = new Fresh();
+
+  // الـ order بيـ delegate للـ state الحالية
+  pay(): string { return this.state.pay(this); }
+  ship(): string { return this.state.ship(this); }
+}
+
+const order = new Order();
+console.log(order.ship());
+console.log(order.pay());
+console.log(order.ship());
+console.log(order.pay());
+=== state java
+class Main {
+    public static void main(String[] args) {
+        Order order = new Order();
+        System.out.println(order.ship());
+        System.out.println(order.pay());
+        System.out.println(order.ship());
+        System.out.println(order.pay());
+    }
+}
+
+interface State {
+    String pay(Order order);
+    String ship(Order order);
+}
+
+class Fresh implements State {
+    public String pay(Order order) { order.state = new Paid(); return "payment received"; }
+    public String ship(Order order) { return "cannot ship before payment"; }
+}
+
+class Paid implements State {
+    public String pay(Order order) { return "already paid"; }
+    public String ship(Order order) { order.state = new Shipped(); return "shipped"; }
+}
+
+class Shipped implements State {
+    public String pay(Order order) { return "already paid"; }
+    public String ship(Order order) { return "already shipped"; }
+}
+
+class Order {
+    State state = new Fresh();
+
+    // الـ order بيـ delegate للـ state الحالية
+    String pay() { return state.pay(this); }
+    String ship() { return state.ship(this); }
+}
+=== strategy js
+// في JavaScript الـ functions كفاية كـ strategies
+const noDiscount = (total) => total;
+const percentage = (percent) => (total) => (total * (100 - percent)) / 100;
+const flatAmount = (amount) => (total) => Math.max(0, total - amount);
+
+// الـ cart ميعرفش الخصم بيتحسب إزاي
+class Cart {
+  constructor(total) { this.total = total; }
+
+  checkout(discount) { return discount(this.total); }
+}
+
+const cart = new Cart(1200);
+for (const [name, strategy] of [["none", noDiscount], ["10%", percentage(10)], ["flat 200", flatAmount(200)]]) {
+  console.log(`${name}: ${cart.checkout(strategy).toFixed(0)}`);
+}
+=== strategy ts
+// في TypeScript الـ function type كفاية كـ strategy
+type Discount = (total: number) => number;
+
+const noDiscount: Discount = (total) => total;
+const percentage = (percent: number): Discount => (total) => (total * (100 - percent)) / 100;
+const flatAmount = (amount: number): Discount => (total) => Math.max(0, total - amount);
+
+// الـ cart ميعرفش الخصم بيتحسب إزاي
+class Cart {
+  private total: number;
+  constructor(total: number) { this.total = total; }
+
+  checkout(discount: Discount): number { return discount(this.total); }
+}
+
+const cart = new Cart(1200);
+const strategies: [string, Discount][] = [["none", noDiscount], ["10%", percentage(10)], ["flat 200", flatAmount(200)]];
+for (const [name, strategy] of strategies) {
+  console.log(`${name}: ${cart.checkout(strategy).toFixed(0)}`);
+}
+=== strategy java
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.DoubleUnaryOperator;
+
+class Main {
+    public static void main(String[] args) {
+        Cart cart = new Cart(1200);
+
+        // في Java الـ functional interface كفاية كـ strategy
+        Map<String, DoubleUnaryOperator> strategies = new LinkedHashMap<>();
+        strategies.put("none", total -> total);
+        strategies.put("10%", total -> total * (100 - 10) / 100);
+        strategies.put("flat 200", total -> Math.max(0, total - 200));
+
+        strategies.forEach((name, strategy) ->
+            System.out.println(name + ": " + String.format("%.0f", cart.checkout(strategy))));
+    }
+}
+
+// الـ cart ميعرفش الخصم بيتحسب إزاي
+class Cart {
+    private final double total;
+
+    Cart(double total) { this.total = total; }
+
+    double checkout(DoubleUnaryOperator discount) { return discount.applyAsDouble(total); }
+}
+=== template-method js
+class Importer {
+  // الهيكل ثابت: parse وبعدين filter وبعدين report
+  importData(raw) {
+    const rows = this.parse(raw);
+    const valid = rows.filter((email) => email.includes("@"));
+    return this.report(valid.length, rows.length);
+  }
+
+  parse(raw) { throw new Error("subclass must implement"); }
+
+  // hook اختياري، الـ children ممكن يغيروه
+  report(ok, total) { return `imported ${ok} of ${total}`; }
+}
+
+class CsvImporter extends Importer {
+  parse(raw) { return raw.split(","); }
+}
+class JsonImporter extends Importer {
+  parse(raw) { return JSON.parse(raw); }
+}
+
+console.log(new CsvImporter().importData("a@x.com,broken,b@x.com"));
+console.log(new JsonImporter().importData('["c@x.com","d@x.com"]'));
+=== template-method ts
+abstract class Importer {
+  // الهيكل ثابت: parse وبعدين filter وبعدين report
+  importData(raw: string): string {
+    const rows = this.parse(raw);
+    const valid = rows.filter((email) => email.includes("@"));
+    return this.report(valid.length, rows.length);
+  }
+
+  protected abstract parse(raw: string): string[];
+
+  // hook اختياري، الـ children ممكن يغيروه
+  protected report(ok: number, total: number): string { return `imported ${ok} of ${total}`; }
+}
+
+class CsvImporter extends Importer {
+  protected parse(raw: string): string[] { return raw.split(","); }
+}
+class JsonImporter extends Importer {
+  protected parse(raw: string): string[] { return JSON.parse(raw) as string[]; }
+}
+
+console.log(new CsvImporter().importData("a@x.com,broken,b@x.com"));
+console.log(new JsonImporter().importData('["c@x.com","d@x.com"]'));
+=== template-method java
+import java.util.Arrays;
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        System.out.println(new CsvImporter().importData("a@x.com,broken,b@x.com"));
+        System.out.println(new JsonImporter().importData("[\"c@x.com\",\"d@x.com\"]"));
+    }
+}
+
+abstract class Importer {
+    // الهيكل ثابت: parse وبعدين filter وبعدين report
+    final String importData(String raw) {
+        List<String> rows = parse(raw);
+        long valid = rows.stream().filter(email -> email.contains("@")).count();
+        return report(valid, rows.size());
+    }
+
+    protected abstract List<String> parse(String raw);
+
+    // hook اختياري، الـ children ممكن يغيروه
+    protected String report(long ok, int total) { return "imported " + ok + " of " + total; }
+}
+
+class CsvImporter extends Importer {
+    protected List<String> parse(String raw) { return Arrays.asList(raw.split(",")); }
+}
+
+class JsonImporter extends Importer {
+    // parser مبسّط بدل library عشان المثال يفضل قصير
+    protected List<String> parse(String raw) {
+        return Arrays.asList(raw.replaceAll("[\\[\\]\"]", "").split(","));
+    }
+}
+=== visitor js
+class Product {
+  constructor(price, qty) { this.price = price; this.qty = qty; }
+  accept(visitor) { return visitor.product(this); }
+}
+class Service {
+  constructor(hourly, hours) { this.hourly = hourly; this.hours = hours; }
+  accept(visitor) { return visitor.service(this); }
+}
+
+// عملية جديدة = visitor جديد، من غير ما نلمس classes البنود
+class Subtotal {
+  product(p) { return p.price * p.qty; }
+  service(s) { return s.hourly * s.hours; }
+}
+
+class Tax { // نسب للتجربة بس
+  product(p) { return p.price * p.qty * 0.14; }
+  service(s) { return s.hourly * s.hours * 0.10; }
+}
+
+const lines = [new Product(500, 2), new Service(300, 5)];
+
+for (const visitor of [new Subtotal(), new Tax()]) {
+  const total = lines.reduce((sum, line) => sum + line.accept(visitor), 0);
+  console.log(`${visitor.constructor.name}: ${total.toFixed(0)}`);
+}
+=== visitor ts
+interface Visitor {
+  product(p: Product): number;
+  service(s: Service): number;
+}
+interface Line {
+  accept(visitor: Visitor): number;
+}
+
+class Product implements Line {
+  price: number;
+  qty: number;
+  constructor(price: number, qty: number) { this.price = price; this.qty = qty; }
+  accept(visitor: Visitor): number { return visitor.product(this); }
+}
+class Service implements Line {
+  hourly: number;
+  hours: number;
+  constructor(hourly: number, hours: number) { this.hourly = hourly; this.hours = hours; }
+  accept(visitor: Visitor): number { return visitor.service(this); }
+}
+
+// عملية جديدة = visitor جديد، من غير ما نلمس classes البنود
+class Subtotal implements Visitor {
+  product(p: Product): number { return p.price * p.qty; }
+  service(s: Service): number { return s.hourly * s.hours; }
+}
+
+class Tax implements Visitor { // نسب للتجربة بس
+  product(p: Product): number { return p.price * p.qty * 0.14; }
+  service(s: Service): number { return s.hourly * s.hours * 0.10; }
+}
+
+const lines: Line[] = [new Product(500, 2), new Service(300, 5)];
+
+for (const visitor of [new Subtotal(), new Tax()]) {
+  const total = lines.reduce((sum, line) => sum + line.accept(visitor), 0);
+  console.log(`${visitor.constructor.name}: ${total.toFixed(0)}`);
+}
+=== visitor java
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        List<Line> lines = List.of(new Product(500, 2), new Service(300, 5));
+
+        for (Visitor visitor : new Visitor[]{new Subtotal(), new Tax()}) {
+            double total = 0;
+            for (Line line : lines) total += line.accept(visitor);
+            System.out.println(visitor.getClass().getSimpleName() + ": " + String.format("%.0f", total));
+        }
+    }
+}
+
+interface Visitor {
+    double product(Product p);
+    double service(Service s);
+}
+
+interface Line {
+    double accept(Visitor visitor);
+}
+
+record Product(double price, int qty) implements Line {
+    public double accept(Visitor visitor) { return visitor.product(this); }
+}
+
+record Service(double hourly, int hours) implements Line {
+    public double accept(Visitor visitor) { return visitor.service(this); }
+}
+
+// عملية جديدة = visitor جديد، من غير ما نلمس classes البنود
+class Subtotal implements Visitor {
+    public double product(Product p) { return p.price() * p.qty(); }
+    public double service(Service s) { return s.hourly() * s.hours(); }
+}
+
+class Tax implements Visitor { // نسب للتجربة بس
+    public double product(Product p) { return p.price() * p.qty() * 0.14; }
+    public double service(Service s) { return s.hourly() * s.hours() * 0.10; }
+}

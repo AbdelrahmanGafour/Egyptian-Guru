@@ -47,7 +47,7 @@
   $$('[role=tab]').forEach(function (t) {
     t.addEventListener('click', function () { pick(t.dataset.lang); save('lang', t.dataset.lang); });
   });
-  if (load('lang') === 'python') pick('python');
+  if (load('lang') && $('[role=tab][data-lang="' + load('lang') + '"]')) pick(load('lang'));
 
   $$('.copy').forEach(function (button) {
     var name = button.textContent;
