@@ -90,7 +90,7 @@ def layout(cid, slug, title, main, cls="", desc=""):
 <button id="menu" aria-expanded="false" aria-controls="side">المنيو</button>
 <a class="brand brand-m" href="{base}index.html"><img src="{base}assets/logo.png" alt="" width="38" height="52"><span>Egyptian Guru</span></a>
 <div class="search"><input id="q" type="search" placeholder="دوّر على pattern أو أمر SQL أو مشكلة" aria-label="بحث" autocomplete="off"><ul id="results" hidden></ul></div>
-<button id="theme">Dark mode</button>
+<button id="theme" aria-label="Dark mode"></button>
 </header>
 <main id="main">{main}{pager}</main>
 </div>

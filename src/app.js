@@ -11,7 +11,11 @@
   var theme = $('#theme');
   function label() {
     var text = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
-    theme.textContent = text;
+    var a = 'viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+    theme.innerHTML = root.dataset.theme === 'dark'
+      ? '<svg ' + a + '><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+      : '<svg ' + a + '><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>';
+    theme.title = text;
     theme.setAttribute('aria-label', text);
   }
   theme.addEventListener('click', function () {

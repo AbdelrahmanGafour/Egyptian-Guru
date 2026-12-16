@@ -154,7 +154,6 @@ th{font-family:var(--display);font-weight:600}
 @media (max-width:600px){
   body{font-size:16px}
   .top{gap:.5rem;padding:0 .6rem}.brand-m{font-size:1.1rem;gap:.4rem}.brand-m img{height:40px}
-  #theme{font-size:0;width:36px;height:36px;padding:0}#theme::before{content:'◐';font-size:1.1rem}
   .hero{flex-direction:column;align-items:flex-start;gap:.75rem}.hero>.badge{width:88px;height:88px}.hero>.badge .ic{width:56px;height:56px}
   .trade,dl{grid-template-columns:1fr}dd{margin-bottom:.6rem}
   .hint{display:block}
@@ -500,3 +499,7 @@ details.course>summary:hover{background:color-mix(in srgb,var(--accent) 9%,trans
 .home-foot a{color:var(--gold);font-weight:600}
 .pager a{border-color:var(--line)}
 .pager a:hover{border-color:var(--gold)}
+
+#theme{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:50%}
+#theme:hover{border-color:var(--gold);color:var(--gold-deep)}
+:root[data-theme=dark] #theme{color:var(--gold)}
