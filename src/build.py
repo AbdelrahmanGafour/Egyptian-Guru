@@ -110,11 +110,10 @@ def assets():
     wanted = {
         "fontsource-baloo-bhaijaan-2": [f"{sub}-{w}" for sub in ("arabic", "latin") for w in (400, 600, 700)],
         "fontsource-jetbrains-mono": ["latin-400", "latin-600"],
-        "fontsource-noto-sans-egyptian-hieroglyphs": ["egyptian-hieroglyphs-400"],
     }
     faces = []
-    names = {"fontsource-baloo-bhaijaan-2": "Baloo", "fontsource-jetbrains-mono": "JetMono", "fontsource-noto-sans-egyptian-hieroglyphs": "Hiero"}
-    ranges = {"egyptian-hieroglyphs": "U+13000-1342F", "arabic": "U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F", "latin": "U+0000-00FF,U+2000-206F,U+20AC,U+2122"}
+    names = {"fontsource-baloo-bhaijaan-2": "Baloo", "fontsource-jetbrains-mono": "JetMono"}
+    ranges = {"arabic": "U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F", "latin": "U+0000-00FF,U+2000-206F,U+20AC,U+2122"}
     for pkg, variants in wanted.items():
         with tarfile.open(next((ROOT / "fonts").glob(pkg + "-*.tgz"))) as tar:
             short = pkg.replace("fontsource-", "")

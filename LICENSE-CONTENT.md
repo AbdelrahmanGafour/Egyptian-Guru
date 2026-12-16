@@ -18,7 +18,7 @@ Human-readable summary: <https://creativecommons.org/licenses/by-nc-sa/4.0/>
 ## What it does not cover
 
 - The **source code** (generator, scripts, styles, JavaScript) is under the [MIT License](LICENSE).
-- The **fonts** (Baloo Bhaijaan 2, JetBrains Mono, Noto Sans Egyptian Hieroglyphs) are under the SIL Open Font License; see `site/assets/fonts/LICENSE-*.txt`.
+- The **fonts** (Baloo Bhaijaan 2, JetBrains Mono) are under the SIL Open Font License; see `site/assets/fonts/LICENSE-*.txt`.
 - **sql.js** (bundled in the SQL engine) is under its own MIT license.
 
 ## In short

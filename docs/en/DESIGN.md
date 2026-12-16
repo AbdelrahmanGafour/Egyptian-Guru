@@ -18,8 +18,8 @@ Dark mode is a night-sky lapis (`#0b1226`) with gold and sand text.
 ## Motifs
 
 - **Zigzag borders**: the "water" pattern under the sidebar logo, in section dividers and the footer.
-- **Hieroglyph details**: real Unicode glyphs (𓂀 𓋹 𓆣 𓇳 ...) rendered with the bundled *Noto Sans Egyptian Hieroglyphs* font (class `.hiero`).
-- **Cartoon scenes** (`src/cartoons.py`): a papyrus UML scroll and stepped pyramid; golden-pyramidion database cylinders and a hieroglyph table; tangled blocks turned into a tidy pyramid.
+- **Icon set**: `ankh`, `pyramid`, `obelisk`, `scarab`, `papyrus`, `cartouche`, `sun`, `lotus`, `horus` in `src/visuals.py` (`ICONS`). Sidebar course icons: pyramid (Patterns), papyrus (SQL), scarab (Refactoring).
+- **Cartoon scenes** (`src/cartoons.py`): a papyrus UML scroll and stepped pyramid; golden-pyramidion database cylinders and a sandstone table tablet; tangled blocks turned into a tidy pyramid.
 
 ## Intensity
 
@@ -27,4 +27,4 @@ Strong identity on the home page, sidebar and page headers; lesson bodies stay c
 
 ## Fonts
 
-Baloo Bhaijaan 2 (text), JetBrains Mono (code), Noto Sans Egyptian Hieroglyphs (glyph accents). All bundled offline, SIL OFL.
+Baloo Bhaijaan 2 (text), JetBrains Mono (code). All bundled offline, SIL OFL.

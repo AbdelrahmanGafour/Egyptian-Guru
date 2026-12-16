@@ -63,9 +63,6 @@ def _svg(body, label):
             f'<ellipse cx="230" cy="160" rx="222" ry="150" class="cartoon-bg"/>{body}</svg>')
 
 
-def _glyph(x, y, ch, size=18, fill=O):
-    return f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Hiero,serif" font-size="{size}" fill="{fill}">{ch}</text>'
-
 
 def _capstone(cx, base_y, w, h):
     """A golden pyramidion with a little sun."""
@@ -86,7 +83,7 @@ def patterns(base=""):
     b.append(_r(172, 120, 56, 24, "#bcd2f6", 4, 2.5))
     b.append(_r(262, 120, 56, 24, "#fbd98a", 4, 2.5))
     b.append(_p("M180 154H218M270 154H310", "none", 3, 'stroke-dasharray="6 5"'))
-    b.append(_glyph(168, 98, "𓂀", 20, TERRA) + _glyph(322, 98, "𓋹", 20, LAPIS))
+    b.append(_c(168, 98, 6, TERRA, 2) + _c(322, 98, 6, LAPIS, 2))
     # a stepped pyramid built from colored puzzle blocks
     for i, (w, y, fill) in enumerate(((112, 254, LAPIS), (88, 222, TURQ), (64, 190, GOLD), (40, 158, TERRA))):
         cx = 392
@@ -118,16 +115,16 @@ def sql(base=""):
     b.append(cyl(358, 128, 124, 80, "#138a72", "#6fe0c4"))
     b.append(cyl(358, 74, 124, 74, "#19a285", "#9af0d8"))
     b.append(_capstone(358, 92, 78, 46))
-    # sandstone tablet table written in glyphs, with a hard pop-shadow
+    # sandstone tablet table, with a hard pop-shadow
     b.append(_r(158, 128, 150, 118, O, 10, 0))
     b.append(_r(150, 120, 150, 118, SAND, 10))
     b.append(_r(150, 120, 150, 26, LAPIS, 10))
     b.append(_r(150, 134, 150, 12, LAPIS, 0, 0))
-    b.append(_glyph(175, 140, "𓏞", 16, "#fff6dc") + _glyph(225, 140, "𓆣", 16, "#fff6dc") + _glyph(275, 140, "𓋹", 16, "#fff6dc"))
-    for i, (y, gl) in enumerate(((160, "𓂀 𓃠 𓇳"), (184, "𓊹 𓅓 𓈖"), (208, "𓉴 𓆓 𓂧"))):
+    b.append(_r(168, 135, 14, 10, "#fff6dc", 2, 0) + _r(218, 135, 14, 10, "#fff6dc", 2, 0) + _r(268, 135, 14, 10, "#fff6dc", 2, 0))
+    for i, y in enumerate((160, 184, 208)):
         fill = "#fbd98a" if i == 1 else PAPER
         b.append(f'<rect x="156" y="{y}" width="138" height="22" rx="4" fill="{fill}" stroke="{O}" stroke-width="2"/>')
-        b.append(_glyph(225, y + 17, gl, 16))
+        b.append(_r(168, y + 8, 14, 6, O, 2, 0) + _r(218, y + 8, 14, 6, O, 2, 0) + _r(268, y + 8, 14, 6, O, 2, 0))
     b.append(_p("M200 146V230M250 146V230", "none", 2, 'opacity=".3"'))
     # data flowing from the tablet to the database
     b.append(_p("M232 112Q268 44 310 58", "none", 4, 'stroke-dasharray="2 9"'))

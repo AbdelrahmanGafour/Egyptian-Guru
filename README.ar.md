@@ -133,7 +133,7 @@ src/         الـ generator وكل المحتوى
   refactoring/ 14 درس refactoring
   quizzes/     أسئلة الاختبارات كنص عادي
 tools/       بيبني محرك SQL اللي بيشتغل في المتصفح (SQLite بـ WebAssembly)
-fonts/       Baloo Bhaijaan 2 و JetBrains Mono و Noto Sans Egyptian Hieroglyphs
+fonts/       Baloo Bhaijaan 2 و JetBrains Mono
 docs/        التوثيق (عربي وإنجليزي) ولقطات الشاشة
 ```
 

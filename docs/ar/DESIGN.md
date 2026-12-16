@@ -18,7 +18,7 @@ Egyptian Guru بيخلط **مصر القديمة** بـ**البرمجة**، وأ
 ## الزخارف
 
 - **حدود متعرّجة (زجزاج)**: تحت لوجو السايدبار وفي الفواصل والفوتر.
-- **تفاصيل هيروغليفية**: رموز Unicode حقيقية (𓂀 𓋹 𓆣 𓇳) بخط *Noto Sans Egyptian Hieroglyphs* (الكلاس `.hiero`).
+- **أيقونات مصرية**: ankh وpyramid وobelisk وscarab وpapyrus وcartouche وsun وlotus وhorus في `src/visuals.py`. أيقونات الكورسات في السايدبار: pyramid وpapyrus وscarab.
 - **رسومات الهوم** (`src/cartoons.py`): لفافة بردي وهرم، وأسطوانات قواعد بيانات بقمة ذهبية، وأحجار متلخبطة بتتحوّل لهرم مرتب.
 
 ## الكثافة
@@ -27,4 +27,4 @@ Egyptian Guru بيخلط **مصر القديمة** بـ**البرمجة**، وأ
 
 ## الخطوط
 
-Baloo Bhaijaan 2 للنص، وJetBrains Mono للكود، وNoto Sans Egyptian Hieroglyphs للرموز. كلها مضمّنة أوفلاين (SIL OFL).
+Baloo Bhaijaan 2 للنص، وJetBrains Mono للكود. كلها مضمّنة أوفلاين (SIL OFL).
