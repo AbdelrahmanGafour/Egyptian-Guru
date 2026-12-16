@@ -160,7 +160,7 @@ LANG_FILE = {"php": "php", "python": "python", "js": "javascript", "ts": "typesc
 
 
 def lang_icon(lang):
-    return f'<img src="../assets/lang/{LANG_FILE[lang]}.svg" width="30" height="30" alt="" aria-hidden="true">'
+    return f'<img src="../assets/lang/{LANG_FILE[lang]}.svg" width="20" height="20" alt="" aria-hidden="true">'
 
 
 def code_block(slug):
