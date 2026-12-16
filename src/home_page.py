@@ -5,7 +5,7 @@ from cartoons import SCENES
 
 COPY = {
     "patterns": ("Design Patterns", "22 pattern من بتوع الـ OOP",
-                 "كل pattern بيبدأ بمشكلة حقيقية، وبعدين الحل في رسمة بتتشغل خطوة خطوة، وdiagram، ومثال شغال بـ PHP و Python و JavaScript و TypeScript و Java.",
+                 "كل pattern بيبدأ بمشكلة حقيقية، وبعدين الحل في رسمة بتتشغل خطوة خطوة، وdiagram، ومثال شغال بـ PHP و Python و JavaScript و TypeScript و Java و C# و C++.",
                  "ابدأ من الصفر", "what-is.html"),
     "sql": ("SQL", "33 درس من أول SELECT لحد EXPLAIN",
             "كل درس بيوريك شكل الـ data قبل وبعد، والكود بنتيجته الحقيقية، وتجرب الأمر بنفسك في المتصفح.",

@@ -1,4 +1,4 @@
-"""Syntax colouring for PHP, Python, JavaScript, TypeScript, Java and SQL snippets."""
+"""Syntax colouring for PHP, Python, JavaScript, TypeScript, Java, C#, C++ and SQL snippets."""
 import html, keyword, re
 e = html.escape
 
@@ -8,6 +8,12 @@ PY_KW = set(keyword.kwlist) | {"self", "print"}
 JS_KW = set("abstract as async await boolean break case catch class const constructor continue default else export extends false finally for "
             "from function get if implements import in instanceof interface let new null number of private protected public readonly return set static string "
             "super switch this throw true try type typeof undefined var void while yield any never unknown keyof".split())
+CS_KW = set("abstract as async await bool break case catch char class const continue default do double else enum event false finally float for foreach "
+            "if in int interface internal is lock long namespace new null object out override params private protected public readonly record ref return "
+            "sealed static string struct switch this throw true try using var virtual void while yield get set init".split())
+CPP_KW = set("auto bool break case catch char class const constexpr continue default delete do double else enum explicit false final float for if "
+             "include inline int long namespace new noexcept nullptr operator override private protected public return short static struct switch template "
+             "this throw true try typename using virtual void while std".split())
 JAVA_KW = set("abstract boolean break case catch char class continue default double else enum extends false final finally float for if implements import "
               "instanceof int interface long new null package private protected public return short static super switch this throw throws true try var void "
               "while record sealed permits final override".split())
@@ -19,7 +25,7 @@ def highlight(code, lang):
     if lang in ("js", "ts"):
         string += r"|`(?:\\.|[^`\\])*`"
     token = re.compile(rf"""(?P<s>{string})|(?P<c>{comment})|(?P<v>\$\w+)|(?P<n>\b\d[\d_.]*\b)|(?P<w>\b[A-Za-z_]\w*\b)""")
-    kw = {"php": PHP_KW, "python": PY_KW, "js": JS_KW, "ts": JS_KW, "java": JAVA_KW}[lang]
+    kw = {"php": PHP_KW, "python": PY_KW, "js": JS_KW, "ts": JS_KW, "java": JAVA_KW, "cs": CS_KW, "cpp": CPP_KW}[lang]
     out, last = [], 0
     for m in token.finditer(code):
         out.append(e(code[last:m.start()], quote=False))

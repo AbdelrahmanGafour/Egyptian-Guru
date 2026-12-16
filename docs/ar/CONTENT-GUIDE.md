@@ -71,7 +71,7 @@ edge N C use
 
 <div dir="rtl">
 
-اللغات: `php` و`python` و`js` و`ts` و`java`. أي لغة زيادة لازم تطبع نفس اللي نسخة Python بتطبعه بالظبط (الـ runner بيعرض `DIFF` لو فيه اختلاف). **TypeScript** بيشتغل بـ type stripping بتاع Node، فاستخدم syntax يتشال بس: من غير `enum` ولا parameter properties. **Java** بتشتغل كملف واحد (`java File.java`)، فأول class في الملف لازم يبقى `Main` فيه `main`، والباقي تحته من غير `public`.
+اللغات: `php` و`python` و`js` و`ts` و`java` و`cs` و`cpp`. أي لغة زيادة لازم تطبع نفس اللي نسخة Python بتطبعه بالظبط (الـ runner بيعرض `DIFF` لو فيه اختلاف). **TypeScript** بيشتغل بـ type stripping بتاع Node، فاستخدم syntax يتشال بس: من غير `enum` ولا parameter properties. **Java** بتشتغل كملف واحد (`java File.java`)، فأول class في الملف لازم يبقى `Main` فيه `main`، والباقي تحته من غير `public`. **C#** بتتبني كمشروع console على .NET 8: اكتب الـ top-level statements الأول وبعدها الـ types، وبـ `using` صريحة. **C++** بتتعمل compile بـ `g++ -std=c++20 -Wall -Wextra -static` فلازم يبقى فيها `main` وتتبني من غير warnings.
 
 بعدين شغّل `python src/patterns/run_examples.py`. اللي كودك بيطبعه بيبقى مربع «الـ Output» في الصفحة.
 

@@ -1,4 +1,4 @@
-"""Design Patterns course: 22 patterns, diagrams, PHP / Python / JavaScript / TypeScript / Java examples."""
+"""Design Patterns course: 22 patterns, diagrams, PHP / Python / JavaScript / TypeScript / Java / C# / C++ examples."""
 import json, math, pathlib, re
 from common import e, inline, paragraphs, points, markdown, level, parse_pages, art
 from highlight import highlight
@@ -10,7 +10,7 @@ EX = json.loads((SRC / "examples.json").read_text())
 TITLE = "Design Patterns"
 TITLE_AR = "Design Patterns"
 TITLE_SIDE = TITLE_AR
-BLURB = "22 pattern من بتوع الـ OOP: لكل واحد المشكلة والحل و diagram ومثال شغال بـ PHP و Python و JavaScript و TypeScript و Java."
+BLURB = "22 pattern من بتوع الـ OOP: لكل واحد المشكلة والحل و diagram ومثال شغال بـ PHP و Python و JavaScript و TypeScript و Java و C# و C++."
 ICON = "pyramid"
 
 FAMILIES = {
@@ -153,10 +153,10 @@ def cards(fam):
         for s, p in patterns.items() if p["family"] == fam) + "</ul>"
 
 
-LANGS = (("php", "PHP"), ("python", "Python"), ("js", "JavaScript"), ("ts", "TypeScript"), ("java", "Java"))
+LANGS = (("php", "PHP"), ("python", "Python"), ("js", "JavaScript"), ("ts", "TypeScript"), ("java", "Java"), ("cs", "C#"), ("cpp", "C++"))
 
 # language logos from the Devicon project (MIT), stored in src/assets/lang/
-LANG_FILE = {"php": "php", "python": "python", "js": "javascript", "ts": "typescript", "java": "java"}
+LANG_FILE = {"php": "php", "python": "python", "js": "javascript", "ts": "typescript", "java": "java", "cs": "csharp", "cpp": "cplusplus"}
 
 
 def lang_icon(lang):
@@ -230,7 +230,7 @@ def nav_groups():
 
 
 def description(slug):
-    return patterns[slug]["intent"] if slug in patterns else "شرح الـ Design Patterns بالمصري بأمثلة PHP و Python و JavaScript و TypeScript و Java."
+    return patterns[slug]["intent"] if slug in patterns else "شرح الـ Design Patterns بالمصري بأمثلة PHP و Python و JavaScript و TypeScript و Java و C# و C++."
 
 
 def search_entries():

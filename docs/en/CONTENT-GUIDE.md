@@ -57,10 +57,12 @@ edge N C use
 ...
 ```
 
-Languages: `php`, `python`, `js`, `ts`, `java`. A pattern may have any subset, but every other language should print exactly what the Python version prints (the runner reports a `DIFF` otherwise). Rules that keep the examples runnable:
+Languages: `php`, `python`, `js`, `ts`, `java`, `cs`, `cpp`. A pattern may have any subset, but every other language should print exactly what the Python version prints (the runner reports a `DIFF` otherwise). Rules that keep the examples runnable:
 
 - **TypeScript** runs through Node's type stripping, so use only erasable syntax: no `enum`, no parameter properties (`constructor(private x: T)`), no namespaces.
 - **Java** runs as a single source file (`java File.java`), so the **first** top-level class must be `Main` with `main`; helper classes and interfaces go below it, with no `public` modifier.
+- **C#** is built as a .NET 8 console project: write top-level statements first, then the types, with explicit `using` lines (implicit usings are off; invariant culture is on).
+- **C++** is compiled with `g++ -std=c++20 -Wall -Wextra -static`, so it must have a `main` and compile with no warnings; `std::format` is available.
 
 Then run `python src/patterns/run_examples.py`. The output printed by your code becomes the "Output" box on the page.
 

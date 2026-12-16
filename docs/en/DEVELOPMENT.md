@@ -5,7 +5,7 @@
 | Task | Needs |
 |---|---|
 | Build the site (`src/build.py`) | Python 3.10+. No third-party packages. |
-| Re-run the code examples | PHP 8+ (PHP examples), Python 3, Node.js 22.6+ (JavaScript and TypeScript examples; TypeScript runs through Node type stripping) and JDK 11+ (Java examples, run as single-file programs). A missing toolchain is skipped with a notice. SQL examples need MariaDB 10.11 and `pymysql`. |
+| Re-run the code examples | PHP 8+ (PHP examples), Python 3, Node.js 22.6+ (JavaScript and TypeScript examples; TypeScript runs through Node type stripping) and JDK 11+ (Java examples, run as single-file programs), .NET SDK 8+ (C# examples, built as a tiny project) and g++ with C++20 (C++ examples, e.g. MinGW-w64 / WinLibs on Windows). A missing toolchain is skipped with a notice. SQL examples need MariaDB 10.11 and `pymysql`. |
 | Rebuild the SQL engine | Node.js and `npm install` inside `tools/` (installs `sql.js`). |
 | Run the site checks | `pip install playwright` and `playwright install chromium`. |
 

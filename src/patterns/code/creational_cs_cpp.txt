@@ -1,0 +1,400 @@
+=== factory-method cs
+using System;
+
+foreach (Notifier notifier in new Notifier[] { new EmailNotifier(), new SmsNotifier() })
+{
+    Console.WriteLine(notifier.Notify("Mona", "Your invoice is ready"));
+}
+
+interface IChannel
+{
+    string Send(string to, string text);
+}
+
+class EmailChannel : IChannel
+{
+    public string Send(string to, string text) => $"Email to {to}: {text}";
+}
+
+class SmsChannel : IChannel
+{
+    public string Send(string to, string text) => $"SMS to {to}: {text}";
+}
+
+abstract class Notifier
+{
+    // Factory Method: كل subclass يقرر هيعمل أنهي channel
+    protected abstract IChannel CreateChannel();
+
+    public string Notify(string to, string text) => CreateChannel().Send(to, text);
+}
+
+class EmailNotifier : Notifier
+{
+    protected override IChannel CreateChannel() => new EmailChannel();
+}
+
+class SmsNotifier : Notifier
+{
+    protected override IChannel CreateChannel() => new SmsChannel();
+}
+=== factory-method cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+struct Channel {
+    virtual ~Channel() = default;
+    virtual std::string send(const std::string& to, const std::string& text) const = 0;
+};
+
+struct EmailChannel : Channel {
+    std::string send(const std::string& to, const std::string& text) const override { return "Email to " + to + ": " + text; }
+};
+
+struct SmsChannel : Channel {
+    std::string send(const std::string& to, const std::string& text) const override { return "SMS to " + to + ": " + text; }
+};
+
+class Notifier {
+public:
+    virtual ~Notifier() = default;
+
+    std::string notify(const std::string& to, const std::string& text) const {
+        return createChannel()->send(to, text);
+    }
+
+protected:
+    // Factory Method: كل subclass يقرر هيعمل أنهي channel
+    virtual std::unique_ptr<Channel> createChannel() const = 0;
+};
+
+class EmailNotifier : public Notifier {
+protected:
+    std::unique_ptr<Channel> createChannel() const override { return std::make_unique<EmailChannel>(); }
+};
+
+class SmsNotifier : public Notifier {
+protected:
+    std::unique_ptr<Channel> createChannel() const override { return std::make_unique<SmsChannel>(); }
+};
+
+int main() {
+    std::vector<std::unique_ptr<Notifier>> notifiers;
+    notifiers.push_back(std::make_unique<EmailNotifier>());
+    notifiers.push_back(std::make_unique<SmsNotifier>());
+
+    for (const auto& notifier : notifiers) {
+        std::cout << notifier->notify("Mona", "Your invoice is ready") << '\n';
+    }
+}
+=== abstract-factory cs
+using System;
+
+Console.WriteLine(Checkout(new EgyptFactory(), 1000));
+Console.WriteLine(Checkout(new SaudiFactory(), 1000));
+
+static string Checkout(IMarketFactory market, double amount)
+{
+    double total = market.Invoice().Total(amount);
+    return market.Gateway().Charge(total);
+}
+
+interface IGateway { string Charge(double amount); }
+interface IInvoice { double Total(double amount); }
+
+class Fawry : IGateway
+{
+    public string Charge(double amount) => $"Fawry charged {amount:F2} EGP";
+}
+
+class EgyptInvoice : IInvoice
+{
+    public double Total(double amount) => Math.Round(amount * 1.14, 2);
+}
+
+class Mada : IGateway
+{
+    public string Charge(double amount) => $"Mada charged {amount:F2} SAR";
+}
+
+class SaudiInvoice : IInvoice
+{
+    public double Total(double amount) => Math.Round(amount * 1.15, 2);
+}
+
+// Abstract Factory: بيعمل عيلة كاملة من objects متوافقة
+interface IMarketFactory
+{
+    IGateway Gateway();
+    IInvoice Invoice();
+}
+
+class EgyptFactory : IMarketFactory
+{
+    public IGateway Gateway() => new Fawry();
+    public IInvoice Invoice() => new EgyptInvoice();
+}
+
+class SaudiFactory : IMarketFactory
+{
+    public IGateway Gateway() => new Mada();
+    public IInvoice Invoice() => new SaudiInvoice();
+}
+=== abstract-factory cpp
+#include <cmath>
+#include <format>
+#include <iostream>
+#include <memory>
+#include <string>
+
+struct Gateway {
+    virtual ~Gateway() = default;
+    virtual std::string charge(double amount) const = 0;
+};
+
+struct Invoice {
+    virtual ~Invoice() = default;
+    virtual double total(double amount) const = 0;
+};
+
+struct Fawry : Gateway {
+    std::string charge(double amount) const override { return std::format("Fawry charged {:.2f} EGP", amount); }
+};
+struct EgyptInvoice : Invoice {
+    double total(double amount) const override { return std::round(amount * 1.14 * 100) / 100; }
+};
+struct Mada : Gateway {
+    std::string charge(double amount) const override { return std::format("Mada charged {:.2f} SAR", amount); }
+};
+struct SaudiInvoice : Invoice {
+    double total(double amount) const override { return std::round(amount * 1.15 * 100) / 100; }
+};
+
+// Abstract Factory: بيعمل عيلة كاملة من objects متوافقة
+struct MarketFactory {
+    virtual ~MarketFactory() = default;
+    virtual std::unique_ptr<Gateway> gateway() const = 0;
+    virtual std::unique_ptr<Invoice> invoice() const = 0;
+};
+
+struct EgyptFactory : MarketFactory {
+    std::unique_ptr<Gateway> gateway() const override { return std::make_unique<Fawry>(); }
+    std::unique_ptr<Invoice> invoice() const override { return std::make_unique<EgyptInvoice>(); }
+};
+
+struct SaudiFactory : MarketFactory {
+    std::unique_ptr<Gateway> gateway() const override { return std::make_unique<Mada>(); }
+    std::unique_ptr<Invoice> invoice() const override { return std::make_unique<SaudiInvoice>(); }
+};
+
+std::string checkout(const MarketFactory& market, double amount) {
+    double total = market.invoice()->total(amount);
+    return market.gateway()->charge(total);
+}
+
+int main() {
+    std::cout << checkout(EgyptFactory{}, 1000) << '\n';
+    std::cout << checkout(SaudiFactory{}, 1000) << '\n';
+}
+=== builder cs
+using System;
+using System.Collections.Generic;
+
+Quote quote = new QuoteBuilder("Omar").Flight(9000).Hotel(4, 2500).Transfer(600).Build();
+Console.WriteLine($"{quote.Client}: {string.Join(", ", quote.Items)} = {quote.Total:F0}");
+
+record Quote(string Client, IReadOnlyList<string> Items, double Total);
+
+class QuoteBuilder
+{
+    private readonly string _client;
+    private readonly List<string> _items = new();
+    private double _total;
+
+    public QuoteBuilder(string client) => _client = client;
+
+    public QuoteBuilder Flight(double price) => Add("Flight", price);
+    public QuoteBuilder Hotel(int nights, double perNight) => Add($"Hotel x{nights}", nights * perNight);
+    public QuoteBuilder Transfer(double price) => Add("Transfer", price);
+
+    private QuoteBuilder Add(string label, double price)
+    {
+        _items.Add(label);
+        _total += price;
+        return this;
+    }
+
+    // العرض مبيطلعش غير لما نتأكد إنه كامل
+    public Quote Build()
+    {
+        if (_items.Count == 0) throw new InvalidOperationException("Quote has no items");
+        return new Quote(_client, _items.ToArray(), _total);
+    }
+}
+=== builder cpp
+#include <format>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+struct Quote {
+    std::string client;
+    std::vector<std::string> items;
+    double total;
+};
+
+class QuoteBuilder {
+public:
+    explicit QuoteBuilder(std::string client) : client_(std::move(client)) {}
+
+    QuoteBuilder& flight(double price) { return add("Flight", price); }
+    QuoteBuilder& hotel(int nights, double perNight) { return add("Hotel x" + std::to_string(nights), nights * perNight); }
+    QuoteBuilder& transfer(double price) { return add("Transfer", price); }
+
+    // العرض مبيطلعش غير لما نتأكد إنه كامل
+    Quote build() const {
+        if (items_.empty()) throw std::logic_error("Quote has no items");
+        return Quote{client_, items_, total_};
+    }
+
+private:
+    QuoteBuilder& add(const std::string& label, double price) {
+        items_.push_back(label);
+        total_ += price;
+        return *this;
+    }
+
+    std::string client_;
+    std::vector<std::string> items_;
+    double total_ = 0;
+};
+
+int main() {
+    Quote quote = QuoteBuilder("Omar").flight(9000).hotel(4, 2500).transfer(600).build();
+
+    std::string joined;
+    for (const auto& item : quote.items) joined += (joined.empty() ? "" : ", ") + item;
+    std::cout << std::format("{}: {} = {:.0f}", quote.client, joined, quote.total) << '\n';
+}
+=== prototype cs
+using System;
+using System.Collections.Generic;
+
+var template = new Campaign("Ramadan offer", "Save 20% this week", new Audience(new List<string> { "Cairo" }));
+
+Campaign duplicate = template.Clone();
+duplicate.Title = "Eid offer";
+duplicate.Audience.Cities.Add("Alexandria");
+
+foreach (Campaign campaign in new[] { template, duplicate })
+{
+    Console.WriteLine($"{campaign.Title} -> {string.Join(", ", campaign.Audience.Cities)}");
+}
+
+class Audience
+{
+    public List<string> Cities { get; }
+    public Audience(List<string> cities) => Cities = cities;
+}
+
+class Campaign
+{
+    public string Title { get; set; }
+    public string Body { get; set; }
+    public Audience Audience { get; set; }
+
+    public Campaign(string title, string body, Audience audience)
+    {
+        Title = title;
+        Body = body;
+        Audience = audience;
+    }
+
+    public Campaign Clone()
+    {
+        // deep copy: كل نسخة ليها Audience لوحدها
+        return new Campaign(Title, Body, new Audience(new List<string>(Audience.Cities)));
+    }
+}
+=== prototype cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+struct Audience {
+    std::vector<std::string> cities;
+};
+
+struct Campaign {
+    std::string title;
+    std::string body;
+    Audience audience;
+
+    // الـ copy constructor الافتراضي بيعمل deep copy: كل نسخة ليها Audience لوحدها
+    Campaign clone() const { return *this; }
+};
+
+int main() {
+    Campaign tmpl{"Ramadan offer", "Save 20% this week", Audience{{"Cairo"}}};
+
+    Campaign duplicate = tmpl.clone();
+    duplicate.title = "Eid offer";
+    duplicate.audience.cities.push_back("Alexandria");
+
+    for (const Campaign* campaign : {&tmpl, &duplicate}) {
+        std::string cities;
+        for (const auto& city : campaign->audience.cities) cities += (cities.empty() ? "" : ", ") + city;
+        std::cout << campaign->title << " -> " << cities << '\n';
+    }
+}
+=== singleton cs
+using System;
+using System.Collections.Generic;
+
+Config.Instance.Values["currency"] = "EGP";
+
+Console.WriteLine(Config.Instance.Values["currency"]);
+Console.WriteLine(Config.Instance == Config.Instance);
+
+sealed class Config
+{
+    // الـ Lazy بيضمن إن الـ instance يتعمل مرة واحدة وthread-safe
+    private static readonly Lazy<Config> _instance = new(() => new Config());
+
+    public static Config Instance => _instance.Value;
+
+    public Dictionary<string, string> Values { get; } = new();
+
+    private Config() { }
+}
+=== singleton cpp
+#include <iostream>
+#include <map>
+#include <string>
+
+class Config {
+public:
+    // static local: C++11 بتضمن إنه يتعمل مرة واحدة وthread-safe
+    static Config& instance() {
+        static Config config;
+        return config;
+    }
+
+    std::map<std::string, std::string> values;
+
+    Config(const Config&) = delete;
+    Config& operator=(const Config&) = delete;
+
+private:
+    Config() = default;
+};
+
+int main() {
+    Config::instance().values["currency"] = "EGP";
+
+    std::cout << Config::instance().values["currency"] << '\n';
+    std::cout << std::boolalpha << (&Config::instance() == &Config::instance()) << '\n';
+}

@@ -1,0 +1,899 @@
+=== chain-of-responsibility cs
+using System;
+
+var first = new Bot(new Agent(new Engineer()));
+
+foreach (int severity in new[] { 1, 3, 5, 9 })
+{
+    Console.WriteLine(first.Handle(severity));
+}
+
+abstract class SupportLevel
+{
+    private readonly SupportLevel _next;
+
+    protected SupportLevel(SupportLevel next = null) => _next = next;
+
+    protected abstract int MaxSeverity { get; }
+
+    // يا أحل الـ request يا أعدّيه للي بعدي
+    public string Handle(int severity)
+    {
+        if (severity <= MaxSeverity) return $"{GetType().Name} solved severity {severity}";
+        if (_next != null) return _next.Handle(severity);
+        return $"no one can handle {severity}";
+    }
+}
+
+class Bot : SupportLevel
+{
+    public Bot(SupportLevel next = null) : base(next) { }
+    protected override int MaxSeverity => 1;
+}
+
+class Agent : SupportLevel
+{
+    public Agent(SupportLevel next = null) : base(next) { }
+    protected override int MaxSeverity => 3;
+}
+
+class Engineer : SupportLevel
+{
+    public Engineer(SupportLevel next = null) : base(next) { }
+    protected override int MaxSeverity => 5;
+}
+=== chain-of-responsibility cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class SupportLevel {
+public:
+    explicit SupportLevel(std::unique_ptr<SupportLevel> next = nullptr) : next_(std::move(next)) {}
+    virtual ~SupportLevel() = default;
+
+    // يا أحل الـ request يا أعدّيه للي بعدي
+    std::string handle(int severity) const {
+        if (severity <= maxSeverity()) return name() + " solved severity " + std::to_string(severity);
+        if (next_) return next_->handle(severity);
+        return "no one can handle " + std::to_string(severity);
+    }
+
+protected:
+    virtual int maxSeverity() const = 0;
+    virtual std::string name() const = 0;
+
+private:
+    std::unique_ptr<SupportLevel> next_;
+};
+
+struct Bot : SupportLevel {
+    using SupportLevel::SupportLevel;
+    int maxSeverity() const override { return 1; }
+    std::string name() const override { return "Bot"; }
+};
+
+struct Agent : SupportLevel {
+    using SupportLevel::SupportLevel;
+    int maxSeverity() const override { return 3; }
+    std::string name() const override { return "Agent"; }
+};
+
+struct Engineer : SupportLevel {
+    using SupportLevel::SupportLevel;
+    int maxSeverity() const override { return 5; }
+    std::string name() const override { return "Engineer"; }
+};
+
+int main() {
+    auto first = std::make_unique<Bot>(std::make_unique<Agent>(std::make_unique<Engineer>()));
+
+    for (int severity : {1, 3, 5, 9}) {
+        std::cout << first->handle(severity) << '\n';
+    }
+}
+=== command cs
+using System;
+using System.Collections.Generic;
+
+var lead = new Lead();
+var history = new History();
+
+history.Run(new ChangeStatus(lead, "Contacted"));
+history.Run(new ChangeStatus(lead, "Won"));
+Console.WriteLine(lead.Status);
+
+history.Undo();
+Console.WriteLine(lead.Status);
+
+class Lead
+{
+    public string Status { get; set; } = "New";
+}
+
+// الطلب نفسه بقى object عارف ينفذ ويعمل undo
+interface ICommand
+{
+    void Execute();
+    void Undo();
+}
+
+class ChangeStatus : ICommand
+{
+    private readonly Lead _lead;
+    private readonly string _status;
+    private string _previous;
+
+    public ChangeStatus(Lead lead, string status)
+    {
+        _lead = lead;
+        _status = status;
+    }
+
+    public void Execute()
+    {
+        _previous = _lead.Status;
+        _lead.Status = _status;
+    }
+
+    public void Undo() => _lead.Status = _previous;
+}
+
+class History
+{
+    private readonly Stack<ICommand> _done = new();
+
+    public void Run(ICommand command)
+    {
+        command.Execute();
+        _done.Push(command);
+    }
+
+    public void Undo()
+    {
+        if (_done.Count > 0) _done.Pop().Undo();
+    }
+}
+=== command cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+struct Lead {
+    std::string status = "New";
+};
+
+// الطلب نفسه بقى object عارف ينفذ ويعمل undo
+struct Command {
+    virtual ~Command() = default;
+    virtual void execute() = 0;
+    virtual void undo() = 0;
+};
+
+class ChangeStatus : public Command {
+public:
+    ChangeStatus(Lead& lead, std::string status) : lead_(lead), status_(std::move(status)) {}
+
+    void execute() override {
+        previous_ = lead_.status;
+        lead_.status = status_;
+    }
+
+    void undo() override { lead_.status = previous_; }
+
+private:
+    Lead& lead_;
+    std::string status_;
+    std::string previous_;
+};
+
+class History {
+public:
+    void run(std::unique_ptr<Command> command) {
+        command->execute();
+        done_.push_back(std::move(command));
+    }
+
+    void undo() {
+        if (done_.empty()) return;
+        done_.back()->undo();
+        done_.pop_back();
+    }
+
+private:
+    std::vector<std::unique_ptr<Command>> done_;
+};
+
+int main() {
+    Lead lead;
+    History history;
+
+    history.run(std::make_unique<ChangeStatus>(lead, "Contacted"));
+    history.run(std::make_unique<ChangeStatus>(lead, "Won"));
+    std::cout << lead.status << '\n';
+
+    history.undo();
+    std::cout << lead.status << '\n';
+}
+=== iterator cs
+using System;
+using System.Collections;
+using System.Collections.Generic;
+
+var contacts = new Contacts(new[] { "Aya", "Bassem", "Claudia", "Dina", "Emad" });
+
+foreach (string name in contacts)
+{
+    Console.Write(name + " ");
+}
+Console.WriteLine($"\npage requests: {contacts.Requests}");
+
+class Contacts : IEnumerable<string>
+{
+    private readonly string[] _all;
+    private readonly int _pageSize;
+
+    public int Requests { get; private set; }
+
+    public Contacts(string[] everyone, int pageSize = 2)
+    {
+        _all = everyone;
+        _pageSize = pageSize;
+    }
+
+    // بيجيب page بس لما يحتاجها، والـ client مش شايف pages
+    public IEnumerator<string> GetEnumerator()
+    {
+        for (int offset = 0; offset < _all.Length; offset += _pageSize)
+        {
+            Requests++;
+            for (int i = offset; i < Math.Min(offset + _pageSize, _all.Length); i++) yield return _all[i];
+        }
+    }
+
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+}
+=== iterator cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Contacts {
+public:
+    int requests = 0;
+
+    explicit Contacts(std::vector<std::string> everyone, std::size_t pageSize = 2)
+        : all_(std::move(everyone)), pageSize_(pageSize) {}
+
+    class Iterator {
+    public:
+        Iterator(Contacts& owner, std::size_t index) : owner_(owner), index_(index) { loadPage(); }
+
+        const std::string& operator*() const { return owner_.all_[index_]; }
+        Iterator& operator++() { ++index_; loadPage(); return *this; }
+        bool operator!=(const Iterator& other) const { return index_ != other.index_; }
+
+    private:
+        // بيجيب page جديدة بس لما نوصل لأول عنصر فيها
+        void loadPage() {
+            if (index_ < owner_.all_.size() && index_ % owner_.pageSize_ == 0) ++owner_.requests;
+        }
+
+        Contacts& owner_;
+        std::size_t index_;
+    };
+
+    Iterator begin() { return Iterator(*this, 0); }
+    Iterator end() { return Iterator(*this, all_.size()); }
+
+private:
+    std::vector<std::string> all_;
+    std::size_t pageSize_;
+};
+
+int main() {
+    Contacts contacts({"Aya", "Bassem", "Claudia", "Dina", "Emad"});
+
+    for (const std::string& name : contacts) {
+        std::cout << name << ' ';
+    }
+    std::cout << "\npage requests: " << contacts.requests << '\n';
+}
+=== mediator cs
+using System;
+
+var form = new BookingForm();
+form.Trip.Set("round");
+Console.WriteLine(form.Submit.Enabled);
+form.ReturnDate.Set("2027-01-10");
+Console.WriteLine(form.Submit.Enabled);
+
+interface IMediator
+{
+    void Changed(Field field);
+}
+
+// الـ Mediator: المكان الوحيد اللي عارف rules الـ fields
+class BookingForm : IMediator
+{
+    public Field Trip { get; }
+    public Field ReturnDate { get; }
+    public Field Submit { get; }
+
+    public BookingForm()
+    {
+        Trip = new Field(this, "one-way");
+        ReturnDate = new Field(this, "");
+        Submit = new Field(this, "ready");
+    }
+
+    public void Changed(Field field)
+    {
+        bool roundTrip = Trip.Value == "round";
+        ReturnDate.Enabled = roundTrip;
+        Submit.Enabled = !roundTrip || ReturnDate.Value != "";
+    }
+}
+
+// الـ field ميعرفش الباقي، بيبلّغ الـ mediator بس
+class Field
+{
+    private readonly IMediator _form;
+
+    public string Value { get; private set; }
+    public bool Enabled { get; set; } = true;
+
+    public Field(IMediator form, string value)
+    {
+        _form = form;
+        Value = value;
+    }
+
+    public void Set(string value)
+    {
+        Value = value;
+        _form.Changed(this);
+    }
+}
+=== mediator cpp
+#include <iostream>
+#include <string>
+
+class Field;
+
+struct Mediator {
+    virtual ~Mediator() = default;
+    virtual void changed(Field& field) = 0;
+};
+
+// الـ field ميعرفش الباقي، بيبلّغ الـ mediator بس
+class Field {
+    Mediator& form_;
+
+public:
+    Field(Mediator& form, std::string value) : form_(form), value(std::move(value)) {}
+
+    void set(std::string newValue) {
+        value = std::move(newValue);
+        form_.changed(*this);
+    }
+
+    std::string value;
+    bool enabled = true;
+};
+
+// الـ Mediator: المكان الوحيد اللي عارف rules الـ fields
+class BookingForm : public Mediator {
+public:
+    Field trip{*this, "one-way"};
+    Field returnDate{*this, ""};
+    Field submit{*this, "ready"};
+
+    void changed(Field&) override {
+        bool roundTrip = trip.value == "round";
+        returnDate.enabled = roundTrip;
+        submit.enabled = !roundTrip || !returnDate.value.empty();
+    }
+};
+
+int main() {
+    BookingForm form;
+    std::cout << std::boolalpha;
+
+    form.trip.set("round");
+    std::cout << form.submit.enabled << '\n';
+    form.returnDate.set("2027-01-10");
+    std::cout << form.submit.enabled << '\n';
+}
+=== memento cs
+using System;
+using System.Collections.Generic;
+
+var draft = new QuoteDraft();
+var history = new Stack<Snapshot>(); // الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها
+
+draft.Edit(10000, 500);
+history.Push(draft.Save());
+
+draft.Edit(10000, 4000);
+Console.WriteLine(draft.Total());
+
+draft.Restore(history.Pop());
+Console.WriteLine(draft.Total());
+
+// الـ snapshot: مبيتعدلش
+record Snapshot(int Price, int Discount);
+
+class QuoteDraft
+{
+    private int _price;
+    private int _discount;
+
+    public void Edit(int price, int discount)
+    {
+        _price = price;
+        _discount = discount;
+    }
+
+    public Snapshot Save() => new(_price, _discount);
+    public void Restore(Snapshot snapshot) => Edit(snapshot.Price, snapshot.Discount);
+    public int Total() => _price - _discount;
+}
+=== memento cpp
+#include <iostream>
+#include <vector>
+
+// الـ snapshot: مبيتعدلش
+struct Snapshot {
+    const int price;
+    const int discount;
+};
+
+class QuoteDraft {
+public:
+    void edit(int price, int discount) {
+        price_ = price;
+        discount_ = discount;
+    }
+
+    Snapshot save() const { return {price_, discount_}; }
+    void restore(const Snapshot& snapshot) { edit(snapshot.price, snapshot.discount); }
+    int total() const { return price_ - discount_; }
+
+private:
+    int price_ = 0;
+    int discount_ = 0;
+};
+
+int main() {
+    QuoteDraft draft;
+    std::vector<Snapshot> history;  // الـ caretaker: بيخزن الـ snapshots ومبيلعبش فيها
+
+    draft.edit(10000, 500);
+    history.push_back(draft.save());
+
+    draft.edit(10000, 4000);
+    std::cout << draft.total() << '\n';
+
+    draft.restore(history.back());
+    history.pop_back();
+    std::cout << draft.total() << '\n';
+}
+=== observer cs
+using System;
+
+var lead = new Lead("Delta Trading");
+lead.StatusChanged += (name, status) => Console.WriteLine($"alert sales: {name} is {status}");
+lead.StatusChanged += (name, status) => Console.WriteLine($"log: {name} -> {status}");
+lead.SetStatus("Qualified");
+
+class Lead
+{
+    private readonly string _name;
+
+    // event: الـ subscribers بيشتركوا بـ += ومبنعرفش هيعملوا إيه
+    public event Action<string, string> StatusChanged;
+
+    public Lead(string name) => _name = name;
+
+    public void SetStatus(string status) => StatusChanged?.Invoke(_name, status);
+}
+=== observer cpp
+#include <functional>
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Lead {
+public:
+    using Listener = std::function<void(const std::string&, const std::string&)>;
+
+    explicit Lead(std::string name) : name_(std::move(name)) {}
+
+    void subscribe(Listener listener) { listeners_.push_back(std::move(listener)); }
+
+    // الـ publisher ميعرفش الـ subscribers هيعملوا إيه
+    void setStatus(const std::string& status) const {
+        for (const auto& listener : listeners_) listener(name_, status);
+    }
+
+private:
+    std::string name_;
+    std::vector<Listener> listeners_;
+};
+
+int main() {
+    Lead lead("Delta Trading");
+    lead.subscribe([](const std::string& name, const std::string& status) { std::cout << "alert sales: " << name << " is " << status << '\n'; });
+    lead.subscribe([](const std::string& name, const std::string& status) { std::cout << "log: " << name << " -> " << status << '\n'; });
+    lead.setStatus("Qualified");
+}
+=== state cs
+using System;
+
+var order = new Order();
+Console.WriteLine(order.Ship());
+Console.WriteLine(order.Pay());
+Console.WriteLine(order.Ship());
+Console.WriteLine(order.Pay());
+
+interface IState
+{
+    string Pay(Order order);
+    string Ship(Order order);
+}
+
+class Fresh : IState
+{
+    public string Pay(Order order) { order.State = new Paid(); return "payment received"; }
+    public string Ship(Order order) => "cannot ship before payment";
+}
+
+class Paid : IState
+{
+    public string Pay(Order order) => "already paid";
+    public string Ship(Order order) { order.State = new Shipped(); return "shipped"; }
+}
+
+class Shipped : IState
+{
+    public string Pay(Order order) => "already paid";
+    public string Ship(Order order) => "already shipped";
+}
+
+class Order
+{
+    public IState State { get; set; } = new Fresh();
+
+    // الـ order بيـ delegate للـ state الحالية
+    public string Pay() => State.Pay(this);
+    public string Ship() => State.Ship(this);
+}
+=== state cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class Order;
+
+struct State {
+    virtual ~State() = default;
+    virtual std::string pay(Order& order) = 0;
+    virtual std::string ship(Order& order) = 0;
+};
+
+class Order {
+public:
+    Order();
+
+    // الـ order بيـ delegate للـ state الحالية
+    std::string pay() { return state_->pay(*this); }
+    std::string ship() { return state_->ship(*this); }
+
+    void setState(std::unique_ptr<State> state) { state_ = std::move(state); }
+
+private:
+    std::unique_ptr<State> state_;
+};
+
+struct Shipped : State {
+    std::string pay(Order&) override { return "already paid"; }
+    std::string ship(Order&) override { return "already shipped"; }
+};
+
+struct Paid : State {
+    std::string pay(Order&) override { return "already paid"; }
+    std::string ship(Order& order) override {
+        std::string result = "shipped";
+        order.setState(std::make_unique<Shipped>());  // آخر سطر: الـ state الحالية بتتشال هنا
+        return result;
+    }
+};
+
+struct Fresh : State {
+    std::string pay(Order& order) override {
+        std::string result = "payment received";
+        order.setState(std::make_unique<Paid>());
+        return result;
+    }
+    std::string ship(Order&) override { return "cannot ship before payment"; }
+};
+
+Order::Order() : state_(std::make_unique<Fresh>()) {}
+
+int main() {
+    Order order;
+    std::cout << order.ship() << '\n';
+    std::cout << order.pay() << '\n';
+    std::cout << order.ship() << '\n';
+    std::cout << order.pay() << '\n';
+}
+=== strategy cs
+using System;
+using System.Collections.Generic;
+
+var cart = new Cart(1200);
+
+// في C# الـ delegate (Func) كفاية كـ strategy
+var strategies = new List<(string Name, Func<double, double> Discount)>
+{
+    ("none", NoDiscount),
+    ("10%", Percentage(10)),
+    ("flat 200", FlatAmount(200)),
+};
+
+foreach (var (name, strategy) in strategies)
+{
+    Console.WriteLine($"{name}: {cart.Checkout(strategy):F0}");
+}
+
+static double NoDiscount(double total) => total;
+static Func<double, double> Percentage(double percent) => total => total * (100 - percent) / 100;
+static Func<double, double> FlatAmount(double amount) => total => Math.Max(0, total - amount);
+
+// الـ cart ميعرفش الخصم بيتحسب إزاي
+class Cart
+{
+    private readonly double _total;
+
+    public Cart(double total) => _total = total;
+
+    public double Checkout(Func<double, double> discount) => discount(_total);
+}
+=== strategy cpp
+#include <algorithm>
+#include <format>
+#include <functional>
+#include <iostream>
+#include <string>
+#include <utility>
+#include <vector>
+
+// في C++ الـ std::function كفاية كـ strategy
+using Discount = std::function<double(double)>;
+
+Discount noDiscount() { return [](double total) { return total; }; }
+Discount percentage(double percent) { return [percent](double total) { return total * (100 - percent) / 100; }; }
+Discount flatAmount(double amount) { return [amount](double total) { return std::max(0.0, total - amount); }; }
+
+// الـ cart ميعرفش الخصم بيتحسب إزاي
+class Cart {
+public:
+    explicit Cart(double total) : total_(total) {}
+
+    double checkout(const Discount& discount) const { return discount(total_); }
+
+private:
+    double total_;
+};
+
+int main() {
+    Cart cart(1200);
+
+    std::vector<std::pair<std::string, Discount>> strategies = {
+        {"none", noDiscount()},
+        {"10%", percentage(10)},
+        {"flat 200", flatAmount(200)},
+    };
+
+    for (const auto& [name, strategy] : strategies) {
+        std::cout << std::format("{}: {:.0f}", name, cart.checkout(strategy)) << '\n';
+    }
+}
+=== template-method cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+
+Console.WriteLine(new CsvImporter().ImportData("a@x.com,broken,b@x.com"));
+Console.WriteLine(new JsonImporter().ImportData("[\"c@x.com\",\"d@x.com\"]"));
+
+abstract class Importer
+{
+    // الهيكل ثابت: parse وبعدين filter وبعدين report
+    public string ImportData(string raw)
+    {
+        List<string> rows = Parse(raw);
+        int valid = rows.Count(email => email.Contains('@'));
+        return Report(valid, rows.Count);
+    }
+
+    protected abstract List<string> Parse(string raw);
+
+    // hook اختياري، الـ children ممكن يغيروه
+    protected virtual string Report(int ok, int total) => $"imported {ok} of {total}";
+}
+
+class CsvImporter : Importer
+{
+    protected override List<string> Parse(string raw) => raw.Split(',').ToList();
+}
+
+class JsonImporter : Importer
+{
+    protected override List<string> Parse(string raw) => JsonSerializer.Deserialize<List<string>>(raw);
+}
+=== template-method cpp
+#include <algorithm>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+class Importer {
+public:
+    virtual ~Importer() = default;
+
+    // الهيكل ثابت: parse وبعدين filter وبعدين report
+    std::string importData(const std::string& raw) const {
+        std::vector<std::string> rows = parse(raw);
+        auto valid = std::count_if(rows.begin(), rows.end(), [](const std::string& email) { return email.find('@') != std::string::npos; });
+        return report(static_cast<int>(valid), static_cast<int>(rows.size()));
+    }
+
+protected:
+    virtual std::vector<std::string> parse(const std::string& raw) const = 0;
+
+    // hook اختياري، الـ children ممكن يغيروه
+    virtual std::string report(int ok, int total) const {
+        return "imported " + std::to_string(ok) + " of " + std::to_string(total);
+    }
+
+    static std::vector<std::string> split(const std::string& text) {
+        std::vector<std::string> parts;
+        std::stringstream stream(text);
+        for (std::string part; std::getline(stream, part, ',');) parts.push_back(part);
+        return parts;
+    }
+};
+
+struct CsvImporter : Importer {
+protected:
+    std::vector<std::string> parse(const std::string& raw) const override { return split(raw); }
+};
+
+struct JsonImporter : Importer {
+protected:
+    // parser مبسّط بدل library عشان المثال يفضل قصير
+    std::vector<std::string> parse(const std::string& raw) const override {
+        std::string cleaned;
+        for (char c : raw) if (c != '[' && c != ']' && c != '"') cleaned += c;
+        return split(cleaned);
+    }
+};
+
+int main() {
+    std::cout << CsvImporter().importData("a@x.com,broken,b@x.com") << '\n';
+    std::cout << JsonImporter().importData("[\"c@x.com\",\"d@x.com\"]") << '\n';
+}
+=== visitor cs
+using System;
+
+var lines = new ILine[] { new Product(500, 2), new Service(300, 5) };
+
+foreach (IVisitor visitor in new IVisitor[] { new Subtotal(), new Tax() })
+{
+    double total = 0;
+    foreach (ILine line in lines) total += line.Accept(visitor);
+    Console.WriteLine($"{visitor.GetType().Name}: {total:F0}");
+}
+
+interface IVisitor
+{
+    double VisitProduct(Product p);
+    double VisitService(Service s);
+}
+
+interface ILine
+{
+    double Accept(IVisitor visitor);
+}
+
+record Product(double Price, int Qty) : ILine
+{
+    public double Accept(IVisitor visitor) => visitor.VisitProduct(this);
+}
+
+record Service(double Hourly, int Hours) : ILine
+{
+    public double Accept(IVisitor visitor) => visitor.VisitService(this);
+}
+
+// عملية جديدة = visitor جديد، من غير ما نلمس classes البنود
+class Subtotal : IVisitor
+{
+    public double VisitProduct(Product p) => p.Price * p.Qty;
+    public double VisitService(Service s) => s.Hourly * s.Hours;
+}
+
+class Tax : IVisitor // نسب للتجربة بس
+{
+    public double VisitProduct(Product p) => p.Price * p.Qty * 0.14;
+    public double VisitService(Service s) => s.Hourly * s.Hours * 0.10;
+}
+=== visitor cpp
+#include <format>
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+struct Product;
+struct Service;
+
+struct Visitor {
+    virtual ~Visitor() = default;
+    virtual double visitProduct(const Product& p) const = 0;
+    virtual double visitService(const Service& s) const = 0;
+    virtual std::string name() const = 0;
+};
+
+struct Line {
+    virtual ~Line() = default;
+    virtual double accept(const Visitor& visitor) const = 0;
+};
+
+struct Product : Line {
+    double price;
+    int qty;
+    Product(double price, int qty) : price(price), qty(qty) {}
+    double accept(const Visitor& visitor) const override { return visitor.visitProduct(*this); }
+};
+
+struct Service : Line {
+    double hourly;
+    int hours;
+    Service(double hourly, int hours) : hourly(hourly), hours(hours) {}
+    double accept(const Visitor& visitor) const override { return visitor.visitService(*this); }
+};
+
+// عملية جديدة = visitor جديد، من غير ما نلمس classes البنود
+struct Subtotal : Visitor {
+    double visitProduct(const Product& p) const override { return p.price * p.qty; }
+    double visitService(const Service& s) const override { return s.hourly * s.hours; }
+    std::string name() const override { return "Subtotal"; }
+};
+
+struct Tax : Visitor {  // نسب للتجربة بس
+    double visitProduct(const Product& p) const override { return p.price * p.qty * 0.14; }
+    double visitService(const Service& s) const override { return s.hourly * s.hours * 0.10; }
+    std::string name() const override { return "Tax"; }
+};
+
+int main() {
+    std::vector<std::unique_ptr<Line>> lines;
+    lines.push_back(std::make_unique<Product>(500, 2));
+    lines.push_back(std::make_unique<Service>(300, 5));
+
+    std::vector<std::unique_ptr<Visitor>> visitors;
+    visitors.push_back(std::make_unique<Subtotal>());
+    visitors.push_back(std::make_unique<Tax>());
+
+    for (const auto& visitor : visitors) {
+        double total = 0;
+        for (const auto& line : lines) total += line->accept(*visitor);
+        std::cout << std::format("{}: {:.0f}", visitor->name(), total) << '\n';
+    }
+}
