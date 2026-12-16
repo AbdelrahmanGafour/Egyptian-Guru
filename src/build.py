@@ -45,7 +45,7 @@ def nav(cid, slug, base):
             body += [link(c, s, label, small, lesson=s in c.LESSONS) for s, label, small in items]
             body.append("</ul>")
         out.append(f'<details class="course c-{c.ID}"{" open" if is_cur else ""}><summary>'
-                   f'<span class="ci">{icon(c.ICON, size=26)}</span><b>{c.TITLE_AR}</b>'
+                   f'<span class="ci">{icon(c.ICON, size=26)}</span><b dir="ltr">{c.TITLE_SIDE}</b>'
                    f'<small class="prog" data-course="{c.ID}" data-total="{len(c.LESSONS)}"></small></summary>{"".join(body)}</details>')
     return "".join(out)
 

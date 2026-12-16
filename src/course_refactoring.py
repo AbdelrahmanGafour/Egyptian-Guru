@@ -9,6 +9,7 @@ ID = "refactoring"
 EX = json.loads((SRC / "examples.json").read_text())
 TITLE = "Refactoring"
 TITLE_AR = "Refactoring بالمصري"
+TITLE_SIDE = "Refactoring"
 BLURB = "ريحة الكود الوحش وإزاي تظبطه: 14 درس، وكل مثال قبل وبعد بنفس الـ output بالظبط."
 ICON = "scarab"
 

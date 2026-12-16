@@ -9,6 +9,7 @@ ID = "patterns"
 EX = json.loads((SRC / "examples.json").read_text())
 TITLE = "Design Patterns"
 TITLE_AR = "أنماط التصميم"
+TITLE_SIDE = "Design Patterns"
 BLURB = "22 pattern من بتوع الـ OOP: لكل واحد المشكلة والحل و diagram ومثال PHP و Python شغال."
 ICON = "pyramid"
 
