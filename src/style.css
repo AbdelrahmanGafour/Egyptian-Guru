@@ -487,7 +487,7 @@ details.course>summary:hover{background:color-mix(in srgb,var(--accent) 9%,trans
 .glyph-rule::before,.glyph-rule::after{content:'';flex:1;height:12px;background:var(--zz-lapis) repeat-x center}
 
 /* buttons and cards */
-.cta{box-shadow:0 3px 0 var(--gold);color:#fff9ea}
+.cta{color:#fff9ea}
 :root[data-theme=dark] .cta{color:#0b1226}
 .card{border-color:color-mix(in srgb,var(--gold) 38%,var(--surface))}
 .card.progress{border-color:color-mix(in srgb,var(--carnelian) 26%,var(--surface))}
