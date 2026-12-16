@@ -155,12 +155,34 @@ def cards(fam):
 
 LANGS = (("php", "PHP"), ("python", "Python"), ("js", "JavaScript"), ("ts", "TypeScript"), ("java", "Java"))
 
+# simple original language badges on a 48x48 grid
+_T = 'font-family="Baloo,sans-serif" font-weight="700" text-anchor="middle"'
+LANG_ICON = {
+    "php": '<ellipse cx="24" cy="24" rx="21" ry="13" fill="#7a86b8"/>'
+           f'<text x="24" y="29" font-size="15" fill="#fff" {_T}>php</text>',
+    "python": '<path d="M24 5c-8 0-8 3-8 6v4h9v2H12c-4 0-7 3-7 9s3 9 7 9h3v-5c0-3 3-6 6-6h8c3 0 5-2 5-5v-9c0-4-4-5-10-5z" fill="#3b78b0"/>'
+              '<path d="M24 43c8 0 8-3 8-6v-4h-9v-2h13c4 0 7-3 7-9s-3-9-7-9h-3v5c0 3-3 6-6 6h-8c-3 0-5 2-5 5v9c0 4 4 5 10 5z" fill="#f2c94c"/>'
+              '<circle cx="19" cy="10" r="1.6" fill="#fff"/><circle cx="29" cy="38" r="1.6" fill="#fff"/>',
+    "js": '<rect x="5" y="5" width="38" height="38" rx="5" fill="#f4d03f"/>'
+          f'<text x="32" y="38" font-size="19" fill="#2b2b2b" {_T}>JS</text>',
+    "ts": '<rect x="5" y="5" width="38" height="38" rx="5" fill="#3178c6"/>'
+          f'<text x="32" y="38" font-size="19" fill="#fff" {_T}>TS</text>',
+    "java": '<path d="M13 21h20v10c0 6-4 10-10 10s-10-4-10-10z" fill="#e0603f"/>'
+            '<path d="M33 24h3c4 0 4 8 0 8h-3" fill="none" stroke="#e0603f" stroke-width="3" stroke-linecap="round"/>'
+            '<path d="M18 5c-3 4 3 5 0 10M25 5c-3 4 3 5 0 10M32 7c-2 3 2 4 0 8" fill="none" stroke="#5382a1" stroke-width="2.6" stroke-linecap="round"/>'
+            '<path d="M10 44h26" stroke="#5382a1" stroke-width="3" stroke-linecap="round"/>',
+}
+
+
+def lang_icon(lang):
+    return f'<svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">{LANG_ICON[lang]}</svg>'
+
 
 def code_block(slug):
     have = [(l, n) for l, n in LANGS if l in EX["code"][slug]]
     out = ['<div class="code" data-tabs><div class="tabs" role="tablist" aria-label="لغة المثال">']
     for lang, label in have:
-        out.append(f'<button role="tab" data-lang="{lang}" aria-selected="{str(lang == "php").lower()}">{label}</button>')
+        out.append(f'<button role="tab" class="lang" data-lang="{lang}" data-tip="{label}" aria-label="{label}" aria-selected="{str(lang == "php").lower()}">{lang_icon(lang)}</button>')
     out.append('<button class="copy">Copy الكود</button></div>')
     for lang, _ in have:
         hidden = "" if lang == "php" else " hidden"
