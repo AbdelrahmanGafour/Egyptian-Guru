@@ -65,8 +65,8 @@ button,.button{font:inherit;font-size:.9rem;color:var(--ink);background:var(--su
 .content>main{max-width:1180px;margin-inline:auto}
 .brand-m,#scrim{display:none}
 #side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:var(--surface);border-inline-end:1px solid var(--line);font-size:.92rem;line-height:1.6}
-#side>.brand{flex:none;height:76px;padding:0 1.25rem;border-bottom:1px solid var(--line)}
-#side>.brand img{height:54px}
+#side>.brand{flex:none;height:auto;padding:1.25rem 1.5rem 1rem;border-bottom:1px solid var(--line)}
+#side>.brand img{height:auto;width:100%;max-width:230px;margin-inline:auto}
 .side-scroll{position:relative;flex:1;overflow:auto;padding:1rem 1rem 3rem;overscroll-behavior:contain}
 #side h2{font-size:.95rem;margin:1.5em 0 .3em;color:var(--accent)}
 #side ul{list-style:none;margin:0;padding:0}
@@ -413,6 +413,6 @@ details.course>summary:hover{background:color-mix(in srgb,var(--accent) 9%,trans
 .emb .bk1,.emb .bk2{fill:color-mix(in srgb,var(--accent) 14%,var(--surface));stroke:var(--accent);stroke-width:2}
 .emb .bk2{opacity:.5}
 .emb .ic{overflow:visible}
-#side>.brand{flex-direction:row;justify-content:flex-start;gap:.7rem;padding:0 1.25rem;border-radius:0;font-size:1.5rem}
+#side>.brand{flex-direction:row;justify-content:center;border-radius:0}
 #side>.brand:hover{background:none}
-#side>.brand span{text-align:right}
+@media (max-height:760px){#side>.brand{padding:.75rem 1rem .6rem}#side>.brand img{max-width:150px}}

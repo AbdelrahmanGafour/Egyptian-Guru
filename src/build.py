@@ -82,7 +82,7 @@ def layout(cid, slug, title, main, cls="", desc=""):
 <a class="skip" href="#main">روح للمحتوى</a>
 <div class="shell">
 <nav id="side" aria-label="المحتويات">
-<a class="brand" href="{base}index.html"><img src="{base}assets/logo.png" alt="" width="38" height="52"><span>Egyptian Guru</span></a>
+<a class="brand" href="{base}index.html" aria-label="Egyptian Guru"><img src="{base}assets/logo.png" alt="Egyptian Guru" width="200" height="277"></a>
 <div class="side-scroll">{nav(cid, slug, base)}</div>
 </nav>
 <div class="content">
