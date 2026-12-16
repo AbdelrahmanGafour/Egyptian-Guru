@@ -6,24 +6,30 @@
 @font-face{font-family:'Baloo';src:url(fonts/baloo-bhaijaan-2-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:'JetMono';src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:'JetMono';src:url(fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Hiero';src:url(fonts/noto-sans-egyptian-hieroglyphs-egyptian-hieroglyphs-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+13000-1342F}
 :root{
-  --bg:#f6f8f8;--surface:#fff;--ink:#132238;--muted:#52627a;--line:#d6dfe4;
-  --creational:#0b7477;--structural:#2b4a9b;--behavioral:#9e3553;
-  --beginner:#2f7d32;--intermediate:#a85f00;--advanced:#6d4aa8;
-  --smells:#c2410c;--techniques:#0369a1;
+  /* palette taken from the logo: sand, kohl, gold, carnelian, plus lapis and malachite from the headdress */
+  --sand:#faf1de;--papyrus:#fffaf0;--kohl:#231714;--gold:#e8a945;--gold-deep:#a8662a;--carnelian:#c85338;--lapis:#1d4f9c;--malachite:#138a72;
+  --bg:var(--sand);--surface:var(--papyrus);--ink:var(--kohl);--muted:#6b5849;--line:#e8d6b2;
+  --creational:#a8662a;--structural:#1d4f9c;--behavioral:#b8412b;
+  --beginner:#138a72;--intermediate:#a8662a;--advanced:#6b3fa0;
+  --smells:#c85338;--techniques:#1d4f9c;
   --accent:var(--structural);
-  --code-bg:#0f1b2d;--code-ink:#e6edf5;
+  --side-bg:#16305f;--side-ink:#f6e6c4;--side-muted:#a9b9dc;--side-line:#2c4a82;
+  --code-bg:#161426;--code-ink:#f3ead6;
   --display:'Baloo',system-ui,sans-serif;
   --body:'Baloo',system-ui,sans-serif;
   --mono:'JetMono','Baloo',ui-monospace,monospace;
+  --hiero:'Hiero','Segoe UI Historic','Noto Sans Egyptian Hieroglyphs',serif;
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --bg:#0e1725;--surface:#152136;--ink:#e5ecf4;--muted:#9fb0c6;--line:#2a3a54;
-  --creational:#4cc4c4;--structural:#8ba8f5;--behavioral:#ec8ba5;
-  --beginner:#74d07a;--intermediate:#f0b24a;--advanced:#b99af0;
-  --smells:#fb923c;--techniques:#4cc0f2;
-  --code-bg:#08111f;color-scheme:dark;
+  --bg:#0b1226;--surface:#121c3a;--ink:#f6e8c8;--muted:#b3a98f;--line:#26345d;
+  --creational:#e8a945;--structural:#7fa6f0;--behavioral:#f08a72;
+  --beginner:#4fd1b1;--intermediate:#f0b24a;--advanced:#c4a4f0;
+  --smells:#f08a72;--techniques:#7fa6f0;
+  --side-bg:#080e1f;--side-ink:#f6e6c4;--side-muted:#98a8cc;--side-line:#1d2a4d;
+  --code-bg:#070a18;color-scheme:dark;
 }
 .creational{--accent:var(--creational)}
 .structural{--accent:var(--structural)}
@@ -451,3 +457,66 @@ details.course>summary:hover{background:color-mix(in srgb,var(--accent) 9%,trans
 .home-foot p{margin:.2rem 0}
 .home-foot .credit{font-size:.8rem}
 @media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}.feature{grid-template-columns:minmax(0,1fr);gap:1.25rem}}
+
+/* ============ Pharaonic identity: logo colors, cartouche titles, zigzag borders, hieroglyph glyphs ============ */
+:root{
+  --zz-lapis:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath d='M0 9l7-6 7 6 7-6 7 6' fill='none' stroke='%231d4f9c' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='7' cy='1.6' r='1.4' fill='%23e8a945'/%3E%3Ccircle cx='21' cy='1.6' r='1.4' fill='%23e8a945'/%3E%3C/svg%3E");
+  --zz-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath d='M0 9l7-6 7 6 7-6 7 6' fill='none' stroke='%23e8a945' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='7' cy='1.6' r='1.4' fill='%23c85338'/%3E%3Ccircle cx='21' cy='1.6' r='1.4' fill='%23c85338'/%3E%3C/svg%3E");
+}
+:root[data-theme=dark]{--zz-lapis:var(--zz-gold)}
+::selection{background:var(--gold);color:var(--kohl)}
+.hiero{font-family:var(--hiero);font-weight:400;font-style:normal;color:var(--gold-deep);letter-spacing:.35em;line-height:1}
+:root[data-theme=dark] .hiero{color:var(--gold)}
+
+/* header */
+.top{border-bottom:3px solid var(--gold)}
+
+/* sidebar: lapis column with gold details */
+#side{background:var(--side-bg);color:var(--side-ink);border-inline-end:0}
+#side .ic{--accent:var(--gold)}
+#side>.brand{position:relative;border-bottom:0;padding-bottom:1.7rem;background:linear-gradient(180deg,rgba(232,169,69,.14),transparent)}
+#side>.brand::after{content:'';position:absolute;inset-inline:0;bottom:.3rem;height:12px;background:var(--zz-gold) repeat-x center}
+.side-scroll{scrollbar-width:thin;scrollbar-color:var(--side-line) transparent}
+#side h2{color:var(--gold)}
+#side a{color:var(--side-ink)}
+#side a small{color:var(--side-muted)}
+#side a:hover{background:rgba(255,255,255,.09)}
+#side a[aria-current]{background:var(--gold);color:var(--kohl)}
+#side a[aria-current] small{color:#5b3a1c}
+#side details.course{border-top-color:var(--side-line)}
+#side details.course>summary:hover{background:rgba(255,255,255,.09)}
+#side details.course>summary::after{border-color:var(--side-muted)}
+#side .ci{background:rgba(232,169,69,.18)}
+#side .prog{color:var(--side-muted)}
+#side a.done::after{color:#7ee0b8}
+
+/* cartouche titles */
+.hero h1,.course-head h1,.hello h1{position:relative;display:inline-block;padding:.06em .75em .1em 1em;border:3px solid var(--gold);border-radius:1.1em;background:color-mix(in srgb,var(--gold) 16%,var(--surface))}
+.hero h1::after,.course-head h1::after,.hello h1::after{content:'';position:absolute;top:.2em;bottom:.2em;inset-inline-end:.42em;width:3px;border-radius:2px;background:var(--gold)}
+.hero h1,.course-head h1{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+.hero .ar{margin-top:.4rem}
+.hero{border-bottom-color:var(--gold)}
+
+/* dividers: zigzag water lines around a row of glyphs */
+.glyph-rule{display:flex;align-items:center;gap:1rem;margin:2.2rem 0 .4rem;color:var(--gold-deep)}
+.glyph-rule::before,.glyph-rule::after{content:'';flex:1;height:12px;background:var(--zz-lapis) repeat-x center}
+.glyph-rule .hiero{font-size:1.5rem}
+.eyebrow{margin:0 0 .8rem;font-size:1.6rem}
+
+/* buttons and cards */
+.cta{box-shadow:0 3px 0 var(--gold);color:#fff9ea}
+:root[data-theme=dark] .cta{color:#0b1226}
+.card{border-color:color-mix(in srgb,var(--gold) 38%,var(--surface))}
+.card.progress{border-color:color-mix(in srgb,var(--carnelian) 26%,var(--surface))}
+.card h2{font-family:var(--display)}
+.cartoon-bg{fill:color-mix(in srgb,var(--gold) 17%,var(--surface))}
+.feature{border-top:0;padding-top:1.4rem}
+.home-foot{position:relative;margin-top:3.5rem;padding:2.4rem 1.6rem 1.4rem;background:var(--side-bg);color:var(--side-ink);border-radius:8px}
+.home-foot::before{content:'';position:absolute;inset-inline:0;top:.6rem;height:12px;background:var(--zz-gold) repeat-x center}
+.home-foot a{color:var(--gold);font-weight:600}
+.home-foot .hiero{display:block;margin-top:.8rem;font-size:1.3rem;color:var(--gold)}
+.pager a{border-color:var(--line)}
+.pager a:hover{border-color:var(--gold)}
+.glyph-rule .hiero{font-size:2.3rem;color:var(--gold-deep)}
+.eyebrow{font-size:2.3rem;margin-bottom:.5rem}
+.home-foot .hiero{font-size:1.9rem}

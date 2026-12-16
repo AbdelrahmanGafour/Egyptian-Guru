@@ -8,7 +8,7 @@
 
 [English](README.md) · [العربية](README.ar.md)
 
-[**الموقع**](https://abdelrahmangafour.github.io/Egyptian-Guru/) · [المنهج](docs/ar/CURRICULUM.md) · [المعمارية](docs/ar/ARCHITECTURE.md) · [دليل المحتوى](docs/ar/CONTENT-GUIDE.md) · [المساهمة](CONTRIBUTING.md)
+[**الموقع**](https://abdelrahmangafour.github.io/Egyptian-Guru/) · [المنهج](docs/ar/CURRICULUM.md) · [المعمارية](docs/ar/ARCHITECTURE.md) · [الهوية البصرية](docs/ar/DESIGN.md) · [دليل المحتوى](docs/ar/CONTENT-GUIDE.md) · [المساهمة](CONTRIBUTING.md)
 
 ![Courses](https://img.shields.io/badge/courses-3-2b4a9b) ![Lessons](https://img.shields.io/badge/lessons-69-2f7d32) ![Quiz](https://img.shields.io/badge/quizzes-69-c2410c) ![Offline](https://img.shields.io/badge/works-offline-132238) ![Code](https://img.shields.io/badge/code-MIT-blue) ![Content](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey)
 
@@ -133,7 +133,7 @@ src/         الـ generator وكل المحتوى
   refactoring/ 14 درس refactoring
   quizzes/     أسئلة الاختبارات كنص عادي
 tools/       بيبني محرك SQL اللي بيشتغل في المتصفح (SQLite بـ WebAssembly)
-fonts/       Baloo Bhaijaan 2 و JetBrains Mono
+fonts/       Baloo Bhaijaan 2 و JetBrains Mono و Noto Sans Egyptian Hieroglyphs
 docs/        التوثيق (عربي وإنجليزي) ولقطات الشاشة
 ```
 
