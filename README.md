@@ -12,7 +12,7 @@
 
 ![Courses](https://img.shields.io/badge/courses-3-2b4a9b) ![Lessons](https://img.shields.io/badge/lessons-69-2f7d32) ![Quiz questions](https://img.shields.io/badge/quizzes-69-c2410c) ![Works offline](https://img.shields.io/badge/works-offline-132238) ![Code](https://img.shields.io/badge/code-MIT-blue) ![Content](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey)
 
-<img src="docs/screenshots/home.png" alt="Home page of Egyptian Guru" width="900">
+<img src="docs/screenshots/home-full.png" alt="Home page of Egyptian Guru: one cartoon section per course" width="900">
 
 </div>
 

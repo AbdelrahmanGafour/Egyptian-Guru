@@ -20,7 +20,8 @@ src/visuals.py + style.css   icons, scenes     │                              
 | `src/common.py` | Shared helpers: inline markup (`` `code` ``, `**bold**`, links), point lists, quiz blocks, progress buttons. |
 | `src/visuals.py` | The drawing system: the icon set, the scene renderer (problem / solution / analogy diagrams), the per-point strips, and the per-pattern emblems. |
 | `src/highlight.py` | Syntax highlighting for the PHP, Python and SQL code blocks, with no dependencies. |
-| `src/home_page.py` | The home page. |
+| `src/home_page.py` | The home page: greeting, two cards, and one cartoon section per course. |
+| `src/cartoons.py` | The three original cartoon scenes of the home page (Design Patterns, SQL, Refactoring), drawn as inline SVG with the logo mascot as the character. |
 | `src/style.css`, `src/app.js`, `src/theme.js` | Styles (light/dark, RTL), behaviour (step-by-step scenes, tabs, quiz, progress, search UI) and theme bootstrap. |
 | `tools/make_engine.py` | Bundles sql.js (SQLite as WebAssembly) with the practice database and MySQL-style helper functions into `src/assets/sqlengine.js`. |
 

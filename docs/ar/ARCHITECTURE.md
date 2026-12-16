@@ -26,7 +26,8 @@ src/visuals.py + style.css   الأيقونات والرسمات  │           
 | `src/common.py` | أدوات مشتركة: الـ markup داخل النص (`` `code` `` و`**bold**` والروابط) وقوائم النقاط وبلوكات الاختبار وأزرار التقدّم. |
 | `src/visuals.py` | نظام الرسم: مجموعة الأيقونات، ورسم الـ scenes (المشكلة والحل والتشبيه)، والشرائط الصغيرة لكل نقطة، والـ emblem لكل pattern. |
 | `src/highlight.py` | تلوين الكود (PHP و Python و SQL) من غير أي مكتبات. |
-| `src/home_page.py` | الصفحة الرئيسية. |
+| `src/home_page.py` | الصفحة الرئيسية: ترحيب وكارتين وقسم بالكارتون لكل كورس. |
+| `src/cartoons.py` | رسمات الكارتون الأصلية التلاتة في الصفحة الرئيسية (Design Patterns و SQL و Refactoring)، SVG جوه الصفحة وفيها شخصية اللوجو. |
 | `src/style.css` و`src/app.js` و`src/theme.js` | الـ styles (فاتح/داكن وRTL) والسلوك (تشغيل الـ scenes خطوة خطوة والتابات والاختبار والتقدّم وواجهة البحث) وتهيئة الثيم. |
 | `tools/make_engine.py` | بيجمّع sql.js (SQLite بـ WebAssembly) مع قاعدة بيانات التمرين ودوال مساعدة على طريقة MySQL في `src/assets/sqlengine.js`. |
 
