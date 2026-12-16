@@ -58,10 +58,18 @@ def _bubble(x, y, w, h, text, tail_x, tail_y, size=15, mono=True):
             + f'<text x="{x + w / 2}" y="{y + h / 2 + size * .35}" text-anchor="middle" direction="ltr" font-family="{fam}" font-weight="700" font-size="{size}" fill="{O}">{text}</text>')
 
 
-def _svg(body, label):
-    return (f'<svg class="cartoon" viewBox="0 0 460 320" role="img" aria-label="{label}">'
-            f'<ellipse cx="230" cy="160" rx="222" ry="150" class="cartoon-bg"/>{body}</svg>')
+def _banner(text, fill, w):
+    """Ribbon with the course name, above the scene."""
+    x = 230 - w / 2
+    return (_p(f"M{x - 22} -22L{x + 6} -22L{x + 6} -4L{x - 22} -4L{x - 10} -13Z", "#d9a24a", 3)
+            + _p(f"M{x + w + 22} -22L{x + w - 6} -22L{x + w - 6} -4L{x + w + 22} -4L{x + w + 10} -13Z", "#d9a24a", 3)
+            + _r(x, -34, w, 40, fill, 12, 3)
+            + f'<text x="230" y="-6" text-anchor="middle" direction="ltr" font-family="Baloo,sans-serif" font-weight="700" font-size="25" fill="#fff9ea" stroke="{O}" stroke-width="5" paint-order="stroke" stroke-linejoin="round">{text}</text>')
 
+
+def _svg(body, label, title="", fill=LAPIS, w=250):
+    return (f'<svg class="cartoon" viewBox="0 -48 460 368" role="img" aria-label="{label}">'
+            f'<ellipse cx="230" cy="160" rx="222" ry="150" class="cartoon-bg"/>{body}{_banner(title, fill, w) if title else ""}</svg>')
 
 
 def _capstone(cx, base_y, w, h):
@@ -98,7 +106,7 @@ def patterns(base=""):
     b.append(_star(60, 126, 11))
     b.append(_star(436, 70, 9, TURQ))
     b.append(_star(300, 20, 8, TERRA))
-    return _svg("".join(b), "رسمة كارتون: بردية فيها UML وهرم من قطع البازل")
+    return _svg("".join(b), "رسمة كارتون: بردية فيها UML وهرم من قطع البازل", "Design Patterns", LAPIS, 250)
 
 
 def sql(base=""):
@@ -137,7 +145,7 @@ def sql(base=""):
     b.append(_star(300, 24, 9, "#9af0d8"))
     b.append(_star(436, 40, 8))
     b.append(_star(150, 108, 7, TERRA))
-    return _svg("".join(b), "رسمة كارتون: برج قاعدة بيانات بقمة هرم ولوح حجري")
+    return _svg("".join(b), "رسمة كارتون: برج قاعدة بيانات بقمة هرم ولوح حجري", "SQL From Zero", MALA, 250)
 
 
 def refactoring(base=""):
@@ -167,7 +175,7 @@ def refactoring(base=""):
     b.append(_star(150, 72, 9, "#fff"))
     b.append(_star(300, 20, 10))
     b.append(_star(440, 180, 8, "#7bd88f"))
-    return _svg("".join(b), "رسمة كارتون: كود متلخبط بيتحول لهرم مترتب")
+    return _svg("".join(b), "رسمة كارتون: كود متلخبط بيتحول لهرم مترتب", "Refactoring", TERRA, 220)
 
 
 SCENES = {"patterns": patterns, "sql": sql, "refactoring": refactoring}
