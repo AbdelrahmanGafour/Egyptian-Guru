@@ -108,12 +108,11 @@ def assets():
     a = OUT / "assets"
     (a / "fonts").mkdir(parents=True, exist_ok=True)
     wanted = {
-        "fontsource-ibm-plex-sans-arabic": ["arabic-400", "arabic-600", "latin-400", "latin-600"],
-        "fontsource-readex-pro": ["arabic-600", "latin-600"],
+        "fontsource-baloo-bhaijaan-2": [f"{sub}-{w}" for sub in ("arabic", "latin") for w in (400, 600, 700)],
         "fontsource-jetbrains-mono": ["latin-400", "latin-600"],
     }
     faces = []
-    names = {"fontsource-ibm-plex-sans-arabic": "Plex Arabic", "fontsource-readex-pro": "Readex", "fontsource-jetbrains-mono": "JetMono"}
+    names = {"fontsource-baloo-bhaijaan-2": "Baloo", "fontsource-jetbrains-mono": "JetMono"}
     ranges = {"arabic": "U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F", "latin": "U+0000-00FF,U+2000-206F,U+20AC,U+2122"}
     for pkg, variants in wanted.items():
         with tarfile.open(next((ROOT / "fonts").glob(pkg + "-*.tgz"))) as tar:

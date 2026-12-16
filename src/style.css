@@ -5,9 +5,9 @@
   --smells:#c2410c;--techniques:#0369a1;
   --accent:var(--structural);
   --code-bg:#0f1b2d;--code-ink:#e6edf5;
-  --display:'Readex','Plex Arabic',system-ui,sans-serif;
-  --body:'Plex Arabic',system-ui,sans-serif;
-  --mono:'JetMono','Plex Arabic',ui-monospace,monospace;
+  --display:'Baloo',system-ui,sans-serif;
+  --body:'Baloo',system-ui,sans-serif;
+  --mono:'JetMono','Baloo',ui-monospace,monospace;
   color-scheme:light;
 }
 :root[data-theme=dark]{

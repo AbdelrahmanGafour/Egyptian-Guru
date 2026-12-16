@@ -125,7 +125,7 @@ src/         the generator and all lesson content
   refactoring/ 14 refactoring lessons
   quizzes/     quiz questions as plain text
 tools/       builds the in-browser SQL engine (SQLite as WebAssembly)
-fonts/       IBM Plex Sans Arabic, Readex Pro, JetBrains Mono
+fonts/       Baloo Bhaijaan 2, JetBrains Mono
 docs/        documentation (English and Arabic) and screenshots
 ```
 

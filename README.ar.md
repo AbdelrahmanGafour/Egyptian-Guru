@@ -133,7 +133,7 @@ src/         الـ generator وكل المحتوى
   refactoring/ 14 درس refactoring
   quizzes/     أسئلة الاختبارات كنص عادي
 tools/       بيبني محرك SQL اللي بيشتغل في المتصفح (SQLite بـ WebAssembly)
-fonts/       IBM Plex Sans Arabic و Readex Pro و JetBrains Mono
+fonts/       Baloo Bhaijaan 2 و JetBrains Mono
 docs/        التوثيق (عربي وإنجليزي) ولقطات الشاشة
 ```
 
