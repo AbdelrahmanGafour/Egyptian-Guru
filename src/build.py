@@ -138,7 +138,10 @@ def assets():
         (OUT / "sql").mkdir(exist_ok=True)
         shutil.copy(SRC / "sql" / "practice.sql", OUT / "sql" / "practice.sql")
     for extra in (SRC / "assets").glob("*") if (SRC / "assets").exists() else []:
-        shutil.copy(extra, a / extra.name)
+        if extra.is_dir():
+            shutil.copytree(extra, a / extra.name, dirs_exist_ok=True)
+        else:
+            shutil.copy(extra, a / extra.name)
 
 
 def home():

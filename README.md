@@ -144,3 +144,4 @@ Corrections, new lessons, better explanations and translations are welcome. Star
 - **Code** (the generator, scripts and styles): [MIT](LICENSE).
 - **Content** (lesson text, quizzes, illustrations, diagrams): [CC BY-NC-SA 4.0](LICENSE-CONTENT.md). Share and adapt it for non-commercial use, with credit, under the same license.
 - **Fonts** keep their own SIL Open Font License; see `site/assets/fonts/`.
+- **Language logos** come from [Devicon](https://devicon.dev) (MIT); the logos are trademarks of their owners.
