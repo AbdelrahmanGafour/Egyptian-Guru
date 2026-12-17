@@ -1,0 +1,759 @@
+=== generics#1 php
+class Box {
+    public function __construct(private mixed $value) {}
+
+    // >>> اكتب get(): بترجّع القيمة المخزّنة
+    public function get(): mixed {
+        return $this->value;
+    }
+    // <<<
+}
+@@
+echo (new Box(5))->get(), PHP_EOL;
+echo (new Box("hi"))->get(), PHP_EOL;
+=== generics#1 python
+class Box:
+    def __init__(self, value):
+        self.value = value
+
+    # >>> اكتب get(): بترجّع القيمة المخزّنة
+    def get(self):
+        return self.value
+    # <<<
+@@
+print(Box(5).get())
+print(Box("hi").get())
+=== generics#1 js
+class Box {
+  constructor(value) {
+    this.value = value;
+  }
+
+  // >>> اكتب get(): بترجّع القيمة المخزّنة
+  get() {
+    return this.value;
+  }
+  // <<<
+}
+@@
+console.log(new Box(5).get());
+console.log(new Box("hi").get());
+=== generics#1 ts
+class Box<T> {
+  value: T;
+
+  constructor(value: T) {
+    this.value = value;
+  }
+
+  // >>> اكتب get(): بترجّع القيمة المخزّنة
+  get(): T {
+    return this.value;
+  }
+  // <<<
+}
+@@
+const a = new Box<number>(5);
+const b = new Box<string>("hi");
+console.log(a.get());
+console.log(b.get());
+=== generics#1 java
+class Box<T> {
+    T value;
+
+    Box(T value) { this.value = value; }
+
+    // >>> اكتب get(): بترجّع القيمة المخزّنة
+    T get() {
+        return value;
+    }
+    // <<<
+}
+@@
+Box<Integer> a = new Box<>(5);
+Box<String> b = new Box<>("hi");
+System.out.println(a.get());
+System.out.println(b.get());
+=== generics#1 cs
+class Box<T>
+{
+    private T value;
+
+    public Box(T value) { this.value = value; }
+
+    // >>> اكتب Get(): بترجّع القيمة المخزّنة
+    public T Get()
+    {
+        return value;
+    }
+    // <<<
+}
+@@
+Box<int> a = new Box<int>(5);
+Box<string> b = new Box<string>("hi");
+Console.WriteLine(a.Get());
+Console.WriteLine(b.Get());
+=== generics#1 cpp
+template <typename T>
+class Box {
+    T value;
+
+public:
+    explicit Box(T value) : value(value) {}
+
+    // >>> اكتب get(): بترجّع القيمة المخزّنة
+    T get() const {
+        return value;
+    }
+    // <<<
+};
+@@
+Box<int> a(5);
+Box<std::string> b("hi");
+std::cout << a.get() << "\n";
+std::cout << b.get() << "\n";
+=== generics#2 php
+class Util {
+    // >>> اكتب first(a, b): بترجّع a
+    public static function first(mixed $a, mixed $b): mixed {
+        return $a;
+    }
+    // <<<
+}
+@@
+echo Util::first(1, 2), PHP_EOL;
+echo Util::first("x", "y"), PHP_EOL;
+=== generics#2 python
+class Util:
+    # >>> اكتب first(a, b): بترجّع a
+    @staticmethod
+    def first(a, b):
+        return a
+    # <<<
+@@
+print(Util.first(1, 2))
+print(Util.first("x", "y"))
+=== generics#2 js
+class Util {
+  // >>> اكتب first(a, b): بترجّع a
+  static first(a, b) {
+    return a;
+  }
+  // <<<
+}
+@@
+console.log(Util.first(1, 2));
+console.log(Util.first("x", "y"));
+=== generics#2 ts
+class Util {
+  // >>> اكتب first(a, b): بترجّع a
+  static first<T>(a: T, b: T): T {
+    return a;
+  }
+  // <<<
+}
+@@
+console.log(Util.first(1, 2));
+console.log(Util.first("x", "y"));
+=== generics#2 java
+class Util {
+    // >>> اكتب first(a, b): بترجّع a
+    static <T> T first(T a, T b) {
+        return a;
+    }
+    // <<<
+}
+@@
+System.out.println(Util.first(1, 2));
+System.out.println(Util.first("x", "y"));
+=== generics#2 cs
+static class Util
+{
+    // >>> اكتب First(a, b): بترجّع a
+    public static T First<T>(T a, T b)
+    {
+        return a;
+    }
+    // <<<
+}
+@@
+Console.WriteLine(Util.First(1, 2));
+Console.WriteLine(Util.First("x", "y"));
+=== generics#2 cpp
+class Util {
+public:
+    // >>> اكتب first(a, b): بترجّع a
+    template <typename T>
+    static T first(T a, T /*b*/) {
+        return a;
+    }
+    // <<<
+};
+@@
+std::cout << Util::first(1, 2) << "\n";
+std::cout << Util::first(std::string("x"), std::string("y")) << "\n";
+=== generics#3 php
+class Pair {
+    public function __construct(private mixed $a, private mixed $b) {}
+
+    public function first(): mixed { return $this->a; }
+
+    // >>> اكتب swap(): بترجّع Pair جديدة بعكس الترتيب
+    public function swap(): Pair {
+        return new Pair($this->b, $this->a);
+    }
+    // <<<
+}
+@@
+echo (new Pair(1, 2))->swap()->first(), PHP_EOL;
+echo (new Pair("x", "y"))->swap()->first(), PHP_EOL;
+=== generics#3 python
+class Pair:
+    def __init__(self, a, b):
+        self.a = a
+        self.b = b
+
+    def first(self):
+        return self.a
+
+    # >>> اكتب swap(): بترجّع Pair جديدة بعكس الترتيب
+    def swap(self):
+        return Pair(self.b, self.a)
+    # <<<
+@@
+print(Pair(1, 2).swap().first())
+print(Pair("x", "y").swap().first())
+=== generics#3 js
+class Pair {
+  constructor(a, b) {
+    this.a = a;
+    this.b = b;
+  }
+
+  first() { return this.a; }
+
+  // >>> اكتب swap(): بترجّع Pair جديدة بعكس الترتيب
+  swap() {
+    return new Pair(this.b, this.a);
+  }
+  // <<<
+}
+@@
+console.log(new Pair(1, 2).swap().first());
+console.log(new Pair("x", "y").swap().first());
+=== generics#3 ts
+class Pair<T> {
+  a: T;
+  b: T;
+
+  constructor(a: T, b: T) {
+    this.a = a;
+    this.b = b;
+  }
+
+  first(): T { return this.a; }
+
+  // >>> اكتب swap(): بترجّع Pair جديدة بعكس الترتيب
+  swap(): Pair<T> {
+    return new Pair<T>(this.b, this.a);
+  }
+  // <<<
+}
+@@
+console.log(new Pair<number>(1, 2).swap().first());
+console.log(new Pair<string>("x", "y").swap().first());
+=== generics#3 java
+class Pair<T> {
+    T a, b;
+
+    Pair(T a, T b) {
+        this.a = a;
+        this.b = b;
+    }
+
+    T first() { return a; }
+
+    // >>> اكتب swap(): بترجّع Pair جديدة بعكس الترتيب
+    Pair<T> swap() {
+        return new Pair<>(b, a);
+    }
+    // <<<
+}
+@@
+System.out.println(new Pair<>(1, 2).swap().first());
+System.out.println(new Pair<>("x", "y").swap().first());
+=== generics#3 cs
+class Pair<T>
+{
+    private T a, b;
+
+    public Pair(T a, T b)
+    {
+        this.a = a;
+        this.b = b;
+    }
+
+    public T First() { return a; }
+
+    // >>> اكتب Swap(): بترجّع Pair جديدة بعكس الترتيب
+    public Pair<T> Swap()
+    {
+        return new Pair<T>(b, a);
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Pair<int>(1, 2).Swap().First());
+Console.WriteLine(new Pair<string>("x", "y").Swap().First());
+=== generics#3 cpp
+template <typename T>
+class Pair {
+    T a, b;
+
+public:
+    Pair(T a, T b) : a(a), b(b) {}
+
+    T first() const { return a; }
+
+    // >>> اكتب swap(): بترجّع Pair جديدة بعكس الترتيب
+    Pair<T> swap() const {
+        return Pair<T>(b, a);
+    }
+    // <<<
+};
+@@
+std::cout << Pair<int>(1, 2).swap().first() << "\n";
+std::cout << Pair<std::string>("x", "y").swap().first() << "\n";
+=== immutability#1 php
+final class Point {
+    public function __construct(private readonly int $x, private readonly int $y) {}
+
+    public function getX(): int { return $this->x; }
+
+    // >>> اكتب moveX(dx): بترجّع Point جديدة x + dx و y زي ما هو
+    public function moveX(int $dx): Point {
+        return new Point($this->x + $dx, $this->y);
+    }
+    // <<<
+}
+@@
+$p = new Point(1, 0);
+$q = $p->moveX(3);
+echo $p->getX(), PHP_EOL;
+echo $q->getX(), PHP_EOL;
+=== immutability#1 python
+class Point:
+    def __init__(self, x, y):
+        self._x = x
+        self._y = y
+
+    def get_x(self):
+        return self._x
+
+    # >>> اكتب move_x(dx): بترجّع Point جديدة x + dx و y زي ما هو
+    def move_x(self, dx):
+        return Point(self._x + dx, self._y)
+    # <<<
+@@
+p = Point(1, 0)
+q = p.move_x(3)
+print(p.get_x())
+print(q.get_x())
+=== immutability#1 js
+class Point {
+  constructor(x, y) {
+    this._x = x;
+    this._y = y;
+    Object.freeze(this);
+  }
+
+  getX() { return this._x; }
+
+  // >>> اكتب moveX(dx): بترجّع Point جديدة x + dx و y زي ما هو
+  moveX(dx) {
+    return new Point(this._x + dx, this._y);
+  }
+  // <<<
+}
+@@
+const p = new Point(1, 0);
+const q = p.moveX(3);
+console.log(p.getX());
+console.log(q.getX());
+=== immutability#1 ts
+class Point {
+  private readonly x: number;
+  private readonly y: number;
+
+  constructor(x: number, y: number) {
+    this.x = x;
+    this.y = y;
+  }
+
+  getX(): number { return this.x; }
+
+  // >>> اكتب moveX(dx): بترجّع Point جديدة x + dx و y زي ما هو
+  moveX(dx: number): Point {
+    return new Point(this.x + dx, this.y);
+  }
+  // <<<
+}
+@@
+const p = new Point(1, 0);
+const q = p.moveX(3);
+console.log(p.getX());
+console.log(q.getX());
+=== immutability#1 java
+final class Point {
+    private final int x;
+    private final int y;
+
+    Point(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    int getX() { return x; }
+
+    // >>> اكتب moveX(dx): بترجّع Point جديدة x + dx و y زي ما هو
+    Point moveX(int dx) {
+        return new Point(x + dx, y);
+    }
+    // <<<
+}
+@@
+Point p = new Point(1, 0);
+Point q = p.moveX(3);
+System.out.println(p.getX());
+System.out.println(q.getX());
+=== immutability#1 cs
+sealed class Point
+{
+    private readonly int x;
+    private readonly int y;
+
+    public Point(int x, int y)
+    {
+        this.x = x;
+        this.y = y;
+    }
+
+    public int GetX() { return x; }
+
+    // >>> اكتب MoveX(dx): بترجّع Point جديدة x + dx و y زي ما هو
+    public Point MoveX(int dx)
+    {
+        return new Point(x + dx, y);
+    }
+    // <<<
+}
+@@
+Point p = new Point(1, 0);
+Point q = p.MoveX(3);
+Console.WriteLine(p.GetX());
+Console.WriteLine(q.GetX());
+=== immutability#1 cpp
+class Point {
+    const int x;
+    const int y;
+
+public:
+    Point(int x, int y) : x(x), y(y) {}
+
+    int getX() const { return x; }
+
+    // >>> اكتب moveX(dx): بترجّع Point جديدة x + dx و y زي ما هو
+    Point moveX(int dx) const {
+        return Point(x + dx, y);
+    }
+    // <<<
+};
+@@
+Point p(1, 0);
+Point q = p.moveX(3);
+std::cout << p.getX() << "\n";
+std::cout << q.getX() << "\n";
+=== immutability#2 php
+final class Person {
+    public function __construct(private readonly string $name, private readonly int $age) {}
+
+    public function getName(): string { return $this->name; }
+
+    // >>> اكتب withName(n): بترجّع Person جديدة باسم n ونفس العمر
+    public function withName(string $n): Person {
+        return new Person($n, $this->age);
+    }
+    // <<<
+}
+@@
+$a = new Person("Ali", 20);
+$b = $a->withName("Sara");
+echo $a->getName(), PHP_EOL;
+echo $b->getName(), PHP_EOL;
+=== immutability#2 python
+class Person:
+    def __init__(self, name, age):
+        self._name = name
+        self._age = age
+
+    def get_name(self):
+        return self._name
+
+    # >>> اكتب with_name(n): بترجّع Person جديدة باسم n ونفس العمر
+    def with_name(self, n):
+        return Person(n, self._age)
+    # <<<
+@@
+a = Person("Ali", 20)
+b = a.with_name("Sara")
+print(a.get_name())
+print(b.get_name())
+=== immutability#2 js
+class Person {
+  constructor(name, age) {
+    this._name = name;
+    this._age = age;
+    Object.freeze(this);
+  }
+
+  getName() { return this._name; }
+
+  // >>> اكتب withName(n): بترجّع Person جديدة باسم n ونفس العمر
+  withName(n) {
+    return new Person(n, this._age);
+  }
+  // <<<
+}
+@@
+const a = new Person("Ali", 20);
+const b = a.withName("Sara");
+console.log(a.getName());
+console.log(b.getName());
+=== immutability#2 ts
+class Person {
+  private readonly name: string;
+  private readonly age: number;
+
+  constructor(name: string, age: number) {
+    this.name = name;
+    this.age = age;
+  }
+
+  getName(): string { return this.name; }
+
+  // >>> اكتب withName(n): بترجّع Person جديدة باسم n ونفس العمر
+  withName(n: string): Person {
+    return new Person(n, this.age);
+  }
+  // <<<
+}
+@@
+const a = new Person("Ali", 20);
+const b = a.withName("Sara");
+console.log(a.getName());
+console.log(b.getName());
+=== immutability#2 java
+final class Person {
+    private final String name;
+    private final int age;
+
+    Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    String getName() { return name; }
+
+    // >>> اكتب withName(n): بترجّع Person جديدة باسم n ونفس العمر
+    Person withName(String n) {
+        return new Person(n, age);
+    }
+    // <<<
+}
+@@
+Person a = new Person("Ali", 20);
+Person b = a.withName("Sara");
+System.out.println(a.getName());
+System.out.println(b.getName());
+=== immutability#2 cs
+sealed class Person
+{
+    private readonly string name;
+    private readonly int age;
+
+    public Person(string name, int age)
+    {
+        this.name = name;
+        this.age = age;
+    }
+
+    public string GetName() { return name; }
+
+    // >>> اكتب WithName(n): بترجّع Person جديدة باسم n ونفس العمر
+    public Person WithName(string n)
+    {
+        return new Person(n, age);
+    }
+    // <<<
+}
+@@
+Person a = new Person("Ali", 20);
+Person b = a.WithName("Sara");
+Console.WriteLine(a.GetName());
+Console.WriteLine(b.GetName());
+=== immutability#2 cpp
+class Person {
+    const std::string name;
+    const int age;
+
+public:
+    Person(std::string name, int age) : name(name), age(age) {}
+
+    std::string getName() const { return name; }
+
+    // >>> اكتب withName(n): بترجّع Person جديدة باسم n ونفس العمر
+    Person withName(const std::string& n) const {
+        return Person(n, age);
+    }
+    // <<<
+};
+@@
+Person a("Ali", 20);
+Person b = a.withName("Sara");
+std::cout << a.getName() << "\n";
+std::cout << b.getName() << "\n";
+=== immutability#3 php
+final class Money {
+    public function __construct(private readonly int $amount) {}
+
+    public function getAmount(): int { return $this->amount; }
+
+    // >>> اكتب add(other): بترجّع Money جديدة بمجموع المبلغين
+    public function add(Money $other): Money {
+        return new Money($this->amount + $other->amount);
+    }
+    // <<<
+}
+@@
+$a = new Money(10);
+$sum = $a->add(new Money(5));
+echo $a->getAmount(), PHP_EOL;
+echo $sum->getAmount(), PHP_EOL;
+=== immutability#3 python
+class Money:
+    def __init__(self, amount):
+        self._amount = amount
+
+    def get_amount(self):
+        return self._amount
+
+    # >>> اكتب add(other): بترجّع Money جديدة بمجموع المبلغين
+    def add(self, other):
+        return Money(self._amount + other._amount)
+    # <<<
+@@
+a = Money(10)
+s = a.add(Money(5))
+print(a.get_amount())
+print(s.get_amount())
+=== immutability#3 js
+class Money {
+  constructor(amount) {
+    this._amount = amount;
+    Object.freeze(this);
+  }
+
+  getAmount() { return this._amount; }
+
+  // >>> اكتب add(other): بترجّع Money جديدة بمجموع المبلغين
+  add(other) {
+    return new Money(this._amount + other._amount);
+  }
+  // <<<
+}
+@@
+const a = new Money(10);
+const s = a.add(new Money(5));
+console.log(a.getAmount());
+console.log(s.getAmount());
+=== immutability#3 ts
+class Money {
+  private readonly amount: number;
+
+  constructor(amount: number) {
+    this.amount = amount;
+  }
+
+  getAmount(): number { return this.amount; }
+
+  // >>> اكتب add(other): بترجّع Money جديدة بمجموع المبلغين
+  add(other: Money): Money {
+    return new Money(this.amount + other.amount);
+  }
+  // <<<
+}
+@@
+const a = new Money(10);
+const s = a.add(new Money(5));
+console.log(a.getAmount());
+console.log(s.getAmount());
+=== immutability#3 java
+final class Money {
+    private final int amount;
+
+    Money(int amount) { this.amount = amount; }
+
+    int getAmount() { return amount; }
+
+    // >>> اكتب add(other): بترجّع Money جديدة بمجموع المبلغين
+    Money add(Money other) {
+        return new Money(amount + other.amount);
+    }
+    // <<<
+}
+@@
+Money a = new Money(10);
+Money s = a.add(new Money(5));
+System.out.println(a.getAmount());
+System.out.println(s.getAmount());
+=== immutability#3 cs
+sealed class Money
+{
+    private readonly int amount;
+
+    public Money(int amount) { this.amount = amount; }
+
+    public int GetAmount() { return amount; }
+
+    // >>> اكتب Add(other): بترجّع Money جديدة بمجموع المبلغين
+    public Money Add(Money other)
+    {
+        return new Money(amount + other.amount);
+    }
+    // <<<
+}
+@@
+Money a = new Money(10);
+Money s = a.Add(new Money(5));
+Console.WriteLine(a.GetAmount());
+Console.WriteLine(s.GetAmount());
+=== immutability#3 cpp
+class Money {
+    const int amount;
+
+public:
+    explicit Money(int amount) : amount(amount) {}
+
+    int getAmount() const { return amount; }
+
+    // >>> اكتب add(other): بترجّع Money جديدة بمجموع المبلغين
+    Money add(const Money& other) const {
+        return Money(amount + other.amount);
+    }
+    // <<<
+};
+@@
+Money a(10);
+Money s = a.add(Money(5));
+std::cout << a.getAmount() << "\n";
+std::cout << s.getAmount() << "\n";

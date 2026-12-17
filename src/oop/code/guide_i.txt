@@ -1,0 +1,416 @@
+=== exceptions#1 php
+class Check {
+    public static function check(int $n): void {
+        // >>> ارمي Exception برسالة "negative" لو n < 0
+        if ($n < 0) {
+            throw new Exception("negative");
+        }
+        // <<<
+    }
+}
+@@
+try {
+    Check::check(-1);
+} catch (Exception $e) {
+    echo "caught: ", $e->getMessage(), PHP_EOL;
+}
+try {
+    Check::check(1);
+    echo "ok", PHP_EOL;
+} catch (Exception $e) {
+    echo "caught: ", $e->getMessage(), PHP_EOL;
+}
+=== exceptions#1 python
+class Check:
+    @staticmethod
+    def check(n):
+        # >>> ارمي exception برسالة "negative" لو n < 0
+        if n < 0:
+            raise ValueError("negative")
+        # <<<
+@@
+try:
+    Check.check(-1)
+except ValueError as e:
+    print("caught: " + str(e))
+try:
+    Check.check(1)
+    print("ok")
+except ValueError as e:
+    print("caught: " + str(e))
+=== exceptions#1 js
+class Check {
+  static check(n) {
+    // >>> ارمي Error برسالة "negative" لو n < 0
+    if (n < 0) {
+      throw new Error("negative");
+    }
+    // <<<
+  }
+}
+@@
+try {
+  Check.check(-1);
+} catch (e) {
+  console.log("caught: " + e.message);
+}
+try {
+  Check.check(1);
+  console.log("ok");
+} catch (e) {
+  console.log("caught: " + e.message);
+}
+=== exceptions#1 ts
+class Check {
+  static check(n: number): void {
+    // >>> ارمي Error برسالة "negative" لو n < 0
+    if (n < 0) {
+      throw new Error("negative");
+    }
+    // <<<
+  }
+}
+@@
+try {
+  Check.check(-1);
+} catch (e) {
+  console.log("caught: " + (e as Error).message);
+}
+try {
+  Check.check(1);
+  console.log("ok");
+} catch (e) {
+  console.log("caught: " + (e as Error).message);
+}
+=== exceptions#1 java
+class Check {
+    static void check(int n) {
+        // >>> ارمي exception برسالة "negative" لو n < 0
+        if (n < 0) {
+            throw new IllegalArgumentException("negative");
+        }
+        // <<<
+    }
+}
+@@
+try {
+    Check.check(-1);
+} catch (IllegalArgumentException e) {
+    System.out.println("caught: " + e.getMessage());
+}
+try {
+    Check.check(1);
+    System.out.println("ok");
+} catch (IllegalArgumentException e) {
+    System.out.println("caught: " + e.getMessage());
+}
+=== exceptions#1 cs
+static class Check
+{
+    public static void Run(int n)
+    {
+        // >>> ارمي Exception برسالة "negative" لو n < 0
+        if (n < 0)
+        {
+            throw new Exception("negative");
+        }
+        // <<<
+    }
+}
+@@
+try
+{
+    Check.Run(-1);
+}
+catch (Exception e)
+{
+    Console.WriteLine("caught: " + e.Message);
+}
+try
+{
+    Check.Run(1);
+    Console.WriteLine("ok");
+}
+catch (Exception e)
+{
+    Console.WriteLine("caught: " + e.Message);
+}
+=== exceptions#1 cpp
+#include <stdexcept>
+
+class Check {
+public:
+    static void check(int n) {
+        // >>> ارمي exception برسالة "negative" لو n < 0
+        if (n < 0) {
+            throw std::runtime_error("negative");
+        }
+        // <<<
+    }
+};
+@@
+try {
+    Check::check(-1);
+} catch (const std::exception& e) {
+    std::cout << "caught: " << e.what() << "\n";
+}
+try {
+    Check::check(1);
+    std::cout << "ok\n";
+} catch (const std::exception& e) {
+    std::cout << "caught: " << e.what() << "\n";
+}
+=== exceptions#2 php
+class Job {
+    public static function risky(): void {
+        throw new Exception("boom");
+    }
+}
+@@
+try {
+    Job::risky();
+} catch (Exception $e) {
+    echo "caught", PHP_EOL;
+}
+// >>> أضف finally تطبع "done"
+finally {
+    echo "done", PHP_EOL;
+}
+// <<<
+=== exceptions#2 python
+class Job:
+    @staticmethod
+    def risky():
+        raise ValueError("boom")
+@@
+try:
+    Job.risky()
+except ValueError:
+    print("caught")
+# >>> أضف finally تطبع "done"
+finally:
+    print("done")
+# <<<
+=== exceptions#2 js
+class Job {
+  static risky() {
+    throw new Error("boom");
+  }
+}
+@@
+try {
+  Job.risky();
+} catch (e) {
+  console.log("caught");
+}
+// >>> أضف finally تطبع "done"
+finally {
+  console.log("done");
+}
+// <<<
+=== exceptions#2 ts
+class Job {
+  static risky(): void {
+    throw new Error("boom");
+  }
+}
+@@
+try {
+  Job.risky();
+} catch (e) {
+  console.log("caught");
+}
+// >>> أضف finally تطبع "done"
+finally {
+  console.log("done");
+}
+// <<<
+=== exceptions#2 java
+class Job {
+    static void risky() {
+        throw new IllegalStateException("boom");
+    }
+}
+@@
+try {
+    Job.risky();
+} catch (IllegalStateException e) {
+    System.out.println("caught");
+}
+// >>> أضف finally تطبع "done"
+finally {
+    System.out.println("done");
+}
+// <<<
+=== exceptions#2 cs
+static class Job
+{
+    public static void Risky()
+    {
+        throw new Exception("boom");
+    }
+}
+@@
+try
+{
+    Job.Risky();
+}
+catch (Exception)
+{
+    Console.WriteLine("caught");
+}
+// >>> أضف finally تطبع "done"
+finally
+{
+    Console.WriteLine("done");
+}
+// <<<
+=== exceptions#2 cpp
+#include <stdexcept>
+
+class Job {
+public:
+    static void risky() {
+        throw std::runtime_error("boom");
+    }
+};
+@@
+try {
+    Job::risky();
+} catch (const std::exception&) {
+    std::cout << "caught\n";
+}
+// >>> مفيش finally في C++: اطبع "done" بعد الـ catch
+std::cout << "done\n";
+// <<<
+=== exceptions#3 php
+// >>> عرّف AppError ترث من Exception
+class AppError extends Exception {}
+// <<<
+
+class Job {
+    public static function run(): void {
+        throw new AppError("custom");
+    }
+}
+@@
+try {
+    Job::run();
+} catch (AppError $e) {
+    echo "app: ", $e->getMessage(), PHP_EOL;
+}
+=== exceptions#3 python
+# >>> عرّف AppError ترث من Exception
+class AppError(Exception):
+    pass
+# <<<
+
+class Job:
+    @staticmethod
+    def run():
+        raise AppError("custom")
+@@
+try:
+    Job.run()
+except AppError as e:
+    print("app: " + str(e))
+=== exceptions#3 js
+// >>> عرّف AppError ترث من Error
+class AppError extends Error {}
+// <<<
+
+class Job {
+  static run() {
+    throw new AppError("custom");
+  }
+}
+@@
+try {
+  Job.run();
+} catch (e) {
+  if (e instanceof AppError) {
+    console.log("app: " + e.message);
+  }
+}
+=== exceptions#3 ts
+// >>> عرّف AppError ترث من Error
+class AppError extends Error {}
+// <<<
+
+class Job {
+  static run(): void {
+    throw new AppError("custom");
+  }
+}
+@@
+try {
+  Job.run();
+} catch (e) {
+  if (e instanceof AppError) {
+    console.log("app: " + e.message);
+  }
+}
+=== exceptions#3 java
+// >>> عرّف AppError ترث من RuntimeException وتمرّر الرسالة للأب
+class AppError extends RuntimeException {
+    AppError(String msg) { super(msg); }
+}
+// <<<
+
+class Job {
+    static void run() {
+        throw new AppError("custom");
+    }
+}
+@@
+try {
+    Job.run();
+} catch (AppError e) {
+    System.out.println("app: " + e.getMessage());
+}
+=== exceptions#3 cs
+// >>> عرّف AppError ترث من Exception وتمرّر الرسالة للأب
+class AppError : Exception
+{
+    public AppError(string msg) : base(msg) {}
+}
+// <<<
+
+static class Job
+{
+    public static void Run()
+    {
+        throw new AppError("custom");
+    }
+}
+@@
+try
+{
+    Job.Run();
+}
+catch (AppError e)
+{
+    Console.WriteLine("app: " + e.Message);
+}
+=== exceptions#3 cpp
+#include <stdexcept>
+
+// >>> عرّف AppError ترث من runtime_error وتمرّر الرسالة للأب
+class AppError : public std::runtime_error {
+public:
+    explicit AppError(const std::string& msg) : std::runtime_error(msg) {}
+};
+// <<<
+
+class Job {
+public:
+    static void run() {
+        throw AppError("custom");
+    }
+};
+@@
+try {
+    Job::run();
+} catch (const AppError& e) {
+    std::cout << "app: " << e.what() << "\n";
+}

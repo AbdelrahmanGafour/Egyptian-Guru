@@ -1,0 +1,852 @@
+=== overriding#1 php
+class Animal {
+    public function sound(): string { return "..."; }
+}
+
+class Cat extends Animal {
+    // >>> اكتب sound(): بترجّع "meow"
+    public function sound(): string {
+        return "meow";
+    }
+    // <<<
+}
+@@
+echo (new Cat())->sound(), PHP_EOL;
+=== overriding#1 python
+class Animal:
+    def sound(self):
+        return "..."
+
+class Cat(Animal):
+    # >>> اكتب sound(): بترجّع "meow"
+    def sound(self):
+        return "meow"
+    # <<<
+@@
+print(Cat().sound())
+=== overriding#1 js
+class Animal {
+  sound() { return "..."; }
+}
+
+class Cat extends Animal {
+  // >>> اكتب sound(): بترجّع "meow"
+  sound() {
+    return "meow";
+  }
+  // <<<
+}
+@@
+console.log(new Cat().sound());
+=== overriding#1 ts
+class Animal {
+  sound(): string { return "..."; }
+}
+
+class Cat extends Animal {
+  // >>> اكتب sound(): بترجّع "meow"
+  sound(): string {
+    return "meow";
+  }
+  // <<<
+}
+@@
+console.log(new Cat().sound());
+=== overriding#1 java
+class Animal {
+    String sound() { return "..."; }
+}
+
+class Cat extends Animal {
+    // >>> اكتب sound(): بترجّع "meow"
+    @Override
+    String sound() {
+        return "meow";
+    }
+    // <<<
+}
+@@
+System.out.println(new Cat().sound());
+=== overriding#1 cs
+class Animal
+{
+    public virtual string Sound() { return "..."; }
+}
+
+class Cat : Animal
+{
+    // >>> اكتب Sound(): بترجّع "meow"
+    public override string Sound()
+    {
+        return "meow";
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Cat().Sound());
+=== overriding#1 cpp
+class Animal {
+public:
+    virtual ~Animal() = default;
+    virtual std::string sound() const { return "..."; }
+};
+
+class Cat : public Animal {
+public:
+    // >>> اكتب sound(): بترجّع "meow"
+    std::string sound() const override {
+        return "meow";
+    }
+    // <<<
+};
+@@
+std::cout << Cat().sound() << "\n";
+=== overriding#2 php
+class Animal {
+    public function sound(): string { return "..."; }
+}
+
+class Dog extends Animal {
+    // >>> اكتب sound(): بترجّع "woof"
+    public function sound(): string {
+        return "woof";
+    }
+    // <<<
+}
+@@
+$a = new Animal();
+echo $a->sound(), PHP_EOL;
+$a = new Dog();
+echo $a->sound(), PHP_EOL;
+=== overriding#2 python
+class Animal:
+    def sound(self):
+        return "..."
+
+class Dog(Animal):
+    # >>> اكتب sound(): بترجّع "woof"
+    def sound(self):
+        return "woof"
+    # <<<
+@@
+a = Animal()
+print(a.sound())
+a = Dog()
+print(a.sound())
+=== overriding#2 js
+class Animal {
+  sound() { return "..."; }
+}
+
+class Dog extends Animal {
+  // >>> اكتب sound(): بترجّع "woof"
+  sound() {
+    return "woof";
+  }
+  // <<<
+}
+@@
+let a = new Animal();
+console.log(a.sound());
+a = new Dog();
+console.log(a.sound());
+=== overriding#2 ts
+class Animal {
+  sound(): string { return "..."; }
+}
+
+class Dog extends Animal {
+  // >>> اكتب sound(): بترجّع "woof"
+  sound(): string {
+    return "woof";
+  }
+  // <<<
+}
+@@
+let a: Animal = new Animal();
+console.log(a.sound());
+a = new Dog();
+console.log(a.sound());
+=== overriding#2 java
+class Animal {
+    String sound() { return "..."; }
+}
+
+class Dog extends Animal {
+    // >>> اكتب sound(): بترجّع "woof"
+    @Override
+    String sound() {
+        return "woof";
+    }
+    // <<<
+}
+@@
+Animal a = new Animal();
+System.out.println(a.sound());
+a = new Dog();
+System.out.println(a.sound());
+=== overriding#2 cs
+class Animal
+{
+    public virtual string Sound() { return "..."; }
+}
+
+class Dog : Animal
+{
+    // >>> اكتب Sound(): بترجّع "woof"
+    public override string Sound()
+    {
+        return "woof";
+    }
+    // <<<
+}
+@@
+Animal a = new Animal();
+Console.WriteLine(a.Sound());
+a = new Dog();
+Console.WriteLine(a.Sound());
+=== overriding#2 cpp
+class Animal {
+public:
+    virtual ~Animal() = default;
+    virtual std::string sound() const { return "..."; }
+};
+
+class Dog : public Animal {
+public:
+    // >>> اكتب sound(): بترجّع "woof"
+    std::string sound() const override {
+        return "woof";
+    }
+    // <<<
+};
+@@
+Animal a;
+const Animal& r1 = a;
+std::cout << r1.sound() << "\n";
+Dog d;
+const Animal& r2 = d;
+std::cout << r2.sound() << "\n";
+=== overriding#3 php
+class Logger {
+    public function format(string $msg): string { return $msg; }
+}
+
+class TimeLogger extends Logger {
+    // >>> اكتب format(msg): "[12:00] " زائد نتيجة الأب
+    public function format(string $msg): string {
+        return "[12:00] " . parent::format($msg);
+    }
+    // <<<
+}
+@@
+echo (new TimeLogger())->format("hi"), PHP_EOL;
+=== overriding#3 python
+class Logger:
+    def format(self, msg):
+        return msg
+
+class TimeLogger(Logger):
+    # >>> اكتب format(msg): "[12:00] " زائد نتيجة الأب
+    def format(self, msg):
+        return "[12:00] " + super().format(msg)
+    # <<<
+@@
+print(TimeLogger().format("hi"))
+=== overriding#3 js
+class Logger {
+  format(msg) { return msg; }
+}
+
+class TimeLogger extends Logger {
+  // >>> اكتب format(msg): "[12:00] " زائد نتيجة الأب
+  format(msg) {
+    return "[12:00] " + super.format(msg);
+  }
+  // <<<
+}
+@@
+console.log(new TimeLogger().format("hi"));
+=== overriding#3 ts
+class Logger {
+  format(msg: string): string { return msg; }
+}
+
+class TimeLogger extends Logger {
+  // >>> اكتب format(msg): "[12:00] " زائد نتيجة الأب
+  format(msg: string): string {
+    return "[12:00] " + super.format(msg);
+  }
+  // <<<
+}
+@@
+console.log(new TimeLogger().format("hi"));
+=== overriding#3 java
+class Logger {
+    String format(String msg) { return msg; }
+}
+
+class TimeLogger extends Logger {
+    // >>> اكتب format(msg): "[12:00] " زائد نتيجة الأب
+    @Override
+    String format(String msg) {
+        return "[12:00] " + super.format(msg);
+    }
+    // <<<
+}
+@@
+System.out.println(new TimeLogger().format("hi"));
+=== overriding#3 cs
+class Logger
+{
+    public virtual string Format(string msg) { return msg; }
+}
+
+class TimeLogger : Logger
+{
+    // >>> اكتب Format(msg): "[12:00] " زائد نتيجة الأب
+    public override string Format(string msg)
+    {
+        return "[12:00] " + base.Format(msg);
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new TimeLogger().Format("hi"));
+=== overriding#3 cpp
+class Logger {
+public:
+    virtual ~Logger() = default;
+    virtual std::string format(const std::string& msg) const { return msg; }
+};
+
+class TimeLogger : public Logger {
+public:
+    // >>> اكتب format(msg): "[12:00] " زائد نتيجة الأب
+    std::string format(const std::string& msg) const override {
+        return "[12:00] " + Logger::format(msg);
+    }
+    // <<<
+};
+@@
+std::cout << TimeLogger().format("hi") << "\n";
+=== overloading#1 php
+class Calc {
+    public function add(int $a, int $b): int { return $a + $b; }
+}
+class Calc3 extends Calc {
+    // >>> اكتب add: تاخد a و b وc اختياري (الافتراضي 0)
+    public function add(int $a, int $b, int $c = 0): int {
+        return $a + $b + $c;
+    }
+    // <<<
+}
+@@
+$c = new Calc3();
+echo $c->add(1, 2), PHP_EOL;
+echo $c->add(1, 2, 3), PHP_EOL;
+=== overloading#1 python
+class Calc:
+    # >>> اكتب add: تاخد a و b وc اختياري (الافتراضي 0)
+    def add(self, a, b, c=0):
+        return a + b + c
+    # <<<
+@@
+c = Calc()
+print(c.add(1, 2))
+print(c.add(1, 2, 3))
+=== overloading#1 js
+class Calc {
+  // >>> اكتب add: تاخد a و b وc اختياري (الافتراضي 0)
+  add(a, b, c = 0) {
+    return a + b + c;
+  }
+  // <<<
+}
+@@
+const c = new Calc();
+console.log(c.add(1, 2));
+console.log(c.add(1, 2, 3));
+=== overloading#1 ts
+class Calc {
+  // >>> اكتب add: تاخد a و b وc اختياري (الافتراضي 0)
+  add(a: number, b: number, c: number = 0): number {
+    return a + b + c;
+  }
+  // <<<
+}
+@@
+const c = new Calc();
+console.log(c.add(1, 2));
+console.log(c.add(1, 2, 3));
+=== overloading#1 java
+class Calc {
+    int add(int a, int b) { return a + b; }
+
+    // >>> اكتب نسخة add اللي بتاخد 3 أرقام
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+    // <<<
+}
+@@
+Calc c = new Calc();
+System.out.println(c.add(1, 2));
+System.out.println(c.add(1, 2, 3));
+=== overloading#1 cs
+class Calc
+{
+    public int Add(int a, int b) { return a + b; }
+
+    // >>> اكتب نسخة Add اللي بتاخد 3 أرقام
+    public int Add(int a, int b, int c)
+    {
+        return a + b + c;
+    }
+    // <<<
+}
+@@
+Calc c = new Calc();
+Console.WriteLine(c.Add(1, 2));
+Console.WriteLine(c.Add(1, 2, 3));
+=== overloading#1 cpp
+class Calc {
+public:
+    int add(int a, int b) const { return a + b; }
+
+    // >>> اكتب نسخة add اللي بتاخد 3 أرقام
+    int add(int a, int b, int c) const {
+        return a + b + c;
+    }
+    // <<<
+};
+@@
+Calc c;
+std::cout << c.add(1, 2) << "\n";
+std::cout << c.add(1, 2, 3) << "\n";
+=== overloading#2 php
+class Show {
+    public function describe(int|string $x): string {
+        if (is_int($x)) {
+            return "number: " . $x;
+        }
+        // >>> اكتب حالة النص: بترجّع "text: " زائد النص
+        return "text: " . $x;
+        // <<<
+    }
+}
+@@
+$s = new Show();
+echo $s->describe(5), PHP_EOL;
+echo $s->describe("hi"), PHP_EOL;
+=== overloading#2 python
+class Show:
+    def describe(self, x):
+        if isinstance(x, int):
+            return "number: " + str(x)
+        # >>> اكتب حالة النص: بترجّع "text: " زائد النص
+        return "text: " + x
+        # <<<
+@@
+s = Show()
+print(s.describe(5))
+print(s.describe("hi"))
+=== overloading#2 js
+class Show {
+  describe(x) {
+    if (typeof x === "number") {
+      return "number: " + x;
+    }
+    // >>> اكتب حالة النص: بترجّع "text: " زائد النص
+    return "text: " + x;
+    // <<<
+  }
+}
+@@
+const s = new Show();
+console.log(s.describe(5));
+console.log(s.describe("hi"));
+=== overloading#2 ts
+class Show {
+  describe(x: number | string): string {
+    if (typeof x === "number") {
+      return "number: " + x;
+    }
+    // >>> اكتب حالة النص: بترجّع "text: " زائد النص
+    return "text: " + x;
+    // <<<
+  }
+}
+@@
+const s = new Show();
+console.log(s.describe(5));
+console.log(s.describe("hi"));
+=== overloading#2 java
+class Show {
+    String describe(int n) { return "number: " + n; }
+
+    // >>> اكتب نسخة describe اللي بتاخد String
+    String describe(String t) {
+        return "text: " + t;
+    }
+    // <<<
+}
+@@
+Show s = new Show();
+System.out.println(s.describe(5));
+System.out.println(s.describe("hi"));
+=== overloading#2 cs
+class Show
+{
+    public string Describe(int n) { return "number: " + n; }
+
+    // >>> اكتب نسخة Describe اللي بتاخد string
+    public string Describe(string t)
+    {
+        return "text: " + t;
+    }
+    // <<<
+}
+@@
+Show s = new Show();
+Console.WriteLine(s.Describe(5));
+Console.WriteLine(s.Describe("hi"));
+=== overloading#2 cpp
+class Show {
+public:
+    std::string describe(int n) const { return "number: " + std::to_string(n); }
+
+    // >>> اكتب نسخة describe اللي بتاخد string
+    std::string describe(const std::string& t) const {
+        return "text: " + t;
+    }
+    // <<<
+};
+@@
+Show s;
+std::cout << s.describe(5) << "\n";
+std::cout << s.describe(std::string("hi")) << "\n";
+=== overloading#3 php
+class Hello {
+    // >>> اكتب greet: الاسم اختياري والافتراضي "guest"
+    public function greet(string $name = "guest"): string {
+        return "hello " . $name;
+    }
+    // <<<
+}
+@@
+$h = new Hello();
+echo $h->greet("Ali"), PHP_EOL;
+echo $h->greet(), PHP_EOL;
+=== overloading#3 python
+class Hello:
+    # >>> اكتب greet: الاسم اختياري والافتراضي "guest"
+    def greet(self, name="guest"):
+        return "hello " + name
+    # <<<
+@@
+h = Hello()
+print(h.greet("Ali"))
+print(h.greet())
+=== overloading#3 js
+class Hello {
+  // >>> اكتب greet: الاسم اختياري والافتراضي "guest"
+  greet(name = "guest") {
+    return "hello " + name;
+  }
+  // <<<
+}
+@@
+const h = new Hello();
+console.log(h.greet("Ali"));
+console.log(h.greet());
+=== overloading#3 ts
+class Hello {
+  // >>> اكتب greet: الاسم اختياري والافتراضي "guest"
+  greet(name: string = "guest"): string {
+    return "hello " + name;
+  }
+  // <<<
+}
+@@
+const h = new Hello();
+console.log(h.greet("Ali"));
+console.log(h.greet());
+=== overloading#3 java
+class Hello {
+    String greet(String name) { return "hello " + name; }
+
+    // >>> اكتب greet() من غير parameters: تنده النسخة التانية بـ "guest"
+    String greet() {
+        return greet("guest");
+    }
+    // <<<
+}
+@@
+Hello h = new Hello();
+System.out.println(h.greet("Ali"));
+System.out.println(h.greet());
+=== overloading#3 cs
+class Hello
+{
+    // >>> اكتب Greet: الاسم اختياري والافتراضي "guest"
+    public string Greet(string name = "guest")
+    {
+        return "hello " + name;
+    }
+    // <<<
+}
+@@
+Hello h = new Hello();
+Console.WriteLine(h.Greet("Ali"));
+Console.WriteLine(h.Greet());
+=== overloading#3 cpp
+class Hello {
+public:
+    // >>> اكتب greet: الاسم اختياري والافتراضي "guest"
+    std::string greet(const std::string& name = "guest") const {
+        return "hello " + name;
+    }
+    // <<<
+};
+@@
+Hello h;
+std::cout << h.greet("Ali") << "\n";
+std::cout << h.greet() << "\n";
+=== abstraction#1 php
+class Car {
+    // >>> اكتب start(): بترجّع "engine on"
+    public function start(): string {
+        return "engine on";
+    }
+    // <<<
+}
+@@
+echo (new Car())->start(), PHP_EOL;
+=== abstraction#1 python
+class Car:
+    # >>> اكتب start(): بترجّع "engine on"
+    def start(self):
+        return "engine on"
+    # <<<
+@@
+print(Car().start())
+=== abstraction#1 js
+class Car {
+  // >>> اكتب start(): بترجّع "engine on"
+  start() {
+    return "engine on";
+  }
+  // <<<
+}
+@@
+console.log(new Car().start());
+=== abstraction#1 ts
+class Car {
+  // >>> اكتب start(): بترجّع "engine on"
+  start(): string {
+    return "engine on";
+  }
+  // <<<
+}
+@@
+console.log(new Car().start());
+=== abstraction#1 java
+class Car {
+    // >>> اكتب start(): بترجّع "engine on"
+    String start() {
+        return "engine on";
+    }
+    // <<<
+}
+@@
+System.out.println(new Car().start());
+=== abstraction#1 cs
+class Car
+{
+    // >>> اكتب Start(): بترجّع "engine on"
+    public string Start()
+    {
+        return "engine on";
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Car().Start());
+=== abstraction#1 cpp
+class Car {
+public:
+    // >>> اكتب start(): بترجّع "engine on"
+    std::string start() const {
+        return "engine on";
+    }
+    // <<<
+};
+@@
+std::cout << Car().start() << "\n";
+=== abstraction#2 php
+class Coffee {
+    private function grind(): string { return "ground"; }
+    private function brew(): string { return "brewed"; }
+
+    // >>> اكتب make(): بترجّع grind() + "+" + brew()
+    public function make(): string {
+        return $this->grind() . "+" . $this->brew();
+    }
+    // <<<
+}
+@@
+echo (new Coffee())->make(), PHP_EOL;
+=== abstraction#2 python
+class Coffee:
+    def _grind(self):
+        return "ground"
+
+    def _brew(self):
+        return "brewed"
+
+    # >>> اكتب make(): بترجّع grind() + "+" + brew()
+    def make(self):
+        return self._grind() + "+" + self._brew()
+    # <<<
+@@
+print(Coffee().make())
+=== abstraction#2 js
+class Coffee {
+  #grind() { return "ground"; }
+  #brew() { return "brewed"; }
+
+  // >>> اكتب make(): بترجّع grind() + "+" + brew()
+  make() {
+    return this.#grind() + "+" + this.#brew();
+  }
+  // <<<
+}
+@@
+console.log(new Coffee().make());
+=== abstraction#2 ts
+class Coffee {
+  private grind(): string { return "ground"; }
+  private brew(): string { return "brewed"; }
+
+  // >>> اكتب make(): بترجّع grind() + "+" + brew()
+  make(): string {
+    return this.grind() + "+" + this.brew();
+  }
+  // <<<
+}
+@@
+console.log(new Coffee().make());
+=== abstraction#2 java
+class Coffee {
+    private String grind() { return "ground"; }
+    private String brew() { return "brewed"; }
+
+    // >>> اكتب make(): بترجّع grind() + "+" + brew()
+    String make() {
+        return grind() + "+" + brew();
+    }
+    // <<<
+}
+@@
+System.out.println(new Coffee().make());
+=== abstraction#2 cs
+class Coffee
+{
+    private string Grind() { return "ground"; }
+    private string Brew() { return "brewed"; }
+
+    // >>> اكتب Make(): بترجّع Grind() + "+" + Brew()
+    public string Make()
+    {
+        return Grind() + "+" + Brew();
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Coffee().Make());
+=== abstraction#2 cpp
+class Coffee {
+    std::string grind() const { return "ground"; }
+    std::string brew() const { return "brewed"; }
+
+public:
+    // >>> اكتب make(): بترجّع grind() + "+" + brew()
+    std::string make() const {
+        return grind() + "+" + brew();
+    }
+    // <<<
+};
+@@
+std::cout << Coffee().make() << "\n";
+=== abstraction#3 php
+class Notifier {
+    // >>> اكتب send(msg): بترجّع "email: " زائد الرسالة
+    public function send(string $msg): string {
+        return "email: " . $msg;
+    }
+    // <<<
+}
+@@
+echo (new Notifier())->send("hi"), PHP_EOL;
+=== abstraction#3 python
+class Notifier:
+    # >>> اكتب send(msg): بترجّع "email: " زائد الرسالة
+    def send(self, msg):
+        return "email: " + msg
+    # <<<
+@@
+print(Notifier().send("hi"))
+=== abstraction#3 js
+class Notifier {
+  // >>> اكتب send(msg): بترجّع "email: " زائد الرسالة
+  send(msg) {
+    return "email: " + msg;
+  }
+  // <<<
+}
+@@
+console.log(new Notifier().send("hi"));
+=== abstraction#3 ts
+class Notifier {
+  // >>> اكتب send(msg): بترجّع "email: " زائد الرسالة
+  send(msg: string): string {
+    return "email: " + msg;
+  }
+  // <<<
+}
+@@
+console.log(new Notifier().send("hi"));
+=== abstraction#3 java
+class Notifier {
+    // >>> اكتب send(msg): بترجّع "email: " زائد الرسالة
+    String send(String msg) {
+        return "email: " + msg;
+    }
+    // <<<
+}
+@@
+System.out.println(new Notifier().send("hi"));
+=== abstraction#3 cs
+class Notifier
+{
+    // >>> اكتب Send(msg): بترجّع "email: " زائد الرسالة
+    public string Send(string msg)
+    {
+        return "email: " + msg;
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Notifier().Send("hi"));
+=== abstraction#3 cpp
+class Notifier {
+public:
+    // >>> اكتب send(msg): بترجّع "email: " زائد الرسالة
+    std::string send(const std::string& msg) const {
+        return "email: " + msg;
+    }
+    // <<<
+};
+@@
+std::cout << Notifier().send("hi") << "\n";

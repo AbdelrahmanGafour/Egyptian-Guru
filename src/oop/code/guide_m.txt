@@ -1,0 +1,845 @@
+=== isp#1 php
+interface Printable { public function print(): string; }
+interface Scannable { public function scan(): string; }
+
+class SimplePrinter implements Printable {
+    // >>> اكتب print(): بترجّع "printing"
+    public function print(): string {
+        return "printing";
+    }
+    // <<<
+}
+@@
+echo (new SimplePrinter())->print(), PHP_EOL;
+=== isp#1 python
+class SimplePrinter:
+    # >>> اكتب print(): بترجّع "printing"
+    def print(self):
+        return "printing"
+    # <<<
+@@
+print(SimplePrinter().print())
+=== isp#1 js
+class SimplePrinter {
+  // >>> اكتب print(): بترجّع "printing"
+  print() {
+    return "printing";
+  }
+  // <<<
+}
+@@
+console.log(new SimplePrinter().print());
+=== isp#1 ts
+interface Printable { print(): string; }
+interface Scannable { scan(): string; }
+
+class SimplePrinter implements Printable {
+  // >>> اكتب print(): بترجّع "printing"
+  print(): string {
+    return "printing";
+  }
+  // <<<
+}
+@@
+console.log(new SimplePrinter().print());
+=== isp#1 java
+interface Printable { String print(); }
+interface Scannable { String scan(); }
+
+class SimplePrinter implements Printable {
+    // >>> اكتب print(): بترجّع "printing"
+    public String print() {
+        return "printing";
+    }
+    // <<<
+}
+@@
+System.out.println(new SimplePrinter().print());
+=== isp#1 cs
+interface IPrintable { string Print(); }
+interface IScannable { string Scan(); }
+
+class SimplePrinter : IPrintable
+{
+    // >>> اكتب Print(): بترجّع "printing"
+    public string Print()
+    {
+        return "printing";
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new SimplePrinter().Print());
+=== isp#1 cpp
+class Printable {
+public:
+    virtual ~Printable() = default;
+    virtual std::string print() const = 0;
+};
+
+class Scannable {
+public:
+    virtual ~Scannable() = default;
+    virtual std::string scan() const = 0;
+};
+
+class SimplePrinter : public Printable {
+public:
+    // >>> اكتب print(): بترجّع "printing"
+    std::string print() const override {
+        return "printing";
+    }
+    // <<<
+};
+@@
+std::cout << SimplePrinter().print() << "\n";
+=== isp#2 php
+interface Printable { public function print(): string; }
+interface Scannable { public function scan(): string; }
+
+class MultiDevice implements Printable, Scannable {
+    public function print(): string { return "printing"; }
+
+    // >>> اكتب scan(): بترجّع "scanning"
+    public function scan(): string {
+        return "scanning";
+    }
+    // <<<
+}
+@@
+$d = new MultiDevice();
+echo $d->print(), PHP_EOL;
+echo $d->scan(), PHP_EOL;
+=== isp#2 python
+class MultiDevice:
+    def print(self):
+        return "printing"
+
+    # >>> اكتب scan(): بترجّع "scanning"
+    def scan(self):
+        return "scanning"
+    # <<<
+@@
+d = MultiDevice()
+print(d.print())
+print(d.scan())
+=== isp#2 js
+class MultiDevice {
+  print() { return "printing"; }
+
+  // >>> اكتب scan(): بترجّع "scanning"
+  scan() {
+    return "scanning";
+  }
+  // <<<
+}
+@@
+const d = new MultiDevice();
+console.log(d.print());
+console.log(d.scan());
+=== isp#2 ts
+interface Printable { print(): string; }
+interface Scannable { scan(): string; }
+
+class MultiDevice implements Printable, Scannable {
+  print(): string { return "printing"; }
+
+  // >>> اكتب scan(): بترجّع "scanning"
+  scan(): string {
+    return "scanning";
+  }
+  // <<<
+}
+@@
+const d = new MultiDevice();
+console.log(d.print());
+console.log(d.scan());
+=== isp#2 java
+interface Printable { String print(); }
+interface Scannable { String scan(); }
+
+class MultiDevice implements Printable, Scannable {
+    public String print() { return "printing"; }
+
+    // >>> اكتب scan(): بترجّع "scanning"
+    public String scan() {
+        return "scanning";
+    }
+    // <<<
+}
+@@
+MultiDevice d = new MultiDevice();
+System.out.println(d.print());
+System.out.println(d.scan());
+=== isp#2 cs
+interface IPrintable { string Print(); }
+interface IScannable { string Scan(); }
+
+class MultiDevice : IPrintable, IScannable
+{
+    public string Print() { return "printing"; }
+
+    // >>> اكتب Scan(): بترجّع "scanning"
+    public string Scan()
+    {
+        return "scanning";
+    }
+    // <<<
+}
+@@
+MultiDevice d = new MultiDevice();
+Console.WriteLine(d.Print());
+Console.WriteLine(d.Scan());
+=== isp#2 cpp
+class Printable {
+public:
+    virtual ~Printable() = default;
+    virtual std::string print() const = 0;
+};
+
+class Scannable {
+public:
+    virtual ~Scannable() = default;
+    virtual std::string scan() const = 0;
+};
+
+class MultiDevice : public Printable, public Scannable {
+public:
+    std::string print() const override { return "printing"; }
+
+    // >>> اكتب scan(): بترجّع "scanning"
+    std::string scan() const override {
+        return "scanning";
+    }
+    // <<<
+};
+@@
+MultiDevice d;
+std::cout << d.print() << "\n";
+std::cout << d.scan() << "\n";
+=== isp#3 php
+interface Printable { public function print(): string; }
+
+class SimplePrinter implements Printable {
+    public function print(): string { return "printing"; }
+}
+
+class MultiDevice implements Printable {
+    public function print(): string { return "printing"; }
+    public function scan(): string { return "scanning"; }
+}
+
+class Office {
+    // >>> اكتب run(p): بترجّع نتيجة p.print()
+    public static function run(Printable $p): string {
+        return $p->print();
+    }
+    // <<<
+}
+@@
+echo Office::run(new SimplePrinter()), PHP_EOL;
+echo Office::run(new MultiDevice()), PHP_EOL;
+=== isp#3 python
+class SimplePrinter:
+    def print(self):
+        return "printing"
+
+class MultiDevice:
+    def print(self):
+        return "printing"
+
+    def scan(self):
+        return "scanning"
+
+class Office:
+    # >>> اكتب run(p): بترجّع نتيجة p.print()
+    @staticmethod
+    def run(p):
+        return p.print()
+    # <<<
+@@
+print(Office.run(SimplePrinter()))
+print(Office.run(MultiDevice()))
+=== isp#3 js
+class SimplePrinter {
+  print() { return "printing"; }
+}
+
+class MultiDevice {
+  print() { return "printing"; }
+  scan() { return "scanning"; }
+}
+
+class Office {
+  // >>> اكتب run(p): بترجّع نتيجة p.print()
+  static run(p) {
+    return p.print();
+  }
+  // <<<
+}
+@@
+console.log(Office.run(new SimplePrinter()));
+console.log(Office.run(new MultiDevice()));
+=== isp#3 ts
+interface Printable { print(): string; }
+
+class SimplePrinter implements Printable {
+  print(): string { return "printing"; }
+}
+
+class MultiDevice implements Printable {
+  print(): string { return "printing"; }
+  scan(): string { return "scanning"; }
+}
+
+class Office {
+  // >>> اكتب run(p): بترجّع نتيجة p.print()
+  static run(p: Printable): string {
+    return p.print();
+  }
+  // <<<
+}
+@@
+console.log(Office.run(new SimplePrinter()));
+console.log(Office.run(new MultiDevice()));
+=== isp#3 java
+interface Printable { String print(); }
+
+class SimplePrinter implements Printable {
+    public String print() { return "printing"; }
+}
+
+class MultiDevice implements Printable {
+    public String print() { return "printing"; }
+    public String scan() { return "scanning"; }
+}
+
+class Office {
+    // >>> اكتب run(p): بترجّع نتيجة p.print()
+    static String run(Printable p) {
+        return p.print();
+    }
+    // <<<
+}
+@@
+System.out.println(Office.run(new SimplePrinter()));
+System.out.println(Office.run(new MultiDevice()));
+=== isp#3 cs
+interface IPrintable { string Print(); }
+
+class SimplePrinter : IPrintable
+{
+    public string Print() { return "printing"; }
+}
+
+class MultiDevice : IPrintable
+{
+    public string Print() { return "printing"; }
+    public string Scan() { return "scanning"; }
+}
+
+static class Office
+{
+    // >>> اكتب Run(p): بترجّع نتيجة p.Print()
+    public static string Run(IPrintable p)
+    {
+        return p.Print();
+    }
+    // <<<
+}
+@@
+Console.WriteLine(Office.Run(new SimplePrinter()));
+Console.WriteLine(Office.Run(new MultiDevice()));
+=== isp#3 cpp
+class Printable {
+public:
+    virtual ~Printable() = default;
+    virtual std::string print() const = 0;
+};
+
+class SimplePrinter : public Printable {
+public:
+    std::string print() const override { return "printing"; }
+};
+
+class MultiDevice : public Printable {
+public:
+    std::string print() const override { return "printing"; }
+    std::string scan() const { return "scanning"; }
+};
+
+class Office {
+public:
+    // >>> اكتب run(p): بترجّع نتيجة p.print()
+    static std::string run(const Printable& p) {
+        return p.print();
+    }
+    // <<<
+};
+@@
+std::cout << Office::run(SimplePrinter()) << "\n";
+std::cout << Office::run(MultiDevice()) << "\n";
+=== dip#1 php
+interface Channel { public function send(string $msg): string; }
+
+class EmailChannel implements Channel {
+    public function send(string $msg): string { return "email: " . $msg; }
+}
+
+class Notifier {
+    public function __construct(private Channel $channel) {}
+
+    // >>> اكتب alert(msg): بترجّع channel.send(msg)
+    public function alert(string $msg): string {
+        return $this->channel->send($msg);
+    }
+    // <<<
+}
+@@
+echo (new Notifier(new EmailChannel()))->alert("hi"), PHP_EOL;
+=== dip#1 python
+class EmailChannel:
+    def send(self, msg):
+        return "email: " + msg
+
+class Notifier:
+    def __init__(self, channel):
+        self.channel = channel
+
+    # >>> اكتب alert(msg): بترجّع channel.send(msg)
+    def alert(self, msg):
+        return self.channel.send(msg)
+    # <<<
+@@
+print(Notifier(EmailChannel()).alert("hi"))
+=== dip#1 js
+class EmailChannel {
+  send(msg) { return "email: " + msg; }
+}
+
+class Notifier {
+  constructor(channel) {
+    this.channel = channel;
+  }
+
+  // >>> اكتب alert(msg): بترجّع channel.send(msg)
+  alert(msg) {
+    return this.channel.send(msg);
+  }
+  // <<<
+}
+@@
+console.log(new Notifier(new EmailChannel()).alert("hi"));
+=== dip#1 ts
+interface Channel { send(msg: string): string; }
+
+class EmailChannel implements Channel {
+  send(msg: string): string { return "email: " + msg; }
+}
+
+class Notifier {
+  channel: Channel;
+
+  constructor(channel: Channel) {
+    this.channel = channel;
+  }
+
+  // >>> اكتب alert(msg): بترجّع channel.send(msg)
+  alert(msg: string): string {
+    return this.channel.send(msg);
+  }
+  // <<<
+}
+@@
+console.log(new Notifier(new EmailChannel()).alert("hi"));
+=== dip#1 java
+interface Channel { String send(String msg); }
+
+class EmailChannel implements Channel {
+    public String send(String msg) { return "email: " + msg; }
+}
+
+class Notifier {
+    Channel channel;
+
+    Notifier(Channel channel) { this.channel = channel; }
+
+    // >>> اكتب alert(msg): بترجّع channel.send(msg)
+    String alert(String msg) {
+        return channel.send(msg);
+    }
+    // <<<
+}
+@@
+System.out.println(new Notifier(new EmailChannel()).alert("hi"));
+=== dip#1 cs
+interface IChannel { string Send(string msg); }
+
+class EmailChannel : IChannel
+{
+    public string Send(string msg) { return "email: " + msg; }
+}
+
+class Notifier
+{
+    private IChannel channel;
+
+    public Notifier(IChannel channel) { this.channel = channel; }
+
+    // >>> اكتب Alert(msg): بترجّع channel.Send(msg)
+    public string Alert(string msg)
+    {
+        return channel.Send(msg);
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Notifier(new EmailChannel()).Alert("hi"));
+=== dip#1 cpp
+class Channel {
+public:
+    virtual ~Channel() = default;
+    virtual std::string send(const std::string& msg) const = 0;
+};
+
+class EmailChannel : public Channel {
+public:
+    std::string send(const std::string& msg) const override { return "email: " + msg; }
+};
+
+class Notifier {
+    const Channel& channel;
+
+public:
+    explicit Notifier(const Channel& channel) : channel(channel) {}
+
+    // >>> اكتب alert(msg): بترجّع channel.send(msg)
+    std::string alert(const std::string& msg) const {
+        return channel.send(msg);
+    }
+    // <<<
+};
+@@
+EmailChannel email;
+std::cout << Notifier(email).alert("hi") << "\n";
+=== dip#2 php
+interface Channel { public function send(string $msg): string; }
+
+class EmailChannel implements Channel {
+    public function send(string $msg): string { return "email: " . $msg; }
+}
+
+class SmsChannel implements Channel {
+    // >>> اكتب send(msg): بترجّع "sms: " زائد الرسالة
+    public function send(string $msg): string {
+        return "sms: " . $msg;
+    }
+    // <<<
+}
+
+class Notifier {
+    public function __construct(private Channel $channel) {}
+    public function alert(string $msg): string { return $this->channel->send($msg); }
+}
+@@
+echo (new Notifier(new EmailChannel()))->alert("hi"), PHP_EOL;
+echo (new Notifier(new SmsChannel()))->alert("hi"), PHP_EOL;
+=== dip#2 python
+class EmailChannel:
+    def send(self, msg):
+        return "email: " + msg
+
+class SmsChannel:
+    # >>> اكتب send(msg): بترجّع "sms: " زائد الرسالة
+    def send(self, msg):
+        return "sms: " + msg
+    # <<<
+
+class Notifier:
+    def __init__(self, channel):
+        self.channel = channel
+
+    def alert(self, msg):
+        return self.channel.send(msg)
+@@
+print(Notifier(EmailChannel()).alert("hi"))
+print(Notifier(SmsChannel()).alert("hi"))
+=== dip#2 js
+class EmailChannel {
+  send(msg) { return "email: " + msg; }
+}
+
+class SmsChannel {
+  // >>> اكتب send(msg): بترجّع "sms: " زائد الرسالة
+  send(msg) {
+    return "sms: " + msg;
+  }
+  // <<<
+}
+
+class Notifier {
+  constructor(channel) {
+    this.channel = channel;
+  }
+  alert(msg) { return this.channel.send(msg); }
+}
+@@
+console.log(new Notifier(new EmailChannel()).alert("hi"));
+console.log(new Notifier(new SmsChannel()).alert("hi"));
+=== dip#2 ts
+interface Channel { send(msg: string): string; }
+
+class EmailChannel implements Channel {
+  send(msg: string): string { return "email: " + msg; }
+}
+
+class SmsChannel implements Channel {
+  // >>> اكتب send(msg): بترجّع "sms: " زائد الرسالة
+  send(msg: string): string {
+    return "sms: " + msg;
+  }
+  // <<<
+}
+
+class Notifier {
+  channel: Channel;
+
+  constructor(channel: Channel) {
+    this.channel = channel;
+  }
+  alert(msg: string): string { return this.channel.send(msg); }
+}
+@@
+console.log(new Notifier(new EmailChannel()).alert("hi"));
+console.log(new Notifier(new SmsChannel()).alert("hi"));
+=== dip#2 java
+interface Channel { String send(String msg); }
+
+class EmailChannel implements Channel {
+    public String send(String msg) { return "email: " + msg; }
+}
+
+class SmsChannel implements Channel {
+    // >>> اكتب send(msg): بترجّع "sms: " زائد الرسالة
+    public String send(String msg) {
+        return "sms: " + msg;
+    }
+    // <<<
+}
+
+class Notifier {
+    Channel channel;
+
+    Notifier(Channel channel) { this.channel = channel; }
+
+    String alert(String msg) { return channel.send(msg); }
+}
+@@
+System.out.println(new Notifier(new EmailChannel()).alert("hi"));
+System.out.println(new Notifier(new SmsChannel()).alert("hi"));
+=== dip#2 cs
+interface IChannel { string Send(string msg); }
+
+class EmailChannel : IChannel
+{
+    public string Send(string msg) { return "email: " + msg; }
+}
+
+class SmsChannel : IChannel
+{
+    // >>> اكتب Send(msg): بترجّع "sms: " زائد الرسالة
+    public string Send(string msg)
+    {
+        return "sms: " + msg;
+    }
+    // <<<
+}
+
+class Notifier
+{
+    private IChannel channel;
+
+    public Notifier(IChannel channel) { this.channel = channel; }
+
+    public string Alert(string msg) { return channel.Send(msg); }
+}
+@@
+Console.WriteLine(new Notifier(new EmailChannel()).Alert("hi"));
+Console.WriteLine(new Notifier(new SmsChannel()).Alert("hi"));
+=== dip#2 cpp
+class Channel {
+public:
+    virtual ~Channel() = default;
+    virtual std::string send(const std::string& msg) const = 0;
+};
+
+class EmailChannel : public Channel {
+public:
+    std::string send(const std::string& msg) const override { return "email: " + msg; }
+};
+
+class SmsChannel : public Channel {
+public:
+    // >>> اكتب send(msg): بترجّع "sms: " زائد الرسالة
+    std::string send(const std::string& msg) const override {
+        return "sms: " + msg;
+    }
+    // <<<
+};
+
+class Notifier {
+    const Channel& channel;
+
+public:
+    explicit Notifier(const Channel& channel) : channel(channel) {}
+
+    std::string alert(const std::string& msg) const { return channel.send(msg); }
+};
+@@
+EmailChannel email;
+SmsChannel sms;
+std::cout << Notifier(email).alert("hi") << "\n";
+std::cout << Notifier(sms).alert("hi") << "\n";
+=== dip#3 php
+interface Channel { public function send(string $msg): string; }
+
+class EmailChannel implements Channel {
+    public function send(string $msg): string { return "email: " . $msg; }
+}
+
+class Notifier {
+    public function __construct(private Channel $channel) {}
+
+    // >>> اكتب alertTwice(msg): send(msg) + "|" + send(msg)
+    public function alertTwice(string $msg): string {
+        return $this->channel->send($msg) . "|" . $this->channel->send($msg);
+    }
+    // <<<
+}
+@@
+echo (new Notifier(new EmailChannel()))->alertTwice("hi"), PHP_EOL;
+=== dip#3 python
+class EmailChannel:
+    def send(self, msg):
+        return "email: " + msg
+
+class Notifier:
+    def __init__(self, channel):
+        self.channel = channel
+
+    # >>> اكتب alert_twice(msg): send(msg) + "|" + send(msg)
+    def alert_twice(self, msg):
+        return self.channel.send(msg) + "|" + self.channel.send(msg)
+    # <<<
+@@
+print(Notifier(EmailChannel()).alert_twice("hi"))
+=== dip#3 js
+class EmailChannel {
+  send(msg) { return "email: " + msg; }
+}
+
+class Notifier {
+  constructor(channel) {
+    this.channel = channel;
+  }
+
+  // >>> اكتب alertTwice(msg): send(msg) + "|" + send(msg)
+  alertTwice(msg) {
+    return this.channel.send(msg) + "|" + this.channel.send(msg);
+  }
+  // <<<
+}
+@@
+console.log(new Notifier(new EmailChannel()).alertTwice("hi"));
+=== dip#3 ts
+interface Channel { send(msg: string): string; }
+
+class EmailChannel implements Channel {
+  send(msg: string): string { return "email: " + msg; }
+}
+
+class Notifier {
+  channel: Channel;
+
+  constructor(channel: Channel) {
+    this.channel = channel;
+  }
+
+  // >>> اكتب alertTwice(msg): send(msg) + "|" + send(msg)
+  alertTwice(msg: string): string {
+    return this.channel.send(msg) + "|" + this.channel.send(msg);
+  }
+  // <<<
+}
+@@
+console.log(new Notifier(new EmailChannel()).alertTwice("hi"));
+=== dip#3 java
+interface Channel { String send(String msg); }
+
+class EmailChannel implements Channel {
+    public String send(String msg) { return "email: " + msg; }
+}
+
+class Notifier {
+    Channel channel;
+
+    Notifier(Channel channel) { this.channel = channel; }
+
+    // >>> اكتب alertTwice(msg): send(msg) + "|" + send(msg)
+    String alertTwice(String msg) {
+        return channel.send(msg) + "|" + channel.send(msg);
+    }
+    // <<<
+}
+@@
+System.out.println(new Notifier(new EmailChannel()).alertTwice("hi"));
+=== dip#3 cs
+interface IChannel { string Send(string msg); }
+
+class EmailChannel : IChannel
+{
+    public string Send(string msg) { return "email: " + msg; }
+}
+
+class Notifier
+{
+    private IChannel channel;
+
+    public Notifier(IChannel channel) { this.channel = channel; }
+
+    // >>> اكتب AlertTwice(msg): Send(msg) + "|" + Send(msg)
+    public string AlertTwice(string msg)
+    {
+        return channel.Send(msg) + "|" + channel.Send(msg);
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Notifier(new EmailChannel()).AlertTwice("hi"));
+=== dip#3 cpp
+class Channel {
+public:
+    virtual ~Channel() = default;
+    virtual std::string send(const std::string& msg) const = 0;
+};
+
+class EmailChannel : public Channel {
+public:
+    std::string send(const std::string& msg) const override { return "email: " + msg; }
+};
+
+class Notifier {
+    const Channel& channel;
+
+public:
+    explicit Notifier(const Channel& channel) : channel(channel) {}
+
+    // >>> اكتب alertTwice(msg): send(msg) + "|" + send(msg)
+    std::string alertTwice(const std::string& msg) const {
+        return channel.send(msg) + "|" + channel.send(msg);
+    }
+    // <<<
+};
+@@
+EmailChannel email;
+std::cout << Notifier(email).alertTwice("hi") << "\n";

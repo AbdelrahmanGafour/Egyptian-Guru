@@ -518,8 +518,10 @@ details.course>summary:hover{background:color-mix(in srgb,var(--accent) 9%,trans
 .tabs .lang:hover::after,.tabs .lang:focus-visible::after{opacity:1;visibility:visible}
 
 /* ---------- OOP course: families, playground, challenges ---------- */
-.basics{--accent:var(--beginner)}
-.pillars{--accent:var(--advanced)}
+.classes{--accent:var(--beginner)}
+.encap{--accent:#2b7bbf}
+.inherit{--accent:var(--advanced)}
+.abstract{--accent:#b8438a}
 .relations{--accent:var(--intermediate)}
 .solid{--accent:var(--smells)}
 .c-oop{--accent:var(--advanced)}
@@ -554,7 +556,7 @@ details.try[open]>summary{margin-bottom:.8rem}
 .cb-verdict.bad{background:#7a2a20;color:#ffe2dc}
 .challenge{padding:1rem 1.2rem;border-radius:16px;background:color-mix(in srgb,var(--accent) 6%,var(--surface));border:2px dashed color-mix(in srgb,var(--accent) 45%,var(--line))}
 .challenge.solved{border-style:solid;border-color:#1d7a4f}
-.challenge.solved h2::after{content:' ✓ اتحلّ';font-size:.9rem;color:#1d7a4f}
+.challenge.solved h2::after,.challenge.solved h4::after{content:' ✓ اتحلّ';font-size:.9rem;color:#1d7a4f}
 .expect-label{margin:1rem 0 .2rem;font-weight:600}
 .play-note{padding:.6rem 1rem;border-radius:10px;background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
 .pick{display:block;margin:1rem 0}
@@ -589,3 +591,21 @@ kbd{padding:.05em .4em;border:1px solid var(--line);border-bottom-width:2px;bord
 .vsd-out b{color:#b5cea8}
 .vsd-say{margin:.7rem 0 0;font-size:.93rem;min-height:3.2rem}
 @media(max-width:700px){.vs-table{grid-template-columns:1fr 1fr}.vs-corner{display:none}.vs-k{grid-column:1/-1;padding:.4rem 0 0}}
+
+/* OOP: prose as points */
+.bul{margin:0 0 1.1rem;padding:0;list-style:none;display:grid;gap:.5rem}
+.bul li{position:relative;padding-inline-start:1.5rem;line-height:1.85}
+.bul li::before{content:'';position:absolute;inset-inline-start:.25rem;top:.78em;width:.55rem;height:.55rem;border-radius:50%;background:var(--accent)}
+.lead-in{margin:.2rem 0 .5rem;font-weight:700}
+.c-oop ol.points .pi{display:none}
+.c-oop ol.points.steps li{padding:.6rem .9rem}
+
+/* OOP: guided steps (read, see the code and its output, then practise) */
+.gstep{margin:1.2rem 0 2rem;padding:1rem 1.1rem 1.2rem;border:2px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--accent) 4%,var(--surface))}
+.gstep>header{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem}
+.gstep>header h3{margin:0;flex:1}
+.gstep>header small{color:var(--muted,#6b7280);font-size:.82rem}
+.gnum{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#fff;font:700 1.1rem var(--display)}
+.gstep .code{margin:.8rem 0}
+.step-ex{margin:1rem 0 0;padding:.8rem .9rem;border-radius:12px}
+.step-ex h4{margin:0 0 .4rem;color:var(--accent)}

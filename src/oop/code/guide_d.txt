@@ -1,0 +1,861 @@
+=== inheritance#1 php
+class Animal {
+    public function __construct(public string $name) {}
+
+    public function eat(): string { return $this->name . " eats"; }
+}
+
+// >>> اكتب Dog: يرث من Animal من غير إضافات
+class Dog extends Animal {}
+// <<<
+@@
+echo (new Dog("Rex"))->eat(), PHP_EOL;
+=== inheritance#1 python
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        return self.name + " eats"
+
+# >>> اكتب Dog: يرث من Animal من غير إضافات
+class Dog(Animal):
+    pass
+# <<<
+@@
+print(Dog("Rex").eat())
+=== inheritance#1 js
+class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+
+  eat() { return this.name + " eats"; }
+}
+
+// >>> اكتب Dog: يرث من Animal من غير إضافات
+class Dog extends Animal {}
+// <<<
+@@
+console.log(new Dog("Rex").eat());
+=== inheritance#1 ts
+class Animal {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  eat(): string { return this.name + " eats"; }
+}
+
+// >>> اكتب Dog: يرث من Animal من غير إضافات
+class Dog extends Animal {}
+// <<<
+@@
+console.log(new Dog("Rex").eat());
+=== inheritance#1 java
+class Animal {
+    String name;
+
+    Animal(String name) { this.name = name; }
+
+    String eat() { return name + " eats"; }
+}
+
+// >>> اكتب Dog: يرث من Animal ويمرّر الاسم للأب
+class Dog extends Animal {
+    Dog(String name) { super(name); }
+}
+// <<<
+@@
+System.out.println(new Dog("Rex").eat());
+=== inheritance#1 cs
+class Animal
+{
+    public string Name;
+
+    public Animal(string name) { Name = name; }
+
+    public string Eat() { return Name + " eats"; }
+}
+
+// >>> اكتب Dog: يرث من Animal ويمرّر الاسم للأب
+class Dog : Animal
+{
+    public Dog(string name) : base(name) {}
+}
+// <<<
+@@
+Console.WriteLine(new Dog("Rex").Eat());
+=== inheritance#1 cpp
+class Animal {
+public:
+    std::string name;
+
+    explicit Animal(std::string name) : name(name) {}
+
+    std::string eat() const { return name + " eats"; }
+};
+
+// >>> اكتب Dog: يرث من Animal ويمرّر الاسم للأب
+class Dog : public Animal {
+public:
+    explicit Dog(std::string name) : Animal(name) {}
+};
+// <<<
+@@
+std::cout << Dog("Rex").eat() << "\n";
+=== inheritance#2 php
+class Animal {
+    public function __construct(public string $name) {}
+
+    public function eat(): string { return $this->name . " eats"; }
+}
+
+class Dog extends Animal {
+    // >>> اكتب bark(): بترجّع "الاسم barks"
+    public function bark(): string {
+        return $this->name . " barks";
+    }
+    // <<<
+}
+@@
+$d = new Dog("Rex");
+echo $d->eat(), PHP_EOL;
+echo $d->bark(), PHP_EOL;
+=== inheritance#2 python
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        return self.name + " eats"
+
+class Dog(Animal):
+    # >>> اكتب bark(): بترجّع "الاسم barks"
+    def bark(self):
+        return self.name + " barks"
+    # <<<
+@@
+d = Dog("Rex")
+print(d.eat())
+print(d.bark())
+=== inheritance#2 js
+class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+
+  eat() { return this.name + " eats"; }
+}
+
+class Dog extends Animal {
+  // >>> اكتب bark(): بترجّع "الاسم barks"
+  bark() {
+    return this.name + " barks";
+  }
+  // <<<
+}
+@@
+const d = new Dog("Rex");
+console.log(d.eat());
+console.log(d.bark());
+=== inheritance#2 ts
+class Animal {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  eat(): string { return this.name + " eats"; }
+}
+
+class Dog extends Animal {
+  // >>> اكتب bark(): بترجّع "الاسم barks"
+  bark(): string {
+    return this.name + " barks";
+  }
+  // <<<
+}
+@@
+const d = new Dog("Rex");
+console.log(d.eat());
+console.log(d.bark());
+=== inheritance#2 java
+class Animal {
+    String name;
+
+    Animal(String name) { this.name = name; }
+
+    String eat() { return name + " eats"; }
+}
+
+class Dog extends Animal {
+    Dog(String name) { super(name); }
+
+    // >>> اكتب bark(): بترجّع "الاسم barks"
+    String bark() {
+        return name + " barks";
+    }
+    // <<<
+}
+@@
+Dog d = new Dog("Rex");
+System.out.println(d.eat());
+System.out.println(d.bark());
+=== inheritance#2 cs
+class Animal
+{
+    public string Name;
+
+    public Animal(string name) { Name = name; }
+
+    public string Eat() { return Name + " eats"; }
+}
+
+class Dog : Animal
+{
+    public Dog(string name) : base(name) {}
+
+    // >>> اكتب Bark(): بترجّع "الاسم barks"
+    public string Bark()
+    {
+        return Name + " barks";
+    }
+    // <<<
+}
+@@
+Dog d = new Dog("Rex");
+Console.WriteLine(d.Eat());
+Console.WriteLine(d.Bark());
+=== inheritance#2 cpp
+class Animal {
+public:
+    std::string name;
+
+    explicit Animal(std::string name) : name(name) {}
+
+    std::string eat() const { return name + " eats"; }
+};
+
+class Dog : public Animal {
+public:
+    explicit Dog(std::string name) : Animal(name) {}
+
+    // >>> اكتب bark(): بترجّع "الاسم barks"
+    std::string bark() const {
+        return name + " barks";
+    }
+    // <<<
+};
+@@
+Dog d("Rex");
+std::cout << d.eat() << "\n";
+std::cout << d.bark() << "\n";
+=== inheritance#3 php
+class Animal {
+    public function __construct(public string $name) {}
+}
+
+class Dog extends Animal {
+    public string $breed;
+
+    // >>> اكتب constructor: نادي الأب بـ name وخزّن breed
+    public function __construct(string $name, string $breed) {
+        parent::__construct($name);
+        $this->breed = $breed;
+    }
+    // <<<
+}
+@@
+$d = new Dog("Rex", "Husky");
+echo $d->name, PHP_EOL;
+echo $d->breed, PHP_EOL;
+=== inheritance#3 python
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+class Dog(Animal):
+    # >>> اكتب constructor: نادي الأب بـ name وخزّن breed
+    def __init__(self, name, breed):
+        super().__init__(name)
+        self.breed = breed
+    # <<<
+@@
+d = Dog("Rex", "Husky")
+print(d.name)
+print(d.breed)
+=== inheritance#3 js
+class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+}
+
+class Dog extends Animal {
+  // >>> اكتب constructor: نادي الأب بـ name وخزّن breed
+  constructor(name, breed) {
+    super(name);
+    this.breed = breed;
+  }
+  // <<<
+}
+@@
+const d = new Dog("Rex", "Husky");
+console.log(d.name);
+console.log(d.breed);
+=== inheritance#3 ts
+class Animal {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+}
+
+class Dog extends Animal {
+  breed: string;
+
+  // >>> اكتب constructor: نادي الأب بـ name وخزّن breed
+  constructor(name: string, breed: string) {
+    super(name);
+    this.breed = breed;
+  }
+  // <<<
+}
+@@
+const d = new Dog("Rex", "Husky");
+console.log(d.name);
+console.log(d.breed);
+=== inheritance#3 java
+class Animal {
+    String name;
+
+    Animal(String name) { this.name = name; }
+}
+
+class Dog extends Animal {
+    String breed;
+
+    // >>> اكتب constructor: نادي الأب بـ name وخزّن breed
+    Dog(String name, String breed) {
+        super(name);
+        this.breed = breed;
+    }
+    // <<<
+}
+@@
+Dog d = new Dog("Rex", "Husky");
+System.out.println(d.name);
+System.out.println(d.breed);
+=== inheritance#3 cs
+class Animal
+{
+    public string Name;
+
+    public Animal(string name) { Name = name; }
+}
+
+class Dog : Animal
+{
+    public string Breed;
+
+    // >>> اكتب constructor: نادي الأب بـ name وخزّن breed
+    public Dog(string name, string breed) : base(name)
+    {
+        Breed = breed;
+    }
+    // <<<
+}
+@@
+Dog d = new Dog("Rex", "Husky");
+Console.WriteLine(d.Name);
+Console.WriteLine(d.Breed);
+=== inheritance#3 cpp
+class Animal {
+public:
+    std::string name;
+
+    explicit Animal(std::string name) : name(name) {}
+};
+
+class Dog : public Animal {
+public:
+    std::string breed;
+
+    // >>> اكتب constructor: نادي الأب بـ name وخزّن breed
+    Dog(std::string name, std::string breed) : Animal(name), breed(breed) {}
+    // <<<
+};
+@@
+Dog d("Rex", "Husky");
+std::cout << d.name << "\n";
+std::cout << d.breed << "\n";
+=== polymorphism#1 php
+class Shape {
+    public function area(): int { return 0; }
+}
+
+class Square extends Shape {
+    public function __construct(private int $side) {}
+
+    // >>> اكتب area(): بترجّع side * side
+    public function area(): int {
+        return $this->side * $this->side;
+    }
+    // <<<
+}
+@@
+$s = new Square(4);
+echo $s->area(), PHP_EOL;
+=== polymorphism#1 python
+class Shape:
+    def area(self):
+        return 0
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    # >>> اكتب area(): بترجّع side * side
+    def area(self):
+        return self.side * self.side
+    # <<<
+@@
+s = Square(4)
+print(s.area())
+=== polymorphism#1 js
+class Shape {
+  area() { return 0; }
+}
+
+class Square extends Shape {
+  constructor(side) {
+    super();
+    this.side = side;
+  }
+
+  // >>> اكتب area(): بترجّع side * side
+  area() {
+    return this.side * this.side;
+  }
+  // <<<
+}
+@@
+const s = new Square(4);
+console.log(s.area());
+=== polymorphism#1 ts
+class Shape {
+  area(): number { return 0; }
+}
+
+class Square extends Shape {
+  side: number;
+
+  constructor(side: number) {
+    super();
+    this.side = side;
+  }
+
+  // >>> اكتب area(): بترجّع side * side
+  area(): number {
+    return this.side * this.side;
+  }
+  // <<<
+}
+@@
+const s: Shape = new Square(4);
+console.log(s.area());
+=== polymorphism#1 java
+class Shape {
+    int area() { return 0; }
+}
+
+class Square extends Shape {
+    int side;
+
+    Square(int side) { this.side = side; }
+
+    // >>> اكتب area(): بترجّع side * side
+    @Override
+    int area() {
+        return side * side;
+    }
+    // <<<
+}
+@@
+Shape s = new Square(4);
+System.out.println(s.area());
+=== polymorphism#1 cs
+class Shape
+{
+    public virtual int Area() { return 0; }
+}
+
+class Square : Shape
+{
+    private int side;
+
+    public Square(int side) { this.side = side; }
+
+    // >>> اكتب Area(): بترجّع side * side
+    public override int Area()
+    {
+        return side * side;
+    }
+    // <<<
+}
+@@
+Shape s = new Square(4);
+Console.WriteLine(s.Area());
+=== polymorphism#1 cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual int area() const { return 0; }
+};
+
+class Square : public Shape {
+    int side;
+
+public:
+    explicit Square(int side) : side(side) {}
+
+    // >>> اكتب area(): بترجّع side * side
+    int area() const override {
+        return side * side;
+    }
+    // <<<
+};
+@@
+Square sq(4);
+const Shape& s = sq;
+std::cout << s.area() << "\n";
+=== polymorphism#2 php
+class Shape {
+    public function area(): int { return 0; }
+}
+
+class Square extends Shape {
+    public function __construct(private int $side) {}
+    public function area(): int { return $this->side * $this->side; }
+}
+
+class Rect extends Shape {
+    public function __construct(private int $w, private int $h) {}
+
+    // >>> اكتب area(): بترجّع w * h
+    public function area(): int {
+        return $this->w * $this->h;
+    }
+    // <<<
+}
+@@
+$a = new Square(4);
+$b = new Rect(3, 4);
+echo $a->area(), PHP_EOL;
+echo $b->area(), PHP_EOL;
+=== polymorphism#2 python
+class Shape:
+    def area(self):
+        return 0
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
+
+class Rect(Shape):
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    # >>> اكتب area(): بترجّع w * h
+    def area(self):
+        return self.w * self.h
+    # <<<
+@@
+a = Square(4)
+b = Rect(3, 4)
+print(a.area())
+print(b.area())
+=== polymorphism#2 js
+class Shape {
+  area() { return 0; }
+}
+
+class Square extends Shape {
+  constructor(side) {
+    super();
+    this.side = side;
+  }
+  area() { return this.side * this.side; }
+}
+
+class Rect extends Shape {
+  constructor(w, h) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  // >>> اكتب area(): بترجّع w * h
+  area() {
+    return this.w * this.h;
+  }
+  // <<<
+}
+@@
+const a = new Square(4);
+const b = new Rect(3, 4);
+console.log(a.area());
+console.log(b.area());
+=== polymorphism#2 ts
+class Shape {
+  area(): number { return 0; }
+}
+
+class Square extends Shape {
+  side: number;
+
+  constructor(side: number) {
+    super();
+    this.side = side;
+  }
+  area(): number { return this.side * this.side; }
+}
+
+class Rect extends Shape {
+  w: number;
+  h: number;
+
+  constructor(w: number, h: number) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  // >>> اكتب area(): بترجّع w * h
+  area(): number {
+    return this.w * this.h;
+  }
+  // <<<
+}
+@@
+const a: Shape = new Square(4);
+const b: Shape = new Rect(3, 4);
+console.log(a.area());
+console.log(b.area());
+=== polymorphism#2 java
+class Shape {
+    int area() { return 0; }
+}
+
+class Square extends Shape {
+    int side;
+
+    Square(int side) { this.side = side; }
+
+    @Override
+    int area() { return side * side; }
+}
+
+class Rect extends Shape {
+    int w, h;
+
+    Rect(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    // >>> اكتب area(): بترجّع w * h
+    @Override
+    int area() {
+        return w * h;
+    }
+    // <<<
+}
+@@
+Shape a = new Square(4);
+Shape b = new Rect(3, 4);
+System.out.println(a.area());
+System.out.println(b.area());
+=== polymorphism#2 cs
+class Shape
+{
+    public virtual int Area() { return 0; }
+}
+
+class Square : Shape
+{
+    private int side;
+
+    public Square(int side) { this.side = side; }
+
+    public override int Area() { return side * side; }
+}
+
+class Rect : Shape
+{
+    private int w, h;
+
+    public Rect(int w, int h)
+    {
+        this.w = w;
+        this.h = h;
+    }
+
+    // >>> اكتب Area(): بترجّع w * h
+    public override int Area()
+    {
+        return w * h;
+    }
+    // <<<
+}
+@@
+Shape a = new Square(4);
+Shape b = new Rect(3, 4);
+Console.WriteLine(a.Area());
+Console.WriteLine(b.Area());
+=== polymorphism#2 cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual int area() const { return 0; }
+};
+
+class Square : public Shape {
+    int side;
+
+public:
+    explicit Square(int side) : side(side) {}
+    int area() const override { return side * side; }
+};
+
+class Rect : public Shape {
+    int w, h;
+
+public:
+    Rect(int w, int h) : w(w), h(h) {}
+
+    // >>> اكتب area(): بترجّع w * h
+    int area() const override {
+        return w * h;
+    }
+    // <<<
+};
+@@
+Square sq(4);
+Rect rc(3, 4);
+const Shape& a = sq;
+const Shape& b = rc;
+std::cout << a.area() << "\n";
+std::cout << b.area() << "\n";
+=== polymorphism#3 php
+class Employee {
+    public function pay(): int { return 100; }
+}
+
+class Manager extends Employee {
+    // >>> اكتب pay(): نتيجة الأب زائد 50
+    public function pay(): int {
+        return parent::pay() + 50;
+    }
+    // <<<
+}
+@@
+echo (new Manager())->pay(), PHP_EOL;
+=== polymorphism#3 python
+class Employee:
+    def pay(self):
+        return 100
+
+class Manager(Employee):
+    # >>> اكتب pay(): نتيجة الأب زائد 50
+    def pay(self):
+        return super().pay() + 50
+    # <<<
+@@
+print(Manager().pay())
+=== polymorphism#3 js
+class Employee {
+  pay() { return 100; }
+}
+
+class Manager extends Employee {
+  // >>> اكتب pay(): نتيجة الأب زائد 50
+  pay() {
+    return super.pay() + 50;
+  }
+  // <<<
+}
+@@
+console.log(new Manager().pay());
+=== polymorphism#3 ts
+class Employee {
+  pay(): number { return 100; }
+}
+
+class Manager extends Employee {
+  // >>> اكتب pay(): نتيجة الأب زائد 50
+  pay(): number {
+    return super.pay() + 50;
+  }
+  // <<<
+}
+@@
+console.log(new Manager().pay());
+=== polymorphism#3 java
+class Employee {
+    int pay() { return 100; }
+}
+
+class Manager extends Employee {
+    // >>> اكتب pay(): نتيجة الأب زائد 50
+    @Override
+    int pay() {
+        return super.pay() + 50;
+    }
+    // <<<
+}
+@@
+System.out.println(new Manager().pay());
+=== polymorphism#3 cs
+class Employee
+{
+    public virtual int Pay() { return 100; }
+}
+
+class Manager : Employee
+{
+    // >>> اكتب Pay(): نتيجة الأب زائد 50
+    public override int Pay()
+    {
+        return base.Pay() + 50;
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Manager().Pay());
+=== polymorphism#3 cpp
+class Employee {
+public:
+    virtual ~Employee() = default;
+    virtual int pay() const { return 100; }
+};
+
+class Manager : public Employee {
+public:
+    // >>> اكتب pay(): نتيجة الأب زائد 50
+    int pay() const override {
+        return Employee::pay() + 50;
+    }
+    // <<<
+};
+@@
+std::cout << Manager().pay() << "\n";

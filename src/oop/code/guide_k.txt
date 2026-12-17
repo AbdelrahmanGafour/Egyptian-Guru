@@ -1,0 +1,1088 @@
+=== value-objects#1 php
+class Money {
+    public function __construct(private int $amount) {}
+
+    // >>> اكتب sameAs(other): بترجّع true لو المبلغين متساويين
+    public function sameAs(Money $other): bool {
+        return $this->amount === $other->amount;
+    }
+    // <<<
+}
+@@
+$a = new Money(5);
+echo $a->sameAs(new Money(5)) ? "same" : "different", PHP_EOL;
+echo $a->sameAs(new Money(6)) ? "same" : "different", PHP_EOL;
+=== value-objects#1 python
+class Money:
+    def __init__(self, amount):
+        self._amount = amount
+
+    # >>> اكتب same_as(other): بترجّع True لو المبلغين متساويين
+    def same_as(self, other):
+        return self._amount == other._amount
+    # <<<
+@@
+a = Money(5)
+print("same" if a.same_as(Money(5)) else "different")
+print("same" if a.same_as(Money(6)) else "different")
+=== value-objects#1 js
+class Money {
+  constructor(amount) {
+    this._amount = amount;
+  }
+
+  // >>> اكتب sameAs(other): بترجّع true لو المبلغين متساويين
+  sameAs(other) {
+    return this._amount === other._amount;
+  }
+  // <<<
+}
+@@
+const a = new Money(5);
+console.log(a.sameAs(new Money(5)) ? "same" : "different");
+console.log(a.sameAs(new Money(6)) ? "same" : "different");
+=== value-objects#1 ts
+class Money {
+  private amount: number;
+
+  constructor(amount: number) {
+    this.amount = amount;
+  }
+
+  // >>> اكتب sameAs(other): بترجّع true لو المبلغين متساويين
+  sameAs(other: Money): boolean {
+    return this.amount === other.amount;
+  }
+  // <<<
+}
+@@
+const a = new Money(5);
+console.log(a.sameAs(new Money(5)) ? "same" : "different");
+console.log(a.sameAs(new Money(6)) ? "same" : "different");
+=== value-objects#1 java
+class Money {
+    private int amount;
+
+    Money(int amount) { this.amount = amount; }
+
+    // >>> اكتب sameAs(other): بترجّع true لو المبلغين متساويين
+    boolean sameAs(Money other) {
+        return amount == other.amount;
+    }
+    // <<<
+}
+@@
+Money a = new Money(5);
+System.out.println(a.sameAs(new Money(5)) ? "same" : "different");
+System.out.println(a.sameAs(new Money(6)) ? "same" : "different");
+=== value-objects#1 cs
+class Money
+{
+    private int amount;
+
+    public Money(int amount) { this.amount = amount; }
+
+    // >>> اكتب SameAs(other): بترجّع true لو المبلغين متساويين
+    public bool SameAs(Money other)
+    {
+        return amount == other.amount;
+    }
+    // <<<
+}
+@@
+Money a = new Money(5);
+Console.WriteLine(a.SameAs(new Money(5)) ? "same" : "different");
+Console.WriteLine(a.SameAs(new Money(6)) ? "same" : "different");
+=== value-objects#1 cpp
+class Money {
+    int amount;
+
+public:
+    explicit Money(int amount) : amount(amount) {}
+
+    // >>> اكتب sameAs(other): بترجّع true لو المبلغين متساويين
+    bool sameAs(const Money& other) const {
+        return amount == other.amount;
+    }
+    // <<<
+};
+@@
+Money a(5);
+std::cout << (a.sameAs(Money(5)) ? "same" : "different") << "\n";
+std::cout << (a.sameAs(Money(6)) ? "same" : "different") << "\n";
+=== value-objects#2 php
+class Range {
+    private int $lo;
+    private int $hi;
+
+    public function __construct(int $lo, int $hi) {
+        // >>> لو lo أكبر من hi بدّلهم
+        if ($lo > $hi) {
+            $t = $lo;
+            $lo = $hi;
+            $hi = $t;
+        }
+        // <<<
+        $this->lo = $lo;
+        $this->hi = $hi;
+    }
+
+    public function getLo(): int { return $this->lo; }
+    public function getHi(): int { return $this->hi; }
+}
+@@
+$r = new Range(5, 2);
+echo $r->getLo(), PHP_EOL;
+echo $r->getHi(), PHP_EOL;
+=== value-objects#2 python
+class Range:
+    def __init__(self, lo, hi):
+        # >>> لو lo أكبر من hi بدّلهم
+        if lo > hi:
+            t = lo
+            lo = hi
+            hi = t
+        # <<<
+        self._lo = lo
+        self._hi = hi
+
+    def get_lo(self):
+        return self._lo
+
+    def get_hi(self):
+        return self._hi
+@@
+r = Range(5, 2)
+print(r.get_lo())
+print(r.get_hi())
+=== value-objects#2 js
+class Range {
+  constructor(lo, hi) {
+    // >>> لو lo أكبر من hi بدّلهم
+    if (lo > hi) {
+      const t = lo;
+      lo = hi;
+      hi = t;
+    }
+    // <<<
+    this._lo = lo;
+    this._hi = hi;
+  }
+
+  getLo() { return this._lo; }
+  getHi() { return this._hi; }
+}
+@@
+const r = new Range(5, 2);
+console.log(r.getLo());
+console.log(r.getHi());
+=== value-objects#2 ts
+class Range {
+  private lo: number;
+  private hi: number;
+
+  constructor(lo: number, hi: number) {
+    // >>> لو lo أكبر من hi بدّلهم
+    if (lo > hi) {
+      const t = lo;
+      lo = hi;
+      hi = t;
+    }
+    // <<<
+    this.lo = lo;
+    this.hi = hi;
+  }
+
+  getLo(): number { return this.lo; }
+  getHi(): number { return this.hi; }
+}
+@@
+const r = new Range(5, 2);
+console.log(r.getLo());
+console.log(r.getHi());
+=== value-objects#2 java
+class Range {
+    private int lo;
+    private int hi;
+
+    Range(int lo, int hi) {
+        // >>> لو lo أكبر من hi بدّلهم
+        if (lo > hi) {
+            int t = lo;
+            lo = hi;
+            hi = t;
+        }
+        // <<<
+        this.lo = lo;
+        this.hi = hi;
+    }
+
+    int getLo() { return lo; }
+    int getHi() { return hi; }
+}
+@@
+Range r = new Range(5, 2);
+System.out.println(r.getLo());
+System.out.println(r.getHi());
+=== value-objects#2 cs
+class Range
+{
+    private int lo;
+    private int hi;
+
+    public Range(int lo, int hi)
+    {
+        // >>> لو lo أكبر من hi بدّلهم
+        if (lo > hi)
+        {
+            int t = lo;
+            lo = hi;
+            hi = t;
+        }
+        // <<<
+        this.lo = lo;
+        this.hi = hi;
+    }
+
+    public int GetLo() { return lo; }
+    public int GetHi() { return hi; }
+}
+@@
+Range r = new Range(5, 2);
+Console.WriteLine(r.GetLo());
+Console.WriteLine(r.GetHi());
+=== value-objects#2 cpp
+class Range {
+    int lo;
+    int hi;
+
+public:
+    Range(int lo, int hi) {
+        // >>> لو lo أكبر من hi بدّلهم
+        if (lo > hi) {
+            int t = lo;
+            lo = hi;
+            hi = t;
+        }
+        // <<<
+        this->lo = lo;
+        this->hi = hi;
+    }
+
+    int getLo() const { return lo; }
+    int getHi() const { return hi; }
+};
+@@
+Range r(5, 2);
+std::cout << r.getLo() << "\n";
+std::cout << r.getHi() << "\n";
+=== value-objects#3 php
+class Money {
+    public function __construct(private int $amount) {}
+
+    // >>> اكتب times(n): بترجّع Money جديدة بالمبلغ مضروب في n
+    public function times(int $n): Money {
+        return new Money($this->amount * $n);
+    }
+    // <<<
+
+    public function format(): string { return "EGP " . $this->amount; }
+}
+@@
+echo (new Money(10))->times(3)->format(), PHP_EOL;
+=== value-objects#3 python
+class Money:
+    def __init__(self, amount):
+        self._amount = amount
+
+    # >>> اكتب times(n): بترجّع Money جديدة بالمبلغ مضروب في n
+    def times(self, n):
+        return Money(self._amount * n)
+    # <<<
+
+    def format(self):
+        return "EGP " + str(self._amount)
+@@
+print(Money(10).times(3).format())
+=== value-objects#3 js
+class Money {
+  constructor(amount) {
+    this._amount = amount;
+  }
+
+  // >>> اكتب times(n): بترجّع Money جديدة بالمبلغ مضروب في n
+  times(n) {
+    return new Money(this._amount * n);
+  }
+  // <<<
+
+  format() { return "EGP " + this._amount; }
+}
+@@
+console.log(new Money(10).times(3).format());
+=== value-objects#3 ts
+class Money {
+  private amount: number;
+
+  constructor(amount: number) {
+    this.amount = amount;
+  }
+
+  // >>> اكتب times(n): بترجّع Money جديدة بالمبلغ مضروب في n
+  times(n: number): Money {
+    return new Money(this.amount * n);
+  }
+  // <<<
+
+  format(): string { return "EGP " + this.amount; }
+}
+@@
+console.log(new Money(10).times(3).format());
+=== value-objects#3 java
+class Money {
+    private int amount;
+
+    Money(int amount) { this.amount = amount; }
+
+    // >>> اكتب times(n): بترجّع Money جديدة بالمبلغ مضروب في n
+    Money times(int n) {
+        return new Money(amount * n);
+    }
+    // <<<
+
+    String format() { return "EGP " + amount; }
+}
+@@
+System.out.println(new Money(10).times(3).format());
+=== value-objects#3 cs
+class Money
+{
+    private int amount;
+
+    public Money(int amount) { this.amount = amount; }
+
+    // >>> اكتب Times(n): بترجّع Money جديدة بالمبلغ مضروب في n
+    public Money Times(int n)
+    {
+        return new Money(amount * n);
+    }
+    // <<<
+
+    public string Format() { return "EGP " + amount; }
+}
+@@
+Console.WriteLine(new Money(10).Times(3).Format());
+=== value-objects#3 cpp
+class Money {
+    int amount;
+
+public:
+    explicit Money(int amount) : amount(amount) {}
+
+    // >>> اكتب times(n): بترجّع Money جديدة بالمبلغ مضروب في n
+    Money times(int n) const {
+        return Money(amount * n);
+    }
+    // <<<
+
+    std::string format() const { return "EGP " + std::to_string(amount); }
+};
+@@
+std::cout << Money(10).times(3).format() << "\n";
+=== equality-copy#1 php
+class Counter {
+    public int $n = 0;
+
+    public function inc(): void { $this->n++; }
+}
+@@
+$a = new Counter();
+// >>> خلّي b يشاور على نفس a من غير نسخة
+$b = $a;
+// <<<
+$b->inc();
+echo $a->n, PHP_EOL;
+=== equality-copy#1 python
+class Counter:
+    def __init__(self):
+        self.n = 0
+
+    def inc(self):
+        self.n += 1
+@@
+a = Counter()
+# >>> خلّي b يشاور على نفس a من غير نسخة
+b = a
+# <<<
+b.inc()
+print(a.n)
+=== equality-copy#1 js
+class Counter {
+  n = 0;
+
+  inc() { this.n++; }
+}
+@@
+const a = new Counter();
+// >>> خلّي b يشاور على نفس a من غير نسخة
+const b = a;
+// <<<
+b.inc();
+console.log(a.n);
+=== equality-copy#1 ts
+class Counter {
+  n: number = 0;
+
+  inc(): void { this.n++; }
+}
+@@
+const a = new Counter();
+// >>> خلّي b يشاور على نفس a من غير نسخة
+const b = a;
+// <<<
+b.inc();
+console.log(a.n);
+=== equality-copy#1 java
+class Counter {
+    int n = 0;
+
+    void inc() { n++; }
+}
+@@
+Counter a = new Counter();
+// >>> خلّي b يشاور على نفس a من غير نسخة
+Counter b = a;
+// <<<
+b.inc();
+System.out.println(a.n);
+=== equality-copy#1 cs
+class Counter
+{
+    public int N = 0;
+
+    public void Inc() { N++; }
+}
+@@
+Counter a = new Counter();
+// >>> خلّي b يشاور على نفس a من غير نسخة
+Counter b = a;
+// <<<
+b.Inc();
+Console.WriteLine(a.N);
+=== equality-copy#1 cpp
+class Counter {
+public:
+    int n = 0;
+
+    void inc() { n++; }
+};
+@@
+Counter a;
+// >>> خلّي b يشاور على نفس a من غير نسخة
+Counter& b = a;
+// <<<
+b.inc();
+std::cout << a.n << "\n";
+=== equality-copy#2 php
+class Counter {
+    public function __construct(public int $n) {}
+
+    public function inc(): void { $this->n++; }
+
+    // >>> اكتب copy(): بترجّع Counter جديد بنفس n
+    public function copy(): Counter {
+        return new Counter($this->n);
+    }
+    // <<<
+}
+@@
+$a = new Counter(5);
+$c = $a->copy();
+$c->inc();
+echo $a->n, PHP_EOL;
+echo $c->n, PHP_EOL;
+=== equality-copy#2 python
+class Counter:
+    def __init__(self, n):
+        self.n = n
+
+    def inc(self):
+        self.n += 1
+
+    # >>> اكتب copy(): بترجّع Counter جديد بنفس n
+    def copy(self):
+        return Counter(self.n)
+    # <<<
+@@
+a = Counter(5)
+c = a.copy()
+c.inc()
+print(a.n)
+print(c.n)
+=== equality-copy#2 js
+class Counter {
+  constructor(n) {
+    this.n = n;
+  }
+
+  inc() { this.n++; }
+
+  // >>> اكتب copy(): بترجّع Counter جديد بنفس n
+  copy() {
+    return new Counter(this.n);
+  }
+  // <<<
+}
+@@
+const a = new Counter(5);
+const c = a.copy();
+c.inc();
+console.log(a.n);
+console.log(c.n);
+=== equality-copy#2 ts
+class Counter {
+  n: number;
+
+  constructor(n: number) {
+    this.n = n;
+  }
+
+  inc(): void { this.n++; }
+
+  // >>> اكتب copy(): بترجّع Counter جديد بنفس n
+  copy(): Counter {
+    return new Counter(this.n);
+  }
+  // <<<
+}
+@@
+const a = new Counter(5);
+const c = a.copy();
+c.inc();
+console.log(a.n);
+console.log(c.n);
+=== equality-copy#2 java
+class Counter {
+    int n;
+
+    Counter(int n) { this.n = n; }
+
+    void inc() { n++; }
+
+    // >>> اكتب copy(): بترجّع Counter جديد بنفس n
+    Counter copy() {
+        return new Counter(n);
+    }
+    // <<<
+}
+@@
+Counter a = new Counter(5);
+Counter c = a.copy();
+c.inc();
+System.out.println(a.n);
+System.out.println(c.n);
+=== equality-copy#2 cs
+class Counter
+{
+    public int N;
+
+    public Counter(int n) { N = n; }
+
+    public void Inc() { N++; }
+
+    // >>> اكتب Copy(): بترجّع Counter جديد بنفس N
+    public Counter Copy()
+    {
+        return new Counter(N);
+    }
+    // <<<
+}
+@@
+Counter a = new Counter(5);
+Counter c = a.Copy();
+c.Inc();
+Console.WriteLine(a.N);
+Console.WriteLine(c.N);
+=== equality-copy#2 cpp
+class Counter {
+public:
+    int n;
+
+    explicit Counter(int n) : n(n) {}
+
+    void inc() { n++; }
+
+    // >>> اكتب copy(): بترجّع Counter جديد بنفس n
+    Counter copy() const {
+        return Counter(n);
+    }
+    // <<<
+};
+@@
+Counter a(5);
+Counter c = a.copy();
+c.inc();
+std::cout << a.n << "\n";
+std::cout << c.n << "\n";
+=== equality-copy#3 php
+class Player {
+    public function __construct(public string $name) {}
+}
+
+class Team {
+    public function __construct(private Player $player) {}
+
+    public function rename(string $n): void { $this->player->name = $n; }
+    public function getName(): string { return $this->player->name; }
+
+    // >>> اكتب copy(): بترجّع Team جديدة بـ Player جديد بنفس الاسم
+    public function copy(): Team {
+        return new Team(new Player($this->player->name));
+    }
+    // <<<
+}
+@@
+$t1 = new Team(new Player("Ali"));
+$t2 = $t1->copy();
+$t2->rename("Sara");
+echo $t1->getName(), PHP_EOL;
+echo $t2->getName(), PHP_EOL;
+=== equality-copy#3 python
+class Player:
+    def __init__(self, name):
+        self.name = name
+
+class Team:
+    def __init__(self, player):
+        self.player = player
+
+    def rename(self, n):
+        self.player.name = n
+
+    def get_name(self):
+        return self.player.name
+
+    # >>> اكتب copy(): بترجّع Team جديدة بـ Player جديد بنفس الاسم
+    def copy(self):
+        return Team(Player(self.player.name))
+    # <<<
+@@
+t1 = Team(Player("Ali"))
+t2 = t1.copy()
+t2.rename("Sara")
+print(t1.get_name())
+print(t2.get_name())
+=== equality-copy#3 js
+class Player {
+  constructor(name) {
+    this.name = name;
+  }
+}
+
+class Team {
+  constructor(player) {
+    this.player = player;
+  }
+
+  rename(n) { this.player.name = n; }
+  getName() { return this.player.name; }
+
+  // >>> اكتب copy(): بترجّع Team جديدة بـ Player جديد بنفس الاسم
+  copy() {
+    return new Team(new Player(this.player.name));
+  }
+  // <<<
+}
+@@
+const t1 = new Team(new Player("Ali"));
+const t2 = t1.copy();
+t2.rename("Sara");
+console.log(t1.getName());
+console.log(t2.getName());
+=== equality-copy#3 ts
+class Player {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+}
+
+class Team {
+  player: Player;
+
+  constructor(player: Player) {
+    this.player = player;
+  }
+
+  rename(n: string): void { this.player.name = n; }
+  getName(): string { return this.player.name; }
+
+  // >>> اكتب copy(): بترجّع Team جديدة بـ Player جديد بنفس الاسم
+  copy(): Team {
+    return new Team(new Player(this.player.name));
+  }
+  // <<<
+}
+@@
+const t1 = new Team(new Player("Ali"));
+const t2 = t1.copy();
+t2.rename("Sara");
+console.log(t1.getName());
+console.log(t2.getName());
+=== equality-copy#3 java
+class Player {
+    String name;
+
+    Player(String name) { this.name = name; }
+}
+
+class Team {
+    Player player;
+
+    Team(Player player) { this.player = player; }
+
+    void rename(String n) { player.name = n; }
+    String getName() { return player.name; }
+
+    // >>> اكتب copy(): بترجّع Team جديدة بـ Player جديد بنفس الاسم
+    Team copy() {
+        return new Team(new Player(player.name));
+    }
+    // <<<
+}
+@@
+Team t1 = new Team(new Player("Ali"));
+Team t2 = t1.copy();
+t2.rename("Sara");
+System.out.println(t1.getName());
+System.out.println(t2.getName());
+=== equality-copy#3 cs
+class Player
+{
+    public string Name;
+
+    public Player(string name) { Name = name; }
+}
+
+class Team
+{
+    private Player player;
+
+    public Team(Player player) { this.player = player; }
+
+    public void Rename(string n) { player.Name = n; }
+    public string GetName() { return player.Name; }
+
+    // >>> اكتب Copy(): بترجّع Team جديدة بـ Player جديد بنفس الاسم
+    public Team Copy()
+    {
+        return new Team(new Player(player.Name));
+    }
+    // <<<
+}
+@@
+Team t1 = new Team(new Player("Ali"));
+Team t2 = t1.Copy();
+t2.Rename("Sara");
+Console.WriteLine(t1.GetName());
+Console.WriteLine(t2.GetName());
+=== equality-copy#3 cpp
+class Player {
+public:
+    std::string name;
+
+    explicit Player(std::string name) : name(name) {}
+};
+
+class Team {
+    Player player;
+
+public:
+    explicit Team(Player player) : player(player) {}
+
+    void rename(const std::string& n) { player.name = n; }
+    std::string getName() const { return player.name; }
+
+    // >>> اكتب copy(): بترجّع Team جديدة بـ Player جديد بنفس الاسم
+    Team copy() const {
+        return Team(Player(player.name));
+    }
+    // <<<
+};
+@@
+Team t1(Player("Ali"));
+Team t2 = t1.copy();
+t2.rename("Sara");
+std::cout << t1.getName() << "\n";
+std::cout << t2.getName() << "\n";
+=== oop-vs-functional#1 php
+class Calc {
+    // >>> اكتب timesTwo(n): بترجّع n * 2
+    public static function timesTwo(int $n): int {
+        return $n * 2;
+    }
+    // <<<
+}
+@@
+echo Calc::timesTwo(5), PHP_EOL;
+=== oop-vs-functional#1 python
+class Calc:
+    # >>> اكتب times_two(n): بترجّع n * 2
+    @staticmethod
+    def times_two(n):
+        return n * 2
+    # <<<
+@@
+print(Calc.times_two(5))
+=== oop-vs-functional#1 js
+class Calc {
+  // >>> اكتب timesTwo(n): بترجّع n * 2
+  static timesTwo(n) {
+    return n * 2;
+  }
+  // <<<
+}
+@@
+console.log(Calc.timesTwo(5));
+=== oop-vs-functional#1 ts
+class Calc {
+  // >>> اكتب timesTwo(n): بترجّع n * 2
+  static timesTwo(n: number): number {
+    return n * 2;
+  }
+  // <<<
+}
+@@
+console.log(Calc.timesTwo(5));
+=== oop-vs-functional#1 java
+class Calc {
+    // >>> اكتب timesTwo(n): بترجّع n * 2
+    static int timesTwo(int n) {
+        return n * 2;
+    }
+    // <<<
+}
+@@
+System.out.println(Calc.timesTwo(5));
+=== oop-vs-functional#1 cs
+static class Calc
+{
+    // >>> اكتب TimesTwo(n): بترجّع n * 2
+    public static int TimesTwo(int n)
+    {
+        return n * 2;
+    }
+    // <<<
+}
+@@
+Console.WriteLine(Calc.TimesTwo(5));
+=== oop-vs-functional#1 cpp
+class Calc {
+public:
+    // >>> اكتب timesTwo(n): بترجّع n * 2
+    static int timesTwo(int n) {
+        return n * 2;
+    }
+    // <<<
+};
+@@
+std::cout << Calc::timesTwo(5) << "\n";
+=== oop-vs-functional#2 php
+class Cart {
+    private int $sum = 0;
+
+    // >>> اكتب add(n): بتزوّد sum بـ n
+    public function add(int $n): void {
+        $this->sum += $n;
+    }
+    // <<<
+
+    public function getSum(): int { return $this->sum; }
+}
+@@
+$c = new Cart();
+$c->add(3);
+$c->add(4);
+echo $c->getSum(), PHP_EOL;
+=== oop-vs-functional#2 python
+class Cart:
+    def __init__(self):
+        self._sum = 0
+
+    # >>> اكتب add(n): بتزوّد sum بـ n
+    def add(self, n):
+        self._sum += n
+    # <<<
+
+    def get_sum(self):
+        return self._sum
+@@
+c = Cart()
+c.add(3)
+c.add(4)
+print(c.get_sum())
+=== oop-vs-functional#2 js
+class Cart {
+  #sum = 0;
+
+  // >>> اكتب add(n): بتزوّد sum بـ n
+  add(n) {
+    this.#sum += n;
+  }
+  // <<<
+
+  getSum() { return this.#sum; }
+}
+@@
+const c = new Cart();
+c.add(3);
+c.add(4);
+console.log(c.getSum());
+=== oop-vs-functional#2 ts
+class Cart {
+  private sum: number = 0;
+
+  // >>> اكتب add(n): بتزوّد sum بـ n
+  add(n: number): void {
+    this.sum += n;
+  }
+  // <<<
+
+  getSum(): number { return this.sum; }
+}
+@@
+const c = new Cart();
+c.add(3);
+c.add(4);
+console.log(c.getSum());
+=== oop-vs-functional#2 java
+class Cart {
+    private int sum = 0;
+
+    // >>> اكتب add(n): بتزوّد sum بـ n
+    void add(int n) {
+        sum += n;
+    }
+    // <<<
+
+    int getSum() { return sum; }
+}
+@@
+Cart c = new Cart();
+c.add(3);
+c.add(4);
+System.out.println(c.getSum());
+=== oop-vs-functional#2 cs
+class Cart
+{
+    private int sum = 0;
+
+    // >>> اكتب Add(n): بتزوّد sum بـ n
+    public void Add(int n)
+    {
+        sum += n;
+    }
+    // <<<
+
+    public int GetSum() { return sum; }
+}
+@@
+Cart c = new Cart();
+c.Add(3);
+c.Add(4);
+Console.WriteLine(c.GetSum());
+=== oop-vs-functional#2 cpp
+class Cart {
+    int sum = 0;
+
+public:
+    // >>> اكتب add(n): بتزوّد sum بـ n
+    void add(int n) {
+        sum += n;
+    }
+    // <<<
+
+    int getSum() const { return sum; }
+};
+@@
+Cart c;
+c.add(3);
+c.add(4);
+std::cout << c.getSum() << "\n";
+=== oop-vs-functional#3 php
+class Funcs {
+    // >>> اكتب twice(f, x): بترجّع f(f(x))
+    public static function twice(callable $f, int $x): int {
+        return $f($f($x));
+    }
+    // <<<
+}
+@@
+echo Funcs::twice(fn($n) => $n + 3, 1), PHP_EOL;
+=== oop-vs-functional#3 python
+class Fn:
+    # >>> اكتب twice(f, x): بترجّع f(f(x))
+    @staticmethod
+    def twice(f, x):
+        return f(f(x))
+    # <<<
+@@
+print(Fn.twice(lambda n: n + 3, 1))
+=== oop-vs-functional#3 js
+class Fn {
+  // >>> اكتب twice(f, x): بترجّع f(f(x))
+  static twice(f, x) {
+    return f(f(x));
+  }
+  // <<<
+}
+@@
+console.log(Fn.twice((n) => n + 3, 1));
+=== oop-vs-functional#3 ts
+class Fn {
+  // >>> اكتب twice(f, x): بترجّع f(f(x))
+  static twice(f: (n: number) => number, x: number): number {
+    return f(f(x));
+  }
+  // <<<
+}
+@@
+console.log(Fn.twice((n: number) => n + 3, 1));
+=== oop-vs-functional#3 java
+import java.util.function.Function;
+
+class Fn {
+    // >>> اكتب twice(f, x): بترجّع f(f(x))
+    static int twice(Function<Integer, Integer> f, int x) {
+        return f.apply(f.apply(x));
+    }
+    // <<<
+}
+@@
+System.out.println(Fn.twice(n -> n + 3, 1));
+=== oop-vs-functional#3 cs
+static class Fn
+{
+    // >>> اكتب Twice(f, x): بترجّع f(f(x))
+    public static int Twice(Func<int, int> f, int x)
+    {
+        return f(f(x));
+    }
+    // <<<
+}
+@@
+Console.WriteLine(Fn.Twice(n => n + 3, 1));
+=== oop-vs-functional#3 cpp
+#include <functional>
+
+class Fn {
+public:
+    // >>> اكتب twice(f, x): بترجّع f(f(x))
+    static int twice(const std::function<int(int)>& f, int x) {
+        return f(f(x));
+    }
+    // <<<
+};
+@@
+std::cout << Fn::twice([](int n) { return n + 3; }, 1) << "\n";

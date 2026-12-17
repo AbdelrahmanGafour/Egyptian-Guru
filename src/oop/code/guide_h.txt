@@ -1,0 +1,1012 @@
+=== composition-over-inheritance#1 php
+class Walker {
+    public function walk(): string { return "walk"; }
+}
+
+class Robot {
+    public function __construct(private Walker $walker) {}
+
+    // >>> اكتب move(): بترجّع نتيجة walker.walk()
+    public function move(): string {
+        return $this->walker->walk();
+    }
+    // <<<
+}
+@@
+echo (new Robot(new Walker()))->move(), PHP_EOL;
+=== composition-over-inheritance#1 python
+class Walker:
+    def walk(self):
+        return "walk"
+
+class Robot:
+    def __init__(self, walker):
+        self.walker = walker
+
+    # >>> اكتب move(): بترجّع نتيجة walker.walk()
+    def move(self):
+        return self.walker.walk()
+    # <<<
+@@
+print(Robot(Walker()).move())
+=== composition-over-inheritance#1 js
+class Walker {
+  walk() { return "walk"; }
+}
+
+class Robot {
+  constructor(walker) {
+    this.walker = walker;
+  }
+
+  // >>> اكتب move(): بترجّع نتيجة walker.walk()
+  move() {
+    return this.walker.walk();
+  }
+  // <<<
+}
+@@
+console.log(new Robot(new Walker()).move());
+=== composition-over-inheritance#1 ts
+class Walker {
+  walk(): string { return "walk"; }
+}
+
+class Robot {
+  walker: Walker;
+
+  constructor(walker: Walker) {
+    this.walker = walker;
+  }
+
+  // >>> اكتب move(): بترجّع نتيجة walker.walk()
+  move(): string {
+    return this.walker.walk();
+  }
+  // <<<
+}
+@@
+console.log(new Robot(new Walker()).move());
+=== composition-over-inheritance#1 java
+class Walker {
+    String walk() { return "walk"; }
+}
+
+class Robot {
+    Walker walker;
+
+    Robot(Walker walker) { this.walker = walker; }
+
+    // >>> اكتب move(): بترجّع نتيجة walker.walk()
+    String move() {
+        return walker.walk();
+    }
+    // <<<
+}
+@@
+System.out.println(new Robot(new Walker()).move());
+=== composition-over-inheritance#1 cs
+class Walker
+{
+    public string Walk() { return "walk"; }
+}
+
+class Robot
+{
+    private Walker walker;
+
+    public Robot(Walker walker) { this.walker = walker; }
+
+    // >>> اكتب Move(): بترجّع نتيجة walker.Walk()
+    public string Move()
+    {
+        return walker.Walk();
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Robot(new Walker()).Move());
+=== composition-over-inheritance#1 cpp
+class Walker {
+public:
+    std::string walk() const { return "walk"; }
+};
+
+class Robot {
+    Walker walker;
+
+public:
+    explicit Robot(Walker walker) : walker(walker) {}
+
+    // >>> اكتب move(): بترجّع نتيجة walker.walk()
+    std::string move() const {
+        return walker.walk();
+    }
+    // <<<
+};
+@@
+std::cout << Robot(Walker()).move() << "\n";
+=== composition-over-inheritance#2 php
+interface Mover { public function go(): string; }
+
+class WalkMove implements Mover {
+    public function go(): string { return "walk"; }
+}
+
+class FlyMove implements Mover {
+    public function go(): string { return "fly"; }
+}
+
+class Robot {
+    private Mover $mover;
+
+    public function __construct(Mover $mover) { $this->mover = $mover; }
+
+    // >>> اكتب setMover(m): بتخزّن m كالـ mover الحالي
+    public function setMover(Mover $m): void {
+        $this->mover = $m;
+    }
+    // <<<
+
+    public function move(): string { return $this->mover->go(); }
+}
+@@
+$r = new Robot(new WalkMove());
+echo $r->move(), PHP_EOL;
+$r->setMover(new FlyMove());
+echo $r->move(), PHP_EOL;
+=== composition-over-inheritance#2 python
+class WalkMove:
+    def go(self):
+        return "walk"
+
+class FlyMove:
+    def go(self):
+        return "fly"
+
+class Robot:
+    def __init__(self, mover):
+        self.mover = mover
+
+    # >>> اكتب set_mover(m): بتخزّن m كالـ mover الحالي
+    def set_mover(self, m):
+        self.mover = m
+    # <<<
+
+    def move(self):
+        return self.mover.go()
+@@
+r = Robot(WalkMove())
+print(r.move())
+r.set_mover(FlyMove())
+print(r.move())
+=== composition-over-inheritance#2 js
+class WalkMove {
+  go() { return "walk"; }
+}
+
+class FlyMove {
+  go() { return "fly"; }
+}
+
+class Robot {
+  constructor(mover) {
+    this.mover = mover;
+  }
+
+  // >>> اكتب setMover(m): بتخزّن m كالـ mover الحالي
+  setMover(m) {
+    this.mover = m;
+  }
+  // <<<
+
+  move() { return this.mover.go(); }
+}
+@@
+const r = new Robot(new WalkMove());
+console.log(r.move());
+r.setMover(new FlyMove());
+console.log(r.move());
+=== composition-over-inheritance#2 ts
+interface Mover { go(): string; }
+
+class WalkMove implements Mover {
+  go(): string { return "walk"; }
+}
+
+class FlyMove implements Mover {
+  go(): string { return "fly"; }
+}
+
+class Robot {
+  mover: Mover;
+
+  constructor(mover: Mover) {
+    this.mover = mover;
+  }
+
+  // >>> اكتب setMover(m): بتخزّن m كالـ mover الحالي
+  setMover(m: Mover): void {
+    this.mover = m;
+  }
+  // <<<
+
+  move(): string { return this.mover.go(); }
+}
+@@
+const r = new Robot(new WalkMove());
+console.log(r.move());
+r.setMover(new FlyMove());
+console.log(r.move());
+=== composition-over-inheritance#2 java
+interface Mover { String go(); }
+
+class WalkMove implements Mover {
+    public String go() { return "walk"; }
+}
+
+class FlyMove implements Mover {
+    public String go() { return "fly"; }
+}
+
+class Robot {
+    Mover mover;
+
+    Robot(Mover mover) { this.mover = mover; }
+
+    // >>> اكتب setMover(m): بتخزّن m كالـ mover الحالي
+    void setMover(Mover m) {
+        this.mover = m;
+    }
+    // <<<
+
+    String move() { return mover.go(); }
+}
+@@
+Robot r = new Robot(new WalkMove());
+System.out.println(r.move());
+r.setMover(new FlyMove());
+System.out.println(r.move());
+=== composition-over-inheritance#2 cs
+interface IMover { string Go(); }
+
+class WalkMove : IMover
+{
+    public string Go() { return "walk"; }
+}
+
+class FlyMove : IMover
+{
+    public string Go() { return "fly"; }
+}
+
+class Robot
+{
+    private IMover mover;
+
+    public Robot(IMover mover) { this.mover = mover; }
+
+    // >>> اكتب SetMover(m): بتخزّن m كالـ mover الحالي
+    public void SetMover(IMover m)
+    {
+        mover = m;
+    }
+    // <<<
+
+    public string Move() { return mover.Go(); }
+}
+@@
+Robot r = new Robot(new WalkMove());
+Console.WriteLine(r.Move());
+r.SetMover(new FlyMove());
+Console.WriteLine(r.Move());
+=== composition-over-inheritance#2 cpp
+class Mover {
+public:
+    virtual ~Mover() = default;
+    virtual std::string go() const = 0;
+};
+
+class WalkMove : public Mover {
+public:
+    std::string go() const override { return "walk"; }
+};
+
+class FlyMove : public Mover {
+public:
+    std::string go() const override { return "fly"; }
+};
+
+class Robot {
+    const Mover* mover;
+
+public:
+    explicit Robot(const Mover* mover) : mover(mover) {}
+
+    // >>> اكتب setMover(m): بتخزّن m كالـ mover الحالي
+    void setMover(const Mover* m) {
+        mover = m;
+    }
+    // <<<
+
+    std::string move() const { return mover->go(); }
+};
+@@
+WalkMove w;
+FlyMove f;
+Robot r(&w);
+std::cout << r.move() << "\n";
+r.setMover(&f);
+std::cout << r.move() << "\n";
+=== composition-over-inheritance#3 php
+class Flap {
+    public function go(): string { return "flap"; }
+}
+
+class Quack {
+    public function say(): string { return "quack"; }
+}
+
+class Duck {
+    public function __construct(private Flap $fly, private Quack $quack) {}
+
+    // >>> اكتب perform(): fly.go() + "," + quack.say()
+    public function perform(): string {
+        return $this->fly->go() . "," . $this->quack->say();
+    }
+    // <<<
+}
+@@
+echo (new Duck(new Flap(), new Quack()))->perform(), PHP_EOL;
+=== composition-over-inheritance#3 python
+class Flap:
+    def go(self):
+        return "flap"
+
+class Quack:
+    def say(self):
+        return "quack"
+
+class Duck:
+    def __init__(self, fly, quack):
+        self.fly = fly
+        self.quack = quack
+
+    # >>> اكتب perform(): fly.go() + "," + quack.say()
+    def perform(self):
+        return self.fly.go() + "," + self.quack.say()
+    # <<<
+@@
+print(Duck(Flap(), Quack()).perform())
+=== composition-over-inheritance#3 js
+class Flap {
+  go() { return "flap"; }
+}
+
+class Quack {
+  say() { return "quack"; }
+}
+
+class Duck {
+  constructor(fly, quack) {
+    this.fly = fly;
+    this.quack = quack;
+  }
+
+  // >>> اكتب perform(): fly.go() + "," + quack.say()
+  perform() {
+    return this.fly.go() + "," + this.quack.say();
+  }
+  // <<<
+}
+@@
+console.log(new Duck(new Flap(), new Quack()).perform());
+=== composition-over-inheritance#3 ts
+class Flap {
+  go(): string { return "flap"; }
+}
+
+class Quack {
+  say(): string { return "quack"; }
+}
+
+class Duck {
+  fly: Flap;
+  quack: Quack;
+
+  constructor(fly: Flap, quack: Quack) {
+    this.fly = fly;
+    this.quack = quack;
+  }
+
+  // >>> اكتب perform(): fly.go() + "," + quack.say()
+  perform(): string {
+    return this.fly.go() + "," + this.quack.say();
+  }
+  // <<<
+}
+@@
+console.log(new Duck(new Flap(), new Quack()).perform());
+=== composition-over-inheritance#3 java
+class Flap {
+    String go() { return "flap"; }
+}
+
+class Quack {
+    String say() { return "quack"; }
+}
+
+class Duck {
+    Flap fly;
+    Quack quack;
+
+    Duck(Flap fly, Quack quack) {
+        this.fly = fly;
+        this.quack = quack;
+    }
+
+    // >>> اكتب perform(): fly.go() + "," + quack.say()
+    String perform() {
+        return fly.go() + "," + quack.say();
+    }
+    // <<<
+}
+@@
+System.out.println(new Duck(new Flap(), new Quack()).perform());
+=== composition-over-inheritance#3 cs
+class Flap
+{
+    public string Go() { return "flap"; }
+}
+
+class Quack
+{
+    public string Say() { return "quack"; }
+}
+
+class Duck
+{
+    private Flap fly;
+    private Quack quack;
+
+    public Duck(Flap fly, Quack quack)
+    {
+        this.fly = fly;
+        this.quack = quack;
+    }
+
+    // >>> اكتب Perform(): fly.Go() + "," + quack.Say()
+    public string Perform()
+    {
+        return fly.Go() + "," + quack.Say();
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Duck(new Flap(), new Quack()).Perform());
+=== composition-over-inheritance#3 cpp
+class Flap {
+public:
+    std::string go() const { return "flap"; }
+};
+
+class Quack {
+public:
+    std::string say() const { return "quack"; }
+};
+
+class Duck {
+    Flap fly;
+    Quack quack;
+
+public:
+    Duck(Flap fly, Quack quack) : fly(fly), quack(quack) {}
+
+    // >>> اكتب perform(): fly.go() + "," + quack.say()
+    std::string perform() const {
+        return fly.go() + "," + quack.say();
+    }
+    // <<<
+};
+@@
+std::cout << Duck(Flap(), Quack()).perform() << "\n";
+=== dependency-injection#1 php
+interface Language { public function say(): string; }
+
+class English implements Language {
+    public function say(): string { return "hello"; }
+}
+
+class Arabic implements Language {
+    public function say(): string { return "ahlan"; }
+}
+
+class Greeter {
+    public function __construct(private Language $lang) {}
+
+    // >>> اكتب hello(): بترجّع نتيجة lang.say()
+    public function hello(): string {
+        return $this->lang->say();
+    }
+    // <<<
+}
+@@
+echo (new Greeter(new English()))->hello(), PHP_EOL;
+echo (new Greeter(new Arabic()))->hello(), PHP_EOL;
+=== dependency-injection#1 python
+class English:
+    def say(self):
+        return "hello"
+
+class Arabic:
+    def say(self):
+        return "ahlan"
+
+class Greeter:
+    def __init__(self, lang):
+        self.lang = lang
+
+    # >>> اكتب hello(): بترجّع نتيجة lang.say()
+    def hello(self):
+        return self.lang.say()
+    # <<<
+@@
+print(Greeter(English()).hello())
+print(Greeter(Arabic()).hello())
+=== dependency-injection#1 js
+class English {
+  say() { return "hello"; }
+}
+
+class Arabic {
+  say() { return "ahlan"; }
+}
+
+class Greeter {
+  constructor(lang) {
+    this.lang = lang;
+  }
+
+  // >>> اكتب hello(): بترجّع نتيجة lang.say()
+  hello() {
+    return this.lang.say();
+  }
+  // <<<
+}
+@@
+console.log(new Greeter(new English()).hello());
+console.log(new Greeter(new Arabic()).hello());
+=== dependency-injection#1 ts
+interface Language { say(): string; }
+
+class English implements Language {
+  say(): string { return "hello"; }
+}
+
+class Arabic implements Language {
+  say(): string { return "ahlan"; }
+}
+
+class Greeter {
+  lang: Language;
+
+  constructor(lang: Language) {
+    this.lang = lang;
+  }
+
+  // >>> اكتب hello(): بترجّع نتيجة lang.say()
+  hello(): string {
+    return this.lang.say();
+  }
+  // <<<
+}
+@@
+console.log(new Greeter(new English()).hello());
+console.log(new Greeter(new Arabic()).hello());
+=== dependency-injection#1 java
+interface Language { String say(); }
+
+class English implements Language {
+    public String say() { return "hello"; }
+}
+
+class Arabic implements Language {
+    public String say() { return "ahlan"; }
+}
+
+class Greeter {
+    Language lang;
+
+    Greeter(Language lang) { this.lang = lang; }
+
+    // >>> اكتب hello(): بترجّع نتيجة lang.say()
+    String hello() {
+        return lang.say();
+    }
+    // <<<
+}
+@@
+System.out.println(new Greeter(new English()).hello());
+System.out.println(new Greeter(new Arabic()).hello());
+=== dependency-injection#1 cs
+interface ILanguage { string Say(); }
+
+class English : ILanguage
+{
+    public string Say() { return "hello"; }
+}
+
+class Arabic : ILanguage
+{
+    public string Say() { return "ahlan"; }
+}
+
+class Greeter
+{
+    private ILanguage lang;
+
+    public Greeter(ILanguage lang) { this.lang = lang; }
+
+    // >>> اكتب Hello(): بترجّع نتيجة lang.Say()
+    public string Hello()
+    {
+        return lang.Say();
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Greeter(new English()).Hello());
+Console.WriteLine(new Greeter(new Arabic()).Hello());
+=== dependency-injection#1 cpp
+class Language {
+public:
+    virtual ~Language() = default;
+    virtual std::string say() const = 0;
+};
+
+class English : public Language {
+public:
+    std::string say() const override { return "hello"; }
+};
+
+class Arabic : public Language {
+public:
+    std::string say() const override { return "ahlan"; }
+};
+
+class Greeter {
+    const Language& lang;
+
+public:
+    explicit Greeter(const Language& lang) : lang(lang) {}
+
+    // >>> اكتب hello(): بترجّع نتيجة lang.say()
+    std::string hello() const {
+        return lang.say();
+    }
+    // <<<
+};
+@@
+English en;
+Arabic ar;
+std::cout << Greeter(en).hello() << "\n";
+std::cout << Greeter(ar).hello() << "\n";
+=== dependency-injection#2 php
+interface Clock { public function now(): string; }
+
+class FakeClock implements Clock {
+    public function now(): string { return "09:00"; }
+}
+
+class Service {
+    public function __construct(private Clock $clock) {}
+
+    // >>> اكتب report(): "time=" زائد clock.now()
+    public function report(): string {
+        return "time=" . $this->clock->now();
+    }
+    // <<<
+}
+@@
+echo (new Service(new FakeClock()))->report(), PHP_EOL;
+=== dependency-injection#2 python
+class FakeClock:
+    def now(self):
+        return "09:00"
+
+class Service:
+    def __init__(self, clock):
+        self.clock = clock
+
+    # >>> اكتب report(): "time=" زائد clock.now()
+    def report(self):
+        return "time=" + self.clock.now()
+    # <<<
+@@
+print(Service(FakeClock()).report())
+=== dependency-injection#2 js
+class FakeClock {
+  now() { return "09:00"; }
+}
+
+class Service {
+  constructor(clock) {
+    this.clock = clock;
+  }
+
+  // >>> اكتب report(): "time=" زائد clock.now()
+  report() {
+    return "time=" + this.clock.now();
+  }
+  // <<<
+}
+@@
+console.log(new Service(new FakeClock()).report());
+=== dependency-injection#2 ts
+interface Clock { now(): string; }
+
+class FakeClock implements Clock {
+  now(): string { return "09:00"; }
+}
+
+class Service {
+  clock: Clock;
+
+  constructor(clock: Clock) {
+    this.clock = clock;
+  }
+
+  // >>> اكتب report(): "time=" زائد clock.now()
+  report(): string {
+    return "time=" + this.clock.now();
+  }
+  // <<<
+}
+@@
+console.log(new Service(new FakeClock()).report());
+=== dependency-injection#2 java
+interface Clock { String now(); }
+
+class FakeClock implements Clock {
+    public String now() { return "09:00"; }
+}
+
+class Service {
+    Clock clock;
+
+    Service(Clock clock) { this.clock = clock; }
+
+    // >>> اكتب report(): "time=" زائد clock.now()
+    String report() {
+        return "time=" + clock.now();
+    }
+    // <<<
+}
+@@
+System.out.println(new Service(new FakeClock()).report());
+=== dependency-injection#2 cs
+interface IClock { string Now(); }
+
+class FakeClock : IClock
+{
+    public string Now() { return "09:00"; }
+}
+
+class Service
+{
+    private IClock clock;
+
+    public Service(IClock clock) { this.clock = clock; }
+
+    // >>> اكتب Report(): "time=" زائد clock.Now()
+    public string Report()
+    {
+        return "time=" + clock.Now();
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Service(new FakeClock()).Report());
+=== dependency-injection#2 cpp
+class Clock {
+public:
+    virtual ~Clock() = default;
+    virtual std::string now() const = 0;
+};
+
+class FakeClock : public Clock {
+public:
+    std::string now() const override { return "09:00"; }
+};
+
+class Service {
+    const Clock& clock;
+
+public:
+    explicit Service(const Clock& clock) : clock(clock) {}
+
+    // >>> اكتب report(): "time=" زائد clock.now()
+    std::string report() const {
+        return "time=" + clock.now();
+    }
+    // <<<
+};
+@@
+FakeClock fc;
+std::cout << Service(fc).report() << "\n";
+=== dependency-injection#3 php
+interface Sender { public function send(string $msg): string; }
+
+class EmailSender implements Sender {
+    public function send(string $msg): string { return "email: " . $msg; }
+}
+
+class SmsSender implements Sender {
+    public function send(string $msg): string { return "sms: " . $msg; }
+}
+
+class Factory {
+    // >>> اكتب make(kind): EmailSender لو kind هي "email" وإلا SmsSender
+    public static function make(string $kind): Sender {
+        if ($kind === "email") {
+            return new EmailSender();
+        }
+        return new SmsSender();
+    }
+    // <<<
+}
+@@
+echo Factory::make("email")->send("hi"), PHP_EOL;
+echo Factory::make("sms")->send("hi"), PHP_EOL;
+=== dependency-injection#3 python
+class EmailSender:
+    def send(self, msg):
+        return "email: " + msg
+
+class SmsSender:
+    def send(self, msg):
+        return "sms: " + msg
+
+class Factory:
+    # >>> اكتب make(kind): EmailSender لو kind هي "email" وإلا SmsSender
+    @staticmethod
+    def make(kind):
+        if kind == "email":
+            return EmailSender()
+        return SmsSender()
+    # <<<
+@@
+print(Factory.make("email").send("hi"))
+print(Factory.make("sms").send("hi"))
+=== dependency-injection#3 js
+class EmailSender {
+  send(msg) { return "email: " + msg; }
+}
+
+class SmsSender {
+  send(msg) { return "sms: " + msg; }
+}
+
+class Factory {
+  // >>> اكتب make(kind): EmailSender لو kind هي "email" وإلا SmsSender
+  static make(kind) {
+    if (kind === "email") {
+      return new EmailSender();
+    }
+    return new SmsSender();
+  }
+  // <<<
+}
+@@
+console.log(Factory.make("email").send("hi"));
+console.log(Factory.make("sms").send("hi"));
+=== dependency-injection#3 ts
+interface Sender { send(msg: string): string; }
+
+class EmailSender implements Sender {
+  send(msg: string): string { return "email: " + msg; }
+}
+
+class SmsSender implements Sender {
+  send(msg: string): string { return "sms: " + msg; }
+}
+
+class Factory {
+  // >>> اكتب make(kind): EmailSender لو kind هي "email" وإلا SmsSender
+  static make(kind: string): Sender {
+    if (kind === "email") {
+      return new EmailSender();
+    }
+    return new SmsSender();
+  }
+  // <<<
+}
+@@
+console.log(Factory.make("email").send("hi"));
+console.log(Factory.make("sms").send("hi"));
+=== dependency-injection#3 java
+interface Sender { String send(String msg); }
+
+class EmailSender implements Sender {
+    public String send(String msg) { return "email: " + msg; }
+}
+
+class SmsSender implements Sender {
+    public String send(String msg) { return "sms: " + msg; }
+}
+
+class Factory {
+    // >>> اكتب make(kind): EmailSender لو kind هي "email" وإلا SmsSender
+    static Sender make(String kind) {
+        if (kind.equals("email")) {
+            return new EmailSender();
+        }
+        return new SmsSender();
+    }
+    // <<<
+}
+@@
+System.out.println(Factory.make("email").send("hi"));
+System.out.println(Factory.make("sms").send("hi"));
+=== dependency-injection#3 cs
+interface ISender { string Send(string msg); }
+
+class EmailSender : ISender
+{
+    public string Send(string msg) { return "email: " + msg; }
+}
+
+class SmsSender : ISender
+{
+    public string Send(string msg) { return "sms: " + msg; }
+}
+
+static class Factory
+{
+    // >>> اكتب Make(kind): EmailSender لو kind هي "email" وإلا SmsSender
+    public static ISender Make(string kind)
+    {
+        if (kind == "email")
+        {
+            return new EmailSender();
+        }
+        return new SmsSender();
+    }
+    // <<<
+}
+@@
+Console.WriteLine(Factory.Make("email").Send("hi"));
+Console.WriteLine(Factory.Make("sms").Send("hi"));
+=== dependency-injection#3 cpp
+#include <memory>
+
+class Sender {
+public:
+    virtual ~Sender() = default;
+    virtual std::string send(const std::string& msg) const = 0;
+};
+
+class EmailSender : public Sender {
+public:
+    std::string send(const std::string& msg) const override { return "email: " + msg; }
+};
+
+class SmsSender : public Sender {
+public:
+    std::string send(const std::string& msg) const override { return "sms: " + msg; }
+};
+
+class Factory {
+public:
+    // >>> اكتب make(kind): EmailSender لو kind هي "email" وإلا SmsSender
+    static std::unique_ptr<Sender> make(const std::string& kind) {
+        if (kind == "email") {
+            return std::make_unique<EmailSender>();
+        }
+        return std::make_unique<SmsSender>();
+    }
+    // <<<
+};
+@@
+std::cout << Factory::make("email")->send("hi") << "\n";
+std::cout << Factory::make("sms")->send("hi") << "\n";

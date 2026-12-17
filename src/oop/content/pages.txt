@@ -15,8 +15,10 @@ scene: user:المشكلة | box:class | user:object 1, user:object 2 | check:ك
 
 ## الكورس مرتب إزاي؟
 | الجزء | هتتعلم إيه |
-| الأساسيات | class و object و constructor و static و private |
-| ركائز الـ OOP | التغليف والتجريد والوراثة وتعدد الأشكال والـ interface |
+| الـ Classes والـ Objects | class و object و constructor و this و static |
+| التغليف وصلاحيات الوصول | private و public و getters و setters والتغليف |
+| الوراثة وتعدد الأشكال | الوراثة والـ override والـ overload وتعدد الأشكال |
+| التجريد والـ Interface | الـ abstraction والـ abstract class والـ interface والـ enum |
 | العلاقات والتصميم | الـ composition والـ DI والـ exceptions والـ generics والـ immutability |
 | SOLID | خمس قواعد تخلي الكود يتعدل من غير وجع |
 

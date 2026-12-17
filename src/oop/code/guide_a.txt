@@ -1,0 +1,329 @@
+=== classes-objects#1 php
+class Car {
+    public function __construct(public string $color, public int $speed) {}
+}
+@@
+// >>> اعمل object اسمه car من Car: لونه red وسرعته 120
+$car = new Car("red", 120);
+// <<<
+echo $car->color, PHP_EOL;
+echo $car->speed, PHP_EOL;
+=== classes-objects#1 python
+class Car:
+    def __init__(self, color, speed):
+        self.color = color
+        self.speed = speed
+@@
+# >>> اعمل object اسمه car من Car: لونه red وسرعته 120
+car = Car("red", 120)
+# <<<
+print(car.color)
+print(car.speed)
+=== classes-objects#1 js
+class Car {
+  constructor(color, speed) {
+    this.color = color;
+    this.speed = speed;
+  }
+}
+@@
+// >>> اعمل object اسمه car من Car: لونه red وسرعته 120
+const car = new Car("red", 120);
+// <<<
+console.log(car.color);
+console.log(car.speed);
+=== classes-objects#1 ts
+class Car {
+  color: string;
+  speed: number;
+
+  constructor(color: string, speed: number) {
+    this.color = color;
+    this.speed = speed;
+  }
+}
+@@
+// >>> اعمل object اسمه car من Car: لونه red وسرعته 120
+const car = new Car("red", 120);
+// <<<
+console.log(car.color);
+console.log(car.speed);
+=== classes-objects#1 java
+class Car {
+    String color;
+    int speed;
+
+    Car(String color, int speed) {
+        this.color = color;
+        this.speed = speed;
+    }
+}
+@@
+// >>> اعمل object اسمه car من Car: لونه red وسرعته 120
+Car car = new Car("red", 120);
+// <<<
+System.out.println(car.color);
+System.out.println(car.speed);
+=== classes-objects#1 cs
+class Car
+{
+    public string Color;
+    public int Speed;
+
+    public Car(string color, int speed)
+    {
+        Color = color;
+        Speed = speed;
+    }
+}
+@@
+// >>> اعمل object اسمه car من Car: لونه red وسرعته 120
+Car car = new Car("red", 120);
+// <<<
+Console.WriteLine(car.Color);
+Console.WriteLine(car.Speed);
+=== classes-objects#1 cpp
+class Car {
+public:
+    std::string color;
+    int speed;
+
+    Car(std::string color, int speed) : color(color), speed(speed) {}
+};
+@@
+// >>> اعمل object اسمه car من Car: لونه red وسرعته 120
+Car car("red", 120);
+// <<<
+std::cout << car.color << "\n";
+std::cout << car.speed << "\n";
+=== classes-objects#2 php
+class Car {
+    public function __construct(public string $color, public int $speed) {}
+}
+@@
+$car1 = new Car("red", 120);
+$car2 = new Car("blue", 90);
+// >>> غيّر سرعة car2 لـ 100
+$car2->speed = 100;
+// <<<
+echo $car1->speed, PHP_EOL;
+echo $car2->speed, PHP_EOL;
+=== classes-objects#2 python
+class Car:
+    def __init__(self, color, speed):
+        self.color = color
+        self.speed = speed
+@@
+car1 = Car("red", 120)
+car2 = Car("blue", 90)
+# >>> غيّر سرعة car2 لـ 100
+car2.speed = 100
+# <<<
+print(car1.speed)
+print(car2.speed)
+=== classes-objects#2 js
+class Car {
+  constructor(color, speed) {
+    this.color = color;
+    this.speed = speed;
+  }
+}
+@@
+const car1 = new Car("red", 120);
+const car2 = new Car("blue", 90);
+// >>> غيّر سرعة car2 لـ 100
+car2.speed = 100;
+// <<<
+console.log(car1.speed);
+console.log(car2.speed);
+=== classes-objects#2 ts
+class Car {
+  color: string;
+  speed: number;
+
+  constructor(color: string, speed: number) {
+    this.color = color;
+    this.speed = speed;
+  }
+}
+@@
+const car1 = new Car("red", 120);
+const car2 = new Car("blue", 90);
+// >>> غيّر سرعة car2 لـ 100
+car2.speed = 100;
+// <<<
+console.log(car1.speed);
+console.log(car2.speed);
+=== classes-objects#2 java
+class Car {
+    String color;
+    int speed;
+
+    Car(String color, int speed) {
+        this.color = color;
+        this.speed = speed;
+    }
+}
+@@
+Car car1 = new Car("red", 120);
+Car car2 = new Car("blue", 90);
+// >>> غيّر سرعة car2 لـ 100
+car2.speed = 100;
+// <<<
+System.out.println(car1.speed);
+System.out.println(car2.speed);
+=== classes-objects#2 cs
+class Car
+{
+    public string Color;
+    public int Speed;
+
+    public Car(string color, int speed)
+    {
+        Color = color;
+        Speed = speed;
+    }
+}
+@@
+Car car1 = new Car("red", 120);
+Car car2 = new Car("blue", 90);
+// >>> غيّر سرعة car2 لـ 100
+car2.Speed = 100;
+// <<<
+Console.WriteLine(car1.Speed);
+Console.WriteLine(car2.Speed);
+=== classes-objects#2 cpp
+class Car {
+public:
+    std::string color;
+    int speed;
+
+    Car(std::string color, int speed) : color(color), speed(speed) {}
+};
+@@
+Car car1("red", 120);
+Car car2("blue", 90);
+// >>> غيّر سرعة car2 لـ 100
+car2.speed = 100;
+// <<<
+std::cout << car1.speed << "\n";
+std::cout << car2.speed << "\n";
+=== classes-objects#3 php
+class Car {
+    public function __construct(public string $color, public int $speed) {}
+
+    // >>> اكتب describe(): بترجّع "اللون car at السرعة"
+    public function describe(): string {
+        return "{$this->color} car at {$this->speed}";
+    }
+    // <<<
+}
+@@
+$car = new Car("red", 120);
+echo $car->describe(), PHP_EOL;
+=== classes-objects#3 python
+class Car:
+    def __init__(self, color, speed):
+        self.color = color
+        self.speed = speed
+
+    # >>> اكتب describe(): بترجّع "اللون car at السرعة"
+    def describe(self):
+        return f"{self.color} car at {self.speed}"
+    # <<<
+@@
+car = Car("red", 120)
+print(car.describe())
+=== classes-objects#3 js
+class Car {
+  constructor(color, speed) {
+    this.color = color;
+    this.speed = speed;
+  }
+
+  // >>> اكتب describe(): بترجّع "اللون car at السرعة"
+  describe() {
+    return `${this.color} car at ${this.speed}`;
+  }
+  // <<<
+}
+@@
+const car = new Car("red", 120);
+console.log(car.describe());
+=== classes-objects#3 ts
+class Car {
+  color: string;
+  speed: number;
+
+  constructor(color: string, speed: number) {
+    this.color = color;
+    this.speed = speed;
+  }
+
+  // >>> اكتب describe(): بترجّع "اللون car at السرعة"
+  describe(): string {
+    return `${this.color} car at ${this.speed}`;
+  }
+  // <<<
+}
+@@
+const car = new Car("red", 120);
+console.log(car.describe());
+=== classes-objects#3 java
+class Car {
+    String color;
+    int speed;
+
+    Car(String color, int speed) {
+        this.color = color;
+        this.speed = speed;
+    }
+
+    // >>> اكتب describe(): بترجّع "اللون car at السرعة"
+    String describe() {
+        return color + " car at " + speed;
+    }
+    // <<<
+}
+@@
+Car car = new Car("red", 120);
+System.out.println(car.describe());
+=== classes-objects#3 cs
+class Car
+{
+    public string Color;
+    public int Speed;
+
+    public Car(string color, int speed)
+    {
+        Color = color;
+        Speed = speed;
+    }
+
+    // >>> اكتب Describe(): بترجّع "اللون car at السرعة"
+    public string Describe()
+    {
+        return Color + " car at " + Speed;
+    }
+    // <<<
+}
+@@
+Car car = new Car("red", 120);
+Console.WriteLine(car.Describe());
+=== classes-objects#3 cpp
+class Car {
+public:
+    std::string color;
+    int speed;
+
+    Car(std::string color, int speed) : color(color), speed(speed) {}
+
+    // >>> اكتب describe(): بترجّع "اللون car at السرعة"
+    std::string describe() const {
+        return color + " car at " + std::to_string(speed);
+    }
+    // <<<
+};
+@@
+Car car("red", 120);
+std::cout << car.describe() << "\n";

@@ -20,6 +20,12 @@ def err(msg):
 
 
 lessons = C.lessons
+for _s in C._loaded:
+    if _s not in lessons:
+        err(f"{_s}: written but missing from SEQ in course_oop.py")
+for _s, _L in lessons.items():
+    if _L["family"] not in C.FAMILIES:
+        err(f"{_s}: unknown group '{_L['family']}'")
 ex = json.loads((ROOT / "oop" / "examples.json").read_text(encoding="utf8"))
 outs = ex.get("out", ex)
 quiz = (ROOT / "quizzes" / "oop.txt").read_text(encoding="utf8")
@@ -46,6 +52,24 @@ for slug, L in lessons.items():
             err(f"{key}: no recorded output")
     if slug + "~st" not in ex["code"]:
         err(f"{slug}: no starter")
+    steps = C.GUIDE.get(slug, [])
+    if len(steps) < 3:
+        err(f"{slug}: guide has {len(steps)} steps (need 3 or more)")
+    for n, st in enumerate(steps, 1):
+        if not (st["title"] and st["text"] and st["task"] and len(st["hints"]) >= 3):
+            err(f"{slug}#{n}: guide step needs a title, text, a practice task and 3 hints")
+        if "- " not in st["text"]:
+            err(f"{slug}#{n}: guide step text has no bullet points")
+        key = f"{slug}#{n}"
+        if code.get(key, set()) != set(LANGS):
+            err(f"{key}: code languages {sorted(code.get(key, []))}")
+        if key not in outs:
+            err(f"{key}: no recorded output")
+        if key + "~st" not in ex["code"]:
+            err(f"{key}: no starter")
+    for key in code:
+        if "#" in key and int(key.split("#")[1]) > len(steps) and key.split("#")[0] == slug:
+            err(f"{key}: code without a matching guide step")
     for r in L.get("related", "").split("\n"):
         s = r.split(" :: ")[0].strip()
         if s not in lessons:
@@ -64,4 +88,5 @@ for q in quiz_slugs:
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"OK: {len(lessons)} lessons, all sections, quizzes, 7 languages, challenges")
+print(f"OK: {len(lessons)} lessons, all sections, quizzes, 7 languages, challenges, "
+      f"{sum(len(v) for v in C.GUIDE.values())} guided steps")

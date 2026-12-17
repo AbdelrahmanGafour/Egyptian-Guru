@@ -1,0 +1,828 @@
+=== abstract-classes#1 php
+abstract class Shape {
+    abstract public function area(): int;
+}
+
+class Square extends Shape {
+    public function __construct(private int $side) {}
+
+    // >>> اكتب area(): بترجّع side * side
+    public function area(): int {
+        return $this->side * $this->side;
+    }
+    // <<<
+}
+@@
+echo (new Square(5))->area(), PHP_EOL;
+=== abstract-classes#1 python
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    # >>> اكتب area(): بترجّع side * side
+    def area(self):
+        return self.side * self.side
+    # <<<
+@@
+print(Square(5).area())
+=== abstract-classes#1 js
+class Shape {
+  area() { throw new Error("implement area()"); }
+}
+
+class Square extends Shape {
+  constructor(side) {
+    super();
+    this.side = side;
+  }
+
+  // >>> اكتب area(): بترجّع side * side
+  area() {
+    return this.side * this.side;
+  }
+  // <<<
+}
+@@
+console.log(new Square(5).area());
+=== abstract-classes#1 ts
+abstract class Shape {
+  abstract area(): number;
+}
+
+class Square extends Shape {
+  side: number;
+
+  constructor(side: number) {
+    super();
+    this.side = side;
+  }
+
+  // >>> اكتب area(): بترجّع side * side
+  area(): number {
+    return this.side * this.side;
+  }
+  // <<<
+}
+@@
+console.log(new Square(5).area());
+=== abstract-classes#1 java
+abstract class Shape {
+    abstract int area();
+}
+
+class Square extends Shape {
+    int side;
+
+    Square(int side) { this.side = side; }
+
+    // >>> اكتب area(): بترجّع side * side
+    @Override
+    int area() {
+        return side * side;
+    }
+    // <<<
+}
+@@
+System.out.println(new Square(5).area());
+=== abstract-classes#1 cs
+abstract class Shape
+{
+    public abstract int Area();
+}
+
+class Square : Shape
+{
+    private int side;
+
+    public Square(int side) { this.side = side; }
+
+    // >>> اكتب Area(): بترجّع side * side
+    public override int Area()
+    {
+        return side * side;
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Square(5).Area());
+=== abstract-classes#1 cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual int area() const = 0;
+};
+
+class Square : public Shape {
+    int side;
+
+public:
+    explicit Square(int side) : side(side) {}
+
+    // >>> اكتب area(): بترجّع side * side
+    int area() const override {
+        return side * side;
+    }
+    // <<<
+};
+@@
+std::cout << Square(5).area() << "\n";
+=== abstract-classes#2 php
+abstract class Shape {
+    abstract public function area(): int;
+
+    // >>> اكتب describe(): بترجّع "area=" زائد area()
+    public function describe(): string {
+        return "area=" . $this->area();
+    }
+    // <<<
+}
+
+class Square extends Shape {
+    public function __construct(private int $side) {}
+    public function area(): int { return $this->side * $this->side; }
+}
+@@
+echo (new Square(3))->describe(), PHP_EOL;
+=== abstract-classes#2 python
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+    # >>> اكتب describe(): بترجّع "area=" زائد area()
+    def describe(self):
+        return "area=" + str(self.area())
+    # <<<
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
+@@
+print(Square(3).describe())
+=== abstract-classes#2 js
+class Shape {
+  area() { throw new Error("implement area()"); }
+
+  // >>> اكتب describe(): بترجّع "area=" زائد area()
+  describe() {
+    return "area=" + this.area();
+  }
+  // <<<
+}
+
+class Square extends Shape {
+  constructor(side) {
+    super();
+    this.side = side;
+  }
+  area() { return this.side * this.side; }
+}
+@@
+console.log(new Square(3).describe());
+=== abstract-classes#2 ts
+abstract class Shape {
+  abstract area(): number;
+
+  // >>> اكتب describe(): بترجّع "area=" زائد area()
+  describe(): string {
+    return "area=" + this.area();
+  }
+  // <<<
+}
+
+class Square extends Shape {
+  side: number;
+
+  constructor(side: number) {
+    super();
+    this.side = side;
+  }
+  area(): number { return this.side * this.side; }
+}
+@@
+console.log(new Square(3).describe());
+=== abstract-classes#2 java
+abstract class Shape {
+    abstract int area();
+
+    // >>> اكتب describe(): بترجّع "area=" زائد area()
+    String describe() {
+        return "area=" + area();
+    }
+    // <<<
+}
+
+class Square extends Shape {
+    int side;
+
+    Square(int side) { this.side = side; }
+
+    @Override
+    int area() { return side * side; }
+}
+@@
+System.out.println(new Square(3).describe());
+=== abstract-classes#2 cs
+abstract class Shape
+{
+    public abstract int Area();
+
+    // >>> اكتب Describe(): بترجّع "area=" زائد Area()
+    public string Describe()
+    {
+        return "area=" + Area();
+    }
+    // <<<
+}
+
+class Square : Shape
+{
+    private int side;
+
+    public Square(int side) { this.side = side; }
+
+    public override int Area() { return side * side; }
+}
+@@
+Console.WriteLine(new Square(3).Describe());
+=== abstract-classes#2 cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual int area() const = 0;
+
+    // >>> اكتب describe(): بترجّع "area=" زائد area()
+    std::string describe() const {
+        return "area=" + std::to_string(area());
+    }
+    // <<<
+};
+
+class Square : public Shape {
+    int side;
+
+public:
+    explicit Square(int side) : side(side) {}
+    int area() const override { return side * side; }
+};
+@@
+std::cout << Square(3).describe() << "\n";
+=== abstract-classes#3 php
+abstract class Shape {
+    abstract public function area(): int;
+    public function describe(): string { return "area=" . $this->area(); }
+}
+
+class Rect extends Shape {
+    public function __construct(private int $w, private int $h) {}
+
+    // >>> اكتب area(): بترجّع w * h
+    public function area(): int {
+        return $this->w * $this->h;
+    }
+    // <<<
+}
+@@
+echo (new Rect(2, 5))->describe(), PHP_EOL;
+=== abstract-classes#3 python
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+    def describe(self):
+        return "area=" + str(self.area())
+
+class Rect(Shape):
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    # >>> اكتب area(): بترجّع w * h
+    def area(self):
+        return self.w * self.h
+    # <<<
+@@
+print(Rect(2, 5).describe())
+=== abstract-classes#3 js
+class Shape {
+  area() { throw new Error("implement area()"); }
+  describe() { return "area=" + this.area(); }
+}
+
+class Rect extends Shape {
+  constructor(w, h) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  // >>> اكتب area(): بترجّع w * h
+  area() {
+    return this.w * this.h;
+  }
+  // <<<
+}
+@@
+console.log(new Rect(2, 5).describe());
+=== abstract-classes#3 ts
+abstract class Shape {
+  abstract area(): number;
+  describe(): string { return "area=" + this.area(); }
+}
+
+class Rect extends Shape {
+  w: number;
+  h: number;
+
+  constructor(w: number, h: number) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  // >>> اكتب area(): بترجّع w * h
+  area(): number {
+    return this.w * this.h;
+  }
+  // <<<
+}
+@@
+console.log(new Rect(2, 5).describe());
+=== abstract-classes#3 java
+abstract class Shape {
+    abstract int area();
+    String describe() { return "area=" + area(); }
+}
+
+class Rect extends Shape {
+    int w, h;
+
+    Rect(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    // >>> اكتب area(): بترجّع w * h
+    @Override
+    int area() {
+        return w * h;
+    }
+    // <<<
+}
+@@
+System.out.println(new Rect(2, 5).describe());
+=== abstract-classes#3 cs
+abstract class Shape
+{
+    public abstract int Area();
+    public string Describe() { return "area=" + Area(); }
+}
+
+class Rect : Shape
+{
+    private int w, h;
+
+    public Rect(int w, int h)
+    {
+        this.w = w;
+        this.h = h;
+    }
+
+    // >>> اكتب Area(): بترجّع w * h
+    public override int Area()
+    {
+        return w * h;
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Rect(2, 5).Describe());
+=== abstract-classes#3 cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual int area() const = 0;
+    std::string describe() const { return "area=" + std::to_string(area()); }
+};
+
+class Rect : public Shape {
+    int w, h;
+
+public:
+    Rect(int w, int h) : w(w), h(h) {}
+
+    // >>> اكتب area(): بترجّع w * h
+    int area() const override {
+        return w * h;
+    }
+    // <<<
+};
+@@
+std::cout << Rect(2, 5).describe() << "\n";
+=== interfaces#1 php
+interface Flyer {
+    public function fly(): string;
+}
+
+class Bird implements Flyer {
+    // >>> اكتب fly(): بترجّع "flap"
+    public function fly(): string {
+        return "flap";
+    }
+    // <<<
+}
+@@
+$f = new Bird();
+echo $f->fly(), PHP_EOL;
+=== interfaces#1 python
+from abc import ABC, abstractmethod
+
+class Flyer(ABC):
+    @abstractmethod
+    def fly(self):
+        pass
+
+class Bird(Flyer):
+    # >>> اكتب fly(): بترجّع "flap"
+    def fly(self):
+        return "flap"
+    # <<<
+@@
+f = Bird()
+print(f.fly())
+=== interfaces#1 js
+// Flyer: أي class عنده fly() يعتبر Flyer
+class Bird {
+  // >>> اكتب fly(): بترجّع "flap"
+  fly() {
+    return "flap";
+  }
+  // <<<
+}
+@@
+const f = new Bird();
+console.log(f.fly());
+=== interfaces#1 ts
+interface Flyer {
+  fly(): string;
+}
+
+class Bird implements Flyer {
+  // >>> اكتب fly(): بترجّع "flap"
+  fly(): string {
+    return "flap";
+  }
+  // <<<
+}
+@@
+const f: Flyer = new Bird();
+console.log(f.fly());
+=== interfaces#1 java
+interface Flyer {
+    String fly();
+}
+
+class Bird implements Flyer {
+    // >>> اكتب fly(): بترجّع "flap"
+    public String fly() {
+        return "flap";
+    }
+    // <<<
+}
+@@
+Flyer f = new Bird();
+System.out.println(f.fly());
+=== interfaces#1 cs
+interface IFlyer
+{
+    string Fly();
+}
+
+class Bird : IFlyer
+{
+    // >>> اكتب Fly(): بترجّع "flap"
+    public string Fly()
+    {
+        return "flap";
+    }
+    // <<<
+}
+@@
+IFlyer f = new Bird();
+Console.WriteLine(f.Fly());
+=== interfaces#1 cpp
+class Flyer {
+public:
+    virtual ~Flyer() = default;
+    virtual std::string fly() const = 0;
+};
+
+class Bird : public Flyer {
+public:
+    // >>> اكتب fly(): بترجّع "flap"
+    std::string fly() const override {
+        return "flap";
+    }
+    // <<<
+};
+@@
+Bird b;
+const Flyer& f = b;
+std::cout << f.fly() << "\n";
+=== interfaces#2 php
+interface Flyer { public function fly(): string; }
+interface Swimmer { public function swim(): string; }
+
+class Duck implements Flyer, Swimmer {
+    public function fly(): string { return "flap"; }
+
+    // >>> اكتب swim(): بترجّع "paddle"
+    public function swim(): string {
+        return "paddle";
+    }
+    // <<<
+}
+@@
+$d = new Duck();
+echo $d->fly(), PHP_EOL;
+echo $d->swim(), PHP_EOL;
+=== interfaces#2 python
+from abc import ABC, abstractmethod
+
+class Flyer(ABC):
+    @abstractmethod
+    def fly(self):
+        pass
+
+class Swimmer(ABC):
+    @abstractmethod
+    def swim(self):
+        pass
+
+class Duck(Flyer, Swimmer):
+    def fly(self):
+        return "flap"
+
+    # >>> اكتب swim(): بترجّع "paddle"
+    def swim(self):
+        return "paddle"
+    # <<<
+@@
+d = Duck()
+print(d.fly())
+print(d.swim())
+=== interfaces#2 js
+// Flyer و Swimmer: عقود بالاتفاق (أي class عنده fly() و swim())
+class Duck {
+  fly() { return "flap"; }
+
+  // >>> اكتب swim(): بترجّع "paddle"
+  swim() {
+    return "paddle";
+  }
+  // <<<
+}
+@@
+const d = new Duck();
+console.log(d.fly());
+console.log(d.swim());
+=== interfaces#2 ts
+interface Flyer { fly(): string; }
+interface Swimmer { swim(): string; }
+
+class Duck implements Flyer, Swimmer {
+  fly(): string { return "flap"; }
+
+  // >>> اكتب swim(): بترجّع "paddle"
+  swim(): string {
+    return "paddle";
+  }
+  // <<<
+}
+@@
+const d = new Duck();
+console.log(d.fly());
+console.log(d.swim());
+=== interfaces#2 java
+interface Flyer { String fly(); }
+interface Swimmer { String swim(); }
+
+class Duck implements Flyer, Swimmer {
+    public String fly() { return "flap"; }
+
+    // >>> اكتب swim(): بترجّع "paddle"
+    public String swim() {
+        return "paddle";
+    }
+    // <<<
+}
+@@
+Duck d = new Duck();
+System.out.println(d.fly());
+System.out.println(d.swim());
+=== interfaces#2 cs
+interface IFlyer { string Fly(); }
+interface ISwimmer { string Swim(); }
+
+class Duck : IFlyer, ISwimmer
+{
+    public string Fly() { return "flap"; }
+
+    // >>> اكتب Swim(): بترجّع "paddle"
+    public string Swim()
+    {
+        return "paddle";
+    }
+    // <<<
+}
+@@
+Duck d = new Duck();
+Console.WriteLine(d.Fly());
+Console.WriteLine(d.Swim());
+=== interfaces#2 cpp
+class Flyer {
+public:
+    virtual ~Flyer() = default;
+    virtual std::string fly() const = 0;
+};
+
+class Swimmer {
+public:
+    virtual ~Swimmer() = default;
+    virtual std::string swim() const = 0;
+};
+
+class Duck : public Flyer, public Swimmer {
+public:
+    std::string fly() const override { return "flap"; }
+
+    // >>> اكتب swim(): بترجّع "paddle"
+    std::string swim() const override {
+        return "paddle";
+    }
+    // <<<
+};
+@@
+Duck d;
+std::cout << d.fly() << "\n";
+std::cout << d.swim() << "\n";
+=== interfaces#3 php
+interface Flyer { public function fly(): string; }
+
+class Bird implements Flyer {
+    public function fly(): string { return "flap"; }
+}
+
+class Plane implements Flyer {
+    // >>> اكتب fly(): بترجّع "engine"
+    public function fly(): string {
+        return "engine";
+    }
+    // <<<
+}
+@@
+$a = new Bird();
+$b = new Plane();
+echo $a->fly(), PHP_EOL;
+echo $b->fly(), PHP_EOL;
+=== interfaces#3 python
+from abc import ABC, abstractmethod
+
+class Flyer(ABC):
+    @abstractmethod
+    def fly(self):
+        pass
+
+class Bird(Flyer):
+    def fly(self):
+        return "flap"
+
+class Plane(Flyer):
+    # >>> اكتب fly(): بترجّع "engine"
+    def fly(self):
+        return "engine"
+    # <<<
+@@
+a = Bird()
+b = Plane()
+print(a.fly())
+print(b.fly())
+=== interfaces#3 js
+class Bird {
+  fly() { return "flap"; }
+}
+
+class Plane {
+  // >>> اكتب fly(): بترجّع "engine"
+  fly() {
+    return "engine";
+  }
+  // <<<
+}
+@@
+const a = new Bird();
+const b = new Plane();
+console.log(a.fly());
+console.log(b.fly());
+=== interfaces#3 ts
+interface Flyer { fly(): string; }
+
+class Bird implements Flyer {
+  fly(): string { return "flap"; }
+}
+
+class Plane implements Flyer {
+  // >>> اكتب fly(): بترجّع "engine"
+  fly(): string {
+    return "engine";
+  }
+  // <<<
+}
+@@
+const a: Flyer = new Bird();
+const b: Flyer = new Plane();
+console.log(a.fly());
+console.log(b.fly());
+=== interfaces#3 java
+interface Flyer { String fly(); }
+
+class Bird implements Flyer {
+    public String fly() { return "flap"; }
+}
+
+class Plane implements Flyer {
+    // >>> اكتب fly(): بترجّع "engine"
+    public String fly() {
+        return "engine";
+    }
+    // <<<
+}
+@@
+Flyer a = new Bird();
+Flyer b = new Plane();
+System.out.println(a.fly());
+System.out.println(b.fly());
+=== interfaces#3 cs
+interface IFlyer { string Fly(); }
+
+class Bird : IFlyer
+{
+    public string Fly() { return "flap"; }
+}
+
+class Plane : IFlyer
+{
+    // >>> اكتب Fly(): بترجّع "engine"
+    public string Fly()
+    {
+        return "engine";
+    }
+    // <<<
+}
+@@
+IFlyer a = new Bird();
+IFlyer b = new Plane();
+Console.WriteLine(a.Fly());
+Console.WriteLine(b.Fly());
+=== interfaces#3 cpp
+class Flyer {
+public:
+    virtual ~Flyer() = default;
+    virtual std::string fly() const = 0;
+};
+
+class Bird : public Flyer {
+public:
+    std::string fly() const override { return "flap"; }
+};
+
+class Plane : public Flyer {
+public:
+    // >>> اكتب fly(): بترجّع "engine"
+    std::string fly() const override {
+        return "engine";
+    }
+    // <<<
+};
+@@
+Bird bd;
+Plane pl;
+const Flyer& a = bd;
+const Flyer& b = pl;
+std::cout << a.fly() << "\n";
+std::cout << b.fly() << "\n";

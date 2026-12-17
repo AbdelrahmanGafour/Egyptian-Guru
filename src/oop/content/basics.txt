@@ -1,4 +1,4 @@
-@ classes-objects | Classes & Objects | الـ Class والـ Object | basics | 1
+@ classes-objects | Classes & Objects | الـ Class والـ Object | classes | 1
 ## intent
 الـ class قالب بيوصف الحاجة، والـ object نسخة حقيقية منه ليها بياناتها.
 ## emblem
@@ -65,7 +65,7 @@ method :: دالة جوه الـ class بتشتغل على بيانات الـ o
 attributes-methods :: تفاصيل الخصائص والدوال جوه الـ class.
 constructors :: إزاي الـ object بيتجهز أول ما يتعمل.
 
-@ attributes-methods | Attributes & Methods | الخصائص والدوال | basics | 1
+@ attributes-methods | Attributes & Methods | الخصائص والدوال | classes | 1
 ## intent
 الخصائص بتخزن حالة الـ object، والدوال بتغيّرها أو بتقراها.
 ## emblem
@@ -129,7 +129,7 @@ return value :: `sell` بترجّع true أو false عشان اللي ندهها
 classes-objects :: الأساس: إيه هو الـ class والـ object.
 encapsulation :: ازاي تمنع الكود اللي برا من لمس الخصائص.
 
-@ constructors | Constructors | الـ Constructor | basics | 1
+@ constructors | Constructors | الـ Constructor | classes | 1
 ## intent
 دالة بتتنده أول ما الـ object يتعمل، وبتجهّزه بالقيم اللي محتاجها.
 ## emblem
@@ -194,7 +194,7 @@ initialization :: الخطوة اللي فيها بتحط القيم في الخ
 classes-objects :: الـ class اللي الـ constructor جواه.
 this-self :: كلمة `this` و`self` جوه الـ constructor.
 
-@ this-self | this / self | الـ this والـ self | basics | 1
+@ this-self | this / self | الـ this والـ self | classes | 1
 ## intent
 المرجع اللي بيخلي الدالة تعرف هي شغالة على أنهي object.
 ## emblem
@@ -255,7 +255,7 @@ parameter الـ constructor بنفس اسم الخاصية.
 constructors :: الـ constructor أكتر مكان بتستخدم فيه this.
 getters-setters :: الـ setter اللي بيرجّع this.
 
-@ static-members | Static Members | الـ static | basics | 2
+@ static-members | Static Members | الـ static | classes | 2
 ## intent
 حاجة بتخص الـ class كله مش object واحد: عدّاد مشترك أو دالة مساعدة.
 ## emblem
@@ -319,7 +319,7 @@ instance field :: النسخة الخاصة بكل object، زي `id`.
 classes-objects :: الفرق بين الـ class والـ object.
 immutability :: الثوابت اللي مبتتغيرش.
 
-@ access-modifiers | Access Modifiers | public و private | basics | 1
+@ access-modifiers | Access Modifiers | public و private | encap | 1
 ## intent
 بتحدد مين يقدر يشوف الخاصية أو الدالة: أي حد، ولا الـ class بس.
 ## emblem
@@ -381,7 +381,7 @@ default :: لو مكتبتش حاجة، اللغة بتختار (في Python م�
 encapsulation :: الفكرة الأكبر وراء الـ private.
 getters-setters :: إزاي تفتح خاصية بحذر.
 
-@ getters-setters | Getters & Setters | الـ getters والـ setters | basics | 2
+@ getters-setters | Getters & Setters | الـ getters والـ setters | encap | 2
 ## intent
 دوال بتقرا الخاصية الـ private وبتغيّرها بشرط، فتتحكم في اللي بيدخل.
 ## emblem

@@ -1,0 +1,646 @@
+=== enums#1 php
+// >>> عرّف Light بقيمتين: RED و GREEN
+enum Light { case RED; case GREEN; }
+// <<<
+
+class Signal {
+    public static function action(Light $l): string {
+        return $l === Light::RED ? "stop" : "go";
+    }
+}
+@@
+echo Signal::action(Light::RED), PHP_EOL;
+echo Signal::action(Light::GREEN), PHP_EOL;
+=== enums#1 python
+from enum import Enum
+
+# >>> عرّف Light بقيمتين: RED و GREEN
+class Light(Enum):
+    RED = 1
+    GREEN = 2
+# <<<
+
+class Signal:
+    @staticmethod
+    def action(l):
+        return "stop" if l == Light.RED else "go"
+@@
+print(Signal.action(Light.RED))
+print(Signal.action(Light.GREEN))
+=== enums#1 js
+// >>> عرّف Light بقيمتين: RED و GREEN
+const Light = Object.freeze({ RED: "RED", GREEN: "GREEN" });
+// <<<
+
+class Signal {
+  static action(l) {
+    return l === Light.RED ? "stop" : "go";
+  }
+}
+@@
+console.log(Signal.action(Light.RED));
+console.log(Signal.action(Light.GREEN));
+=== enums#1 ts
+// >>> عرّف Light بقيمتين: RED و GREEN
+const Light = { RED: "RED", GREEN: "GREEN" } as const;
+// <<<
+
+class Signal {
+  static action(l: string): string {
+    return l === Light.RED ? "stop" : "go";
+  }
+}
+@@
+console.log(Signal.action(Light.RED));
+console.log(Signal.action(Light.GREEN));
+=== enums#1 java
+// >>> عرّف Light بقيمتين: RED و GREEN
+enum Light { RED, GREEN }
+// <<<
+
+class Signal {
+    static String action(Light l) {
+        return l == Light.RED ? "stop" : "go";
+    }
+}
+@@
+System.out.println(Signal.action(Light.RED));
+System.out.println(Signal.action(Light.GREEN));
+=== enums#1 cs
+// >>> عرّف Light بقيمتين: RED و GREEN
+enum Light { RED, GREEN }
+// <<<
+
+static class Signal
+{
+    public static string Action(Light l)
+    {
+        return l == Light.RED ? "stop" : "go";
+    }
+}
+@@
+Console.WriteLine(Signal.Action(Light.RED));
+Console.WriteLine(Signal.Action(Light.GREEN));
+=== enums#1 cpp
+// >>> عرّف Light بقيمتين: RED و GREEN
+enum class Light { RED, GREEN };
+// <<<
+
+class Signal {
+public:
+    static std::string action(Light l) {
+        return l == Light::RED ? "stop" : "go";
+    }
+};
+@@
+std::cout << Signal::action(Light::RED) << "\n";
+std::cout << Signal::action(Light::GREEN) << "\n";
+=== enums#2 php
+enum Light { case RED; case GREEN; }
+
+class Signal {
+    // >>> اكتب action(l): بترجّع "stop" لو RED وإلا "go"
+    public static function action(Light $l): string {
+        return $l === Light::RED ? "stop" : "go";
+    }
+    // <<<
+}
+@@
+echo Signal::action(Light::RED), PHP_EOL;
+echo Signal::action(Light::GREEN), PHP_EOL;
+=== enums#2 python
+from enum import Enum
+
+class Light(Enum):
+    RED = 1
+    GREEN = 2
+
+class Signal:
+    # >>> اكتب action(l): بترجّع "stop" لو RED وإلا "go"
+    @staticmethod
+    def action(l):
+        return "stop" if l == Light.RED else "go"
+    # <<<
+@@
+print(Signal.action(Light.RED))
+print(Signal.action(Light.GREEN))
+=== enums#2 js
+const Light = Object.freeze({ RED: "RED", GREEN: "GREEN" });
+
+class Signal {
+  // >>> اكتب action(l): بترجّع "stop" لو RED وإلا "go"
+  static action(l) {
+    return l === Light.RED ? "stop" : "go";
+  }
+  // <<<
+}
+@@
+console.log(Signal.action(Light.RED));
+console.log(Signal.action(Light.GREEN));
+=== enums#2 ts
+const Light = { RED: "RED", GREEN: "GREEN" } as const;
+
+class Signal {
+  // >>> اكتب action(l): بترجّع "stop" لو RED وإلا "go"
+  static action(l: string): string {
+    return l === Light.RED ? "stop" : "go";
+  }
+  // <<<
+}
+@@
+console.log(Signal.action(Light.RED));
+console.log(Signal.action(Light.GREEN));
+=== enums#2 java
+enum Light { RED, GREEN }
+
+class Signal {
+    // >>> اكتب action(l): بترجّع "stop" لو RED وإلا "go"
+    static String action(Light l) {
+        return l == Light.RED ? "stop" : "go";
+    }
+    // <<<
+}
+@@
+System.out.println(Signal.action(Light.RED));
+System.out.println(Signal.action(Light.GREEN));
+=== enums#2 cs
+enum Light { RED, GREEN }
+
+static class Signal
+{
+    // >>> اكتب Action(l): بترجّع "stop" لو RED وإلا "go"
+    public static string Action(Light l)
+    {
+        return l == Light.RED ? "stop" : "go";
+    }
+    // <<<
+}
+@@
+Console.WriteLine(Signal.Action(Light.RED));
+Console.WriteLine(Signal.Action(Light.GREEN));
+=== enums#2 cpp
+enum class Light { RED, GREEN };
+
+class Signal {
+public:
+    // >>> اكتب action(l): بترجّع "stop" لو RED وإلا "go"
+    static std::string action(Light l) {
+        return l == Light::RED ? "stop" : "go";
+    }
+    // <<<
+};
+@@
+std::cout << Signal::action(Light::RED) << "\n";
+std::cout << Signal::action(Light::GREEN) << "\n";
+=== enums#3 php
+// >>> عرّف Coin: PENNY = 1 و NICKEL = 5
+enum Coin: int {
+    case PENNY = 1;
+    case NICKEL = 5;
+}
+// <<<
+@@
+echo Coin::PENNY->value, PHP_EOL;
+echo Coin::NICKEL->value, PHP_EOL;
+=== enums#3 python
+from enum import Enum
+
+# >>> عرّف Coin: PENNY = 1 و NICKEL = 5
+class Coin(Enum):
+    PENNY = 1
+    NICKEL = 5
+# <<<
+@@
+print(Coin.PENNY.value)
+print(Coin.NICKEL.value)
+=== enums#3 js
+// >>> عرّف Coin: PENNY = 1 و NICKEL = 5
+const Coin = Object.freeze({ PENNY: 1, NICKEL: 5 });
+// <<<
+@@
+console.log(Coin.PENNY);
+console.log(Coin.NICKEL);
+=== enums#3 ts
+// >>> عرّف Coin: PENNY = 1 و NICKEL = 5
+const Coin = { PENNY: 1, NICKEL: 5 } as const;
+// <<<
+@@
+console.log(Coin.PENNY);
+console.log(Coin.NICKEL);
+=== enums#3 java
+// >>> عرّف Coin: PENNY = 1 و NICKEL = 5
+enum Coin {
+    PENNY(1), NICKEL(5);
+
+    final int value;
+
+    Coin(int value) { this.value = value; }
+}
+// <<<
+@@
+System.out.println(Coin.PENNY.value);
+System.out.println(Coin.NICKEL.value);
+=== enums#3 cs
+// >>> عرّف Coin: PENNY = 1 و NICKEL = 5
+enum Coin { PENNY = 1, NICKEL = 5 }
+// <<<
+@@
+Console.WriteLine((int)Coin.PENNY);
+Console.WriteLine((int)Coin.NICKEL);
+=== enums#3 cpp
+// >>> عرّف Coin: PENNY = 1 و NICKEL = 5
+enum class Coin { PENNY = 1, NICKEL = 5 };
+// <<<
+@@
+std::cout << static_cast<int>(Coin::PENNY) << "\n";
+std::cout << static_cast<int>(Coin::NICKEL) << "\n";
+=== relationships#1 php
+class Engine {
+    public function start(): string { return "vroom"; }
+}
+
+class Car {
+    public function __construct(private Engine $engine) {}
+
+    // >>> اكتب start(): بترجّع نتيجة engine.start()
+    public function start(): string {
+        return $this->engine->start();
+    }
+    // <<<
+}
+@@
+echo (new Car(new Engine()))->start(), PHP_EOL;
+=== relationships#1 python
+class Engine:
+    def start(self):
+        return "vroom"
+
+class Car:
+    def __init__(self, engine):
+        self.engine = engine
+
+    # >>> اكتب start(): بترجّع نتيجة engine.start()
+    def start(self):
+        return self.engine.start()
+    # <<<
+@@
+print(Car(Engine()).start())
+=== relationships#1 js
+class Engine {
+  start() { return "vroom"; }
+}
+
+class Car {
+  constructor(engine) {
+    this.engine = engine;
+  }
+
+  // >>> اكتب start(): بترجّع نتيجة engine.start()
+  start() {
+    return this.engine.start();
+  }
+  // <<<
+}
+@@
+console.log(new Car(new Engine()).start());
+=== relationships#1 ts
+class Engine {
+  start(): string { return "vroom"; }
+}
+
+class Car {
+  engine: Engine;
+
+  constructor(engine: Engine) {
+    this.engine = engine;
+  }
+
+  // >>> اكتب start(): بترجّع نتيجة engine.start()
+  start(): string {
+    return this.engine.start();
+  }
+  // <<<
+}
+@@
+console.log(new Car(new Engine()).start());
+=== relationships#1 java
+class Engine {
+    String start() { return "vroom"; }
+}
+
+class Car {
+    Engine engine;
+
+    Car(Engine engine) { this.engine = engine; }
+
+    // >>> اكتب start(): بترجّع نتيجة engine.start()
+    String start() {
+        return engine.start();
+    }
+    // <<<
+}
+@@
+System.out.println(new Car(new Engine()).start());
+=== relationships#1 cs
+class Engine
+{
+    public string Start() { return "vroom"; }
+}
+
+class Car
+{
+    private Engine engine;
+
+    public Car(Engine engine) { this.engine = engine; }
+
+    // >>> اكتب Start(): بترجّع نتيجة engine.Start()
+    public string Start()
+    {
+        return engine.Start();
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Car(new Engine()).Start());
+=== relationships#1 cpp
+class Engine {
+public:
+    std::string start() const { return "vroom"; }
+};
+
+class Car {
+    const Engine& engine;
+
+public:
+    explicit Car(const Engine& engine) : engine(engine) {}
+
+    // >>> اكتب start(): بترجّع نتيجة engine.start()
+    std::string start() const {
+        return engine.start();
+    }
+    // <<<
+};
+@@
+Engine e;
+Car car(e);
+std::cout << car.start() << "\n";
+=== relationships#2 php
+class Room {
+    public function __construct(private string $name) {}
+    public function name(): string { return $this->name; }
+}
+
+class House {
+    private Room $room;
+
+    // >>> اكتب constructor: اعمل Room باسم "bedroom" وخزّنها
+    public function __construct() {
+        $this->room = new Room("bedroom");
+    }
+    // <<<
+
+    public function roomName(): string { return $this->room->name(); }
+}
+@@
+echo (new House())->roomName(), PHP_EOL;
+=== relationships#2 python
+class Room:
+    def __init__(self, name):
+        self._name = name
+
+    def name(self):
+        return self._name
+
+class House:
+    # >>> اكتب constructor: اعمل Room باسم "bedroom" وخزّنها
+    def __init__(self):
+        self.room = Room("bedroom")
+    # <<<
+
+    def room_name(self):
+        return self.room.name()
+@@
+print(House().room_name())
+=== relationships#2 js
+class Room {
+  constructor(name) {
+    this._name = name;
+  }
+  name() { return this._name; }
+}
+
+class House {
+  // >>> اكتب constructor: اعمل Room باسم "bedroom" وخزّنها
+  constructor() {
+    this.room = new Room("bedroom");
+  }
+  // <<<
+
+  roomName() { return this.room.name(); }
+}
+@@
+console.log(new House().roomName());
+=== relationships#2 ts
+class Room {
+  private _name: string;
+
+  constructor(name: string) {
+    this._name = name;
+  }
+  name(): string { return this._name; }
+}
+
+class House {
+  room: Room;
+
+  // >>> اكتب constructor: اعمل Room باسم "bedroom" وخزّنها
+  constructor() {
+    this.room = new Room("bedroom");
+  }
+  // <<<
+
+  roomName(): string { return this.room.name(); }
+}
+@@
+console.log(new House().roomName());
+=== relationships#2 java
+class Room {
+    private String name;
+
+    Room(String name) { this.name = name; }
+
+    String name() { return name; }
+}
+
+class House {
+    private Room room;
+
+    // >>> اكتب constructor: اعمل Room باسم "bedroom" وخزّنها
+    House() {
+        room = new Room("bedroom");
+    }
+    // <<<
+
+    String roomName() { return room.name(); }
+}
+@@
+System.out.println(new House().roomName());
+=== relationships#2 cs
+class Room
+{
+    private string name;
+
+    public Room(string name) { this.name = name; }
+
+    public string Name() { return name; }
+}
+
+class House
+{
+    private Room room;
+
+    // >>> اكتب constructor: اعمل Room باسم "bedroom" وخزّنها
+    public House()
+    {
+        room = new Room("bedroom");
+    }
+    // <<<
+
+    public string RoomName() { return room.Name(); }
+}
+@@
+Console.WriteLine(new House().RoomName());
+=== relationships#2 cpp
+class Room {
+    std::string n;
+
+public:
+    explicit Room(std::string n) : n(n) {}
+    std::string name() const { return n; }
+};
+
+class House {
+    Room room;
+
+public:
+    // >>> اكتب constructor: اعمل Room باسم "bedroom" وخزّنها
+    House() : room("bedroom") {}
+    // <<<
+
+    std::string roomName() const { return room.name(); }
+};
+@@
+std::cout << House().roomName() << "\n";
+=== relationships#3 php
+class Doc {
+    public function __construct(public string $name) {}
+}
+
+class Printer {
+    // >>> اكتب print(doc): بترجّع "printing " زائد اسم المستند
+    public function print(Doc $doc): string {
+        return "printing " . $doc->name;
+    }
+    // <<<
+}
+@@
+echo (new Printer())->print(new Doc("report")), PHP_EOL;
+=== relationships#3 python
+class Doc:
+    def __init__(self, name):
+        self.name = name
+
+class Printer:
+    # >>> اكتب print(doc): بترجّع "printing " زائد اسم المستند
+    def print(self, doc):
+        return "printing " + doc.name
+    # <<<
+@@
+print(Printer().print(Doc("report")))
+=== relationships#3 js
+class Doc {
+  constructor(name) {
+    this.name = name;
+  }
+}
+
+class Printer {
+  // >>> اكتب print(doc): بترجّع "printing " زائد اسم المستند
+  print(doc) {
+    return "printing " + doc.name;
+  }
+  // <<<
+}
+@@
+console.log(new Printer().print(new Doc("report")));
+=== relationships#3 ts
+class Doc {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+}
+
+class Printer {
+  // >>> اكتب print(doc): بترجّع "printing " زائد اسم المستند
+  print(doc: Doc): string {
+    return "printing " + doc.name;
+  }
+  // <<<
+}
+@@
+console.log(new Printer().print(new Doc("report")));
+=== relationships#3 java
+class Doc {
+    String name;
+
+    Doc(String name) { this.name = name; }
+}
+
+class Printer {
+    // >>> اكتب print(doc): بترجّع "printing " زائد اسم المستند
+    String print(Doc doc) {
+        return "printing " + doc.name;
+    }
+    // <<<
+}
+@@
+System.out.println(new Printer().print(new Doc("report")));
+=== relationships#3 cs
+class Doc
+{
+    public string Name;
+
+    public Doc(string name) { Name = name; }
+}
+
+class Printer
+{
+    // >>> اكتب Print(doc): بترجّع "printing " زائد اسم المستند
+    public string Print(Doc doc)
+    {
+        return "printing " + doc.Name;
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Printer().Print(new Doc("report")));
+=== relationships#3 cpp
+class Doc {
+public:
+    std::string name;
+
+    explicit Doc(std::string name) : name(name) {}
+};
+
+class Printer {
+public:
+    // >>> اكتب print(doc): بترجّع "printing " زائد اسم المستند
+    std::string print(const Doc& doc) const {
+        return "printing " + doc.name;
+    }
+    // <<<
+};
+@@
+std::cout << Printer().print(Doc("report")) << "\n";

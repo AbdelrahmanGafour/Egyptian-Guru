@@ -1,0 +1,114 @@
+@ enums
+# الـ enum مجموعة قيم ثابتة ومحددة
+الـ enum بيعرّف أنواع محدودة، وأي قيمة برّاها مرفوضة.
+- `Light` ليه قيمتين: `RED` و`GREEN`.
+- مفيش حد يقدر يكتب `"blue"` بالغلط.
+- الأسماء بتوضّح المعنى أحسن من الأرقام.
+? عرّف `Light` بقيمتين: `RED` و`GREEN`.
+! في Java و C# و C++ و PHP و Python فيه `enum` جاهزة. | في JS و TS بنستخدم object ثابت. | `Signal.action(Light.RED)` تدّي `stop`.
+# نتصرف حسب قيمة الـ enum
+بنفحص القيمة ونرجّع الرد المناسب.
+- `RED` معناها `stop`.
+- أي قيمة تانية معناها `go`.
+- الكود واضح لأن الأسماء نفسها بتتكلم.
+? اكتب `action(light)` ترجّع `stop` لو `RED` وإلا `go`.
+! قارن بـ `Light.RED`. | `if` أو `switch`. | الناتج `stop` ثم `go`.
+# قيمة مرتبطة بكل عنصر
+ممكن كل عنصر في الـ enum يشيل رقم أو بيانات تخصه.
+- `PENNY` بـ `1` و`NICKEL` بـ `5`.
+- نوصل للقيمة من العنصر نفسه.
+- ده بيخلّي الأرقام السحرية تختفي.
+? عرّف `Coin` بحيث `PENNY` قيمته `1` و`NICKEL` قيمته `5`.
+! في Java بنحط field و constructor. | في C# و C++ نكتب `= 1`. | في Python و PHP نستخدم `.value`.
+
+@ relationships
+# has-a: object جواه object تاني
+العلاقة has-a يعني object بيحتفظ بـ object تاني ويستخدمه.
+- `Car` معاه `Engine`.
+- `Car.start()` بتنده `engine.start()`.
+- الـ `Car` مبيعرفش إزاي المحرك بيشتغل.
+? اكتب `start()` في `Car` ترجّع نتيجة `engine.start()`.
+! الـ engine محفوظ في حقل. | نادي `start()` عليه. | الناتج `vroom`.
+# Composition: الـ object هو اللي بيعمل جزأه
+في الـ composition الـ parent بينشئ الجزء بنفسه، فالجزء بيموت معاه.
+- `House` بتعمل `Room` في الـ constructor.
+- محدش برّه بيعمل الـ `Room`.
+- لو الـ `House` اتمسحت الـ `Room` ملهاش لازمة.
+? في constructor `House` اعمل `Room` باسم `bedroom` وخزّنها.
+! `Room("bedroom")` بتتعمل جوه الـ constructor. | خزّنها في الحقل. | الناتج `bedroom`.
+# Dependency: بنستخدم الـ object لحظة وبنسيبه
+ساعات الـ class بيستخدم object تاني كـ parameter بس من غير ما يحتفظ بيه.
+- `Printer.print(doc)` بتاخد `Doc`.
+- بعد النداء الـ `Printer` مبيفتكرش الـ `Doc`.
+- العلاقة أضعف من has-a.
+? اكتب `print(doc)` ترجّع `printing ` زائد اسم المستند.
+! المستند عنده حقل `name`. | اجمع النص مع الاسم. | الناتج `printing report`.
+
+@ composition-over-inheritance
+# بدل ما نرث، نحتفظ بـ object ونفوّضله
+التفويض (delegation) يعني الـ class بيطلب الشغل من object جواه.
+- `Robot` عنده `Walker`.
+- `move()` بتنده `walker.walk()`.
+- مفيش وراثة، بس استخدام.
+? اكتب `move()` في `Robot` ترجّع نتيجة `walker.walk()`.
+! الـ walker محفوظ في حقل. | نادي `walk()` عليه. | الناتج `walk`.
+# نبدّل السلوك وقت التشغيل
+الـ composition بيخلّينا نغيّر الـ object اللي جوه، ودي حاجة الوراثة مبتقدرش عليها.
+- `Robot` ممكن يتحرك بـ `Walk` أو `Fly`.
+- `setMover(m)` بتبدّل السلوك.
+- نفس الـ Robot بقى بيعمل حاجة تانية.
+? اكتب `setMover(m)` بتخزّن `m` كالـ mover الحالي.
+! الحقل اسمه `mover`. | خزّن الـ parameter فيه. | الناتج `walk` ثم `fly`.
+# نركّب أكتر من سلوك
+نقدر نجمّع سلوكيات صغيرة في object واحد من غير وراثة معقدة.
+- `Duck` عنده `FlyBehavior` و`QuackBehavior`.
+- `perform()` بتجمع نتيجتين.
+- أي سلوك جديد ينفع يتحط بدل القديم.
+? اكتب `perform()` ترجّع نتيجة `fly.go()` زائد `,` زائد `quack.say()`.
+! اجمع التلات حاجات بنص. | الفاصلة `,`. | الناتج `flap,quack`.
+
+@ dependency-injection
+# نمرّر الاحتياجات من برّه
+الـ dependency injection يعني الـ class مبيعملش الحاجات اللي محتاجها بنفسه، بتتبعتله.
+- `Greeter` محتاج `Language`.
+- بنبعتها في الـ constructor.
+- نفس الـ `Greeter` ممكن يشتغل بأي لغة.
+? اكتب `hello()` ترجّع نتيجة `lang.say()`.
+! الـ lang محفوظ في حقل. | نادي `say()` عليه. | الناتج `hello` ثم `ahlan`.
+# نبدّل الحقيقي بتجريبي في الاختبار
+لما الاحتياج بييجي من برّه، نقدر نحط بدله نسخة مزيفة للاختبار.
+- `Service` محتاج `Clock`.
+- `FakeClock` بترجّع وقت ثابت.
+- الاختبار مبقاش يعتمد على الساعة الحقيقية.
+? اكتب `report()` ترجّع `time=` زائد `clock.now()`.
+! نادي `now()` على الـ clock. | اجمع النصين. | الناتج `time=09:00`.
+# مكان واحد بيختار التنفيذ
+بنحط قرار «مين بيتستخدم» في مكان واحد، والباقي ميعرفش.
+- `Factory.make(kind)` بتختار `Email` أو `Sms`.
+- الباقي بيستلم `Sender` وخلاص.
+- لو أضفنا نوع جديد بنعدّل مكان واحد.
+? اكتب `make(kind)` ترجّع `EmailSender` لو `kind` هي `email` وإلا `SmsSender`.
+! `if kind == "email"`. | غير كده ارجع `SmsSender`. | الناتج `email: hi` ثم `sms: hi`.
+
+@ exceptions
+# throw بتوقف الشغل، وcatch بتمسك الغلط
+الـ exception طريقة نبلّغ بيها عن حاجة غلط، ومكان تاني يتعامل معاها.
+- `check(n)` بترمي غلط لو `n` سالب.
+- اللي بينده بيمسكه ويتصرف.
+- من غير catch البرنامج بيقف.
+? في `check(n)` ارمي exception برسالة `negative` لو `n < 0`.
+! `throw` أو `raise`. | الرسالة بتتبعت للـ exception. | الناتج `caught: negative` ثم `ok`.
+# finally بتشتغل في كل الحالات
+الكود اللي لازم يتنفّذ دايمًا (زي إغلاق ملف) بنحطه في `finally`.
+- بتشتغل سواء حصل غلط أو لأ.
+- بتيجي بعد `catch`.
+- مناسبة للتنضيف.
+? أضف `finally` تطبع `done`.
+! `finally` بعد الـ catch. | في C++ مفيش `finally`، فبنطبع بعد الـ catch. | الناتج `caught` ثم `done`.
+# exception بنوع مخصوص
+نعمل exception خاصة بالتطبيق عشان نمسكها هي بس.
+- `AppError` ترث من `Exception`.
+- بنمسك `AppError` بالاسم.
+- أي غلط تاني ميتخلطش بيها.
+? عرّف `AppError` ترث من `Exception` (أو `Error` أو `RuntimeException`).
+! في Python و PHP و JS الجسم ممكن يكون فاضي. | في Java و C# و C++ مرّر الرسالة للأب. | الناتج `app: custom`.

@@ -153,8 +153,17 @@ Each lesson needs at least 2 wrong answers and an explanation (`!`). The build s
 
 ## Writing an OOP lesson
 
-Lessons live in `src/oop/content/<family>.txt` (`basics`, `pillars`, `relations`, `solid`), one `@ slug | English title | Arabic title | family | level` block each, with the same sections as a pattern lesson plus `challenge` (the task, in Arabic) and `hint` (3 lines, shown one by one).
+Lessons live in `src/oop/content/<family>.txt` (any file name: the group of a lesson is the `family` in its header: `classes`, `encap`, `inherit`, `abstract`, `relations`, `solid`; the order of the course is `SEQ` in `src/course_oop.py`), one `@ slug | English title | Arabic title | family | level` block each, with the same sections as a pattern lesson plus `challenge` (the task, in Arabic) and `hint` (3 lines, shown one by one).
 
 Code goes in `src/oop/code/*.txt` as `=== slug lang` blocks for all 7 languages (`php python js ts java cs cpp`), plus `=== slug~ch lang` for the challenge. Mark the part the learner writes with `// >>> what to write` and `// <<<` (`# >>>` in Python). Rules: every language must print exactly the same text (print booleans as words like `yes`/`no`, use integers); C# must stay C# 7.3 (classic `class Program { static void Main() }`); Java's first class is `public class Main`; C++ is C++17 and must compile with no warnings; TypeScript must run in Node strip-only mode (no enums, no parameter properties).
 
-Then run `python src/oop/run_examples.py --jobs 8` (optionally with slugs to run only those lessons), add 3 quiz questions to `src/quizzes/oop.txt`, and run `python src/check_oop.py`.
+### The step-by-step guide (every lesson needs 3 or more steps)
+
+Each lesson also has a "Step by step" section: small steps, each with a short explanation, the same code in 7 languages with its real output, and a fill-in-the-blank exercise that is checked automatically.
+
+- **Text** goes in `src/oop/content/guide_*.txt`: `@ slug`, then one `# step title` per step, `- ` bullet lines (one idea each), `? the exercise` (one line) and `! hint 1 | hint 2 | hint 3`.
+- **Code** goes in `src/oop/code/guide_*.txt` as `=== slug#1 lang` blocks (`#1`, `#2`, ... match the steps). Write the declarations, then a line `@@`, then the statements of `main`. The runner adds the boilerplate (`<?php`, `import java.util.*;`, `public class Main`, `using System;`, `#include <iostream>`, `int main()`), and hoists your own `import`/`using`/`#include` lines. Put the `>>>`/`<<<` markers around the exercise: the learner gets a starter with a `TODO` in its place.
+- Make the starter fail: if the exercise code is removed, the output must change (the check in the browser verifies that the solution passes and the starter does not).
+- Avoid reserved words as names (`print` is fine as a method, but not `double` or `Fn` in PHP), and keep the output identical in all 7 languages.
+
+Then run `python src/oop/run_examples.py --jobs 8` (optionally with slugs to run only those lessons), add 3 quiz questions to `src/quizzes/oop.txt`, and run `python src/check_oop.py` (it also checks the guide steps).

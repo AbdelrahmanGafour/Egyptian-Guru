@@ -456,7 +456,7 @@ object ليه حالة وهوية (مستخدم، طلب): ده entity مش valu
 immutability :: الـ value object غالبًا ثابت.
 equality-copy :: الفرق بين المقارنة بالمرجع والقيمة.
 
-@ enums | Enums | الـ Enum | relations | 1
+@ enums | Enums | الـ Enum | abstract | 1
 ## intent
 مجموعة قيم ثابتة ليها أسماء، بدل أرقام أو نصوص «سحرية».
 ## emblem

@@ -1,4 +1,4 @@
-@ encapsulation | Encapsulation | التغليف | pillars | 1
+@ encapsulation | Encapsulation | التغليف | encap | 1
 ## intent
 تقفل البيانات جوه الـ object، ومحدش يغيّرها غير من خلال دوال بتحمي القواعد.
 ## emblem
@@ -60,7 +60,7 @@ access-modifiers :: الأساس: أنواع الوصول.
 getters-setters :: إزاي تفتح خاصية بحذر.
 abstraction :: التغليف بيخبي البيانات، التجريد بيخبي التعقيد.
 
-@ abstraction | Abstraction | التجريد | pillars | 1
+@ abstraction | Abstraction | التجريد | abstract | 1
 ## intent
 تعرض للمستخدم اللي محتاجه بس، وتخبي خطوات التنفيذ ورا دالة واحدة.
 ## emblem
@@ -121,7 +121,7 @@ level of detail :: كل مستوى بيتكلم بمصطلحات مستواه.
 encapsulation :: بتخبي البيانات، والتجريد بيخبي التعقيد.
 interfaces :: الواجهة الرسمية اللي بتعبّر عن التجريد.
 
-@ inheritance | Inheritance | الوراثة | pillars | 1
+@ inheritance | Inheritance | الوراثة | inherit | 1
 ## intent
 class جديد بياخد كل حاجة من class موجود، ويزود عليه اللي يخصه.
 ## emblem
@@ -184,7 +184,7 @@ composition-over-inheritance :: إمتى متورثش.
 overriding :: الابن يغيّر دالة ورثها.
 polymorphism :: التعامل مع الأبناء كأنهم الأب.
 
-@ polymorphism | Polymorphism | تعدد الأشكال | pillars | 2
+@ polymorphism | Polymorphism | تعدد الأشكال | inherit | 2
 ## intent
 نفس النداء، وكل object بيتصرف بطريقته.
 ## emblem
@@ -251,7 +251,7 @@ overriding :: الدالة اللي كل subclass بيكتبها.
 interfaces :: polymorphism من غير وراثة.
 abstract-classes :: أب مبيتعملش منه object.
 
-@ overriding | Method Overriding | إعادة تعريف الدالة | pillars | 2
+@ overriding | Method Overriding | إعادة تعريف الدالة | inherit | 2
 ## intent
 subclass بيكتب نسخته من دالة ورثها، وممكن يبني على نسخة الأب.
 ## emblem
@@ -312,7 +312,7 @@ subclass محتاج يغيّر سلوك موروث.
 polymorphism :: الـ override هو اللي بيحقق تعدد الأشكال.
 inheritance :: الأساس.
 
-@ overloading | Method Overloading | تحميل الدوال | pillars | 2
+@ overloading | Method Overloading | تحميل الدوال | inherit | 2
 ## intent
 أكتر من دالة بنفس الاسم وبمدخلات مختلفة، واللغة بتختار المناسبة.
 ## emblem
@@ -374,7 +374,7 @@ default / variadic :: بديل في اللغات اللي مفيهاش overloadi
 overriding :: متلخبطش بينهم: override بين الأب والابن، overload جوه class واحد.
 constructors :: الـ constructor كمان ممكن يتحمّل.
 
-@ abstract-classes | Abstract Classes | الـ abstract class | pillars | 2
+@ abstract-classes | Abstract Classes | الـ abstract class | abstract | 2
 ## intent
 class ناقص مينفعش تعمل منه object، بيحط الهيكل والـ subclasses تكمّل الباقي.
 ## emblem
@@ -439,7 +439,7 @@ interfaces :: الفرق بين abstract class و interface.
 inheritance :: الأساس.
 polymorphism :: الدوال الـ abstract بتتنفذ بأشكال.
 
-@ interfaces | Interfaces | الـ Interface | pillars | 2
+@ interfaces | Interfaces | الـ Interface | abstract | 2
 ## intent
 عقد: قائمة دوال أي class لازم يطبقها، من غير ما يهم هو ورث من مين.
 ## emblem

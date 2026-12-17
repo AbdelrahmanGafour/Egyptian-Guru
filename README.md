@@ -34,7 +34,7 @@ Every lesson follows the same rhythm, so you always know where you are:
 
 | Course | Lessons | What it covers |
 |---|---:|---|
-| **OOP** (البرمجة الكائنية) | 30 | Classes to SOLID: basics, the four pillars, relations and design, SOLID. Every lesson has runnable code in 7 languages and a challenge that checks your answer in the built-in playground (a free playground page too). |
+| **OOP** (البرمجة الكائنية) | 30 | Classes to SOLID, in the order of a classic OOP tutorial: classes and objects, encapsulation, inheritance and polymorphism, abstraction and interfaces, design relations, SOLID. Every lesson walks you step by step (small steps, code in 7 languages with real output, and a fill-in exercise checked automatically) and ends with a challenge that checks your answer in the built-in playground (a free playground page too). |
 | **Design Patterns** (أنماط التصميم) | 22 | The classic GoF patterns: 5 creational, 7 structural, 10 behavioral. Examples in PHP, Python, JavaScript, TypeScript, Java, C# and C++. |
 | **SQL from zero** (SQL من الصفر) | 33 | From `SELECT` to window functions, indexes, transactions and security, plus an in-browser playground. |
 | **Refactoring** (Refactoring بالمصري) | 14 | Code smells and the techniques that fix them, each with before/after code. |

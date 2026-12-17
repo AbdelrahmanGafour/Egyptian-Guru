@@ -1,0 +1,1025 @@
+=== access-modifiers#1 php
+class Wallet {
+    private int $balance = 50;
+
+    // >>> اكتب balance(): بترجّع الحقل الـ private
+    public function balance(): int {
+        return $this->balance;
+    }
+    // <<<
+}
+@@
+echo (new Wallet())->balance(), PHP_EOL;
+=== access-modifiers#1 python
+class Wallet:
+    def __init__(self):
+        self._balance = 50
+
+    # >>> اكتب balance(): بترجّع الحقل الـ private
+    def balance(self):
+        return self._balance
+    # <<<
+@@
+print(Wallet().balance())
+=== access-modifiers#1 js
+class Wallet {
+  #balance = 50;
+
+  // >>> اكتب balance(): بترجّع الحقل الـ private
+  balance() {
+    return this.#balance;
+  }
+  // <<<
+}
+@@
+console.log(new Wallet().balance());
+=== access-modifiers#1 ts
+class Wallet {
+  private _balance: number = 50;
+
+  // >>> اكتب balance(): بترجّع الحقل الـ private
+  balance(): number {
+    return this._balance;
+  }
+  // <<<
+}
+@@
+console.log(new Wallet().balance());
+=== access-modifiers#1 java
+class Wallet {
+    private int balance = 50;
+
+    // >>> اكتب balance(): بترجّع الحقل الـ private
+    int balance() {
+        return balance;
+    }
+    // <<<
+}
+@@
+System.out.println(new Wallet().balance());
+=== access-modifiers#1 cs
+class Wallet
+{
+    private int balance = 50;
+
+    // >>> اكتب Balance(): بترجّع الحقل الـ private
+    public int Balance()
+    {
+        return balance;
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Wallet().Balance());
+=== access-modifiers#1 cpp
+class Wallet {
+    int balance = 50;
+
+public:
+    // >>> اكتب getBalance(): بترجّع الحقل الـ private
+    int getBalance() const {
+        return balance;
+    }
+    // <<<
+};
+@@
+std::cout << Wallet().getBalance() << "\n";
+=== access-modifiers#2 php
+class Wallet {
+    private int $balance = 50;
+
+    // >>> اكتب deposit(n): بتزوّد الرصيد بس لو n > 0
+    public function deposit(int $n): void {
+        if ($n > 0) {
+            $this->balance += $n;
+        }
+    }
+    // <<<
+
+    public function balance(): int { return $this->balance; }
+}
+@@
+$w = new Wallet();
+$w->deposit(100);
+$w->deposit(-5);
+echo $w->balance(), PHP_EOL;
+=== access-modifiers#2 python
+class Wallet:
+    def __init__(self):
+        self._balance = 50
+
+    # >>> اكتب deposit(n): بتزوّد الرصيد بس لو n > 0
+    def deposit(self, n):
+        if n > 0:
+            self._balance += n
+    # <<<
+
+    def balance(self):
+        return self._balance
+@@
+w = Wallet()
+w.deposit(100)
+w.deposit(-5)
+print(w.balance())
+=== access-modifiers#2 js
+class Wallet {
+  #balance = 50;
+
+  // >>> اكتب deposit(n): بتزوّد الرصيد بس لو n > 0
+  deposit(n) {
+    if (n > 0) {
+      this.#balance += n;
+    }
+  }
+  // <<<
+
+  balance() { return this.#balance; }
+}
+@@
+const w = new Wallet();
+w.deposit(100);
+w.deposit(-5);
+console.log(w.balance());
+=== access-modifiers#2 ts
+class Wallet {
+  private _balance: number = 50;
+
+  // >>> اكتب deposit(n): بتزوّد الرصيد بس لو n > 0
+  deposit(n: number): void {
+    if (n > 0) {
+      this._balance += n;
+    }
+  }
+  // <<<
+
+  balance(): number { return this._balance; }
+}
+@@
+const w = new Wallet();
+w.deposit(100);
+w.deposit(-5);
+console.log(w.balance());
+=== access-modifiers#2 java
+class Wallet {
+    private int balance = 50;
+
+    // >>> اكتب deposit(n): بتزوّد الرصيد بس لو n > 0
+    void deposit(int n) {
+        if (n > 0) {
+            balance += n;
+        }
+    }
+    // <<<
+
+    int balance() { return balance; }
+}
+@@
+Wallet w = new Wallet();
+w.deposit(100);
+w.deposit(-5);
+System.out.println(w.balance());
+=== access-modifiers#2 cs
+class Wallet
+{
+    private int balance = 50;
+
+    // >>> اكتب Deposit(n): بتزوّد الرصيد بس لو n > 0
+    public void Deposit(int n)
+    {
+        if (n > 0)
+        {
+            balance += n;
+        }
+    }
+    // <<<
+
+    public int Balance() { return balance; }
+}
+@@
+Wallet w = new Wallet();
+w.Deposit(100);
+w.Deposit(-5);
+Console.WriteLine(w.Balance());
+=== access-modifiers#2 cpp
+class Wallet {
+    int balance = 50;
+
+public:
+    // >>> اكتب deposit(n): بتزوّد الرصيد بس لو n > 0
+    void deposit(int n) {
+        if (n > 0) {
+            balance += n;
+        }
+    }
+    // <<<
+
+    int getBalance() const { return balance; }
+};
+@@
+Wallet w;
+w.deposit(100);
+w.deposit(-5);
+std::cout << w.getBalance() << "\n";
+=== access-modifiers#3 php
+class Bill {
+    public function __construct(private int $price) {}
+
+    private function tax(): int { return 10; }
+
+    // >>> اكتب total(): بترجّع السعر زائد tax()
+    public function total(): int {
+        return $this->price + $this->tax();
+    }
+    // <<<
+}
+@@
+echo (new Bill(100))->total(), PHP_EOL;
+=== access-modifiers#3 python
+class Bill:
+    def __init__(self, price):
+        self._price = price
+
+    def _tax(self):
+        return 10
+
+    # >>> اكتب total(): بترجّع السعر زائد tax()
+    def total(self):
+        return self._price + self._tax()
+    # <<<
+@@
+print(Bill(100).total())
+=== access-modifiers#3 js
+class Bill {
+  #price;
+
+  constructor(price) {
+    this.#price = price;
+  }
+
+  #tax() { return 10; }
+
+  // >>> اكتب total(): بترجّع السعر زائد tax()
+  total() {
+    return this.#price + this.#tax();
+  }
+  // <<<
+}
+@@
+console.log(new Bill(100).total());
+=== access-modifiers#3 ts
+class Bill {
+  private price: number;
+
+  constructor(price: number) {
+    this.price = price;
+  }
+
+  private tax(): number { return 10; }
+
+  // >>> اكتب total(): بترجّع السعر زائد tax()
+  total(): number {
+    return this.price + this.tax();
+  }
+  // <<<
+}
+@@
+console.log(new Bill(100).total());
+=== access-modifiers#3 java
+class Bill {
+    private int price;
+
+    Bill(int price) { this.price = price; }
+
+    private int tax() { return 10; }
+
+    // >>> اكتب total(): بترجّع السعر زائد tax()
+    int total() {
+        return price + tax();
+    }
+    // <<<
+}
+@@
+System.out.println(new Bill(100).total());
+=== access-modifiers#3 cs
+class Bill
+{
+    private int price;
+
+    public Bill(int price) { this.price = price; }
+
+    private int Tax() { return 10; }
+
+    // >>> اكتب Total(): بترجّع السعر زائد Tax()
+    public int Total()
+    {
+        return price + Tax();
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Bill(100).Total());
+=== access-modifiers#3 cpp
+class Bill {
+    int price;
+
+    int tax() const { return 10; }
+
+public:
+    explicit Bill(int price) : price(price) {}
+
+    // >>> اكتب total(): بترجّع السعر زائد tax()
+    int total() const {
+        return price + tax();
+    }
+    // <<<
+};
+@@
+std::cout << Bill(100).total() << "\n";
+=== getters-setters#1 php
+class Temp {
+    public function __construct(private int $celsius) {}
+
+    // >>> اكتب getFahrenheit(): celsius * 9 / 5 + 32
+    public function getFahrenheit(): int {
+        return intdiv($this->celsius * 9, 5) + 32;
+    }
+    // <<<
+}
+@@
+echo (new Temp(100))->getFahrenheit(), PHP_EOL;
+=== getters-setters#1 python
+class Temp:
+    def __init__(self, celsius):
+        self._celsius = celsius
+
+    # >>> اكتب get_fahrenheit(): celsius * 9 / 5 + 32
+    def get_fahrenheit(self):
+        return self._celsius * 9 // 5 + 32
+    # <<<
+@@
+print(Temp(100).get_fahrenheit())
+=== getters-setters#1 js
+class Temp {
+  #celsius;
+
+  constructor(celsius) {
+    this.#celsius = celsius;
+  }
+
+  // >>> اكتب getFahrenheit(): celsius * 9 / 5 + 32
+  getFahrenheit() {
+    return Math.floor((this.#celsius * 9) / 5) + 32;
+  }
+  // <<<
+}
+@@
+console.log(new Temp(100).getFahrenheit());
+=== getters-setters#1 ts
+class Temp {
+  private celsius: number;
+
+  constructor(celsius: number) {
+    this.celsius = celsius;
+  }
+
+  // >>> اكتب getFahrenheit(): celsius * 9 / 5 + 32
+  getFahrenheit(): number {
+    return Math.floor((this.celsius * 9) / 5) + 32;
+  }
+  // <<<
+}
+@@
+console.log(new Temp(100).getFahrenheit());
+=== getters-setters#1 java
+class Temp {
+    private int celsius;
+
+    Temp(int celsius) { this.celsius = celsius; }
+
+    // >>> اكتب getFahrenheit(): celsius * 9 / 5 + 32
+    int getFahrenheit() {
+        return celsius * 9 / 5 + 32;
+    }
+    // <<<
+}
+@@
+System.out.println(new Temp(100).getFahrenheit());
+=== getters-setters#1 cs
+class Temp
+{
+    private int celsius;
+
+    public Temp(int celsius) { this.celsius = celsius; }
+
+    // >>> اكتب GetFahrenheit(): celsius * 9 / 5 + 32
+    public int GetFahrenheit()
+    {
+        return celsius * 9 / 5 + 32;
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Temp(100).GetFahrenheit());
+=== getters-setters#1 cpp
+class Temp {
+    int celsius;
+
+public:
+    explicit Temp(int celsius) : celsius(celsius) {}
+
+    // >>> اكتب getFahrenheit(): celsius * 9 / 5 + 32
+    int getFahrenheit() const {
+        return celsius * 9 / 5 + 32;
+    }
+    // <<<
+};
+@@
+std::cout << Temp(100).getFahrenheit() << "\n";
+=== getters-setters#2 php
+class Person {
+    private int $age = 20;
+
+    // >>> اكتب setAge(n): خزّن n بس لو n >= 0
+    public function setAge(int $n): void {
+        if ($n >= 0) {
+            $this->age = $n;
+        }
+    }
+    // <<<
+
+    public function getAge(): int { return $this->age; }
+}
+@@
+$p = new Person();
+$p->setAge(30);
+$p->setAge(-5);
+echo $p->getAge(), PHP_EOL;
+=== getters-setters#2 python
+class Person:
+    def __init__(self):
+        self._age = 20
+
+    # >>> اكتب set_age(n): خزّن n بس لو n >= 0
+    def set_age(self, n):
+        if n >= 0:
+            self._age = n
+    # <<<
+
+    def get_age(self):
+        return self._age
+@@
+p = Person()
+p.set_age(30)
+p.set_age(-5)
+print(p.get_age())
+=== getters-setters#2 js
+class Person {
+  #age = 20;
+
+  // >>> اكتب setAge(n): خزّن n بس لو n >= 0
+  setAge(n) {
+    if (n >= 0) {
+      this.#age = n;
+    }
+  }
+  // <<<
+
+  getAge() { return this.#age; }
+}
+@@
+const p = new Person();
+p.setAge(30);
+p.setAge(-5);
+console.log(p.getAge());
+=== getters-setters#2 ts
+class Person {
+  private age: number = 20;
+
+  // >>> اكتب setAge(n): خزّن n بس لو n >= 0
+  setAge(n: number): void {
+    if (n >= 0) {
+      this.age = n;
+    }
+  }
+  // <<<
+
+  getAge(): number { return this.age; }
+}
+@@
+const p = new Person();
+p.setAge(30);
+p.setAge(-5);
+console.log(p.getAge());
+=== getters-setters#2 java
+class Person {
+    private int age = 20;
+
+    // >>> اكتب setAge(n): خزّن n بس لو n >= 0
+    void setAge(int n) {
+        if (n >= 0) {
+            age = n;
+        }
+    }
+    // <<<
+
+    int getAge() { return age; }
+}
+@@
+Person p = new Person();
+p.setAge(30);
+p.setAge(-5);
+System.out.println(p.getAge());
+=== getters-setters#2 cs
+class Person
+{
+    private int age = 20;
+
+    // >>> اكتب SetAge(n): خزّن n بس لو n >= 0
+    public void SetAge(int n)
+    {
+        if (n >= 0)
+        {
+            age = n;
+        }
+    }
+    // <<<
+
+    public int GetAge() { return age; }
+}
+@@
+Person p = new Person();
+p.SetAge(30);
+p.SetAge(-5);
+Console.WriteLine(p.GetAge());
+=== getters-setters#2 cpp
+class Person {
+    int age = 20;
+
+public:
+    // >>> اكتب setAge(n): خزّن n بس لو n >= 0
+    void setAge(int n) {
+        if (n >= 0) {
+            age = n;
+        }
+    }
+    // <<<
+
+    int getAge() const { return age; }
+};
+@@
+Person p;
+p.setAge(30);
+p.setAge(-5);
+std::cout << p.getAge() << "\n";
+=== getters-setters#3 php
+class Game {
+    private int $score = 0;
+
+    // >>> اكتب setScore(n): خزّن n محصورة بين 0 و 100
+    public function setScore(int $n): void {
+        $this->score = max(0, min(100, $n));
+    }
+    // <<<
+
+    public function getScore(): int { return $this->score; }
+}
+@@
+$g = new Game();
+$g->setScore(150);
+echo $g->getScore(), PHP_EOL;
+=== getters-setters#3 python
+class Game:
+    def __init__(self):
+        self._score = 0
+
+    # >>> اكتب set_score(n): خزّن n محصورة بين 0 و 100
+    def set_score(self, n):
+        self._score = max(0, min(100, n))
+    # <<<
+
+    def get_score(self):
+        return self._score
+@@
+g = Game()
+g.set_score(150)
+print(g.get_score())
+=== getters-setters#3 js
+class Game {
+  #score = 0;
+
+  // >>> اكتب setScore(n): خزّن n محصورة بين 0 و 100
+  setScore(n) {
+    this.#score = Math.max(0, Math.min(100, n));
+  }
+  // <<<
+
+  getScore() { return this.#score; }
+}
+@@
+const g = new Game();
+g.setScore(150);
+console.log(g.getScore());
+=== getters-setters#3 ts
+class Game {
+  private score: number = 0;
+
+  // >>> اكتب setScore(n): خزّن n محصورة بين 0 و 100
+  setScore(n: number): void {
+    this.score = Math.max(0, Math.min(100, n));
+  }
+  // <<<
+
+  getScore(): number { return this.score; }
+}
+@@
+const g = new Game();
+g.setScore(150);
+console.log(g.getScore());
+=== getters-setters#3 java
+class Game {
+    private int score = 0;
+
+    // >>> اكتب setScore(n): خزّن n محصورة بين 0 و 100
+    void setScore(int n) {
+        score = Math.max(0, Math.min(100, n));
+    }
+    // <<<
+
+    int getScore() { return score; }
+}
+@@
+Game g = new Game();
+g.setScore(150);
+System.out.println(g.getScore());
+=== getters-setters#3 cs
+class Game
+{
+    private int score = 0;
+
+    // >>> اكتب SetScore(n): خزّن n محصورة بين 0 و 100
+    public void SetScore(int n)
+    {
+        score = Math.Max(0, Math.Min(100, n));
+    }
+    // <<<
+
+    public int GetScore() { return score; }
+}
+@@
+Game g = new Game();
+g.SetScore(150);
+Console.WriteLine(g.GetScore());
+=== getters-setters#3 cpp
+class Game {
+    int score = 0;
+
+public:
+    // >>> اكتب setScore(n): خزّن n محصورة بين 0 و 100
+    void setScore(int n) {
+        score = std::max(0, std::min(100, n));
+    }
+    // <<<
+
+    int getScore() const { return score; }
+};
+@@
+Game g;
+g.setScore(150);
+std::cout << g.getScore() << "\n";
+=== encapsulation#1 php
+class Counter {
+    private int $count = 0;
+
+    // >>> اكتب next(): بتزوّد count بواحد وترجّعه
+    public function next(): int {
+        return ++$this->count;
+    }
+    // <<<
+}
+@@
+$c = new Counter();
+echo $c->next(), PHP_EOL;
+echo $c->next(), PHP_EOL;
+echo $c->next(), PHP_EOL;
+=== encapsulation#1 python
+class Counter:
+    def __init__(self):
+        self._count = 0
+
+    # >>> اكتب next(): بتزوّد count بواحد وترجّعه
+    def next(self):
+        self._count += 1
+        return self._count
+    # <<<
+@@
+c = Counter()
+print(c.next())
+print(c.next())
+print(c.next())
+=== encapsulation#1 js
+class Counter {
+  #count = 0;
+
+  // >>> اكتب next(): بتزوّد count بواحد وترجّعه
+  next() {
+    return ++this.#count;
+  }
+  // <<<
+}
+@@
+const c = new Counter();
+console.log(c.next());
+console.log(c.next());
+console.log(c.next());
+=== encapsulation#1 ts
+class Counter {
+  private count: number = 0;
+
+  // >>> اكتب next(): بتزوّد count بواحد وترجّعه
+  next(): number {
+    return ++this.count;
+  }
+  // <<<
+}
+@@
+const c = new Counter();
+console.log(c.next());
+console.log(c.next());
+console.log(c.next());
+=== encapsulation#1 java
+class Counter {
+    private int count = 0;
+
+    // >>> اكتب next(): بتزوّد count بواحد وترجّعه
+    int next() {
+        return ++count;
+    }
+    // <<<
+}
+@@
+Counter c = new Counter();
+System.out.println(c.next());
+System.out.println(c.next());
+System.out.println(c.next());
+=== encapsulation#1 cs
+class Counter
+{
+    private int count = 0;
+
+    // >>> اكتب Next(): بتزوّد count بواحد وترجّعه
+    public int Next()
+    {
+        return ++count;
+    }
+    // <<<
+}
+@@
+Counter c = new Counter();
+Console.WriteLine(c.Next());
+Console.WriteLine(c.Next());
+Console.WriteLine(c.Next());
+=== encapsulation#1 cpp
+class Counter {
+    int count = 0;
+
+public:
+    // >>> اكتب next(): بتزوّد count بواحد وترجّعه
+    int next() {
+        return ++count;
+    }
+    // <<<
+};
+@@
+Counter c;
+std::cout << c.next() << "\n";
+std::cout << c.next() << "\n";
+std::cout << c.next() << "\n";
+=== encapsulation#2 php
+class Account {
+    private int $balance = 100;
+
+    // >>> اكتب withdraw(n): اسحب بس لو n <= balance
+    public function withdraw(int $n): void {
+        if ($n <= $this->balance) {
+            $this->balance -= $n;
+        }
+    }
+    // <<<
+
+    public function balance(): int { return $this->balance; }
+}
+@@
+$a = new Account();
+$a->withdraw(30);
+echo $a->balance(), PHP_EOL;
+$a->withdraw(500);
+echo $a->balance(), PHP_EOL;
+=== encapsulation#2 python
+class Account:
+    def __init__(self):
+        self._balance = 100
+
+    # >>> اكتب withdraw(n): اسحب بس لو n <= balance
+    def withdraw(self, n):
+        if n <= self._balance:
+            self._balance -= n
+    # <<<
+
+    def balance(self):
+        return self._balance
+@@
+a = Account()
+a.withdraw(30)
+print(a.balance())
+a.withdraw(500)
+print(a.balance())
+=== encapsulation#2 js
+class Account {
+  #balance = 100;
+
+  // >>> اكتب withdraw(n): اسحب بس لو n <= balance
+  withdraw(n) {
+    if (n <= this.#balance) {
+      this.#balance -= n;
+    }
+  }
+  // <<<
+
+  balance() { return this.#balance; }
+}
+@@
+const a = new Account();
+a.withdraw(30);
+console.log(a.balance());
+a.withdraw(500);
+console.log(a.balance());
+=== encapsulation#2 ts
+class Account {
+  private bal: number = 100;
+
+  // >>> اكتب withdraw(n): اسحب بس لو n <= balance
+  withdraw(n: number): void {
+    if (n <= this.bal) {
+      this.bal -= n;
+    }
+  }
+  // <<<
+
+  balance(): number { return this.bal; }
+}
+@@
+const a = new Account();
+a.withdraw(30);
+console.log(a.balance());
+a.withdraw(500);
+console.log(a.balance());
+=== encapsulation#2 java
+class Account {
+    private int bal = 100;
+
+    // >>> اكتب withdraw(n): اسحب بس لو n <= balance
+    void withdraw(int n) {
+        if (n <= bal) {
+            bal -= n;
+        }
+    }
+    // <<<
+
+    int balance() { return bal; }
+}
+@@
+Account a = new Account();
+a.withdraw(30);
+System.out.println(a.balance());
+a.withdraw(500);
+System.out.println(a.balance());
+=== encapsulation#2 cs
+class Account
+{
+    private int bal = 100;
+
+    // >>> اكتب Withdraw(n): اسحب بس لو n <= balance
+    public void Withdraw(int n)
+    {
+        if (n <= bal)
+        {
+            bal -= n;
+        }
+    }
+    // <<<
+
+    public int Balance() { return bal; }
+}
+@@
+Account a = new Account();
+a.Withdraw(30);
+Console.WriteLine(a.Balance());
+a.Withdraw(500);
+Console.WriteLine(a.Balance());
+=== encapsulation#2 cpp
+class Account {
+    int bal = 100;
+
+public:
+    // >>> اكتب withdraw(n): اسحب بس لو n <= balance
+    void withdraw(int n) {
+        if (n <= bal) {
+            bal -= n;
+        }
+    }
+    // <<<
+
+    int balance() const { return bal; }
+};
+@@
+Account a;
+a.withdraw(30);
+std::cout << a.balance() << "\n";
+a.withdraw(500);
+std::cout << a.balance() << "\n";
+=== encapsulation#3 php
+class Cart {
+    private int $cents = 1250;
+
+    // >>> اكتب price(): بترجّع cents / 100
+    public function price(): int {
+        return intdiv($this->cents, 100);
+    }
+    // <<<
+}
+@@
+echo (new Cart())->price(), PHP_EOL;
+=== encapsulation#3 python
+class Cart:
+    def __init__(self):
+        self._cents = 1250
+
+    # >>> اكتب price(): بترجّع cents / 100
+    def price(self):
+        return self._cents // 100
+    # <<<
+@@
+print(Cart().price())
+=== encapsulation#3 js
+class Cart {
+  #cents = 1250;
+
+  // >>> اكتب price(): بترجّع cents / 100
+  price() {
+    return Math.floor(this.#cents / 100);
+  }
+  // <<<
+}
+@@
+console.log(new Cart().price());
+=== encapsulation#3 ts
+class Cart {
+  private cents: number = 1250;
+
+  // >>> اكتب price(): بترجّع cents / 100
+  price(): number {
+    return Math.floor(this.cents / 100);
+  }
+  // <<<
+}
+@@
+console.log(new Cart().price());
+=== encapsulation#3 java
+class Cart {
+    private int cents = 1250;
+
+    // >>> اكتب price(): بترجّع cents / 100
+    int price() {
+        return cents / 100;
+    }
+    // <<<
+}
+@@
+System.out.println(new Cart().price());
+=== encapsulation#3 cs
+class Cart
+{
+    private int cents = 1250;
+
+    // >>> اكتب Price(): بترجّع cents / 100
+    public int Price()
+    {
+        return cents / 100;
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new Cart().Price());
+=== encapsulation#3 cpp
+class Cart {
+    int cents = 1250;
+
+public:
+    // >>> اكتب price(): بترجّع cents / 100
+    int price() const {
+        return cents / 100;
+    }
+    // <<<
+};
+@@
+std::cout << Cart().price() << "\n";

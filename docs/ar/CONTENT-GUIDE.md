@@ -184,8 +184,17 @@ proxy = pair | shield | user,globe
 
 ## كتابة درس OOP
 
-الدروس في `src/oop/content/<family>.txt` (`basics` و`pillars` و`relations` و`solid`)، كل درس block بالشكل `@ slug | العنوان بالإنجليزي | العنوان بالعربي | family | level`، وفيه نفس أقسام درس الـ pattern ومعاها `challenge` (المطلوب بالعربي) و`hint` (3 أسطر بتظهر واحد واحد).
+الدروس في `src/oop/content/<family>.txt` (اسم الملف مش مهم: مجموعة الدرس هي `family` في الـ header: `classes` و`encap` و`inherit` و`abstract` و`relations` و`solid`، وترتيب الكورس هو `SEQ` في `src/course_oop.py`)، كل درس block بالشكل `@ slug | العنوان بالإنجليزي | العنوان بالعربي | family | level`، وفيه نفس أقسام درس الـ pattern ومعاها `challenge` (المطلوب بالعربي) و`hint` (3 أسطر بتظهر واحد واحد).
 
 الكود في `src/oop/code/*.txt` على شكل blocks `=== slug lang` للـ 7 لغات (`php python js ts java cs cpp`)، ومعاهم `=== slug~ch lang` للتحدي. علّم الجزء اللي الطالب بيكتبه بـ `// >>> المطلوب` و `// <<<` (أو `# >>>` في Python). القواعد: كل اللغات لازم تطبع نفس النص بالظبط (اطبع الـ boolean ككلمة زي `yes`/`no` واستخدم أرقام صحيحة)؛ الـ C# يفضل C# 7.3 (`class Program { static void Main() }` الكلاسيكي)؛ أول class في Java هو `public class Main`؛ الـ C++ بـ C++17 ولازم يتكمبل من غير warnings؛ والـ TypeScript لازم يشتغل في Node بوضع strip-only (من غير enums ولا parameter properties).
 
-بعدين شغّل `python src/oop/run_examples.py --jobs 8` (وممكن تديله slugs عشان يشغّل دروس معينة)، وزوّد 3 أسئلة في `src/quizzes/oop.txt`، وشغّل `python src/check_oop.py`.
+### الدرس خطوة خطوة (كل درس محتاج 3 خطوات أو أكتر)
+
+كل درس فيه قسم «الدرس خطوة خطوة»: خطوات صغيرة، كل خطوة فيها شرح قصير، ونفس الكود بالـ 7 لغات مع ناتجه الحقيقي، وتمرين «كمّل الناقص» بيتصحح أوتوماتيك.
+
+- **النص** في `src/oop/content/guide_*.txt`: `@ slug`، وبعدها `# عنوان الخطوة` لكل خطوة، وأسطر `- ` (فكرة في كل سطر)، و`? التمرين` (سطر واحد)، و`! تلميح 1 | تلميح 2 | تلميح 3`.
+- **الكود** في `src/oop/code/guide_*.txt` على شكل blocks `=== slug#1 lang` (الأرقام `#1` و`#2`... بتطابق الخطوات). اكتب التعريفات الأول، وبعدها سطر `@@`، وبعدها أوامر الـ `main`. الـ runner بيضيف الـ boilerplate (`<?php` و`import java.util.*;` و`public class Main` و`using System;` و`#include <iostream>` و`int main()`) وبيطلّع أسطر `import`/`using`/`#include` بتوعك لفوق. حط علامات `>>>`/`<<<` حوالين التمرين: الطالب بياخد starter فيه `TODO` مكانه.
+- خلّي الـ starter يفشل: لو شلت كود التمرين لازم الناتج يتغيّر (فحص المتصفح بيتأكد إن الحل بينجح والـ starter لأ).
+- ماتستخدمش كلمات محجوزة كأسماء (`print` عادي كاسم method، لكن `double` أو `Fn` في PHP لأ)، وخلّي الناتج واحد في الـ 7 لغات.
+
+بعدين شغّل `python src/oop/run_examples.py --jobs 8` (وممكن تديله slugs عشان يشغّل دروس معينة)، وزوّد 3 أسئلة في `src/quizzes/oop.txt`، وشغّل `python src/check_oop.py` (وهو بيفحص خطوات الدرس كمان).

@@ -44,6 +44,29 @@ def split_challenge(code, lang):
     return "\n".join(solution), "\n".join(starter)
 
 
+def wrap(lang, code):
+    """Guide steps (`slug#n`) are written as declarations, a line `@@`, then the statements of main: add the program boilerplate."""
+    lines = code.strip("\n").split("\n")
+    decl, main = (lines[:lines.index("@@")], lines[lines.index("@@") + 1:]) if "@@" in lines else ([], lines)
+    ind = lambda ls, n: "\n".join((" " * n + x) if x.strip() else x for x in ls)
+    body = "\n".join(decl)
+    if lang == "php":
+        return "<?php\n" + body + ("\n\n" if body else "") + "\n".join(main) + "\n"
+    if lang in ("python", "js", "ts"):
+        return body + ("\n\n" if body else "") + "\n".join(main) + "\n"
+    head = {"java": "import ", "cs": "using ", "cpp": "#include "}[lang]
+    extra = [x for x in decl if x.startswith(head)]
+    body = "\n".join(x for x in decl if not x.startswith(head))
+    if lang == "java":
+        imports = list(dict.fromkeys(["import java.util.*;"] + extra))
+        return "\n".join(imports) + "\n\npublic class Main {\n    public static void main(String[] args) {\n" + ind(main, 8) + "\n    }\n}\n" + ("\n" + body + "\n" if body else "")
+    if lang == "cs":
+        usings = list(dict.fromkeys(["using System;", "using System.Collections.Generic;", "using System.Linq;"] + extra))
+        return "\n".join(usings) + "\n\nclass Program\n{\n    static void Main()\n    {\n" + ind(main, 8) + "\n    }\n}\n" + ("\n" + body + "\n" if body else "")
+    includes = list(dict.fromkeys(f"#include <{h}>" for h in "iostream string vector memory map sstream algorithm".split())) + extra
+    return "\n".join(includes) + "\n\n" + body + ("\n\n" if body else "") + "int main() {\n" + ind(main, 4) + "\n}\n"
+
+
 def run(cmd, cwd=None, timeout=120):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", timeout=timeout)
 
@@ -88,7 +111,12 @@ def main(src, argv=None, cs="latest", cpp="c++20"):
         parts = re.split(r"^=== (\S+) (php|python|js|ts|java|cs|cpp)\n", f.read_text(encoding="utf-8"), flags=re.M)[1:]
         for slug, lang, code in zip(parts[::3], parts[1::3], parts[2::3]):
             code = code.rstrip() + "\n"
-            if slug.endswith("~ch"):
+            if "#" in slug:  # a guide step: boilerplate, then its practice region becomes the starter
+                code = wrap(lang, code)
+                code, starter = split_challenge(code, lang)
+                codes.setdefault(slug + "~st", {})[lang] = starter.rstrip() + "\n"
+                code = code.rstrip() + "\n"
+            elif slug.endswith("~ch"):
                 code, starter = split_challenge(code, lang)
                 codes.setdefault(slug[:-3] + "~st", {})[lang] = starter.rstrip() + "\n"
                 code = code.rstrip() + "\n"
@@ -102,11 +130,11 @@ def main(src, argv=None, cs="latest", cpp="c++20"):
     tmp.mkdir(parents=True, exist_ok=True)
 
     tasks = [(slug, lang, code) for slug, langs in codes.items() for lang, code in langs.items()
-             if not slug.endswith("~st") and (not only or any(slug == o or slug.split("~")[0] == o for o in only))]
+             if not slug.endswith("~st") and (not only or any(slug == o or re.split(r"[~#]", slug)[0] == o for o in only))]
 
     def job(task):
         slug, lang, code = task
-        safe = slug.replace("~", "_")
+        safe = slug.replace("~", "_").replace("#", "_s")
         folder = tmp / f"{safe}-{lang}"
         folder.mkdir(exist_ok=True)
         # Java's source launcher and Judge0 both want the first class; the file name is free

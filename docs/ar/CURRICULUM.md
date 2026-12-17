@@ -4,7 +4,7 @@
 ## البرمجة الكائنية (OOP)
 [افتح الكورس](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/index.html)
 
-### الأساسيات
+### الـ Classes والـ Objects
 | # | الدرس | الصعوبة |
 |---:|---|:--:|
 | 1 | [الـ Class والـ Object](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/classes-objects.html) | ●○○ |
@@ -12,20 +12,29 @@
 | 3 | [الـ Constructor](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/constructors.html) | ●○○ |
 | 4 | [الـ this والـ self](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/this-self.html) | ●○○ |
 | 5 | [الـ static](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/static-members.html) | ●●○ |
-| 6 | [public و private](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/access-modifiers.html) | ●○○ |
-| 7 | [الـ getters والـ setters](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/getters-setters.html) | ●●○ |
 
-### الركائز
+### التغليف وصلاحيات الوصول
 | # | الدرس | الصعوبة |
 |---:|---|:--:|
-| 1 | [التغليف](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/encapsulation.html) | ●○○ |
-| 2 | [التجريد](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/abstraction.html) | ●○○ |
-| 3 | [الوراثة](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/inheritance.html) | ●○○ |
-| 4 | [تعدد الأشكال](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/polymorphism.html) | ●●○ |
-| 5 | [إعادة تعريف الدالة](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/overriding.html) | ●●○ |
-| 6 | [تحميل الدوال](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/overloading.html) | ●●○ |
-| 7 | [الـ abstract class](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/abstract-classes.html) | ●●○ |
-| 8 | [الـ Interface](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/interfaces.html) | ●●○ |
+| 1 | [public و private](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/access-modifiers.html) | ●○○ |
+| 2 | [الـ getters والـ setters](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/getters-setters.html) | ●●○ |
+| 3 | [التغليف](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/encapsulation.html) | ●○○ |
+
+### الوراثة وتعدد الأشكال
+| # | الدرس | الصعوبة |
+|---:|---|:--:|
+| 1 | [الوراثة](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/inheritance.html) | ●○○ |
+| 2 | [تعدد الأشكال](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/polymorphism.html) | ●●○ |
+| 3 | [إعادة تعريف الدالة](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/overriding.html) | ●●○ |
+| 4 | [تحميل الدوال](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/overloading.html) | ●●○ |
+
+### التجريد والـ Interface
+| # | الدرس | الصعوبة |
+|---:|---|:--:|
+| 1 | [التجريد](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/abstraction.html) | ●○○ |
+| 2 | [الـ abstract class](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/abstract-classes.html) | ●●○ |
+| 3 | [الـ Interface](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/interfaces.html) | ●●○ |
+| 4 | [الـ Enum](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/enums.html) | ●○○ |
 
 ### العلاقات والتصميم
 | # | الدرس | الصعوبة |
@@ -37,9 +46,8 @@
 | 5 | [الـ Generics](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/generics.html) | ●●● |
 | 6 | [الـ Immutability](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/immutability.html) | ●●○ |
 | 7 | [الـ Value Objects](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/value-objects.html) | ●●○ |
-| 8 | [الـ Enum](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/enums.html) | ●○○ |
-| 9 | [المقارنة والنسخ](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/equality-copy.html) | ●●● |
-| 10 | [OOP قصاد Functional](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/oop-vs-functional.html) | ●●● |
+| 8 | [المقارنة والنسخ](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/equality-copy.html) | ●●● |
+| 9 | [OOP قصاد Functional](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/oop-vs-functional.html) | ●●● |
 
 ### مبادئ SOLID
 | # | الدرس | الصعوبة |

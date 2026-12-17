@@ -1,0 +1,1404 @@
+=== srp#1 php
+class Invoice {
+    public function __construct(private int $amount) {}
+    public function total(): int { return $this->amount; }
+}
+
+class InvoicePrinter {
+    // >>> اكتب print(invoice): بترجّع "Total: " زائد invoice.total()
+    public function print(Invoice $invoice): string {
+        return "Total: " . $invoice->total();
+    }
+    // <<<
+}
+@@
+echo (new InvoicePrinter())->print(new Invoice(100)), PHP_EOL;
+=== srp#1 python
+class Invoice:
+    def __init__(self, amount):
+        self._amount = amount
+
+    def total(self):
+        return self._amount
+
+class InvoicePrinter:
+    # >>> اكتب print(invoice): بترجّع "Total: " زائد invoice.total()
+    def print(self, invoice):
+        return "Total: " + str(invoice.total())
+    # <<<
+@@
+print(InvoicePrinter().print(Invoice(100)))
+=== srp#1 js
+class Invoice {
+  constructor(amount) {
+    this._amount = amount;
+  }
+  total() { return this._amount; }
+}
+
+class InvoicePrinter {
+  // >>> اكتب print(invoice): بترجّع "Total: " زائد invoice.total()
+  print(invoice) {
+    return "Total: " + invoice.total();
+  }
+  // <<<
+}
+@@
+console.log(new InvoicePrinter().print(new Invoice(100)));
+=== srp#1 ts
+class Invoice {
+  private amount: number;
+
+  constructor(amount: number) {
+    this.amount = amount;
+  }
+  total(): number { return this.amount; }
+}
+
+class InvoicePrinter {
+  // >>> اكتب print(invoice): بترجّع "Total: " زائد invoice.total()
+  print(invoice: Invoice): string {
+    return "Total: " + invoice.total();
+  }
+  // <<<
+}
+@@
+console.log(new InvoicePrinter().print(new Invoice(100)));
+=== srp#1 java
+class Invoice {
+    private int amount;
+
+    Invoice(int amount) { this.amount = amount; }
+
+    int total() { return amount; }
+}
+
+class InvoicePrinter {
+    // >>> اكتب print(invoice): بترجّع "Total: " زائد invoice.total()
+    String print(Invoice invoice) {
+        return "Total: " + invoice.total();
+    }
+    // <<<
+}
+@@
+System.out.println(new InvoicePrinter().print(new Invoice(100)));
+=== srp#1 cs
+class Invoice
+{
+    private int amount;
+
+    public Invoice(int amount) { this.amount = amount; }
+
+    public int Total() { return amount; }
+}
+
+class InvoicePrinter
+{
+    // >>> اكتب Print(invoice): بترجّع "Total: " زائد invoice.Total()
+    public string Print(Invoice invoice)
+    {
+        return "Total: " + invoice.Total();
+    }
+    // <<<
+}
+@@
+Console.WriteLine(new InvoicePrinter().Print(new Invoice(100)));
+=== srp#1 cpp
+class Invoice {
+    int amount;
+
+public:
+    explicit Invoice(int amount) : amount(amount) {}
+
+    int total() const { return amount; }
+};
+
+class InvoicePrinter {
+public:
+    // >>> اكتب print(invoice): بترجّع "Total: " زائد invoice.total()
+    std::string print(const Invoice& invoice) const {
+        return "Total: " + std::to_string(invoice.total());
+    }
+    // <<<
+};
+@@
+std::cout << InvoicePrinter().print(Invoice(100)) << "\n";
+=== srp#2 php
+class NameValidator {
+    // >>> اكتب check(name): بترجّع true لو الاسم مش فاضي
+    public static function check(string $name): bool {
+        return strlen($name) > 0;
+    }
+    // <<<
+}
+@@
+echo NameValidator::check("Ali") ? "valid" : "invalid", PHP_EOL;
+echo NameValidator::check("") ? "valid" : "invalid", PHP_EOL;
+=== srp#2 python
+class NameValidator:
+    # >>> اكتب check(name): بترجّع True لو الاسم مش فاضي
+    @staticmethod
+    def check(name):
+        return len(name) > 0
+    # <<<
+@@
+print("valid" if NameValidator.check("Ali") else "invalid")
+print("valid" if NameValidator.check("") else "invalid")
+=== srp#2 js
+class NameValidator {
+  // >>> اكتب check(name): بترجّع true لو الاسم مش فاضي
+  static check(name) {
+    return name.length > 0;
+  }
+  // <<<
+}
+@@
+console.log(NameValidator.check("Ali") ? "valid" : "invalid");
+console.log(NameValidator.check("") ? "valid" : "invalid");
+=== srp#2 ts
+class NameValidator {
+  // >>> اكتب check(name): بترجّع true لو الاسم مش فاضي
+  static check(name: string): boolean {
+    return name.length > 0;
+  }
+  // <<<
+}
+@@
+console.log(NameValidator.check("Ali") ? "valid" : "invalid");
+console.log(NameValidator.check("") ? "valid" : "invalid");
+=== srp#2 java
+class NameValidator {
+    // >>> اكتب check(name): بترجّع true لو الاسم مش فاضي
+    static boolean check(String name) {
+        return name.length() > 0;
+    }
+    // <<<
+}
+@@
+System.out.println(NameValidator.check("Ali") ? "valid" : "invalid");
+System.out.println(NameValidator.check("") ? "valid" : "invalid");
+=== srp#2 cs
+static class NameValidator
+{
+    // >>> اكتب Check(name): بترجّع true لو الاسم مش فاضي
+    public static bool Check(string name)
+    {
+        return name.Length > 0;
+    }
+    // <<<
+}
+@@
+Console.WriteLine(NameValidator.Check("Ali") ? "valid" : "invalid");
+Console.WriteLine(NameValidator.Check("") ? "valid" : "invalid");
+=== srp#2 cpp
+class NameValidator {
+public:
+    // >>> اكتب check(name): بترجّع true لو الاسم مش فاضي
+    static bool check(const std::string& name) {
+        return name.size() > 0;
+    }
+    // <<<
+};
+@@
+std::cout << (NameValidator::check("Ali") ? "valid" : "invalid") << "\n";
+std::cout << (NameValidator::check("") ? "valid" : "invalid") << "\n";
+=== srp#3 php
+class NameValidator {
+    public static function check(string $name): bool { return strlen($name) > 0; }
+}
+
+class Repo {
+    public static function save(string $name): string { return "saved " . $name; }
+}
+
+class Signup {
+    // >>> اكتب register(name): Repo.save(name) لو الاسم صالح وإلا "rejected"
+    public static function register(string $name): string {
+        if (NameValidator::check($name)) {
+            return Repo::save($name);
+        }
+        return "rejected";
+    }
+    // <<<
+}
+@@
+echo Signup::register("Ali"), PHP_EOL;
+echo Signup::register(""), PHP_EOL;
+=== srp#3 python
+class NameValidator:
+    @staticmethod
+    def check(name):
+        return len(name) > 0
+
+class Repo:
+    @staticmethod
+    def save(name):
+        return "saved " + name
+
+class Signup:
+    # >>> اكتب register(name): Repo.save(name) لو الاسم صالح وإلا "rejected"
+    @staticmethod
+    def register(name):
+        if NameValidator.check(name):
+            return Repo.save(name)
+        return "rejected"
+    # <<<
+@@
+print(Signup.register("Ali"))
+print(Signup.register(""))
+=== srp#3 js
+class NameValidator {
+  static check(name) { return name.length > 0; }
+}
+
+class Repo {
+  static save(name) { return "saved " + name; }
+}
+
+class Signup {
+  // >>> اكتب register(name): Repo.save(name) لو الاسم صالح وإلا "rejected"
+  static register(name) {
+    if (NameValidator.check(name)) {
+      return Repo.save(name);
+    }
+    return "rejected";
+  }
+  // <<<
+}
+@@
+console.log(Signup.register("Ali"));
+console.log(Signup.register(""));
+=== srp#3 ts
+class NameValidator {
+  static check(name: string): boolean { return name.length > 0; }
+}
+
+class Repo {
+  static save(name: string): string { return "saved " + name; }
+}
+
+class Signup {
+  // >>> اكتب register(name): Repo.save(name) لو الاسم صالح وإلا "rejected"
+  static register(name: string): string {
+    if (NameValidator.check(name)) {
+      return Repo.save(name);
+    }
+    return "rejected";
+  }
+  // <<<
+}
+@@
+console.log(Signup.register("Ali"));
+console.log(Signup.register(""));
+=== srp#3 java
+class NameValidator {
+    static boolean check(String name) { return name.length() > 0; }
+}
+
+class Repo {
+    static String save(String name) { return "saved " + name; }
+}
+
+class Signup {
+    // >>> اكتب register(name): Repo.save(name) لو الاسم صالح وإلا "rejected"
+    static String register(String name) {
+        if (NameValidator.check(name)) {
+            return Repo.save(name);
+        }
+        return "rejected";
+    }
+    // <<<
+}
+@@
+System.out.println(Signup.register("Ali"));
+System.out.println(Signup.register(""));
+=== srp#3 cs
+static class NameValidator
+{
+    public static bool Check(string name) { return name.Length > 0; }
+}
+
+static class Repo
+{
+    public static string Save(string name) { return "saved " + name; }
+}
+
+static class Signup
+{
+    // >>> اكتب Register(name): Repo.Save(name) لو الاسم صالح وإلا "rejected"
+    public static string Register(string name)
+    {
+        if (NameValidator.Check(name))
+        {
+            return Repo.Save(name);
+        }
+        return "rejected";
+    }
+    // <<<
+}
+@@
+Console.WriteLine(Signup.Register("Ali"));
+Console.WriteLine(Signup.Register(""));
+=== srp#3 cpp
+class NameValidator {
+public:
+    static bool check(const std::string& name) { return name.size() > 0; }
+};
+
+class Repo {
+public:
+    static std::string save(const std::string& name) { return "saved " + name; }
+};
+
+class Signup {
+public:
+    // >>> اكتب register(name): Repo.save(name) لو الاسم صالح وإلا "rejected"
+    static std::string registerUser(const std::string& name) {
+        if (NameValidator::check(name)) {
+            return Repo::save(name);
+        }
+        return "rejected";
+    }
+    // <<<
+};
+@@
+std::cout << Signup::registerUser("Ali") << "\n";
+std::cout << Signup::registerUser("") << "\n";
+=== ocp#1 php
+abstract class Shape {
+    abstract public function area(): int;
+}
+
+class Square extends Shape {
+    public function __construct(private int $side) {}
+    public function area(): int { return $this->side * $this->side; }
+}
+
+// >>> اكتب Rect: ترث من Shape و area() فيها w * h
+class Rect extends Shape {
+    public function __construct(private int $w, private int $h) {}
+    public function area(): int { return $this->w * $this->h; }
+}
+// <<<
+
+class Calc {
+    public static function show(Shape $s): string { return "area=" . $s->area(); }
+}
+@@
+echo Calc::show(new Square(4)), PHP_EOL;
+echo Calc::show(new Rect(2, 3)), PHP_EOL;
+=== ocp#1 python
+class Shape:
+    def area(self):
+        raise NotImplementedError
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
+
+# >>> اكتب Rect: ترث من Shape و area() فيها w * h
+class Rect(Shape):
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def area(self):
+        return self.w * self.h
+# <<<
+
+class Calc:
+    @staticmethod
+    def show(s):
+        return "area=" + str(s.area())
+@@
+print(Calc.show(Square(4)))
+print(Calc.show(Rect(2, 3)))
+=== ocp#1 js
+class Shape {
+  area() { throw new Error("implement area()"); }
+}
+
+class Square extends Shape {
+  constructor(side) {
+    super();
+    this.side = side;
+  }
+  area() { return this.side * this.side; }
+}
+
+// >>> اكتب Rect: ترث من Shape و area() فيها w * h
+class Rect extends Shape {
+  constructor(w, h) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+  area() { return this.w * this.h; }
+}
+// <<<
+
+class Calc {
+  static show(s) { return "area=" + s.area(); }
+}
+@@
+console.log(Calc.show(new Square(4)));
+console.log(Calc.show(new Rect(2, 3)));
+=== ocp#1 ts
+abstract class Shape {
+  abstract area(): number;
+}
+
+class Square extends Shape {
+  side: number;
+
+  constructor(side: number) {
+    super();
+    this.side = side;
+  }
+  area(): number { return this.side * this.side; }
+}
+
+// >>> اكتب Rect: ترث من Shape و area() فيها w * h
+class Rect extends Shape {
+  w: number;
+  h: number;
+
+  constructor(w: number, h: number) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+  area(): number { return this.w * this.h; }
+}
+// <<<
+
+class Calc {
+  static show(s: Shape): string { return "area=" + s.area(); }
+}
+@@
+console.log(Calc.show(new Square(4)));
+console.log(Calc.show(new Rect(2, 3)));
+=== ocp#1 java
+abstract class Shape {
+    abstract int area();
+}
+
+class Square extends Shape {
+    int side;
+
+    Square(int side) { this.side = side; }
+
+    @Override
+    int area() { return side * side; }
+}
+
+// >>> اكتب Rect: ترث من Shape و area() فيها w * h
+class Rect extends Shape {
+    int w, h;
+
+    Rect(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override
+    int area() { return w * h; }
+}
+// <<<
+
+class Calc {
+    static String show(Shape s) { return "area=" + s.area(); }
+}
+@@
+System.out.println(Calc.show(new Square(4)));
+System.out.println(Calc.show(new Rect(2, 3)));
+=== ocp#1 cs
+abstract class Shape
+{
+    public abstract int Area();
+}
+
+class Square : Shape
+{
+    private int side;
+
+    public Square(int side) { this.side = side; }
+
+    public override int Area() { return side * side; }
+}
+
+// >>> اكتب Rect: ترث من Shape و Area() فيها w * h
+class Rect : Shape
+{
+    private int w, h;
+
+    public Rect(int w, int h)
+    {
+        this.w = w;
+        this.h = h;
+    }
+
+    public override int Area() { return w * h; }
+}
+// <<<
+
+static class Calc
+{
+    public static string Show(Shape s) { return "area=" + s.Area(); }
+}
+@@
+Console.WriteLine(Calc.Show(new Square(4)));
+Console.WriteLine(Calc.Show(new Rect(2, 3)));
+=== ocp#1 cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual int area() const = 0;
+};
+
+class Square : public Shape {
+    int side;
+
+public:
+    explicit Square(int side) : side(side) {}
+    int area() const override { return side * side; }
+};
+
+// >>> اكتب Rect: ترث من Shape و area() فيها w * h
+class Rect : public Shape {
+    int w, h;
+
+public:
+    Rect(int w, int h) : w(w), h(h) {}
+    int area() const override { return w * h; }
+};
+// <<<
+
+class Calc {
+public:
+    static std::string show(const Shape& s) { return "area=" + std::to_string(s.area()); }
+};
+@@
+std::cout << Calc::show(Square(4)) << "\n";
+std::cout << Calc::show(Rect(2, 3)) << "\n";
+=== ocp#2 php
+interface Discount { public function apply(int $price): int; }
+
+class NoDiscount implements Discount {
+    public function apply(int $price): int { return $price; }
+}
+
+class TenPercent implements Discount {
+    // >>> اكتب apply(price): بترجّع price - price / 10
+    public function apply(int $price): int {
+        return $price - intdiv($price, 10);
+    }
+    // <<<
+}
+
+class Checkout {
+    public static function pay(int $price, Discount $d): int { return $d->apply($price); }
+}
+@@
+echo Checkout::pay(100, new NoDiscount()), PHP_EOL;
+echo Checkout::pay(100, new TenPercent()), PHP_EOL;
+=== ocp#2 python
+class NoDiscount:
+    def apply(self, price):
+        return price
+
+class TenPercent:
+    # >>> اكتب apply(price): بترجّع price - price / 10
+    def apply(self, price):
+        return price - price // 10
+    # <<<
+
+class Checkout:
+    @staticmethod
+    def pay(price, d):
+        return d.apply(price)
+@@
+print(Checkout.pay(100, NoDiscount()))
+print(Checkout.pay(100, TenPercent()))
+=== ocp#2 js
+class NoDiscount {
+  apply(price) { return price; }
+}
+
+class TenPercent {
+  // >>> اكتب apply(price): بترجّع price - price / 10
+  apply(price) {
+    return price - Math.floor(price / 10);
+  }
+  // <<<
+}
+
+class Checkout {
+  static pay(price, d) { return d.apply(price); }
+}
+@@
+console.log(Checkout.pay(100, new NoDiscount()));
+console.log(Checkout.pay(100, new TenPercent()));
+=== ocp#2 ts
+interface Discount { apply(price: number): number; }
+
+class NoDiscount implements Discount {
+  apply(price: number): number { return price; }
+}
+
+class TenPercent implements Discount {
+  // >>> اكتب apply(price): بترجّع price - price / 10
+  apply(price: number): number {
+    return price - Math.floor(price / 10);
+  }
+  // <<<
+}
+
+class Checkout {
+  static pay(price: number, d: Discount): number { return d.apply(price); }
+}
+@@
+console.log(Checkout.pay(100, new NoDiscount()));
+console.log(Checkout.pay(100, new TenPercent()));
+=== ocp#2 java
+interface Discount { int apply(int price); }
+
+class NoDiscount implements Discount {
+    public int apply(int price) { return price; }
+}
+
+class TenPercent implements Discount {
+    // >>> اكتب apply(price): بترجّع price - price / 10
+    public int apply(int price) {
+        return price - price / 10;
+    }
+    // <<<
+}
+
+class Checkout {
+    static int pay(int price, Discount d) { return d.apply(price); }
+}
+@@
+System.out.println(Checkout.pay(100, new NoDiscount()));
+System.out.println(Checkout.pay(100, new TenPercent()));
+=== ocp#2 cs
+interface IDiscount { int Apply(int price); }
+
+class NoDiscount : IDiscount
+{
+    public int Apply(int price) { return price; }
+}
+
+class TenPercent : IDiscount
+{
+    // >>> اكتب Apply(price): بترجّع price - price / 10
+    public int Apply(int price)
+    {
+        return price - price / 10;
+    }
+    // <<<
+}
+
+static class Checkout
+{
+    public static int Pay(int price, IDiscount d) { return d.Apply(price); }
+}
+@@
+Console.WriteLine(Checkout.Pay(100, new NoDiscount()));
+Console.WriteLine(Checkout.Pay(100, new TenPercent()));
+=== ocp#2 cpp
+class Discount {
+public:
+    virtual ~Discount() = default;
+    virtual int apply(int price) const = 0;
+};
+
+class NoDiscount : public Discount {
+public:
+    int apply(int price) const override { return price; }
+};
+
+class TenPercent : public Discount {
+public:
+    // >>> اكتب apply(price): بترجّع price - price / 10
+    int apply(int price) const override {
+        return price - price / 10;
+    }
+    // <<<
+};
+
+class Checkout {
+public:
+    static int pay(int price, const Discount& d) { return d.apply(price); }
+};
+@@
+std::cout << Checkout::pay(100, NoDiscount()) << "\n";
+std::cout << Checkout::pay(100, TenPercent()) << "\n";
+=== ocp#3 php
+interface Discount { public function apply(int $price): int; }
+
+class TenPercent implements Discount {
+    public function apply(int $price): int { return $price - intdiv($price, 10); }
+}
+
+// >>> اكتب HalfPrice: تنفّذ Discount و apply(price) فيها price / 2
+class HalfPrice implements Discount {
+    public function apply(int $price): int {
+        return intdiv($price, 2);
+    }
+}
+// <<<
+
+class Checkout {
+    public static function pay(int $price, Discount $d): int { return $d->apply($price); }
+}
+@@
+echo Checkout::pay(100, new HalfPrice()), PHP_EOL;
+=== ocp#3 python
+class TenPercent:
+    def apply(self, price):
+        return price - price // 10
+
+# >>> اكتب HalfPrice: تنفّذ Discount و apply(price) فيها price / 2
+class HalfPrice:
+    def apply(self, price):
+        return price // 2
+# <<<
+
+class Checkout:
+    @staticmethod
+    def pay(price, d):
+        return d.apply(price)
+@@
+print(Checkout.pay(100, HalfPrice()))
+=== ocp#3 js
+class TenPercent {
+  apply(price) { return price - Math.floor(price / 10); }
+}
+
+// >>> اكتب HalfPrice: تنفّذ Discount و apply(price) فيها price / 2
+class HalfPrice {
+  apply(price) {
+    return Math.floor(price / 2);
+  }
+}
+// <<<
+
+class Checkout {
+  static pay(price, d) { return d.apply(price); }
+}
+@@
+console.log(Checkout.pay(100, new HalfPrice()));
+=== ocp#3 ts
+interface Discount { apply(price: number): number; }
+
+class TenPercent implements Discount {
+  apply(price: number): number { return price - Math.floor(price / 10); }
+}
+
+// >>> اكتب HalfPrice: تنفّذ Discount و apply(price) فيها price / 2
+class HalfPrice implements Discount {
+  apply(price: number): number {
+    return Math.floor(price / 2);
+  }
+}
+// <<<
+
+class Checkout {
+  static pay(price: number, d: Discount): number { return d.apply(price); }
+}
+@@
+console.log(Checkout.pay(100, new HalfPrice()));
+=== ocp#3 java
+interface Discount { int apply(int price); }
+
+class TenPercent implements Discount {
+    public int apply(int price) { return price - price / 10; }
+}
+
+// >>> اكتب HalfPrice: تنفّذ Discount و apply(price) فيها price / 2
+class HalfPrice implements Discount {
+    public int apply(int price) {
+        return price / 2;
+    }
+}
+// <<<
+
+class Checkout {
+    static int pay(int price, Discount d) { return d.apply(price); }
+}
+@@
+System.out.println(Checkout.pay(100, new HalfPrice()));
+=== ocp#3 cs
+interface IDiscount { int Apply(int price); }
+
+class TenPercent : IDiscount
+{
+    public int Apply(int price) { return price - price / 10; }
+}
+
+// >>> اكتب HalfPrice: تنفّذ IDiscount و Apply(price) فيها price / 2
+class HalfPrice : IDiscount
+{
+    public int Apply(int price)
+    {
+        return price / 2;
+    }
+}
+// <<<
+
+static class Checkout
+{
+    public static int Pay(int price, IDiscount d) { return d.Apply(price); }
+}
+@@
+Console.WriteLine(Checkout.Pay(100, new HalfPrice()));
+=== ocp#3 cpp
+class Discount {
+public:
+    virtual ~Discount() = default;
+    virtual int apply(int price) const = 0;
+};
+
+class TenPercent : public Discount {
+public:
+    int apply(int price) const override { return price - price / 10; }
+};
+
+// >>> اكتب HalfPrice: تنفّذ Discount و apply(price) فيها price / 2
+class HalfPrice : public Discount {
+public:
+    int apply(int price) const override {
+        return price / 2;
+    }
+};
+// <<<
+
+class Checkout {
+public:
+    static int pay(int price, const Discount& d) { return d.apply(price); }
+};
+@@
+std::cout << Checkout::pay(100, HalfPrice()) << "\n";
+=== lsp#1 php
+class Account {
+    public function __construct(protected int $balance) {}
+    public function withdraw(int $n): int { return $this->balance; }
+}
+
+class Current extends Account {
+    public function withdraw(int $n): int { return $this->balance - $n; }
+}
+
+class Savings extends Account {
+    // >>> اكتب withdraw(n): بترجّع balance - n زي الأب
+    public function withdraw(int $n): int {
+        return $this->balance - $n;
+    }
+    // <<<
+}
+
+class Bank {
+    public static function take(Account $a): int { return $a->withdraw(30); }
+}
+@@
+echo Bank::take(new Current(100)), PHP_EOL;
+echo Bank::take(new Savings(100)), PHP_EOL;
+=== lsp#1 python
+class Account:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def withdraw(self, n):
+        return self.balance
+
+class Current(Account):
+    def withdraw(self, n):
+        return self.balance - n
+
+class Savings(Account):
+    # >>> اكتب withdraw(n): بترجّع balance - n زي الأب
+    def withdraw(self, n):
+        return self.balance - n
+    # <<<
+
+class Bank:
+    @staticmethod
+    def take(a):
+        return a.withdraw(30)
+@@
+print(Bank.take(Current(100)))
+print(Bank.take(Savings(100)))
+=== lsp#1 js
+class Account {
+  constructor(balance) {
+    this.balance = balance;
+  }
+  withdraw(n) { return this.balance; }
+}
+
+class Current extends Account {
+  withdraw(n) { return this.balance - n; }
+}
+
+class Savings extends Account {
+  // >>> اكتب withdraw(n): بترجّع balance - n زي الأب
+  withdraw(n) {
+    return this.balance - n;
+  }
+  // <<<
+}
+
+class Bank {
+  static take(a) { return a.withdraw(30); }
+}
+@@
+console.log(Bank.take(new Current(100)));
+console.log(Bank.take(new Savings(100)));
+=== lsp#1 ts
+class Account {
+  protected balance: number;
+
+  constructor(balance: number) {
+    this.balance = balance;
+  }
+  withdraw(n: number): number { return this.balance; }
+}
+
+class Current extends Account {
+  withdraw(n: number): number { return this.balance - n; }
+}
+
+class Savings extends Account {
+  // >>> اكتب withdraw(n): بترجّع balance - n زي الأب
+  withdraw(n: number): number {
+    return this.balance - n;
+  }
+  // <<<
+}
+
+class Bank {
+  static take(a: Account): number { return a.withdraw(30); }
+}
+@@
+console.log(Bank.take(new Current(100)));
+console.log(Bank.take(new Savings(100)));
+=== lsp#1 java
+class Account {
+    protected int balance;
+
+    Account(int balance) { this.balance = balance; }
+
+    int withdraw(int n) { return balance; }
+}
+
+class Current extends Account {
+    Current(int balance) { super(balance); }
+
+    @Override
+    int withdraw(int n) { return balance - n; }
+}
+
+class Savings extends Account {
+    Savings(int balance) { super(balance); }
+
+    // >>> اكتب withdraw(n): بترجّع balance - n زي الأب
+    @Override
+    int withdraw(int n) {
+        return balance - n;
+    }
+    // <<<
+}
+
+class Bank {
+    static int take(Account a) { return a.withdraw(30); }
+}
+@@
+System.out.println(Bank.take(new Current(100)));
+System.out.println(Bank.take(new Savings(100)));
+=== lsp#1 cs
+class Account
+{
+    protected int balance;
+
+    public Account(int balance) { this.balance = balance; }
+
+    public virtual int Withdraw(int n) { return balance; }
+}
+
+class Current : Account
+{
+    public Current(int balance) : base(balance) {}
+
+    public override int Withdraw(int n) { return balance - n; }
+}
+
+class Savings : Account
+{
+    public Savings(int balance) : base(balance) {}
+
+    // >>> اكتب Withdraw(n): بترجّع balance - n زي الأب
+    public override int Withdraw(int n)
+    {
+        return balance - n;
+    }
+    // <<<
+}
+
+static class Bank
+{
+    public static int Take(Account a) { return a.Withdraw(30); }
+}
+@@
+Console.WriteLine(Bank.Take(new Current(100)));
+Console.WriteLine(Bank.Take(new Savings(100)));
+=== lsp#1 cpp
+class Account {
+protected:
+    int balance;
+
+public:
+    explicit Account(int balance) : balance(balance) {}
+    virtual ~Account() = default;
+
+    virtual int withdraw(int /*n*/) const { return balance; }
+};
+
+class Current : public Account {
+public:
+    explicit Current(int balance) : Account(balance) {}
+
+    int withdraw(int n) const override { return balance - n; }
+};
+
+class Savings : public Account {
+public:
+    explicit Savings(int balance) : Account(balance) {}
+
+    // >>> اكتب withdraw(n): بترجّع balance - n زي الأب
+    int withdraw(int n) const override {
+        return balance - n;
+    }
+    // <<<
+};
+
+class Bank {
+public:
+    static int take(const Account& a) { return a.withdraw(30); }
+};
+@@
+std::cout << Bank::take(Current(100)) << "\n";
+std::cout << Bank::take(Savings(100)) << "\n";
+=== lsp#2 php
+class Bird {
+    public function eat(): string { return "eat"; }
+}
+
+class FlyingBird extends Bird {
+    public function fly(): string { return "..."; }
+}
+
+// >>> اكتب Sparrow: ترث من FlyingBird و fly() فيها بترجّع "fly"
+class Sparrow extends FlyingBird {
+    public function fly(): string {
+        return "fly";
+    }
+}
+// <<<
+
+class Penguin extends Bird {}
+@@
+$s = new Sparrow();
+echo $s->eat(), PHP_EOL;
+echo $s->fly(), PHP_EOL;
+echo (new Penguin())->eat(), PHP_EOL;
+=== lsp#2 python
+class Bird:
+    def eat(self):
+        return "eat"
+
+class FlyingBird(Bird):
+    def fly(self):
+        return "..."
+
+# >>> اكتب Sparrow: ترث من FlyingBird و fly() فيها بترجّع "fly"
+class Sparrow(FlyingBird):
+    def fly(self):
+        return "fly"
+# <<<
+
+class Penguin(Bird):
+    pass
+@@
+s = Sparrow()
+print(s.eat())
+print(s.fly())
+print(Penguin().eat())
+=== lsp#2 js
+class Bird {
+  eat() { return "eat"; }
+}
+
+class FlyingBird extends Bird {
+  fly() { return "..."; }
+}
+
+// >>> اكتب Sparrow: ترث من FlyingBird و fly() فيها بترجّع "fly"
+class Sparrow extends FlyingBird {
+  fly() {
+    return "fly";
+  }
+}
+// <<<
+
+class Penguin extends Bird {}
+@@
+const s = new Sparrow();
+console.log(s.eat());
+console.log(s.fly());
+console.log(new Penguin().eat());
+=== lsp#2 ts
+class Bird {
+  eat(): string { return "eat"; }
+}
+
+class FlyingBird extends Bird {
+  fly(): string { return "..."; }
+}
+
+// >>> اكتب Sparrow: ترث من FlyingBird و fly() فيها بترجّع "fly"
+class Sparrow extends FlyingBird {
+  fly(): string {
+    return "fly";
+  }
+}
+// <<<
+
+class Penguin extends Bird {}
+@@
+const s = new Sparrow();
+console.log(s.eat());
+console.log(s.fly());
+console.log(new Penguin().eat());
+=== lsp#2 java
+class Bird {
+    String eat() { return "eat"; }
+}
+
+class FlyingBird extends Bird {
+    String fly() { return "..."; }
+}
+
+// >>> اكتب Sparrow: ترث من FlyingBird و fly() فيها بترجّع "fly"
+class Sparrow extends FlyingBird {
+    @Override
+    String fly() {
+        return "fly";
+    }
+}
+// <<<
+
+class Penguin extends Bird {}
+@@
+Sparrow s = new Sparrow();
+System.out.println(s.eat());
+System.out.println(s.fly());
+System.out.println(new Penguin().eat());
+=== lsp#2 cs
+class Bird
+{
+    public string Eat() { return "eat"; }
+}
+
+class FlyingBird : Bird
+{
+    public virtual string Fly() { return "..."; }
+}
+
+// >>> اكتب Sparrow: ترث من FlyingBird و Fly() فيها بترجّع "fly"
+class Sparrow : FlyingBird
+{
+    public override string Fly()
+    {
+        return "fly";
+    }
+}
+// <<<
+
+class Penguin : Bird {}
+@@
+Sparrow s = new Sparrow();
+Console.WriteLine(s.Eat());
+Console.WriteLine(s.Fly());
+Console.WriteLine(new Penguin().Eat());
+=== lsp#2 cpp
+class Bird {
+public:
+    std::string eat() const { return "eat"; }
+};
+
+class FlyingBird : public Bird {
+public:
+    virtual ~FlyingBird() = default;
+    virtual std::string fly() const { return "..."; }
+};
+
+// >>> اكتب Sparrow: ترث من FlyingBird و fly() فيها بترجّع "fly"
+class Sparrow : public FlyingBird {
+public:
+    std::string fly() const override {
+        return "fly";
+    }
+};
+// <<<
+
+class Penguin : public Bird {};
+@@
+Sparrow s;
+std::cout << s.eat() << "\n";
+std::cout << s.fly() << "\n";
+std::cout << Penguin().eat() << "\n";
+=== lsp#3 php
+class Ticket {
+    public function price(): int { return 100; }
+}
+
+class VipTicket extends Ticket {
+    // >>> اكتب price(): نتيجة الأب زائد 50
+    public function price(): int {
+        return parent::price() + 50;
+    }
+    // <<<
+}
+
+class Checkout {
+    public static function total(Ticket $t): int { return $t->price() * 2; }
+}
+@@
+echo Checkout::total(new Ticket()), PHP_EOL;
+echo Checkout::total(new VipTicket()), PHP_EOL;
+=== lsp#3 python
+class Ticket:
+    def price(self):
+        return 100
+
+class VipTicket(Ticket):
+    # >>> اكتب price(): نتيجة الأب زائد 50
+    def price(self):
+        return super().price() + 50
+    # <<<
+
+class Checkout:
+    @staticmethod
+    def total(t):
+        return t.price() * 2
+@@
+print(Checkout.total(Ticket()))
+print(Checkout.total(VipTicket()))
+=== lsp#3 js
+class Ticket {
+  price() { return 100; }
+}
+
+class VipTicket extends Ticket {
+  // >>> اكتب price(): نتيجة الأب زائد 50
+  price() {
+    return super.price() + 50;
+  }
+  // <<<
+}
+
+class Checkout {
+  static total(t) { return t.price() * 2; }
+}
+@@
+console.log(Checkout.total(new Ticket()));
+console.log(Checkout.total(new VipTicket()));
+=== lsp#3 ts
+class Ticket {
+  price(): number { return 100; }
+}
+
+class VipTicket extends Ticket {
+  // >>> اكتب price(): نتيجة الأب زائد 50
+  price(): number {
+    return super.price() + 50;
+  }
+  // <<<
+}
+
+class Checkout {
+  static total(t: Ticket): number { return t.price() * 2; }
+}
+@@
+console.log(Checkout.total(new Ticket()));
+console.log(Checkout.total(new VipTicket()));
+=== lsp#3 java
+class Ticket {
+    int price() { return 100; }
+}
+
+class VipTicket extends Ticket {
+    // >>> اكتب price(): نتيجة الأب زائد 50
+    @Override
+    int price() {
+        return super.price() + 50;
+    }
+    // <<<
+}
+
+class Checkout {
+    static int total(Ticket t) { return t.price() * 2; }
+}
+@@
+System.out.println(Checkout.total(new Ticket()));
+System.out.println(Checkout.total(new VipTicket()));
+=== lsp#3 cs
+class Ticket
+{
+    public virtual int Price() { return 100; }
+}
+
+class VipTicket : Ticket
+{
+    // >>> اكتب Price(): نتيجة الأب زائد 50
+    public override int Price()
+    {
+        return base.Price() + 50;
+    }
+    // <<<
+}
+
+static class Checkout
+{
+    public static int Total(Ticket t) { return t.Price() * 2; }
+}
+@@
+Console.WriteLine(Checkout.Total(new Ticket()));
+Console.WriteLine(Checkout.Total(new VipTicket()));
+=== lsp#3 cpp
+class Ticket {
+public:
+    virtual ~Ticket() = default;
+    virtual int price() const { return 100; }
+};
+
+class VipTicket : public Ticket {
+public:
+    // >>> اكتب price(): نتيجة الأب زائد 50
+    int price() const override {
+        return Ticket::price() + 50;
+    }
+    // <<<
+};
+
+class Checkout {
+public:
+    static int total(const Ticket& t) { return t.price() * 2; }
+};
+@@
+std::cout << Checkout::total(Ticket()) << "\n";
+std::cout << Checkout::total(VipTicket()) << "\n";

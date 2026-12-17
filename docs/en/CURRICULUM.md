@@ -4,7 +4,7 @@ All 99 lessons, in the order the site presents them. Every lesson has a problem 
 ## OOP
 [Open the course](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/index.html)
 
-### Basics
+### Classes & Objects
 | # | Lesson | Level |
 |---:|---|:--:|
 | 1 | [Classes & Objects](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/classes-objects.html) | ●○○ |
@@ -12,22 +12,31 @@ All 99 lessons, in the order the site presents them. Every lesson has a problem 
 | 3 | [Constructors](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/constructors.html) | ●○○ |
 | 4 | [this / self](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/this-self.html) | ●○○ |
 | 5 | [Static Members](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/static-members.html) | ●●○ |
-| 6 | [Access Modifiers](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/access-modifiers.html) | ●○○ |
-| 7 | [Getters & Setters](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/getters-setters.html) | ●●○ |
 
-### Pillars
+### Encapsulation
 | # | Lesson | Level |
 |---:|---|:--:|
-| 1 | [Encapsulation](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/encapsulation.html) | ●○○ |
-| 2 | [Abstraction](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/abstraction.html) | ●○○ |
-| 3 | [Inheritance](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/inheritance.html) | ●○○ |
-| 4 | [Polymorphism](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/polymorphism.html) | ●●○ |
-| 5 | [Method Overriding](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/overriding.html) | ●●○ |
-| 6 | [Method Overloading](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/overloading.html) | ●●○ |
-| 7 | [Abstract Classes](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/abstract-classes.html) | ●●○ |
-| 8 | [Interfaces](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/interfaces.html) | ●●○ |
+| 1 | [Access Modifiers](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/access-modifiers.html) | ●○○ |
+| 2 | [Getters & Setters](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/getters-setters.html) | ●●○ |
+| 3 | [Encapsulation](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/encapsulation.html) | ●○○ |
 
-### Relations & design
+### Inheritance & Polymorphism
+| # | Lesson | Level |
+|---:|---|:--:|
+| 1 | [Inheritance](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/inheritance.html) | ●○○ |
+| 2 | [Polymorphism](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/polymorphism.html) | ●●○ |
+| 3 | [Method Overriding](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/overriding.html) | ●●○ |
+| 4 | [Method Overloading](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/overloading.html) | ●●○ |
+
+### Abstraction & Interfaces
+| # | Lesson | Level |
+|---:|---|:--:|
+| 1 | [Abstraction](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/abstraction.html) | ●○○ |
+| 2 | [Abstract Classes](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/abstract-classes.html) | ●●○ |
+| 3 | [Interfaces](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/interfaces.html) | ●●○ |
+| 4 | [Enums](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/enums.html) | ●○○ |
+
+### Design
 | # | Lesson | Level |
 |---:|---|:--:|
 | 1 | [Association, Aggregation, Composition](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/relationships.html) | ●●○ |
@@ -37,9 +46,8 @@ All 99 lessons, in the order the site presents them. Every lesson has a problem 
 | 5 | [Generics](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/generics.html) | ●●● |
 | 6 | [Immutability](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/immutability.html) | ●●○ |
 | 7 | [Value Objects](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/value-objects.html) | ●●○ |
-| 8 | [Enums](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/enums.html) | ●○○ |
-| 9 | [Equality & Copying](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/equality-copy.html) | ●●● |
-| 10 | [OOP vs Functional](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/oop-vs-functional.html) | ●●● |
+| 8 | [Equality & Copying](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/equality-copy.html) | ●●● |
+| 9 | [OOP vs Functional](https://abdelrahmangafour.github.io/Egyptian-Guru/site/oop/oop-vs-functional.html) | ●●● |
 
 ### SOLID
 | # | Lesson | Level |
