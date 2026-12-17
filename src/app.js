@@ -1,4 +1,26 @@
 (function () {
+  // reading progress bar: fills as the page scrolls
+  var bar = document.createElement("div");
+  bar.id = "readbar";
+  bar.setAttribute("role", "progressbar");
+  bar.setAttribute("aria-label", "تقدّم القراءة");
+  bar.setAttribute("aria-valuemin", "0");
+  bar.setAttribute("aria-valuemax", "100");
+  bar.innerHTML = "<i></i>";
+  document.body.appendChild(bar);
+  var readFill = bar.firstChild, readTick = false;
+  function paintReadBar() {
+    readTick = false;
+    var d = document.documentElement, max = d.scrollHeight - d.clientHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, (window.pageYOffset || d.scrollTop) / max)) : 0;
+    readFill.style.transform = "scaleX(" + p + ")";
+    bar.setAttribute("aria-valuenow", Math.round(p * 100));
+  }
+  function queueReadBar() { if (!readTick) { readTick = true; requestAnimationFrame(paintReadBar); } }
+  window.addEventListener("scroll", queueReadBar, { passive: true });
+  window.addEventListener("resize", queueReadBar);
+  window.addEventListener("load", paintReadBar);
+  paintReadBar();
   var root = document.documentElement;
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return [].slice.call((el || document).querySelectorAll(s)); };

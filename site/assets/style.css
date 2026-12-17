@@ -617,3 +617,9 @@ kbd{padding:.05em .4em;border:1px solid var(--line);border-bottom-width:2px;bord
 .gstep .code{margin:.8rem 0}
 .step-ex{margin:1rem 0 0;padding:.8rem .9rem;border-radius:12px}
 .step-ex h4{margin:0 0 .4rem;color:var(--accent)}
+
+/* reading progress bar */
+#readbar{position:fixed;top:0;inset-inline:0;height:4px;z-index:60;background:transparent;pointer-events:none}
+#readbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--carnelian));transform:scaleX(0);transform-origin:right center;will-change:transform}
+html[dir=ltr] #readbar i{transform-origin:left center}
+@media print{#readbar{display:none}}
