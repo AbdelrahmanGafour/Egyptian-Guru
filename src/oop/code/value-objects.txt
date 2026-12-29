@@ -1,0 +1,1121 @@
+=== value-objects php
+<?php
+class Email {
+    public readonly string $value;
+
+    public function __construct(string $value) {
+        $this->value = strtolower($value);
+    }
+
+    // المقارنة بالقيمة، مش بمكان الـ object
+    public function equals(Email $other): bool {
+        return $this->value === $other->value;
+    }
+
+    public function isValid(): bool {
+        return str_contains($this->value, "@");
+    }
+}
+
+$a = new Email("Mona@Mail.com");
+$b = new Email("mona@mail.com");
+$c = new Email("omar@mail.com");
+echo "a equals b: ", $a->equals($b) ? "yes" : "no", PHP_EOL;
+echo "a equals c: ", $a->equals($c) ? "yes" : "no", PHP_EOL;
+
+$typo = new Email("oops");
+echo "typo is valid: ", $typo->isValid() ? "yes" : "no", PHP_EOL;
+
+=== value-objects python
+class Email:
+    def __init__(self, value):
+        self.value = value.lower()
+
+    # المقارنة بالقيمة، مش بمكان الـ object
+    def equals(self, other):
+        return self.value == other.value
+
+    def is_valid(self):
+        return "@" in self.value
+
+
+a = Email("Mona@Mail.com")
+b = Email("mona@mail.com")
+c = Email("omar@mail.com")
+print("a equals b:", "yes" if a.equals(b) else "no")
+print("a equals c:", "yes" if a.equals(c) else "no")
+
+typo = Email("oops")
+print("typo is valid:", "yes" if typo.is_valid() else "no")
+
+=== value-objects js
+class Email {
+  constructor(value) {
+    this.value = value.toLowerCase();
+    Object.freeze(this);
+  }
+
+  // المقارنة بالقيمة، مش بمكان الـ object
+  equals(other) {
+    return this.value === other.value;
+  }
+
+  isValid() {
+    return this.value.includes("@");
+  }
+}
+
+const a = new Email("Mona@Mail.com");
+const b = new Email("mona@mail.com");
+const c = new Email("omar@mail.com");
+console.log(`a equals b: ${a.equals(b) ? "yes" : "no"}`);
+console.log(`a equals c: ${a.equals(c) ? "yes" : "no"}`);
+
+const typo = new Email("oops");
+console.log(`typo is valid: ${typo.isValid() ? "yes" : "no"}`);
+
+=== value-objects ts
+class Email {
+  readonly value: string;
+
+  constructor(value: string) {
+    this.value = value.toLowerCase();
+  }
+
+  // المقارنة بالقيمة، مش بمكان الـ object
+  equals(other: Email): boolean {
+    return this.value === other.value;
+  }
+
+  isValid(): boolean {
+    return this.value.includes("@");
+  }
+}
+
+const a = new Email("Mona@Mail.com");
+const b = new Email("mona@mail.com");
+const c = new Email("omar@mail.com");
+console.log(`a equals b: ${a.equals(b) ? "yes" : "no"}`);
+console.log(`a equals c: ${a.equals(c) ? "yes" : "no"}`);
+
+const typo = new Email("oops");
+console.log(`typo is valid: ${typo.isValid() ? "yes" : "no"}`);
+
+=== value-objects java
+public class Main {
+    public static void main(String[] args) {
+        Email a = new Email("Mona@Mail.com");
+        Email b = new Email("mona@mail.com");
+        Email c = new Email("omar@mail.com");
+        System.out.println("a equals b: " + (a.equals(b) ? "yes" : "no"));
+        System.out.println("a equals c: " + (a.equals(c) ? "yes" : "no"));
+
+        Email typo = new Email("oops");
+        System.out.println("typo is valid: " + (typo.isValid() ? "yes" : "no"));
+    }
+}
+
+class Email {
+    final String value;
+
+    Email(String value) {
+        this.value = value.toLowerCase();
+    }
+
+    // المقارنة بالقيمة، مش بمكان الـ object
+    boolean equals(Email other) {
+        return this.value.equals(other.value);
+    }
+
+    boolean isValid() {
+        return this.value.contains("@");
+    }
+}
+
+=== value-objects cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Email a = new Email("Mona@Mail.com");
+        Email b = new Email("mona@mail.com");
+        Email c = new Email("omar@mail.com");
+        Console.WriteLine("a equals b: " + (a.Equals(b) ? "yes" : "no"));
+        Console.WriteLine("a equals c: " + (a.Equals(c) ? "yes" : "no"));
+
+        Email typo = new Email("oops");
+        Console.WriteLine("typo is valid: " + (typo.IsValid() ? "yes" : "no"));
+    }
+}
+
+class Email
+{
+    public readonly string Value;
+
+    public Email(string value)
+    {
+        this.Value = value.ToLower();
+    }
+
+    // المقارنة بالقيمة، مش بمكان الـ object
+    public bool Equals(Email other)
+    {
+        return this.Value == other.Value;
+    }
+
+    public bool IsValid()
+    {
+        return this.Value.Contains("@");
+    }
+}
+
+=== value-objects cpp
+#include <iostream>
+#include <cctype>
+#include <string>
+
+std::string lower(std::string text) {
+    for (char& c : text) {
+        c = std::tolower(c);
+    }
+    return text;
+}
+
+class Email {
+public:
+    const std::string value;
+
+    explicit Email(std::string value) : value(lower(value)) {}
+
+    // المقارنة بالقيمة، مش بمكان الـ object
+    bool equals(const Email& other) const {
+        return this->value == other.value;
+    }
+
+    bool isValid() const {
+        return this->value.find("@") != std::string::npos;
+    }
+};
+
+int main() {
+    Email a("Mona@Mail.com");
+    Email b("mona@mail.com");
+    Email c("omar@mail.com");
+    std::cout << "a equals b: " << (a.equals(b) ? "yes" : "no") << "\n";
+    std::cout << "a equals c: " << (a.equals(c) ? "yes" : "no") << "\n";
+
+    Email typo("oops");
+    std::cout << "typo is valid: " << (typo.isValid() ? "yes" : "no") << "\n";
+}
+
+=== value-objects~ch php
+<?php
+class Email {
+    public readonly string $value;
+
+    public function __construct(string $value) {
+        $this->value = strtolower($value);
+    }
+
+    // المقارنة بالقيمة، مش بمكان الـ object
+    public function equals(Email $other): bool {
+        return $this->value === $other->value;
+    }
+
+    public function isValid(): bool {
+        return str_contains($this->value, "@");
+    }
+}
+
+class GuestList {
+    private array $emails;
+
+    public function __construct() {
+        $this->emails = [];
+    }
+
+    public function add(Email $email): void {
+        $this->emails[] = $email;
+    }
+
+    // >>> اكتب has(email): true لو فيه إيميل متسجّل مساوي ليه
+    public function has(Email $email): bool {
+        foreach ($this->emails as $saved) {
+            if ($saved->equals($email)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    // <<<
+}
+
+$guests = new GuestList();
+$guests->add(new Email("Mona@Mail.com"));
+$mona = new Email("mona@mail.com");
+$omar = new Email("omar@mail.com");
+echo "mona invited: ", $guests->has($mona) ? "yes" : "no", PHP_EOL;
+echo "omar invited: ", $guests->has($omar) ? "yes" : "no", PHP_EOL;
+
+=== value-objects~ch python
+class Email:
+    def __init__(self, value):
+        self.value = value.lower()
+
+    # المقارنة بالقيمة، مش بمكان الـ object
+    def equals(self, other):
+        return self.value == other.value
+
+    def is_valid(self):
+        return "@" in self.value
+
+
+class GuestList:
+    def __init__(self):
+        self.__emails = []
+
+    def add(self, email):
+        self.__emails.append(email)
+
+    # >>> اكتب has(email): true لو فيه إيميل متسجّل مساوي ليه
+    def has(self, email):
+        for saved in self.__emails:
+            if saved.equals(email):
+                return True
+        return False
+    # <<<
+
+
+guests = GuestList()
+guests.add(Email("Mona@Mail.com"))
+mona = Email("mona@mail.com")
+omar = Email("omar@mail.com")
+print("mona invited:", "yes" if guests.has(mona) else "no")
+print("omar invited:", "yes" if guests.has(omar) else "no")
+
+=== value-objects~ch js
+class Email {
+  constructor(value) {
+    this.value = value.toLowerCase();
+    Object.freeze(this);
+  }
+
+  // المقارنة بالقيمة، مش بمكان الـ object
+  equals(other) {
+    return this.value === other.value;
+  }
+
+  isValid() {
+    return this.value.includes("@");
+  }
+}
+
+class GuestList {
+  #emails;
+
+  constructor() {
+    this.#emails = [];
+  }
+
+  add(email) {
+    this.#emails.push(email);
+  }
+
+  // >>> اكتب has(email): true لو فيه إيميل متسجّل مساوي ليه
+  has(email) {
+    for (const saved of this.#emails) {
+      if (saved.equals(email)) {
+        return true;
+      }
+    }
+    return false;
+  }
+  // <<<
+}
+
+const guests = new GuestList();
+guests.add(new Email("Mona@Mail.com"));
+const mona = new Email("mona@mail.com");
+const omar = new Email("omar@mail.com");
+console.log(`mona invited: ${guests.has(mona) ? "yes" : "no"}`);
+console.log(`omar invited: ${guests.has(omar) ? "yes" : "no"}`);
+
+=== value-objects~ch ts
+class Email {
+  readonly value: string;
+
+  constructor(value: string) {
+    this.value = value.toLowerCase();
+  }
+
+  // المقارنة بالقيمة، مش بمكان الـ object
+  equals(other: Email): boolean {
+    return this.value === other.value;
+  }
+
+  isValid(): boolean {
+    return this.value.includes("@");
+  }
+}
+
+class GuestList {
+  private emails: Email[];
+
+  constructor() {
+    this.emails = [];
+  }
+
+  add(email: Email): void {
+    this.emails.push(email);
+  }
+
+  // >>> اكتب has(email): true لو فيه إيميل متسجّل مساوي ليه
+  has(email: Email): boolean {
+    for (const saved of this.emails) {
+      if (saved.equals(email)) {
+        return true;
+      }
+    }
+    return false;
+  }
+  // <<<
+}
+
+const guests = new GuestList();
+guests.add(new Email("Mona@Mail.com"));
+const mona = new Email("mona@mail.com");
+const omar = new Email("omar@mail.com");
+console.log(`mona invited: ${guests.has(mona) ? "yes" : "no"}`);
+console.log(`omar invited: ${guests.has(omar) ? "yes" : "no"}`);
+
+=== value-objects~ch java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        GuestList guests = new GuestList();
+        guests.add(new Email("Mona@Mail.com"));
+        Email mona = new Email("mona@mail.com");
+        Email omar = new Email("omar@mail.com");
+        System.out.println("mona invited: " + (guests.has(mona) ? "yes" : "no"));
+        System.out.println("omar invited: " + (guests.has(omar) ? "yes" : "no"));
+    }
+}
+
+class Email {
+    final String value;
+
+    Email(String value) {
+        this.value = value.toLowerCase();
+    }
+
+    // المقارنة بالقيمة، مش بمكان الـ object
+    boolean equals(Email other) {
+        return this.value.equals(other.value);
+    }
+
+    boolean isValid() {
+        return this.value.contains("@");
+    }
+}
+
+class GuestList {
+    private List<Email> emails;
+
+    GuestList() {
+        this.emails = new ArrayList<>();
+    }
+
+    void add(Email email) {
+        this.emails.add(email);
+    }
+
+    // >>> اكتب has(email): true لو فيه إيميل متسجّل مساوي ليه
+    boolean has(Email email) {
+        for (Email saved : this.emails) {
+            if (saved.equals(email)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    // <<<
+}
+
+=== value-objects~ch cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        GuestList guests = new GuestList();
+        guests.Add(new Email("Mona@Mail.com"));
+        Email mona = new Email("mona@mail.com");
+        Email omar = new Email("omar@mail.com");
+        Console.WriteLine("mona invited: " + (guests.Has(mona) ? "yes" : "no"));
+        Console.WriteLine("omar invited: " + (guests.Has(omar) ? "yes" : "no"));
+    }
+}
+
+class Email
+{
+    public readonly string Value;
+
+    public Email(string value)
+    {
+        this.Value = value.ToLower();
+    }
+
+    // المقارنة بالقيمة، مش بمكان الـ object
+    public bool Equals(Email other)
+    {
+        return this.Value == other.Value;
+    }
+
+    public bool IsValid()
+    {
+        return this.Value.Contains("@");
+    }
+}
+
+class GuestList
+{
+    private List<Email> emails;
+
+    public GuestList()
+    {
+        this.emails = new List<Email>();
+    }
+
+    public void Add(Email email)
+    {
+        this.emails.Add(email);
+    }
+
+    // >>> اكتب has(email): true لو فيه إيميل متسجّل مساوي ليه
+    public bool Has(Email email)
+    {
+        foreach (Email saved in this.emails)
+        {
+            if (saved.Equals(email))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    // <<<
+}
+
+=== value-objects~ch cpp
+#include <iostream>
+#include <cctype>
+#include <string>
+#include <vector>
+
+std::string lower(std::string text) {
+    for (char& c : text) {
+        c = std::tolower(c);
+    }
+    return text;
+}
+
+class Email {
+public:
+    const std::string value;
+
+    explicit Email(std::string value) : value(lower(value)) {}
+
+    // المقارنة بالقيمة، مش بمكان الـ object
+    bool equals(const Email& other) const {
+        return this->value == other.value;
+    }
+
+    bool isValid() const {
+        return this->value.find("@") != std::string::npos;
+    }
+};
+
+class GuestList {
+    std::vector<Email> emails;
+
+public:
+    GuestList() : emails() {}
+
+    void add(const Email& email) {
+        this->emails.push_back(email);
+    }
+
+    // >>> اكتب has(email): true لو فيه إيميل متسجّل مساوي ليه
+    bool has(const Email& email) const {
+        for (const Email& saved : this->emails) {
+            if (saved.equals(email)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    // <<<
+};
+
+int main() {
+    GuestList guests;
+    guests.add(Email("Mona@Mail.com"));
+    Email mona("mona@mail.com");
+    Email omar("omar@mail.com");
+    std::cout << "mona invited: " << (guests.has(mona) ? "yes" : "no") << "\n";
+    std::cout << "omar invited: " << (guests.has(omar) ? "yes" : "no") << "\n";
+}
+
+=== value-objects#0 php
+class Email {
+    public function __construct(public string $value) {}
+}
+@@
+$signup = new Email("mona@mail.com");
+$login = new Email("mona@mail.com");
+echo "signup: {$signup->value}", PHP_EOL;
+echo "login: {$login->value}", PHP_EOL;
+echo $signup === $login ? "same person" : "different people", PHP_EOL;
+
+=== value-objects#0 python
+class Email:
+    def __init__(self, value):
+        self.value = value
+@@
+signup = Email("mona@mail.com")
+login = Email("mona@mail.com")
+print("signup:", signup.value)
+print("login:", login.value)
+print("same person" if signup is login else "different people")
+
+=== value-objects#0 js
+class Email {
+  constructor(value) {
+    this.value = value;
+  }
+}
+@@
+const signup = new Email("mona@mail.com");
+const login = new Email("mona@mail.com");
+console.log(`signup: ${signup.value}`);
+console.log(`login: ${login.value}`);
+console.log(signup === login ? "same person" : "different people");
+
+=== value-objects#0 ts
+class Email {
+  value: string;
+
+  constructor(value: string) {
+    this.value = value;
+  }
+}
+@@
+const signup = new Email("mona@mail.com");
+const login = new Email("mona@mail.com");
+console.log(`signup: ${signup.value}`);
+console.log(`login: ${login.value}`);
+console.log(signup === login ? "same person" : "different people");
+
+=== value-objects#0 java
+class Email {
+    String value;
+
+    Email(String value) {
+        this.value = value;
+    }
+}
+@@
+Email signup = new Email("mona@mail.com");
+Email login = new Email("mona@mail.com");
+System.out.println("signup: " + signup.value);
+System.out.println("login: " + login.value);
+System.out.println(signup == login ? "same person" : "different people");
+
+=== value-objects#0 cs
+class Email
+{
+    public string Value;
+
+    public Email(string value)
+    {
+        this.Value = value;
+    }
+}
+@@
+Email signup = new Email("mona@mail.com");
+Email login = new Email("mona@mail.com");
+Console.WriteLine("signup: " + signup.Value);
+Console.WriteLine("login: " + login.Value);
+Console.WriteLine(signup == login ? "same person" : "different people");
+
+=== value-objects#0 cpp
+class Email {
+public:
+    std::string value;
+
+    explicit Email(std::string value) : value(value) {}
+};
+@@
+Email signup("mona@mail.com");
+Email login("mona@mail.com");
+std::cout << "signup: " << signup.value << "\n";
+std::cout << "login: " << login.value << "\n";
+std::cout << (&signup == &login ? "same person" : "different people") << "\n";
+
+=== value-objects#1 php
+class Email {
+    public function __construct(public string $value) {}
+
+    // >>> اكتب equals(other): بتقارن القيمة بالقيمة
+    public function equals(Email $other): bool {
+        return $this->value === $other->value;
+    }
+    // <<<
+}
+@@
+$signup = new Email("mona@mail.com");
+$login = new Email("mona@mail.com");
+$omar = new Email("omar@mail.com");
+echo $signup->equals($login) ? "same person" : "different people", PHP_EOL;
+echo $signup->equals($omar) ? "same person" : "different people", PHP_EOL;
+
+=== value-objects#1 python
+class Email:
+    def __init__(self, value):
+        self.value = value
+
+    # >>> اكتب equals(other): بتقارن القيمة بالقيمة
+    def equals(self, other):
+        return self.value == other.value
+    # <<<
+@@
+signup = Email("mona@mail.com")
+login = Email("mona@mail.com")
+omar = Email("omar@mail.com")
+print("same person" if signup.equals(login) else "different people")
+print("same person" if signup.equals(omar) else "different people")
+
+=== value-objects#1 js
+class Email {
+  constructor(value) {
+    this.value = value;
+  }
+
+  // >>> اكتب equals(other): بتقارن القيمة بالقيمة
+  equals(other) {
+    return this.value === other.value;
+  }
+  // <<<
+}
+@@
+const signup = new Email("mona@mail.com");
+const login = new Email("mona@mail.com");
+const omar = new Email("omar@mail.com");
+console.log(signup.equals(login) ? "same person" : "different people");
+console.log(signup.equals(omar) ? "same person" : "different people");
+
+=== value-objects#1 ts
+class Email {
+  value: string;
+
+  constructor(value: string) {
+    this.value = value;
+  }
+
+  // >>> اكتب equals(other): بتقارن القيمة بالقيمة
+  equals(other: Email): boolean {
+    return this.value === other.value;
+  }
+  // <<<
+}
+@@
+const signup = new Email("mona@mail.com");
+const login = new Email("mona@mail.com");
+const omar = new Email("omar@mail.com");
+console.log(signup.equals(login) ? "same person" : "different people");
+console.log(signup.equals(omar) ? "same person" : "different people");
+
+=== value-objects#1 java
+class Email {
+    String value;
+
+    Email(String value) {
+        this.value = value;
+    }
+
+    // >>> اكتب equals(other): بتقارن القيمة بالقيمة
+    boolean equals(Email other) {
+        return this.value.equals(other.value);
+    }
+    // <<<
+}
+@@
+Email signup = new Email("mona@mail.com");
+Email login = new Email("mona@mail.com");
+Email omar = new Email("omar@mail.com");
+System.out.println(signup.equals(login) ? "same person" : "different people");
+System.out.println(signup.equals(omar) ? "same person" : "different people");
+
+=== value-objects#1 cs
+class Email
+{
+    public string Value;
+
+    public Email(string value)
+    {
+        this.Value = value;
+    }
+
+    // >>> اكتب equals(other): بتقارن القيمة بالقيمة
+    public bool Equals(Email other)
+    {
+        return this.Value == other.Value;
+    }
+    // <<<
+}
+@@
+Email signup = new Email("mona@mail.com");
+Email login = new Email("mona@mail.com");
+Email omar = new Email("omar@mail.com");
+Console.WriteLine(signup.Equals(login) ? "same person" : "different people");
+Console.WriteLine(signup.Equals(omar) ? "same person" : "different people");
+
+=== value-objects#1 cpp
+class Email {
+public:
+    std::string value;
+
+    explicit Email(std::string value) : value(value) {}
+
+    // >>> اكتب equals(other): بتقارن القيمة بالقيمة
+    bool equals(const Email& other) const {
+        return this->value == other.value;
+    }
+    // <<<
+};
+@@
+Email signup("mona@mail.com");
+Email login("mona@mail.com");
+Email omar("omar@mail.com");
+std::cout << (signup.equals(login) ? "same person" : "different people") << "\n";
+std::cout << (signup.equals(omar) ? "same person" : "different people") << "\n";
+
+=== value-objects#2 php
+class Email {
+    public string $value;
+
+    public function __construct(string $value) {
+        // >>> خزّن القيمة بعد ما تحوّلها لحروف صغيرة
+        $this->value = strtolower($value);
+        // <<<
+    }
+
+    public function equals(Email $other): bool {
+        return $this->value === $other->value;
+    }
+}
+@@
+$signup = new Email("Mona@Mail.com");
+$login = new Email("mona@mail.com");
+echo "signup: {$signup->value}", PHP_EOL;
+echo $signup->equals($login) ? "same person" : "different people", PHP_EOL;
+
+=== value-objects#2 python
+class Email:
+    def __init__(self, value):
+        # >>> خزّن القيمة بعد ما تحوّلها لحروف صغيرة
+        self.value = value.lower()
+        # <<<
+
+    def equals(self, other):
+        return self.value == other.value
+@@
+signup = Email("Mona@Mail.com")
+login = Email("mona@mail.com")
+print("signup:", signup.value)
+print("same person" if signup.equals(login) else "different people")
+
+=== value-objects#2 js
+class Email {
+  constructor(value) {
+    // >>> خزّن القيمة بعد ما تحوّلها لحروف صغيرة
+    this.value = value.toLowerCase();
+    // <<<
+  }
+
+  equals(other) {
+    return this.value === other.value;
+  }
+}
+@@
+const signup = new Email("Mona@Mail.com");
+const login = new Email("mona@mail.com");
+console.log(`signup: ${signup.value}`);
+console.log(signup.equals(login) ? "same person" : "different people");
+
+=== value-objects#2 ts
+class Email {
+  value: string;
+
+  constructor(value: string) {
+    // >>> خزّن القيمة بعد ما تحوّلها لحروف صغيرة
+    this.value = value.toLowerCase();
+    // <<<
+  }
+
+  equals(other: Email): boolean {
+    return this.value === other.value;
+  }
+}
+@@
+const signup = new Email("Mona@Mail.com");
+const login = new Email("mona@mail.com");
+console.log(`signup: ${signup.value}`);
+console.log(signup.equals(login) ? "same person" : "different people");
+
+=== value-objects#2 java
+class Email {
+    String value;
+
+    Email(String value) {
+        // >>> خزّن القيمة بعد ما تحوّلها لحروف صغيرة
+        this.value = value.toLowerCase();
+        // <<<
+    }
+
+    boolean equals(Email other) {
+        return this.value.equals(other.value);
+    }
+}
+@@
+Email signup = new Email("Mona@Mail.com");
+Email login = new Email("mona@mail.com");
+System.out.println("signup: " + signup.value);
+System.out.println(signup.equals(login) ? "same person" : "different people");
+
+=== value-objects#2 cs
+class Email
+{
+    public string Value;
+
+    public Email(string value)
+    {
+        // >>> خزّن القيمة بعد ما تحوّلها لحروف صغيرة
+        this.Value = value.ToLower();
+        // <<<
+    }
+
+    public bool Equals(Email other)
+    {
+        return this.Value == other.Value;
+    }
+}
+@@
+Email signup = new Email("Mona@Mail.com");
+Email login = new Email("mona@mail.com");
+Console.WriteLine("signup: " + signup.Value);
+Console.WriteLine(signup.Equals(login) ? "same person" : "different people");
+
+=== value-objects#2 cpp
+std::string lower(std::string text) {
+    for (char& c : text) {
+        c = std::tolower(c);
+    }
+    return text;
+}
+
+class Email {
+public:
+    std::string value;
+
+    explicit Email(std::string value) {
+        // >>> خزّن القيمة بعد ما تحوّلها لحروف صغيرة
+        this->value = lower(value);
+        // <<<
+    }
+
+    bool equals(const Email& other) const {
+        return this->value == other.value;
+    }
+};
+@@
+Email signup("Mona@Mail.com");
+Email login("mona@mail.com");
+std::cout << "signup: " << signup.value << "\n";
+std::cout << (signup.equals(login) ? "same person" : "different people") << "\n";
+
+=== value-objects#3 php
+class Email {
+    public string $value;
+
+    public function __construct(string $value) {
+        $this->value = strtolower($value);
+    }
+
+    public function equals(Email $other): bool {
+        return $this->value === $other->value;
+    }
+
+    // >>> اكتب is_valid(): true لو القيمة فيها @
+    public function isValid(): bool {
+        return str_contains($this->value, "@");
+    }
+    // <<<
+}
+@@
+$mona = new Email("Mona@Mail.com");
+$typo = new Email("oops");
+echo $mona->value, " ", $mona->isValid() ? "valid" : "invalid", PHP_EOL;
+echo $typo->value, " ", $typo->isValid() ? "valid" : "invalid", PHP_EOL;
+
+=== value-objects#3 python
+class Email:
+    def __init__(self, value):
+        self.value = value.lower()
+
+    def equals(self, other):
+        return self.value == other.value
+
+    # >>> اكتب is_valid(): true لو القيمة فيها @
+    def is_valid(self):
+        return "@" in self.value
+    # <<<
+@@
+mona = Email("Mona@Mail.com")
+typo = Email("oops")
+print(mona.value, "valid" if mona.is_valid() else "invalid")
+print(typo.value, "valid" if typo.is_valid() else "invalid")
+
+=== value-objects#3 js
+class Email {
+  constructor(value) {
+    this.value = value.toLowerCase();
+  }
+
+  equals(other) {
+    return this.value === other.value;
+  }
+
+  // >>> اكتب is_valid(): true لو القيمة فيها @
+  isValid() {
+    return this.value.includes("@");
+  }
+  // <<<
+}
+@@
+const mona = new Email("Mona@Mail.com");
+const typo = new Email("oops");
+console.log(`${mona.value} ${mona.isValid() ? "valid" : "invalid"}`);
+console.log(`${typo.value} ${typo.isValid() ? "valid" : "invalid"}`);
+
+=== value-objects#3 ts
+class Email {
+  value: string;
+
+  constructor(value: string) {
+    this.value = value.toLowerCase();
+  }
+
+  equals(other: Email): boolean {
+    return this.value === other.value;
+  }
+
+  // >>> اكتب is_valid(): true لو القيمة فيها @
+  isValid(): boolean {
+    return this.value.includes("@");
+  }
+  // <<<
+}
+@@
+const mona = new Email("Mona@Mail.com");
+const typo = new Email("oops");
+console.log(`${mona.value} ${mona.isValid() ? "valid" : "invalid"}`);
+console.log(`${typo.value} ${typo.isValid() ? "valid" : "invalid"}`);
+
+=== value-objects#3 java
+class Email {
+    String value;
+
+    Email(String value) {
+        this.value = value.toLowerCase();
+    }
+
+    boolean equals(Email other) {
+        return this.value.equals(other.value);
+    }
+
+    // >>> اكتب is_valid(): true لو القيمة فيها @
+    boolean isValid() {
+        return this.value.contains("@");
+    }
+    // <<<
+}
+@@
+Email mona = new Email("Mona@Mail.com");
+Email typo = new Email("oops");
+System.out.println(mona.value + " " + (mona.isValid() ? "valid" : "invalid"));
+System.out.println(typo.value + " " + (typo.isValid() ? "valid" : "invalid"));
+
+=== value-objects#3 cs
+class Email
+{
+    public string Value;
+
+    public Email(string value)
+    {
+        this.Value = value.ToLower();
+    }
+
+    public bool Equals(Email other)
+    {
+        return this.Value == other.Value;
+    }
+
+    // >>> اكتب is_valid(): true لو القيمة فيها @
+    public bool IsValid()
+    {
+        return this.Value.Contains("@");
+    }
+    // <<<
+}
+@@
+Email mona = new Email("Mona@Mail.com");
+Email typo = new Email("oops");
+Console.WriteLine(mona.Value + " " + (mona.IsValid() ? "valid" : "invalid"));
+Console.WriteLine(typo.Value + " " + (typo.IsValid() ? "valid" : "invalid"));
+
+=== value-objects#3 cpp
+std::string lower(std::string text) {
+    for (char& c : text) {
+        c = std::tolower(c);
+    }
+    return text;
+}
+
+class Email {
+public:
+    std::string value;
+
+    explicit Email(std::string value) : value(lower(value)) {}
+
+    bool equals(const Email& other) const {
+        return this->value == other.value;
+    }
+
+    // >>> اكتب is_valid(): true لو القيمة فيها @
+    bool isValid() const {
+        return this->value.find("@") != std::string::npos;
+    }
+    // <<<
+};
+@@
+Email mona("Mona@Mail.com");
+Email typo("oops");
+std::cout << mona.value << " " << (mona.isValid() ? "valid" : "invalid") << "\n";
+std::cout << typo.value << " " << (typo.isValid() ? "valid" : "invalid") << "\n";

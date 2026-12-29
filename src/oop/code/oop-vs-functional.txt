@@ -1,0 +1,954 @@
+=== oop-vs-functional php
+<?php
+function discounted(int $price): int {
+    return $price > 40 ? $price - 10 : $price;
+}
+
+// الـ OOP: الـ object فاكر الأسعار
+class Cart {
+    private array $prices;
+
+    public function __construct() {
+        $this->prices = [];
+    }
+
+    public function add(int $price): void {
+        $this->prices[] = $price;
+    }
+
+    public function total(): int {
+        $sum = 0;
+        foreach ($this->prices as $price) {
+            $sum += $price > 40 ? $price - 10 : $price;
+        }
+        return $sum;
+    }
+}
+
+// الـ Functional: دالة بتاخد الأسعار وبترجّع الناتج، ومش فاكرة حاجة
+function total(array $prices): int {
+    return array_sum(array_map("discounted", $prices));
+}
+
+$prices = [100, 50, 30, 20];
+
+$cart = new Cart();
+foreach ($prices as $price) {
+    $cart->add($price);
+}
+echo "OOP total: {$cart->total()}", PHP_EOL;
+echo "Functional total: ", total($prices), PHP_EOL;
+
+=== oop-vs-functional python
+def discounted(price):
+    return price - 10 if price > 40 else price
+
+
+# الـ OOP: الـ object فاكر الأسعار
+class Cart:
+    def __init__(self):
+        self.__prices = []
+
+    def add(self, price):
+        self.__prices.append(price)
+
+    def total(self):
+        sum = 0
+        for price in self.__prices:
+            sum += price - 10 if price > 40 else price
+        return sum
+
+
+# الـ Functional: دالة بتاخد الأسعار وبترجّع الناتج، ومش فاكرة حاجة
+def total(prices):
+    return sum(map(discounted, prices))
+
+
+prices = [100, 50, 30, 20]
+
+cart = Cart()
+for price in prices:
+    cart.add(price)
+print("OOP total:", cart.total())
+print("Functional total:", total(prices))
+
+=== oop-vs-functional js
+function discounted(price) {
+  return price > 40 ? price - 10 : price;
+}
+
+// الـ OOP: الـ object فاكر الأسعار
+class Cart {
+  #prices;
+
+  constructor() {
+    this.#prices = [];
+  }
+
+  add(price) {
+    this.#prices.push(price);
+  }
+
+  total() {
+    let sum = 0;
+    for (const price of this.#prices) {
+      sum += price > 40 ? price - 10 : price;
+    }
+    return sum;
+  }
+}
+
+// الـ Functional: دالة بتاخد الأسعار وبترجّع الناتج، ومش فاكرة حاجة
+function total(prices) {
+  return prices.map(discounted).reduce((sum, p) => sum + p, 0);
+}
+
+const prices = [100, 50, 30, 20];
+
+const cart = new Cart();
+for (const price of prices) {
+  cart.add(price);
+}
+console.log(`OOP total: ${cart.total()}`);
+console.log(`Functional total: ${total(prices)}`);
+
+=== oop-vs-functional ts
+function discounted(price: number): number {
+  return price > 40 ? price - 10 : price;
+}
+
+// الـ OOP: الـ object فاكر الأسعار
+class Cart {
+  private prices: number[];
+
+  constructor() {
+    this.prices = [];
+  }
+
+  add(price: number): void {
+    this.prices.push(price);
+  }
+
+  total(): number {
+    let sum = 0;
+    for (const price of this.prices) {
+      sum += price > 40 ? price - 10 : price;
+    }
+    return sum;
+  }
+}
+
+// الـ Functional: دالة بتاخد الأسعار وبترجّع الناتج، ومش فاكرة حاجة
+function total(prices: number[]): number {
+  return prices.map(discounted).reduce((sum, p) => sum + p, 0);
+}
+
+const prices = [100, 50, 30, 20];
+
+const cart = new Cart();
+for (const price of prices) {
+  cart.add(price);
+}
+console.log(`OOP total: ${cart.total()}`);
+console.log(`Functional total: ${total(prices)}`);
+
+=== oop-vs-functional java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> prices = List.of(100, 50, 30, 20);
+
+        Cart cart = new Cart();
+        for (int price : prices) {
+            cart.add(price);
+        }
+        System.out.println("OOP total: " + cart.total());
+        System.out.println("Functional total: " + total(prices));
+    }
+
+    static int discounted(int price) {
+        return price > 40 ? price - 10 : price;
+    }
+
+    // الـ Functional: دالة بتاخد الأسعار وبترجّع الناتج، ومش فاكرة حاجة
+    static int total(List<Integer> prices) {
+        return prices.stream().mapToInt(Main::discounted).sum();
+    }
+}
+
+// الـ OOP: الـ object فاكر الأسعار
+class Cart {
+    private List<Integer> prices;
+
+    Cart() {
+        this.prices = new ArrayList<>();
+    }
+
+    void add(int price) {
+        this.prices.add(price);
+    }
+
+    int total() {
+        int sum = 0;
+        for (int price : this.prices) {
+            sum += price > 40 ? price - 10 : price;
+        }
+        return sum;
+    }
+}
+
+=== oop-vs-functional cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        List<int> prices = new List<int> { 100, 50, 30, 20 };
+
+        Cart cart = new Cart();
+        foreach (int price in prices)
+        {
+            cart.Add(price);
+        }
+        Console.WriteLine("OOP total: " + cart.Total());
+        Console.WriteLine("Functional total: " + Total(prices));
+    }
+
+    static int Discounted(int price)
+    {
+        return price > 40 ? price - 10 : price;
+    }
+
+    // الـ Functional: دالة بتاخد الأسعار وبترجّع الناتج، ومش فاكرة حاجة
+    static int Total(List<int> prices)
+    {
+        return prices.Select(p => Discounted(p)).Sum();
+    }
+}
+
+// الـ OOP: الـ object فاكر الأسعار
+class Cart
+{
+    private List<int> prices;
+
+    public Cart()
+    {
+        this.prices = new List<int>();
+    }
+
+    public void Add(int price)
+    {
+        this.prices.Add(price);
+    }
+
+    public int Total()
+    {
+        int sum = 0;
+        foreach (int price in this.prices)
+        {
+            sum += price > 40 ? price - 10 : price;
+        }
+        return sum;
+    }
+}
+
+=== oop-vs-functional cpp
+#include <iostream>
+#include <numeric>
+#include <vector>
+
+int discounted(int price) {
+    return price > 40 ? price - 10 : price;
+}
+
+// الـ OOP: الـ object فاكر الأسعار
+class Cart {
+    std::vector<int> prices;
+
+public:
+    Cart() : prices() {}
+
+    void add(int price) {
+        this->prices.push_back(price);
+    }
+
+    int total() const {
+        int sum = 0;
+        for (int price : this->prices) {
+            sum += price > 40 ? price - 10 : price;
+        }
+        return sum;
+    }
+};
+
+// الـ Functional: دالة بتاخد الأسعار وبترجّع الناتج، ومش فاكرة حاجة
+int total(const std::vector<int>& prices) {
+    return std::accumulate(prices.begin(), prices.end(), 0, [](int sum, int p) {
+        return sum + discounted(p);
+    });
+}
+
+int main() {
+    std::vector<int> prices = {100, 50, 30, 20};
+
+    Cart cart;
+    for (int price : prices) {
+        cart.add(price);
+    }
+    std::cout << "OOP total: " << cart.total() << "\n";
+    std::cout << "Functional total: " << total(prices) << "\n";
+}
+
+=== oop-vs-functional~ch php
+<?php
+// >>> اكتب expensive(prices): بترجّع قايمة جديدة فيها الأسعار الأكبر من 40 بس
+function expensive(array $prices): array {
+    $result = [];
+    foreach ($prices as $price) {
+        if ($price > 40) {
+            $result[] = $price;
+        }
+    }
+    return $result;
+}
+// <<<
+
+$prices = [100, 50, 30, 20];
+$big = expensive($prices);
+foreach ($big as $price) {
+    echo "expensive: {$price}", PHP_EOL;
+}
+echo "prices still has ", count($prices), PHP_EOL;
+
+=== oop-vs-functional~ch python
+# >>> اكتب expensive(prices): بترجّع قايمة جديدة فيها الأسعار الأكبر من 40 بس
+def expensive(prices):
+    result = []
+    for price in prices:
+        if price > 40:
+            result.append(price)
+    return result
+# <<<
+
+
+prices = [100, 50, 30, 20]
+big = expensive(prices)
+for price in big:
+    print("expensive:", price)
+print("prices still has", len(prices))
+
+=== oop-vs-functional~ch js
+// >>> اكتب expensive(prices): بترجّع قايمة جديدة فيها الأسعار الأكبر من 40 بس
+function expensive(prices) {
+  const result = [];
+  for (const price of prices) {
+    if (price > 40) {
+      result.push(price);
+    }
+  }
+  return result;
+}
+// <<<
+
+const prices = [100, 50, 30, 20];
+const big = expensive(prices);
+for (const price of big) {
+  console.log(`expensive: ${price}`);
+}
+console.log(`prices still has ${prices.length}`);
+
+=== oop-vs-functional~ch ts
+// >>> اكتب expensive(prices): بترجّع قايمة جديدة فيها الأسعار الأكبر من 40 بس
+function expensive(prices: number[]): number[] {
+  const result: number[] = [];
+  for (const price of prices) {
+    if (price > 40) {
+      result.push(price);
+    }
+  }
+  return result;
+}
+// <<<
+
+const prices = [100, 50, 30, 20];
+const big = expensive(prices);
+for (const price of big) {
+  console.log(`expensive: ${price}`);
+}
+console.log(`prices still has ${prices.length}`);
+
+=== oop-vs-functional~ch java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> prices = List.of(100, 50, 30, 20);
+        List<Integer> big = expensive(prices);
+        for (int price : big) {
+            System.out.println("expensive: " + price);
+        }
+        System.out.println("prices still has " + prices.size());
+    }
+
+    // >>> اكتب expensive(prices): بترجّع قايمة جديدة فيها الأسعار الأكبر من 40 بس
+    static List<Integer> expensive(List<Integer> prices) {
+        List<Integer> result = new ArrayList<>();
+        for (int price : prices) {
+            if (price > 40) {
+                result.add(price);
+            }
+        }
+        return result;
+    }
+    // <<<
+}
+
+=== oop-vs-functional~ch cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        List<int> prices = new List<int> { 100, 50, 30, 20 };
+        List<int> big = Expensive(prices);
+        foreach (int price in big)
+        {
+            Console.WriteLine("expensive: " + price);
+        }
+        Console.WriteLine("prices still has " + prices.Count);
+    }
+
+    // >>> اكتب expensive(prices): بترجّع قايمة جديدة فيها الأسعار الأكبر من 40 بس
+    static List<int> Expensive(List<int> prices)
+    {
+        List<int> result = new List<int>();
+        foreach (int price in prices)
+        {
+            if (price > 40)
+            {
+                result.Add(price);
+            }
+        }
+        return result;
+    }
+    // <<<
+}
+
+=== oop-vs-functional~ch cpp
+#include <iostream>
+#include <vector>
+
+// >>> اكتب expensive(prices): بترجّع قايمة جديدة فيها الأسعار الأكبر من 40 بس
+std::vector<int> expensive(const std::vector<int>& prices) {
+    std::vector<int> result;
+    for (int price : prices) {
+        if (price > 40) {
+            result.push_back(price);
+        }
+    }
+    return result;
+}
+// <<<
+
+int main() {
+    std::vector<int> prices = {100, 50, 30, 20};
+    std::vector<int> big = expensive(prices);
+    for (int price : big) {
+        std::cout << "expensive: " << price << "\n";
+    }
+    std::cout << "prices still has " << prices.size() << "\n";
+}
+
+=== oop-vs-functional#0 php
+class Cart {
+    public function __construct(public int $sum) {}
+
+    // الإجمالي بعد خصم 10
+    public function total(): int {
+        $this->sum -= 10;
+        return $this->sum;
+    }
+}
+@@
+$cart = new Cart(200);
+echo "on screen: {$cart->total()}", PHP_EOL;
+echo "on receipt: {$cart->total()}", PHP_EOL;
+
+=== oop-vs-functional#0 python
+class Cart:
+    def __init__(self, sum):
+        self.sum = sum
+
+    # الإجمالي بعد خصم 10
+    def total(self):
+        self.sum -= 10
+        return self.sum
+@@
+cart = Cart(200)
+print("on screen:", cart.total())
+print("on receipt:", cart.total())
+
+=== oop-vs-functional#0 js
+class Cart {
+  constructor(sum) {
+    this.sum = sum;
+  }
+
+  // الإجمالي بعد خصم 10
+  total() {
+    this.sum -= 10;
+    return this.sum;
+  }
+}
+@@
+const cart = new Cart(200);
+console.log(`on screen: ${cart.total()}`);
+console.log(`on receipt: ${cart.total()}`);
+
+=== oop-vs-functional#0 ts
+class Cart {
+  sum: number;
+
+  constructor(sum: number) {
+    this.sum = sum;
+  }
+
+  // الإجمالي بعد خصم 10
+  total(): number {
+    this.sum -= 10;
+    return this.sum;
+  }
+}
+@@
+const cart = new Cart(200);
+console.log(`on screen: ${cart.total()}`);
+console.log(`on receipt: ${cart.total()}`);
+
+=== oop-vs-functional#0 java
+class Cart {
+    int sum;
+
+    Cart(int sum) {
+        this.sum = sum;
+    }
+
+    // الإجمالي بعد خصم 10
+    int total() {
+        this.sum -= 10;
+        return this.sum;
+    }
+}
+@@
+Cart cart = new Cart(200);
+System.out.println("on screen: " + cart.total());
+System.out.println("on receipt: " + cart.total());
+
+=== oop-vs-functional#0 cs
+class Cart
+{
+    public int Sum;
+
+    public Cart(int sum)
+    {
+        this.Sum = sum;
+    }
+
+    // الإجمالي بعد خصم 10
+    public int Total()
+    {
+        this.Sum -= 10;
+        return this.Sum;
+    }
+}
+@@
+Cart cart = new Cart(200);
+Console.WriteLine("on screen: " + cart.Total());
+Console.WriteLine("on receipt: " + cart.Total());
+
+=== oop-vs-functional#0 cpp
+class Cart {
+public:
+    int sum;
+
+    explicit Cart(int sum) : sum(sum) {}
+
+    // الإجمالي بعد خصم 10
+    int total() {
+        this->sum -= 10;
+        return this->sum;
+    }
+};
+@@
+Cart cart(200);
+std::cout << "on screen: " << cart.total() << "\n";
+std::cout << "on receipt: " << cart.total() << "\n";
+
+=== oop-vs-functional#1 php
+// >>> اكتب discounted(price): بتخصم 10 لو السعر أكبر من 40، وغير كده بترجّعه زي ما هو
+function discounted(int $price): int {
+    return $price > 40 ? $price - 10 : $price;
+}
+// <<<
+@@
+echo "on screen: ", discounted(200), PHP_EOL;
+echo "on receipt: ", discounted(200), PHP_EOL;
+echo "small item: ", discounted(30), PHP_EOL;
+
+=== oop-vs-functional#1 python
+# >>> اكتب discounted(price): بتخصم 10 لو السعر أكبر من 40، وغير كده بترجّعه زي ما هو
+def discounted(price):
+    return price - 10 if price > 40 else price
+# <<<
+@@
+print("on screen:", discounted(200))
+print("on receipt:", discounted(200))
+print("small item:", discounted(30))
+
+=== oop-vs-functional#1 js
+// >>> اكتب discounted(price): بتخصم 10 لو السعر أكبر من 40، وغير كده بترجّعه زي ما هو
+function discounted(price) {
+  return price > 40 ? price - 10 : price;
+}
+// <<<
+@@
+console.log(`on screen: ${discounted(200)}`);
+console.log(`on receipt: ${discounted(200)}`);
+console.log(`small item: ${discounted(30)}`);
+
+=== oop-vs-functional#1 ts
+// >>> اكتب discounted(price): بتخصم 10 لو السعر أكبر من 40، وغير كده بترجّعه زي ما هو
+function discounted(price: number): number {
+  return price > 40 ? price - 10 : price;
+}
+// <<<
+@@
+console.log(`on screen: ${discounted(200)}`);
+console.log(`on receipt: ${discounted(200)}`);
+console.log(`small item: ${discounted(30)}`);
+
+=== oop-vs-functional#1 java
+@@
+System.out.println("on screen: " + discounted(200));
+System.out.println("on receipt: " + discounted(200));
+System.out.println("small item: " + discounted(30));
+@@
+// >>> اكتب discounted(price): بتخصم 10 لو السعر أكبر من 40، وغير كده بترجّعه زي ما هو
+static int discounted(int price) {
+    return price > 40 ? price - 10 : price;
+}
+// <<<
+
+=== oop-vs-functional#1 cs
+@@
+Console.WriteLine("on screen: " + Discounted(200));
+Console.WriteLine("on receipt: " + Discounted(200));
+Console.WriteLine("small item: " + Discounted(30));
+@@
+// >>> اكتب discounted(price): بتخصم 10 لو السعر أكبر من 40، وغير كده بترجّعه زي ما هو
+static int Discounted(int price)
+{
+    return price > 40 ? price - 10 : price;
+}
+// <<<
+
+=== oop-vs-functional#1 cpp
+// >>> اكتب discounted(price): بتخصم 10 لو السعر أكبر من 40، وغير كده بترجّعه زي ما هو
+int discounted(int price) {
+    return price > 40 ? price - 10 : price;
+}
+// <<<
+@@
+std::cout << "on screen: " << discounted(200) << "\n";
+std::cout << "on receipt: " << discounted(200) << "\n";
+std::cout << "small item: " << discounted(30) << "\n";
+
+=== oop-vs-functional#2 php
+class Cart {
+    private int $sum;
+
+    public function __construct() {
+        $this->sum = 0;
+    }
+
+    // >>> اكتب add(price): بتزوّد السعر على المجموع اللي الـ Cart فاكراه
+    public function add(int $price): void {
+        $this->sum += $price;
+    }
+    // <<<
+
+    public function total(): int {
+        return $this->sum;
+    }
+}
+@@
+$cart = new Cart();
+$cart->add(100);
+echo "total: {$cart->total()}", PHP_EOL;
+$cart->add(50);
+echo "total: {$cart->total()}", PHP_EOL;
+
+=== oop-vs-functional#2 python
+class Cart:
+    def __init__(self):
+        self.__sum = 0
+
+    # >>> اكتب add(price): بتزوّد السعر على المجموع اللي الـ Cart فاكراه
+    def add(self, price):
+        self.__sum += price
+    # <<<
+
+    def total(self):
+        return self.__sum
+@@
+cart = Cart()
+cart.add(100)
+print("total:", cart.total())
+cart.add(50)
+print("total:", cart.total())
+
+=== oop-vs-functional#2 js
+class Cart {
+  #sum;
+
+  constructor() {
+    this.#sum = 0;
+  }
+
+  // >>> اكتب add(price): بتزوّد السعر على المجموع اللي الـ Cart فاكراه
+  add(price) {
+    this.#sum += price;
+  }
+  // <<<
+
+  total() {
+    return this.#sum;
+  }
+}
+@@
+const cart = new Cart();
+cart.add(100);
+console.log(`total: ${cart.total()}`);
+cart.add(50);
+console.log(`total: ${cart.total()}`);
+
+=== oop-vs-functional#2 ts
+class Cart {
+  private sum: number;
+
+  constructor() {
+    this.sum = 0;
+  }
+
+  // >>> اكتب add(price): بتزوّد السعر على المجموع اللي الـ Cart فاكراه
+  add(price: number): void {
+    this.sum += price;
+  }
+  // <<<
+
+  total(): number {
+    return this.sum;
+  }
+}
+@@
+const cart = new Cart();
+cart.add(100);
+console.log(`total: ${cart.total()}`);
+cart.add(50);
+console.log(`total: ${cart.total()}`);
+
+=== oop-vs-functional#2 java
+class Cart {
+    private int sum;
+
+    Cart() {
+        this.sum = 0;
+    }
+
+    // >>> اكتب add(price): بتزوّد السعر على المجموع اللي الـ Cart فاكراه
+    void add(int price) {
+        this.sum += price;
+    }
+    // <<<
+
+    int total() {
+        return this.sum;
+    }
+}
+@@
+Cart cart = new Cart();
+cart.add(100);
+System.out.println("total: " + cart.total());
+cart.add(50);
+System.out.println("total: " + cart.total());
+
+=== oop-vs-functional#2 cs
+class Cart
+{
+    private int sum;
+
+    public Cart()
+    {
+        this.sum = 0;
+    }
+
+    // >>> اكتب add(price): بتزوّد السعر على المجموع اللي الـ Cart فاكراه
+    public void Add(int price)
+    {
+        this.sum += price;
+    }
+    // <<<
+
+    public int Total()
+    {
+        return this.sum;
+    }
+}
+@@
+Cart cart = new Cart();
+cart.Add(100);
+Console.WriteLine("total: " + cart.Total());
+cart.Add(50);
+Console.WriteLine("total: " + cart.Total());
+
+=== oop-vs-functional#2 cpp
+class Cart {
+    int sum;
+
+public:
+    Cart() : sum(0) {}
+
+    // >>> اكتب add(price): بتزوّد السعر على المجموع اللي الـ Cart فاكراه
+    void add(int price) {
+        this->sum += price;
+    }
+    // <<<
+
+    int total() const {
+        return this->sum;
+    }
+};
+@@
+Cart cart;
+cart.add(100);
+std::cout << "total: " << cart.total() << "\n";
+cart.add(50);
+std::cout << "total: " << cart.total() << "\n";
+
+=== oop-vs-functional#3 php
+function discounted(int $price): int {
+    return $price > 40 ? $price - 10 : $price;
+}
+
+function total(array $prices): int {
+    // >>> خصّم كل سعر، واجمع الناتج، ورجّعه
+    return array_sum(array_map("discounted", $prices));
+    // <<<
+}
+@@
+$prices = [100, 50, 30, 20];
+echo "total: ", total($prices), PHP_EOL;
+echo "prices still has ", count($prices), PHP_EOL;
+
+=== oop-vs-functional#3 python
+def discounted(price):
+    return price - 10 if price > 40 else price
+
+
+def total(prices):
+    # >>> خصّم كل سعر، واجمع الناتج، ورجّعه
+    return sum(map(discounted, prices))
+    # <<<
+@@
+prices = [100, 50, 30, 20]
+print("total:", total(prices))
+print("prices still has", len(prices))
+
+=== oop-vs-functional#3 js
+function discounted(price) {
+  return price > 40 ? price - 10 : price;
+}
+
+function total(prices) {
+  // >>> خصّم كل سعر، واجمع الناتج، ورجّعه
+  return prices.map(discounted).reduce((sum, p) => sum + p, 0);
+  // <<<
+}
+@@
+const prices = [100, 50, 30, 20];
+console.log(`total: ${total(prices)}`);
+console.log(`prices still has ${prices.length}`);
+
+=== oop-vs-functional#3 ts
+function discounted(price: number): number {
+  return price > 40 ? price - 10 : price;
+}
+
+function total(prices: number[]): number {
+  // >>> خصّم كل سعر، واجمع الناتج، ورجّعه
+  return prices.map(discounted).reduce((sum, p) => sum + p, 0);
+  // <<<
+}
+@@
+const prices = [100, 50, 30, 20];
+console.log(`total: ${total(prices)}`);
+console.log(`prices still has ${prices.length}`);
+
+=== oop-vs-functional#3 java
+@@
+List<Integer> prices = List.of(100, 50, 30, 20);
+System.out.println("total: " + total(prices));
+System.out.println("prices still has " + prices.size());
+@@
+static int discounted(int price) {
+    return price > 40 ? price - 10 : price;
+}
+
+static int total(List<Integer> prices) {
+    // >>> خصّم كل سعر، واجمع الناتج، ورجّعه
+    return prices.stream().mapToInt(Main::discounted).sum();
+    // <<<
+}
+
+=== oop-vs-functional#3 cs
+@@
+List<int> prices = new List<int> { 100, 50, 30, 20 };
+Console.WriteLine("total: " + Total(prices));
+Console.WriteLine("prices still has " + prices.Count);
+@@
+static int Discounted(int price)
+{
+    return price > 40 ? price - 10 : price;
+}
+
+static int Total(List<int> prices)
+{
+    // >>> خصّم كل سعر، واجمع الناتج، ورجّعه
+    return prices.Select(p => Discounted(p)).Sum();
+    // <<<
+}
+
+=== oop-vs-functional#3 cpp
+#include <numeric>
+int discounted(int price) {
+    return price > 40 ? price - 10 : price;
+}
+
+int total(const std::vector<int>& prices) {
+    // >>> خصّم كل سعر، واجمع الناتج، ورجّعه
+    return std::accumulate(prices.begin(), prices.end(), 0, [](int sum, int p) {
+        return sum + discounted(p);
+    });
+    // <<<
+}
+@@
+std::vector<int> prices = {100, 50, 30, 20};
+std::cout << "total: " << total(prices) << "\n";
+std::cout << "prices still has " << prices.size() << "\n";

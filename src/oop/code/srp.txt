@@ -1,0 +1,1379 @@
+=== srp php
+<?php
+// بتحسب بس
+class Invoice {
+    public function __construct(public int $id, public int $price, public int $qty) {}
+
+    public function total(): int {
+        return $this->price * $this->qty;
+    }
+}
+
+// بتكتب النص بس
+class InvoicePrinter {
+    public function format(Invoice $invoice): string {
+        return "Invoice #{$invoice->id}: {$invoice->total()} EGP";
+    }
+}
+
+// بتخزّن بس
+class InvoiceRepository {
+    private array $rows;
+
+    public function __construct() {
+        $this->rows = [];
+    }
+
+    public function save(Invoice $invoice): void {
+        $this->rows[] = "{$invoice->id}: {$invoice->total()}";
+    }
+
+    public function count(): int {
+        return count($this->rows);
+    }
+}
+
+$invoice = new Invoice(7, 500, 2);
+$printer = new InvoicePrinter();
+$repository = new InvoiceRepository();
+
+echo $printer->format($invoice), PHP_EOL;
+$repository->save($invoice);
+echo "saved invoices: {$repository->count()}", PHP_EOL;
+echo "total is still {$invoice->total()}", PHP_EOL;
+
+=== srp python
+# بتحسب بس
+class Invoice:
+    def __init__(self, id, price, qty):
+        self.id = id
+        self.price = price
+        self.qty = qty
+
+    def total(self):
+        return self.price * self.qty
+
+
+# بتكتب النص بس
+class InvoicePrinter:
+    def format(self, invoice):
+        return f"Invoice #{invoice.id}: {invoice.total()} EGP"
+
+
+# بتخزّن بس
+class InvoiceRepository:
+    def __init__(self):
+        self.__rows = []
+
+    def save(self, invoice):
+        self.__rows.append(f"{invoice.id}: {invoice.total()}")
+
+    def count(self):
+        return len(self.__rows)
+
+
+invoice = Invoice(7, 500, 2)
+printer = InvoicePrinter()
+repository = InvoiceRepository()
+
+print(printer.format(invoice))
+repository.save(invoice)
+print("saved invoices:", repository.count())
+print("total is still", invoice.total())
+
+=== srp js
+// بتحسب بس
+class Invoice {
+  constructor(id, price, qty) {
+    this.id = id;
+    this.price = price;
+    this.qty = qty;
+  }
+
+  total() {
+    return this.price * this.qty;
+  }
+}
+
+// بتكتب النص بس
+class InvoicePrinter {
+  format(invoice) {
+    return `Invoice #${invoice.id}: ${invoice.total()} EGP`;
+  }
+}
+
+// بتخزّن بس
+class InvoiceRepository {
+  #rows;
+
+  constructor() {
+    this.#rows = [];
+  }
+
+  save(invoice) {
+    this.#rows.push(`${invoice.id}: ${invoice.total()}`);
+  }
+
+  count() {
+    return this.#rows.length;
+  }
+}
+
+const invoice = new Invoice(7, 500, 2);
+const printer = new InvoicePrinter();
+const repository = new InvoiceRepository();
+
+console.log(printer.format(invoice));
+repository.save(invoice);
+console.log(`saved invoices: ${repository.count()}`);
+console.log(`total is still ${invoice.total()}`);
+
+=== srp ts
+// بتحسب بس
+class Invoice {
+  id: number;
+  price: number;
+  qty: number;
+
+  constructor(id: number, price: number, qty: number) {
+    this.id = id;
+    this.price = price;
+    this.qty = qty;
+  }
+
+  total(): number {
+    return this.price * this.qty;
+  }
+}
+
+// بتكتب النص بس
+class InvoicePrinter {
+  format(invoice: Invoice): string {
+    return `Invoice #${invoice.id}: ${invoice.total()} EGP`;
+  }
+}
+
+// بتخزّن بس
+class InvoiceRepository {
+  private rows: string[];
+
+  constructor() {
+    this.rows = [];
+  }
+
+  save(invoice: Invoice): void {
+    this.rows.push(`${invoice.id}: ${invoice.total()}`);
+  }
+
+  count(): number {
+    return this.rows.length;
+  }
+}
+
+const invoice = new Invoice(7, 500, 2);
+const printer = new InvoicePrinter();
+const repository = new InvoiceRepository();
+
+console.log(printer.format(invoice));
+repository.save(invoice);
+console.log(`saved invoices: ${repository.count()}`);
+console.log(`total is still ${invoice.total()}`);
+
+=== srp java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Invoice invoice = new Invoice(7, 500, 2);
+        InvoicePrinter printer = new InvoicePrinter();
+        InvoiceRepository repository = new InvoiceRepository();
+
+        System.out.println(printer.format(invoice));
+        repository.save(invoice);
+        System.out.println("saved invoices: " + repository.count());
+        System.out.println("total is still " + invoice.total());
+    }
+}
+
+// بتحسب بس
+class Invoice {
+    int id;
+    int price;
+    int qty;
+
+    Invoice(int id, int price, int qty) {
+        this.id = id;
+        this.price = price;
+        this.qty = qty;
+    }
+
+    int total() {
+        return this.price * this.qty;
+    }
+}
+
+// بتكتب النص بس
+class InvoicePrinter {
+    String format(Invoice invoice) {
+        return "Invoice #" + invoice.id + ": " + invoice.total() + " EGP";
+    }
+}
+
+// بتخزّن بس
+class InvoiceRepository {
+    private List<String> rows;
+
+    InvoiceRepository() {
+        this.rows = new ArrayList<>();
+    }
+
+    void save(Invoice invoice) {
+        this.rows.add(invoice.id + ": " + invoice.total());
+    }
+
+    int count() {
+        return this.rows.size();
+    }
+}
+
+=== srp cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Invoice invoice = new Invoice(7, 500, 2);
+        InvoicePrinter printer = new InvoicePrinter();
+        InvoiceRepository repository = new InvoiceRepository();
+
+        Console.WriteLine(printer.Format(invoice));
+        repository.Save(invoice);
+        Console.WriteLine("saved invoices: " + repository.Count());
+        Console.WriteLine("total is still " + invoice.Total());
+    }
+}
+
+// بتحسب بس
+class Invoice
+{
+    public int Id;
+    public int Price;
+    public int Qty;
+
+    public Invoice(int id, int price, int qty)
+    {
+        this.Id = id;
+        this.Price = price;
+        this.Qty = qty;
+    }
+
+    public int Total()
+    {
+        return this.Price * this.Qty;
+    }
+}
+
+// بتكتب النص بس
+class InvoicePrinter
+{
+    public string Format(Invoice invoice)
+    {
+        return "Invoice #" + invoice.Id + ": " + invoice.Total() + " EGP";
+    }
+}
+
+// بتخزّن بس
+class InvoiceRepository
+{
+    private List<string> rows;
+
+    public InvoiceRepository()
+    {
+        this.rows = new List<string>();
+    }
+
+    public void Save(Invoice invoice)
+    {
+        this.rows.Add(invoice.Id + ": " + invoice.Total());
+    }
+
+    public int Count()
+    {
+        return this.rows.Count;
+    }
+}
+
+=== srp cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+// بتحسب بس
+class Invoice {
+public:
+    int id;
+    int price;
+    int qty;
+
+    Invoice(int id, int price, int qty) : id(id), price(price), qty(qty) {}
+
+    int total() const {
+        return this->price * this->qty;
+    }
+};
+
+// بتكتب النص بس
+class InvoicePrinter {
+public:
+    std::string format(const Invoice& invoice) const {
+        return "Invoice #" + std::to_string(invoice.id) + ": " + std::to_string(invoice.total()) + " EGP";
+    }
+};
+
+// بتخزّن بس
+class InvoiceRepository {
+    std::vector<std::string> rows;
+
+public:
+    InvoiceRepository() : rows() {}
+
+    void save(const Invoice& invoice) {
+        this->rows.push_back(std::to_string(invoice.id) + ": " + std::to_string(invoice.total()));
+    }
+
+    int count() const {
+        return this->rows.size();
+    }
+};
+
+int main() {
+    Invoice invoice(7, 500, 2);
+    InvoicePrinter printer;
+    InvoiceRepository repository;
+
+    std::cout << printer.format(invoice) << "\n";
+    repository.save(invoice);
+    std::cout << "saved invoices: " << repository.count() << "\n";
+    std::cout << "total is still " << invoice.total() << "\n";
+}
+
+=== srp~ch php
+<?php
+class Invoice {
+    public function __construct(public int $id, public int $price, public int $qty) {}
+
+    public function total(): int {
+        return $this->price * $this->qty;
+    }
+}
+
+class InvoicePrinter {
+    public function format(Invoice $invoice): string {
+        return "Invoice #{$invoice->id}: {$invoice->total()} EGP";
+    }
+}
+
+// >>> اكتب InvoiceReminder: فيها message(invoice) بترجّع نص زي: Please pay 1000 EGP for invoice #7
+class InvoiceReminder {
+    public function message(Invoice $invoice): string {
+        return "Please pay {$invoice->total()} EGP for invoice #{$invoice->id}";
+    }
+}
+// <<<
+
+$invoice = new Invoice(7, 500, 2);
+$printer = new InvoicePrinter();
+$reminder = new InvoiceReminder();
+echo $printer->format($invoice), PHP_EOL;
+echo $reminder->message($invoice), PHP_EOL;
+
+=== srp~ch python
+class Invoice:
+    def __init__(self, id, price, qty):
+        self.id = id
+        self.price = price
+        self.qty = qty
+
+    def total(self):
+        return self.price * self.qty
+
+
+class InvoicePrinter:
+    def format(self, invoice):
+        return f"Invoice #{invoice.id}: {invoice.total()} EGP"
+
+
+# >>> اكتب InvoiceReminder: فيها message(invoice) بترجّع نص زي: Please pay 1000 EGP for invoice #7
+class InvoiceReminder:
+    def message(self, invoice):
+        return f"Please pay {invoice.total()} EGP for invoice #{invoice.id}"
+# <<<
+
+
+invoice = Invoice(7, 500, 2)
+printer = InvoicePrinter()
+reminder = InvoiceReminder()
+print(printer.format(invoice))
+print(reminder.message(invoice))
+
+=== srp~ch js
+class Invoice {
+  constructor(id, price, qty) {
+    this.id = id;
+    this.price = price;
+    this.qty = qty;
+  }
+
+  total() {
+    return this.price * this.qty;
+  }
+}
+
+class InvoicePrinter {
+  format(invoice) {
+    return `Invoice #${invoice.id}: ${invoice.total()} EGP`;
+  }
+}
+
+// >>> اكتب InvoiceReminder: فيها message(invoice) بترجّع نص زي: Please pay 1000 EGP for invoice #7
+class InvoiceReminder {
+  message(invoice) {
+    return `Please pay ${invoice.total()} EGP for invoice #${invoice.id}`;
+  }
+}
+// <<<
+
+const invoice = new Invoice(7, 500, 2);
+const printer = new InvoicePrinter();
+const reminder = new InvoiceReminder();
+console.log(printer.format(invoice));
+console.log(reminder.message(invoice));
+
+=== srp~ch ts
+class Invoice {
+  id: number;
+  price: number;
+  qty: number;
+
+  constructor(id: number, price: number, qty: number) {
+    this.id = id;
+    this.price = price;
+    this.qty = qty;
+  }
+
+  total(): number {
+    return this.price * this.qty;
+  }
+}
+
+class InvoicePrinter {
+  format(invoice: Invoice): string {
+    return `Invoice #${invoice.id}: ${invoice.total()} EGP`;
+  }
+}
+
+// >>> اكتب InvoiceReminder: فيها message(invoice) بترجّع نص زي: Please pay 1000 EGP for invoice #7
+class InvoiceReminder {
+  message(invoice: Invoice): string {
+    return `Please pay ${invoice.total()} EGP for invoice #${invoice.id}`;
+  }
+}
+// <<<
+
+const invoice = new Invoice(7, 500, 2);
+const printer = new InvoicePrinter();
+const reminder = new InvoiceReminder();
+console.log(printer.format(invoice));
+console.log(reminder.message(invoice));
+
+=== srp~ch java
+public class Main {
+    public static void main(String[] args) {
+        Invoice invoice = new Invoice(7, 500, 2);
+        InvoicePrinter printer = new InvoicePrinter();
+        InvoiceReminder reminder = new InvoiceReminder();
+        System.out.println(printer.format(invoice));
+        System.out.println(reminder.message(invoice));
+    }
+}
+
+class Invoice {
+    int id;
+    int price;
+    int qty;
+
+    Invoice(int id, int price, int qty) {
+        this.id = id;
+        this.price = price;
+        this.qty = qty;
+    }
+
+    int total() {
+        return this.price * this.qty;
+    }
+}
+
+class InvoicePrinter {
+    String format(Invoice invoice) {
+        return "Invoice #" + invoice.id + ": " + invoice.total() + " EGP";
+    }
+}
+
+// >>> اكتب InvoiceReminder: فيها message(invoice) بترجّع نص زي: Please pay 1000 EGP for invoice #7
+class InvoiceReminder {
+    String message(Invoice invoice) {
+        return "Please pay " + invoice.total() + " EGP for invoice #" + invoice.id;
+    }
+}
+// <<<
+
+=== srp~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Invoice invoice = new Invoice(7, 500, 2);
+        InvoicePrinter printer = new InvoicePrinter();
+        InvoiceReminder reminder = new InvoiceReminder();
+        Console.WriteLine(printer.Format(invoice));
+        Console.WriteLine(reminder.Message(invoice));
+    }
+}
+
+class Invoice
+{
+    public int Id;
+    public int Price;
+    public int Qty;
+
+    public Invoice(int id, int price, int qty)
+    {
+        this.Id = id;
+        this.Price = price;
+        this.Qty = qty;
+    }
+
+    public int Total()
+    {
+        return this.Price * this.Qty;
+    }
+}
+
+class InvoicePrinter
+{
+    public string Format(Invoice invoice)
+    {
+        return "Invoice #" + invoice.Id + ": " + invoice.Total() + " EGP";
+    }
+}
+
+// >>> اكتب InvoiceReminder: فيها message(invoice) بترجّع نص زي: Please pay 1000 EGP for invoice #7
+class InvoiceReminder
+{
+    public string Message(Invoice invoice)
+    {
+        return "Please pay " + invoice.Total() + " EGP for invoice #" + invoice.Id;
+    }
+}
+// <<<
+
+=== srp~ch cpp
+#include <iostream>
+#include <string>
+
+class Invoice {
+public:
+    int id;
+    int price;
+    int qty;
+
+    Invoice(int id, int price, int qty) : id(id), price(price), qty(qty) {}
+
+    int total() const {
+        return this->price * this->qty;
+    }
+};
+
+class InvoicePrinter {
+public:
+    std::string format(const Invoice& invoice) const {
+        return "Invoice #" + std::to_string(invoice.id) + ": " + std::to_string(invoice.total()) + " EGP";
+    }
+};
+
+// >>> اكتب InvoiceReminder: فيها message(invoice) بترجّع نص زي: Please pay 1000 EGP for invoice #7
+class InvoiceReminder {
+public:
+    std::string message(const Invoice& invoice) const {
+        return "Please pay " + std::to_string(invoice.total()) + " EGP for invoice #" + std::to_string(invoice.id);
+    }
+};
+// <<<
+
+int main() {
+    Invoice invoice(7, 500, 2);
+    InvoicePrinter printer;
+    InvoiceReminder reminder;
+    std::cout << printer.format(invoice) << "\n";
+    std::cout << reminder.message(invoice) << "\n";
+}
+
+=== srp#0 php
+class Invoice {
+    public function __construct(public int $id, public int $total) {}
+
+    // المدير طلب المطبوع يبقى بالدولار
+    public function format(): string {
+        $this->total = intdiv($this->total, 50);
+        return "Invoice #{$this->id}: {$this->total} USD";
+    }
+
+    public function save(): string {
+        return "saved #{$this->id}: {$this->total} EGP";
+    }
+}
+@@
+$invoice = new Invoice(7, 1000);
+echo $invoice->format(), PHP_EOL;
+echo $invoice->save(), PHP_EOL;
+
+=== srp#0 python
+class Invoice:
+    def __init__(self, id, total):
+        self.id = id
+        self.total = total
+
+    # المدير طلب المطبوع يبقى بالدولار
+    def format(self):
+        self.total = self.total // 50
+        return f"Invoice #{self.id}: {self.total} USD"
+
+    def save(self):
+        return f"saved #{self.id}: {self.total} EGP"
+@@
+invoice = Invoice(7, 1000)
+print(invoice.format())
+print(invoice.save())
+
+=== srp#0 js
+class Invoice {
+  constructor(id, total) {
+    this.id = id;
+    this.total = total;
+  }
+
+  // المدير طلب المطبوع يبقى بالدولار
+  format() {
+    this.total = Math.floor(this.total / 50);
+    return `Invoice #${this.id}: ${this.total} USD`;
+  }
+
+  save() {
+    return `saved #${this.id}: ${this.total} EGP`;
+  }
+}
+@@
+const invoice = new Invoice(7, 1000);
+console.log(invoice.format());
+console.log(invoice.save());
+
+=== srp#0 ts
+class Invoice {
+  id: number;
+  total: number;
+
+  constructor(id: number, total: number) {
+    this.id = id;
+    this.total = total;
+  }
+
+  // المدير طلب المطبوع يبقى بالدولار
+  format(): string {
+    this.total = Math.floor(this.total / 50);
+    return `Invoice #${this.id}: ${this.total} USD`;
+  }
+
+  save(): string {
+    return `saved #${this.id}: ${this.total} EGP`;
+  }
+}
+@@
+const invoice = new Invoice(7, 1000);
+console.log(invoice.format());
+console.log(invoice.save());
+
+=== srp#0 java
+class Invoice {
+    int id;
+    int total;
+
+    Invoice(int id, int total) {
+        this.id = id;
+        this.total = total;
+    }
+
+    // المدير طلب المطبوع يبقى بالدولار
+    String format() {
+        this.total = this.total / 50;
+        return "Invoice #" + this.id + ": " + this.total + " USD";
+    }
+
+    String save() {
+        return "saved #" + this.id + ": " + this.total + " EGP";
+    }
+}
+@@
+Invoice invoice = new Invoice(7, 1000);
+System.out.println(invoice.format());
+System.out.println(invoice.save());
+
+=== srp#0 cs
+class Invoice
+{
+    public int Id;
+    public int Total;
+
+    public Invoice(int id, int total)
+    {
+        this.Id = id;
+        this.Total = total;
+    }
+
+    // المدير طلب المطبوع يبقى بالدولار
+    public string Format()
+    {
+        this.Total = this.Total / 50;
+        return "Invoice #" + this.Id + ": " + this.Total + " USD";
+    }
+
+    public string Save()
+    {
+        return "saved #" + this.Id + ": " + this.Total + " EGP";
+    }
+}
+@@
+Invoice invoice = new Invoice(7, 1000);
+Console.WriteLine(invoice.Format());
+Console.WriteLine(invoice.Save());
+
+=== srp#0 cpp
+class Invoice {
+public:
+    int id;
+    int total;
+
+    Invoice(int id, int total) : id(id), total(total) {}
+
+    // المدير طلب المطبوع يبقى بالدولار
+    std::string format() {
+        this->total = this->total / 50;
+        return "Invoice #" + std::to_string(this->id) + ": " + std::to_string(this->total) + " USD";
+    }
+
+    std::string save() const {
+        return "saved #" + std::to_string(this->id) + ": " + std::to_string(this->total) + " EGP";
+    }
+};
+@@
+Invoice invoice(7, 1000);
+std::cout << invoice.format() << "\n";
+std::cout << invoice.save() << "\n";
+
+=== srp#1 php
+class Invoice {
+    public function __construct(public int $id, public int $price, public int $qty) {}
+
+    // >>> اكتب total(): السعر مضروب في الكمية، من غير طباعة ولا تخزين
+    public function total(): int {
+        return $this->price * $this->qty;
+    }
+    // <<<
+}
+@@
+$invoice = new Invoice(7, 500, 2);
+echo "total: {$invoice->total()}", PHP_EOL;
+
+=== srp#1 python
+class Invoice:
+    def __init__(self, id, price, qty):
+        self.id = id
+        self.price = price
+        self.qty = qty
+
+    # >>> اكتب total(): السعر مضروب في الكمية، من غير طباعة ولا تخزين
+    def total(self):
+        return self.price * self.qty
+    # <<<
+@@
+invoice = Invoice(7, 500, 2)
+print("total:", invoice.total())
+
+=== srp#1 js
+class Invoice {
+  constructor(id, price, qty) {
+    this.id = id;
+    this.price = price;
+    this.qty = qty;
+  }
+
+  // >>> اكتب total(): السعر مضروب في الكمية، من غير طباعة ولا تخزين
+  total() {
+    return this.price * this.qty;
+  }
+  // <<<
+}
+@@
+const invoice = new Invoice(7, 500, 2);
+console.log(`total: ${invoice.total()}`);
+
+=== srp#1 ts
+class Invoice {
+  id: number;
+  price: number;
+  qty: number;
+
+  constructor(id: number, price: number, qty: number) {
+    this.id = id;
+    this.price = price;
+    this.qty = qty;
+  }
+
+  // >>> اكتب total(): السعر مضروب في الكمية، من غير طباعة ولا تخزين
+  total(): number {
+    return this.price * this.qty;
+  }
+  // <<<
+}
+@@
+const invoice = new Invoice(7, 500, 2);
+console.log(`total: ${invoice.total()}`);
+
+=== srp#1 java
+class Invoice {
+    int id;
+    int price;
+    int qty;
+
+    Invoice(int id, int price, int qty) {
+        this.id = id;
+        this.price = price;
+        this.qty = qty;
+    }
+
+    // >>> اكتب total(): السعر مضروب في الكمية، من غير طباعة ولا تخزين
+    int total() {
+        return this.price * this.qty;
+    }
+    // <<<
+}
+@@
+Invoice invoice = new Invoice(7, 500, 2);
+System.out.println("total: " + invoice.total());
+
+=== srp#1 cs
+class Invoice
+{
+    public int Id;
+    public int Price;
+    public int Qty;
+
+    public Invoice(int id, int price, int qty)
+    {
+        this.Id = id;
+        this.Price = price;
+        this.Qty = qty;
+    }
+
+    // >>> اكتب total(): السعر مضروب في الكمية، من غير طباعة ولا تخزين
+    public int Total()
+    {
+        return this.Price * this.Qty;
+    }
+    // <<<
+}
+@@
+Invoice invoice = new Invoice(7, 500, 2);
+Console.WriteLine("total: " + invoice.Total());
+
+=== srp#1 cpp
+class Invoice {
+public:
+    int id;
+    int price;
+    int qty;
+
+    Invoice(int id, int price, int qty) : id(id), price(price), qty(qty) {}
+
+    // >>> اكتب total(): السعر مضروب في الكمية، من غير طباعة ولا تخزين
+    int total() const {
+        return this->price * this->qty;
+    }
+    // <<<
+};
+@@
+Invoice invoice(7, 500, 2);
+std::cout << "total: " << invoice.total() << "\n";
+
+=== srp#2 php
+class Invoice {
+    public function __construct(public int $id, public int $price, public int $qty) {}
+
+    public function total(): int {
+        return $this->price * $this->qty;
+    }
+}
+
+// >>> اكتب InvoicePrinter: فيها format(invoice) بترجّع نص زي: Invoice #7: 1000 EGP
+class InvoicePrinter {
+    public function format(Invoice $invoice): string {
+        return "Invoice #{$invoice->id}: {$invoice->total()} EGP";
+    }
+}
+// <<<
+@@
+$invoice = new Invoice(7, 500, 2);
+$printer = new InvoicePrinter();
+echo $printer->format($invoice), PHP_EOL;
+echo "total is still {$invoice->total()}", PHP_EOL;
+
+=== srp#2 python
+class Invoice:
+    def __init__(self, id, price, qty):
+        self.id = id
+        self.price = price
+        self.qty = qty
+
+    def total(self):
+        return self.price * self.qty
+
+
+# >>> اكتب InvoicePrinter: فيها format(invoice) بترجّع نص زي: Invoice #7: 1000 EGP
+class InvoicePrinter:
+    def format(self, invoice):
+        return f"Invoice #{invoice.id}: {invoice.total()} EGP"
+# <<<
+@@
+invoice = Invoice(7, 500, 2)
+printer = InvoicePrinter()
+print(printer.format(invoice))
+print("total is still", invoice.total())
+
+=== srp#2 js
+class Invoice {
+  constructor(id, price, qty) {
+    this.id = id;
+    this.price = price;
+    this.qty = qty;
+  }
+
+  total() {
+    return this.price * this.qty;
+  }
+}
+
+// >>> اكتب InvoicePrinter: فيها format(invoice) بترجّع نص زي: Invoice #7: 1000 EGP
+class InvoicePrinter {
+  format(invoice) {
+    return `Invoice #${invoice.id}: ${invoice.total()} EGP`;
+  }
+}
+// <<<
+@@
+const invoice = new Invoice(7, 500, 2);
+const printer = new InvoicePrinter();
+console.log(printer.format(invoice));
+console.log(`total is still ${invoice.total()}`);
+
+=== srp#2 ts
+class Invoice {
+  id: number;
+  price: number;
+  qty: number;
+
+  constructor(id: number, price: number, qty: number) {
+    this.id = id;
+    this.price = price;
+    this.qty = qty;
+  }
+
+  total(): number {
+    return this.price * this.qty;
+  }
+}
+
+// >>> اكتب InvoicePrinter: فيها format(invoice) بترجّع نص زي: Invoice #7: 1000 EGP
+class InvoicePrinter {
+  format(invoice: Invoice): string {
+    return `Invoice #${invoice.id}: ${invoice.total()} EGP`;
+  }
+}
+// <<<
+@@
+const invoice = new Invoice(7, 500, 2);
+const printer = new InvoicePrinter();
+console.log(printer.format(invoice));
+console.log(`total is still ${invoice.total()}`);
+
+=== srp#2 java
+class Invoice {
+    int id;
+    int price;
+    int qty;
+
+    Invoice(int id, int price, int qty) {
+        this.id = id;
+        this.price = price;
+        this.qty = qty;
+    }
+
+    int total() {
+        return this.price * this.qty;
+    }
+}
+
+// >>> اكتب InvoicePrinter: فيها format(invoice) بترجّع نص زي: Invoice #7: 1000 EGP
+class InvoicePrinter {
+    String format(Invoice invoice) {
+        return "Invoice #" + invoice.id + ": " + invoice.total() + " EGP";
+    }
+}
+// <<<
+@@
+Invoice invoice = new Invoice(7, 500, 2);
+InvoicePrinter printer = new InvoicePrinter();
+System.out.println(printer.format(invoice));
+System.out.println("total is still " + invoice.total());
+
+=== srp#2 cs
+class Invoice
+{
+    public int Id;
+    public int Price;
+    public int Qty;
+
+    public Invoice(int id, int price, int qty)
+    {
+        this.Id = id;
+        this.Price = price;
+        this.Qty = qty;
+    }
+
+    public int Total()
+    {
+        return this.Price * this.Qty;
+    }
+}
+
+// >>> اكتب InvoicePrinter: فيها format(invoice) بترجّع نص زي: Invoice #7: 1000 EGP
+class InvoicePrinter
+{
+    public string Format(Invoice invoice)
+    {
+        return "Invoice #" + invoice.Id + ": " + invoice.Total() + " EGP";
+    }
+}
+// <<<
+@@
+Invoice invoice = new Invoice(7, 500, 2);
+InvoicePrinter printer = new InvoicePrinter();
+Console.WriteLine(printer.Format(invoice));
+Console.WriteLine("total is still " + invoice.Total());
+
+=== srp#2 cpp
+class Invoice {
+public:
+    int id;
+    int price;
+    int qty;
+
+    Invoice(int id, int price, int qty) : id(id), price(price), qty(qty) {}
+
+    int total() const {
+        return this->price * this->qty;
+    }
+};
+
+// >>> اكتب InvoicePrinter: فيها format(invoice) بترجّع نص زي: Invoice #7: 1000 EGP
+class InvoicePrinter {
+public:
+    std::string format(const Invoice& invoice) const {
+        return "Invoice #" + std::to_string(invoice.id) + ": " + std::to_string(invoice.total()) + " EGP";
+    }
+};
+// <<<
+@@
+Invoice invoice(7, 500, 2);
+InvoicePrinter printer;
+std::cout << printer.format(invoice) << "\n";
+std::cout << "total is still " << invoice.total() << "\n";
+
+=== srp#3 php
+class Invoice {
+    public function __construct(public int $id, public int $price, public int $qty) {}
+
+    public function total(): int {
+        return $this->price * $this->qty;
+    }
+}
+
+class InvoiceRepository {
+    private array $rows;
+
+    public function __construct() {
+        $this->rows = [];
+    }
+
+    // >>> اكتب save(invoice): بتضيف في rows سطر زي: 7: 1000
+    public function save(Invoice $invoice): void {
+        $this->rows[] = "{$invoice->id}: {$invoice->total()}";
+    }
+    // <<<
+
+    public function last(): string {
+        return $this->rows[count($this->rows) - 1];
+    }
+}
+@@
+$repository = new InvoiceRepository();
+$repository->save(new Invoice(7, 500, 2));
+echo "last row: {$repository->last()}", PHP_EOL;
+$repository->save(new Invoice(8, 30, 3));
+echo "last row: {$repository->last()}", PHP_EOL;
+
+=== srp#3 python
+class Invoice:
+    def __init__(self, id, price, qty):
+        self.id = id
+        self.price = price
+        self.qty = qty
+
+    def total(self):
+        return self.price * self.qty
+
+
+class InvoiceRepository:
+    def __init__(self):
+        self.__rows = []
+
+    # >>> اكتب save(invoice): بتضيف في rows سطر زي: 7: 1000
+    def save(self, invoice):
+        self.__rows.append(f"{invoice.id}: {invoice.total()}")
+    # <<<
+
+    def last(self):
+        return self.__rows[len(self.__rows) - 1]
+@@
+repository = InvoiceRepository()
+repository.save(Invoice(7, 500, 2))
+print("last row:", repository.last())
+repository.save(Invoice(8, 30, 3))
+print("last row:", repository.last())
+
+=== srp#3 js
+class Invoice {
+  constructor(id, price, qty) {
+    this.id = id;
+    this.price = price;
+    this.qty = qty;
+  }
+
+  total() {
+    return this.price * this.qty;
+  }
+}
+
+class InvoiceRepository {
+  #rows;
+
+  constructor() {
+    this.#rows = [];
+  }
+
+  // >>> اكتب save(invoice): بتضيف في rows سطر زي: 7: 1000
+  save(invoice) {
+    this.#rows.push(`${invoice.id}: ${invoice.total()}`);
+  }
+  // <<<
+
+  last() {
+    return this.#rows[this.#rows.length - 1];
+  }
+}
+@@
+const repository = new InvoiceRepository();
+repository.save(new Invoice(7, 500, 2));
+console.log(`last row: ${repository.last()}`);
+repository.save(new Invoice(8, 30, 3));
+console.log(`last row: ${repository.last()}`);
+
+=== srp#3 ts
+class Invoice {
+  id: number;
+  price: number;
+  qty: number;
+
+  constructor(id: number, price: number, qty: number) {
+    this.id = id;
+    this.price = price;
+    this.qty = qty;
+  }
+
+  total(): number {
+    return this.price * this.qty;
+  }
+}
+
+class InvoiceRepository {
+  private rows: string[];
+
+  constructor() {
+    this.rows = [];
+  }
+
+  // >>> اكتب save(invoice): بتضيف في rows سطر زي: 7: 1000
+  save(invoice: Invoice): void {
+    this.rows.push(`${invoice.id}: ${invoice.total()}`);
+  }
+  // <<<
+
+  last(): string {
+    return this.rows[this.rows.length - 1];
+  }
+}
+@@
+const repository = new InvoiceRepository();
+repository.save(new Invoice(7, 500, 2));
+console.log(`last row: ${repository.last()}`);
+repository.save(new Invoice(8, 30, 3));
+console.log(`last row: ${repository.last()}`);
+
+=== srp#3 java
+class Invoice {
+    int id;
+    int price;
+    int qty;
+
+    Invoice(int id, int price, int qty) {
+        this.id = id;
+        this.price = price;
+        this.qty = qty;
+    }
+
+    int total() {
+        return this.price * this.qty;
+    }
+}
+
+class InvoiceRepository {
+    private List<String> rows;
+
+    InvoiceRepository() {
+        this.rows = new ArrayList<>();
+    }
+
+    // >>> اكتب save(invoice): بتضيف في rows سطر زي: 7: 1000
+    void save(Invoice invoice) {
+        this.rows.add(invoice.id + ": " + invoice.total());
+    }
+    // <<<
+
+    String last() {
+        return this.rows.get(this.rows.size() - 1);
+    }
+}
+@@
+InvoiceRepository repository = new InvoiceRepository();
+repository.save(new Invoice(7, 500, 2));
+System.out.println("last row: " + repository.last());
+repository.save(new Invoice(8, 30, 3));
+System.out.println("last row: " + repository.last());
+
+=== srp#3 cs
+class Invoice
+{
+    public int Id;
+    public int Price;
+    public int Qty;
+
+    public Invoice(int id, int price, int qty)
+    {
+        this.Id = id;
+        this.Price = price;
+        this.Qty = qty;
+    }
+
+    public int Total()
+    {
+        return this.Price * this.Qty;
+    }
+}
+
+class InvoiceRepository
+{
+    private List<string> rows;
+
+    public InvoiceRepository()
+    {
+        this.rows = new List<string>();
+    }
+
+    // >>> اكتب save(invoice): بتضيف في rows سطر زي: 7: 1000
+    public void Save(Invoice invoice)
+    {
+        this.rows.Add(invoice.Id + ": " + invoice.Total());
+    }
+    // <<<
+
+    public string Last()
+    {
+        return this.rows[this.rows.Count - 1];
+    }
+}
+@@
+InvoiceRepository repository = new InvoiceRepository();
+repository.Save(new Invoice(7, 500, 2));
+Console.WriteLine("last row: " + repository.Last());
+repository.Save(new Invoice(8, 30, 3));
+Console.WriteLine("last row: " + repository.Last());
+
+=== srp#3 cpp
+class Invoice {
+public:
+    int id;
+    int price;
+    int qty;
+
+    Invoice(int id, int price, int qty) : id(id), price(price), qty(qty) {}
+
+    int total() const {
+        return this->price * this->qty;
+    }
+};
+
+class InvoiceRepository {
+    std::vector<std::string> rows;
+
+public:
+    InvoiceRepository() : rows() {}
+
+    // >>> اكتب save(invoice): بتضيف في rows سطر زي: 7: 1000
+    void save(const Invoice& invoice) {
+        this->rows.push_back(std::to_string(invoice.id) + ": " + std::to_string(invoice.total()));
+    }
+    // <<<
+
+    std::string last() const {
+        return this->rows[this->rows.size() - 1];
+    }
+};
+@@
+InvoiceRepository repository;
+repository.save(Invoice(7, 500, 2));
+std::cout << "last row: " << repository.last() << "\n";
+repository.save(Invoice(8, 30, 3));
+std::cout << "last row: " << repository.last() << "\n";

@@ -1,0 +1,1172 @@
+=== abstract-classes php
+<?php
+abstract class Report {
+    // الهيكل ثابت لكل التقارير
+    public function render(): string { return "== {$this->title()} ==\n{$this->body()}"; }
+
+    // لازم الأبناء يكتبوهم
+    abstract public function title(): string;
+
+    abstract public function body(): string;
+}
+
+class SalesReport extends Report {
+    public function title(): string { return "Sales"; }
+
+    public function body(): string { return "total 5000"; }
+}
+
+class StockReport extends Report {
+    public function title(): string { return "Stock"; }
+
+    public function body(): string { return "items 40"; }
+}
+
+$reports = [new SalesReport(), new StockReport()];
+foreach ($reports as $report) {
+    echo $report->render(), PHP_EOL;
+}
+
+=== abstract-classes python
+from abc import ABC, abstractmethod
+
+
+class Report(ABC):
+    # الهيكل ثابت لكل التقارير
+    def render(self):
+        return f"== {self.title()} ==\n{self.body()}"
+
+    # لازم الأبناء يكتبوهم
+    @abstractmethod
+    def title(self): ...
+
+    @abstractmethod
+    def body(self): ...
+
+
+class SalesReport(Report):
+    def title(self):
+        return "Sales"
+
+    def body(self):
+        return "total 5000"
+
+
+class StockReport(Report):
+    def title(self):
+        return "Stock"
+
+    def body(self):
+        return "items 40"
+
+
+reports = [SalesReport(), StockReport()]
+for report in reports:
+    print(report.render())
+
+=== abstract-classes js
+class Report {
+  // الهيكل ثابت لكل التقارير
+  render() { return `== ${this.title()} ==\n${this.body()}`; }
+
+  // لازم الأبناء يكتبوهم
+  title() { throw new Error("title() must be implemented"); }
+
+  body() { throw new Error("body() must be implemented"); }
+}
+
+class SalesReport extends Report {
+  title() { return "Sales"; }
+
+  body() { return "total 5000"; }
+}
+
+class StockReport extends Report {
+  title() { return "Stock"; }
+
+  body() { return "items 40"; }
+}
+
+const reports = [new SalesReport(), new StockReport()];
+for (const report of reports) {
+  console.log(report.render());
+}
+
+=== abstract-classes ts
+abstract class Report {
+  // الهيكل ثابت لكل التقارير
+  render(): string { return `== ${this.title()} ==\n${this.body()}`; }
+
+  // لازم الأبناء يكتبوهم
+  abstract title(): string;
+
+  abstract body(): string;
+}
+
+class SalesReport extends Report {
+  title(): string { return "Sales"; }
+
+  body(): string { return "total 5000"; }
+}
+
+class StockReport extends Report {
+  title(): string { return "Stock"; }
+
+  body(): string { return "items 40"; }
+}
+
+const reports: Report[] = [new SalesReport(), new StockReport()];
+for (const report of reports) {
+  console.log(report.render());
+}
+
+=== abstract-classes java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Report> reports = List.of(new SalesReport(), new StockReport());
+        for (Report report : reports) {
+            System.out.println(report.render());
+        }
+    }
+}
+
+abstract class Report {
+    // الهيكل ثابت لكل التقارير
+    String render() { return "== " + this.title() + " ==\n" + this.body(); }
+
+    // لازم الأبناء يكتبوهم
+    abstract String title();
+
+    abstract String body();
+}
+
+class SalesReport extends Report {
+    @Override String title() { return "Sales"; }
+
+    @Override String body() { return "total 5000"; }
+}
+
+class StockReport extends Report {
+    @Override String title() { return "Stock"; }
+
+    @Override String body() { return "items 40"; }
+}
+
+=== abstract-classes cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        List<Report> reports = new List<Report> { new SalesReport(), new StockReport() };
+        foreach (Report report in reports)
+        {
+            Console.WriteLine(report.Render());
+        }
+    }
+}
+
+abstract class Report
+{
+    // الهيكل ثابت لكل التقارير
+    public string Render() { return "== " + this.Title() + " ==\n" + this.Body(); }
+
+    // لازم الأبناء يكتبوهم
+    public abstract string Title();
+
+    public abstract string Body();
+}
+
+class SalesReport : Report
+{
+    public override string Title() { return "Sales"; }
+
+    public override string Body() { return "total 5000"; }
+}
+
+class StockReport : Report
+{
+    public override string Title() { return "Stock"; }
+
+    public override string Body() { return "items 40"; }
+}
+
+=== abstract-classes cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Report {
+public:
+    virtual ~Report() = default;
+
+    // الهيكل ثابت لكل التقارير
+    std::string render() const { return "== " + this->title() + " ==\n" + this->body(); }
+
+    // لازم الأبناء يكتبوهم
+    virtual std::string title() const = 0;
+
+    virtual std::string body() const = 0;
+};
+
+class SalesReport : public Report {
+public:
+    std::string title() const override { return "Sales"; }
+
+    std::string body() const override { return "total 5000"; }
+};
+
+class StockReport : public Report {
+public:
+    std::string title() const override { return "Stock"; }
+
+    std::string body() const override { return "items 40"; }
+};
+
+int main() {
+    std::vector<std::shared_ptr<Report>> reports = {std::make_shared<SalesReport>(), std::make_shared<StockReport>()};
+    for (const auto& report : reports) {
+        std::cout << report->render() << "\n";
+    }
+}
+
+=== abstract-classes~ch php
+<?php
+abstract class Report {
+    public function render(): string { return "== {$this->title()} ==\n{$this->body()}"; }
+
+    abstract public function title(): string;
+
+    abstract public function body(): string;
+}
+
+class SalesReport extends Report {
+    public function title(): string { return "Sales"; }
+
+    public function body(): string { return "total 5000"; }
+}
+
+// >>> اكتب ProfitReport: بياخد income و cost، عنوانه Profit ومحتواه "profit" والفرق بينهم
+class ProfitReport extends Report {
+    public function __construct(public int $income, public int $cost) {}
+
+    public function title(): string { return "Profit"; }
+
+    public function body(): string { return "profit " . ($this->income - $this->cost); }
+}
+// <<<
+
+$reports = [new SalesReport(), new ProfitReport(5000, 3200)];
+foreach ($reports as $report) {
+    echo $report->render(), PHP_EOL;
+}
+
+=== abstract-classes~ch python
+from abc import ABC, abstractmethod
+
+
+class Report(ABC):
+    def render(self):
+        return f"== {self.title()} ==\n{self.body()}"
+
+    @abstractmethod
+    def title(self): ...
+
+    @abstractmethod
+    def body(self): ...
+
+
+class SalesReport(Report):
+    def title(self):
+        return "Sales"
+
+    def body(self):
+        return "total 5000"
+
+
+# >>> اكتب ProfitReport: بياخد income و cost، عنوانه Profit ومحتواه "profit" والفرق بينهم
+class ProfitReport(Report):
+    def __init__(self, income, cost):
+        self.income = income
+        self.cost = cost
+
+    def title(self):
+        return "Profit"
+
+    def body(self):
+        return f"profit {self.income - self.cost}"
+# <<<
+
+
+reports = [SalesReport(), ProfitReport(5000, 3200)]
+for report in reports:
+    print(report.render())
+
+=== abstract-classes~ch js
+class Report {
+  render() { return `== ${this.title()} ==\n${this.body()}`; }
+
+  title() { throw new Error("title() must be implemented"); }
+
+  body() { throw new Error("body() must be implemented"); }
+}
+
+class SalesReport extends Report {
+  title() { return "Sales"; }
+
+  body() { return "total 5000"; }
+}
+
+// >>> اكتب ProfitReport: بياخد income و cost، عنوانه Profit ومحتواه "profit" والفرق بينهم
+class ProfitReport extends Report {
+  constructor(income, cost) {
+    super();
+    this.income = income;
+    this.cost = cost;
+  }
+
+  title() { return "Profit"; }
+
+  body() { return `profit ${this.income - this.cost}`; }
+}
+// <<<
+
+const reports = [new SalesReport(), new ProfitReport(5000, 3200)];
+for (const report of reports) {
+  console.log(report.render());
+}
+
+=== abstract-classes~ch ts
+abstract class Report {
+  render(): string { return `== ${this.title()} ==\n${this.body()}`; }
+
+  abstract title(): string;
+
+  abstract body(): string;
+}
+
+class SalesReport extends Report {
+  title(): string { return "Sales"; }
+
+  body(): string { return "total 5000"; }
+}
+
+// >>> اكتب ProfitReport: بياخد income و cost، عنوانه Profit ومحتواه "profit" والفرق بينهم
+class ProfitReport extends Report {
+  income: number;
+  cost: number;
+
+  constructor(income: number, cost: number) {
+    super();
+    this.income = income;
+    this.cost = cost;
+  }
+
+  title(): string { return "Profit"; }
+
+  body(): string { return `profit ${this.income - this.cost}`; }
+}
+// <<<
+
+const reports: Report[] = [new SalesReport(), new ProfitReport(5000, 3200)];
+for (const report of reports) {
+  console.log(report.render());
+}
+
+=== abstract-classes~ch java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Report> reports = List.of(new SalesReport(), new ProfitReport(5000, 3200));
+        for (Report report : reports) {
+            System.out.println(report.render());
+        }
+    }
+}
+
+abstract class Report {
+    String render() { return "== " + this.title() + " ==\n" + this.body(); }
+
+    abstract String title();
+
+    abstract String body();
+}
+
+class SalesReport extends Report {
+    @Override String title() { return "Sales"; }
+
+    @Override String body() { return "total 5000"; }
+}
+
+// >>> اكتب ProfitReport: بياخد income و cost، عنوانه Profit ومحتواه "profit" والفرق بينهم
+class ProfitReport extends Report {
+    int income;
+    int cost;
+
+    ProfitReport(int income, int cost) {
+        this.income = income;
+        this.cost = cost;
+    }
+
+    @Override String title() { return "Profit"; }
+
+    @Override String body() { return "profit " + (this.income - this.cost); }
+}
+// <<<
+
+=== abstract-classes~ch cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        List<Report> reports = new List<Report> { new SalesReport(), new ProfitReport(5000, 3200) };
+        foreach (Report report in reports)
+        {
+            Console.WriteLine(report.Render());
+        }
+    }
+}
+
+abstract class Report
+{
+    public string Render() { return "== " + this.Title() + " ==\n" + this.Body(); }
+
+    public abstract string Title();
+
+    public abstract string Body();
+}
+
+class SalesReport : Report
+{
+    public override string Title() { return "Sales"; }
+
+    public override string Body() { return "total 5000"; }
+}
+
+// >>> اكتب ProfitReport: بياخد income و cost، عنوانه Profit ومحتواه "profit" والفرق بينهم
+class ProfitReport : Report
+{
+    public int Income;
+    public int Cost;
+
+    public ProfitReport(int income, int cost)
+    {
+        this.Income = income;
+        this.Cost = cost;
+    }
+
+    public override string Title() { return "Profit"; }
+
+    public override string Body() { return "profit " + (this.Income - this.Cost); }
+}
+// <<<
+
+=== abstract-classes~ch cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Report {
+public:
+    virtual ~Report() = default;
+
+    std::string render() const { return "== " + this->title() + " ==\n" + this->body(); }
+
+    virtual std::string title() const = 0;
+
+    virtual std::string body() const = 0;
+};
+
+class SalesReport : public Report {
+public:
+    std::string title() const override { return "Sales"; }
+
+    std::string body() const override { return "total 5000"; }
+};
+
+// >>> اكتب ProfitReport: بياخد income و cost، عنوانه Profit ومحتواه "profit" والفرق بينهم
+class ProfitReport : public Report {
+public:
+    int income;
+    int cost;
+
+    ProfitReport(int income, int cost) : income(income), cost(cost) {}
+
+    std::string title() const override { return "Profit"; }
+
+    std::string body() const override { return "profit " + std::to_string(this->income - this->cost); }
+};
+// <<<
+
+int main() {
+    std::vector<std::shared_ptr<Report>> reports = {std::make_shared<SalesReport>(), std::make_shared<ProfitReport>(5000, 3200)};
+    for (const auto& report : reports) {
+        std::cout << report->render() << "\n";
+    }
+}
+
+=== abstract-classes#0 php
+class Report {
+    public function title(): string { return "?"; }
+
+    public function body(): string { return "?"; }
+
+    public function render(): string { return "== {$this->title()} ==\n{$this->body()}"; }
+}
+
+class SalesReport extends Report {
+    public function title(): string { return "Sales"; }
+
+    public function body(): string { return "total 5000"; }
+}
+
+class StockReport extends Report {
+    public function title(): string { return "Stock"; }
+}
+@@
+$reports = [new SalesReport(), new StockReport()];
+foreach ($reports as $report) {
+    echo $report->render(), PHP_EOL;
+}
+
+=== abstract-classes#0 python
+class Report:
+    def title(self):
+        return "?"
+
+    def body(self):
+        return "?"
+
+    def render(self):
+        return f"== {self.title()} ==\n{self.body()}"
+
+
+class SalesReport(Report):
+    def title(self):
+        return "Sales"
+
+    def body(self):
+        return "total 5000"
+
+
+class StockReport(Report):
+    def title(self):
+        return "Stock"
+@@
+reports = [SalesReport(), StockReport()]
+for report in reports:
+    print(report.render())
+
+=== abstract-classes#0 js
+class Report {
+  title() { return "?"; }
+
+  body() { return "?"; }
+
+  render() { return `== ${this.title()} ==\n${this.body()}`; }
+}
+
+class SalesReport extends Report {
+  title() { return "Sales"; }
+
+  body() { return "total 5000"; }
+}
+
+class StockReport extends Report {
+  title() { return "Stock"; }
+}
+@@
+const reports = [new SalesReport(), new StockReport()];
+for (const report of reports) {
+  console.log(report.render());
+}
+
+=== abstract-classes#0 ts
+class Report {
+  title(): string { return "?"; }
+
+  body(): string { return "?"; }
+
+  render(): string { return `== ${this.title()} ==\n${this.body()}`; }
+}
+
+class SalesReport extends Report {
+  title(): string { return "Sales"; }
+
+  body(): string { return "total 5000"; }
+}
+
+class StockReport extends Report {
+  title(): string { return "Stock"; }
+}
+@@
+const reports: Report[] = [new SalesReport(), new StockReport()];
+for (const report of reports) {
+  console.log(report.render());
+}
+
+=== abstract-classes#0 java
+class Report {
+    String title() { return "?"; }
+
+    String body() { return "?"; }
+
+    String render() { return "== " + this.title() + " ==\n" + this.body(); }
+}
+
+class SalesReport extends Report {
+    @Override String title() { return "Sales"; }
+
+    @Override String body() { return "total 5000"; }
+}
+
+class StockReport extends Report {
+    @Override String title() { return "Stock"; }
+}
+@@
+List<Report> reports = List.of(new SalesReport(), new StockReport());
+for (Report report : reports) {
+    System.out.println(report.render());
+}
+
+=== abstract-classes#0 cs
+class Report
+{
+    public virtual string Title() { return "?"; }
+
+    public virtual string Body() { return "?"; }
+
+    public string Render() { return "== " + this.Title() + " ==\n" + this.Body(); }
+}
+
+class SalesReport : Report
+{
+    public override string Title() { return "Sales"; }
+
+    public override string Body() { return "total 5000"; }
+}
+
+class StockReport : Report
+{
+    public override string Title() { return "Stock"; }
+}
+@@
+List<Report> reports = new List<Report> { new SalesReport(), new StockReport() };
+foreach (Report report in reports)
+{
+    Console.WriteLine(report.Render());
+}
+
+=== abstract-classes#0 cpp
+class Report {
+public:
+    virtual ~Report() = default;
+
+    virtual std::string title() const { return "?"; }
+
+    virtual std::string body() const { return "?"; }
+
+    std::string render() const { return "== " + this->title() + " ==\n" + this->body(); }
+};
+
+class SalesReport : public Report {
+public:
+    std::string title() const override { return "Sales"; }
+
+    std::string body() const override { return "total 5000"; }
+};
+
+class StockReport : public Report {
+public:
+    std::string title() const override { return "Stock"; }
+};
+@@
+std::vector<std::shared_ptr<Report>> reports = {std::make_shared<SalesReport>(), std::make_shared<StockReport>()};
+for (const auto& report : reports) {
+    std::cout << report->render() << "\n";
+}
+
+=== abstract-classes#1 php
+interface Report {
+    // من غير جسم: كل تقرير لازم يكتبها
+    public function body(): string;
+}
+
+class SalesReport implements Report {
+    // >>> اكتب body(): بترجّع "total 5000"
+    public function body(): string { return "total 5000"; }
+    // <<<
+}
+@@
+$sales = new SalesReport();
+echo $sales->body(), PHP_EOL;
+
+=== abstract-classes#1 python
+from abc import ABC, abstractmethod
+
+
+class Report(ABC):
+    # من غير جسم: كل تقرير لازم يكتبها
+    @abstractmethod
+    def body(self): ...
+
+
+class SalesReport(Report):
+    # >>> اكتب body(): بترجّع "total 5000"
+    def body(self):
+        return "total 5000"
+    # <<<
+@@
+sales = SalesReport()
+print(sales.body())
+
+=== abstract-classes#1 js
+class SalesReport {
+  // >>> اكتب body(): بترجّع "total 5000"
+  body() { return "total 5000"; }
+  // <<<
+}
+@@
+const sales = new SalesReport();
+console.log(sales.body());
+
+=== abstract-classes#1 ts
+interface Report {
+  // من غير جسم: كل تقرير لازم يكتبها
+  body(): string;
+}
+
+class SalesReport implements Report {
+  // >>> اكتب body(): بترجّع "total 5000"
+  body(): string { return "total 5000"; }
+  // <<<
+}
+@@
+const sales = new SalesReport();
+console.log(sales.body());
+
+=== abstract-classes#1 java
+interface Report {
+    // من غير جسم: كل تقرير لازم يكتبها
+    String body();
+}
+
+class SalesReport implements Report {
+    // >>> اكتب body(): بترجّع "total 5000"
+    @Override public String body() { return "total 5000"; }
+    // <<<
+}
+@@
+SalesReport sales = new SalesReport();
+System.out.println(sales.body());
+
+=== abstract-classes#1 cs
+interface IReport
+{
+    // من غير جسم: كل تقرير لازم يكتبها
+    string Body();
+}
+
+class SalesReport : IReport
+{
+    // >>> اكتب body(): بترجّع "total 5000"
+    public string Body() { return "total 5000"; }
+    // <<<
+}
+@@
+SalesReport sales = new SalesReport();
+Console.WriteLine(sales.Body());
+
+=== abstract-classes#1 cpp
+class Report {
+public:
+    virtual ~Report() = default;
+    // من غير جسم: كل تقرير لازم يكتبها
+    virtual std::string body() const = 0;
+};
+
+class SalesReport : public Report {
+public:
+    // >>> اكتب body(): بترجّع "total 5000"
+    std::string body() const override { return "total 5000"; }
+    // <<<
+};
+@@
+SalesReport sales;
+std::cout << sales.body() << "\n";
+
+=== abstract-classes#2 php
+abstract class Report {
+    // >>> اكتب render(): سطر "== العنوان ==" وبعده سطر المحتوى
+    public function render(): string { return "== {$this->title()} ==\n{$this->body()}"; }
+    // <<<
+
+    abstract public function title(): string;
+
+    abstract public function body(): string;
+}
+
+class SalesReport extends Report {
+    public function title(): string { return "Sales"; }
+
+    public function body(): string { return "total 5000"; }
+}
+@@
+$sales = new SalesReport();
+echo $sales->render(), PHP_EOL;
+
+=== abstract-classes#2 python
+from abc import ABC, abstractmethod
+
+
+class Report(ABC):
+    # >>> اكتب render(): سطر "== العنوان ==" وبعده سطر المحتوى
+    def render(self):
+        return f"== {self.title()} ==\n{self.body()}"
+    # <<<
+
+    @abstractmethod
+    def title(self): ...
+
+    @abstractmethod
+    def body(self): ...
+
+
+class SalesReport(Report):
+    def title(self):
+        return "Sales"
+
+    def body(self):
+        return "total 5000"
+@@
+sales = SalesReport()
+print(sales.render())
+
+=== abstract-classes#2 js
+class Report {
+  // >>> اكتب render(): سطر "== العنوان ==" وبعده سطر المحتوى
+  render() { return `== ${this.title()} ==\n${this.body()}`; }
+  // <<<
+
+  title() { throw new Error("title() must be implemented"); }
+
+  body() { throw new Error("body() must be implemented"); }
+}
+
+class SalesReport extends Report {
+  title() { return "Sales"; }
+
+  body() { return "total 5000"; }
+}
+@@
+const sales = new SalesReport();
+console.log(sales.render());
+
+=== abstract-classes#2 ts
+abstract class Report {
+  // >>> اكتب render(): سطر "== العنوان ==" وبعده سطر المحتوى
+  render(): string { return `== ${this.title()} ==\n${this.body()}`; }
+  // <<<
+
+  abstract title(): string;
+
+  abstract body(): string;
+}
+
+class SalesReport extends Report {
+  title(): string { return "Sales"; }
+
+  body(): string { return "total 5000"; }
+}
+@@
+const sales = new SalesReport();
+console.log(sales.render());
+
+=== abstract-classes#2 java
+abstract class Report {
+    // >>> اكتب render(): سطر "== العنوان ==" وبعده سطر المحتوى
+    String render() { return "== " + this.title() + " ==\n" + this.body(); }
+    // <<<
+
+    abstract String title();
+
+    abstract String body();
+}
+
+class SalesReport extends Report {
+    @Override String title() { return "Sales"; }
+
+    @Override String body() { return "total 5000"; }
+}
+@@
+SalesReport sales = new SalesReport();
+System.out.println(sales.render());
+
+=== abstract-classes#2 cs
+abstract class Report
+{
+    // >>> اكتب render(): سطر "== العنوان ==" وبعده سطر المحتوى
+    public string Render() { return "== " + this.Title() + " ==\n" + this.Body(); }
+    // <<<
+
+    public abstract string Title();
+
+    public abstract string Body();
+}
+
+class SalesReport : Report
+{
+    public override string Title() { return "Sales"; }
+
+    public override string Body() { return "total 5000"; }
+}
+@@
+SalesReport sales = new SalesReport();
+Console.WriteLine(sales.Render());
+
+=== abstract-classes#2 cpp
+class Report {
+public:
+    virtual ~Report() = default;
+
+    // >>> اكتب render(): سطر "== العنوان ==" وبعده سطر المحتوى
+    std::string render() const { return "== " + this->title() + " ==\n" + this->body(); }
+    // <<<
+
+    virtual std::string title() const = 0;
+
+    virtual std::string body() const = 0;
+};
+
+class SalesReport : public Report {
+public:
+    std::string title() const override { return "Sales"; }
+
+    std::string body() const override { return "total 5000"; }
+};
+@@
+SalesReport sales;
+std::cout << sales.render() << "\n";
+
+=== abstract-classes#3 php
+abstract class Report {
+    public function render(): string { return "== {$this->title()} ==\n{$this->body()}"; }
+
+    abstract public function title(): string;
+
+    abstract public function body(): string;
+}
+
+class SalesReport extends Report {
+    public function title(): string { return "Sales"; }
+
+    public function body(): string { return "total 5000"; }
+}
+
+// >>> اكتب StockReport: عنوانه Stock ومحتواه "items 40"
+class StockReport extends Report {
+    public function title(): string { return "Stock"; }
+
+    public function body(): string { return "items 40"; }
+}
+// <<<
+@@
+$reports = [new SalesReport(), new StockReport()];
+foreach ($reports as $report) {
+    echo $report->render(), PHP_EOL;
+}
+
+=== abstract-classes#3 python
+from abc import ABC, abstractmethod
+
+
+class Report(ABC):
+    def render(self):
+        return f"== {self.title()} ==\n{self.body()}"
+
+    @abstractmethod
+    def title(self): ...
+
+    @abstractmethod
+    def body(self): ...
+
+
+class SalesReport(Report):
+    def title(self):
+        return "Sales"
+
+    def body(self):
+        return "total 5000"
+
+
+# >>> اكتب StockReport: عنوانه Stock ومحتواه "items 40"
+class StockReport(Report):
+    def title(self):
+        return "Stock"
+
+    def body(self):
+        return "items 40"
+# <<<
+@@
+reports = [SalesReport(), StockReport()]
+for report in reports:
+    print(report.render())
+
+=== abstract-classes#3 js
+class Report {
+  render() { return `== ${this.title()} ==\n${this.body()}`; }
+
+  title() { throw new Error("title() must be implemented"); }
+
+  body() { throw new Error("body() must be implemented"); }
+}
+
+class SalesReport extends Report {
+  title() { return "Sales"; }
+
+  body() { return "total 5000"; }
+}
+
+// >>> اكتب StockReport: عنوانه Stock ومحتواه "items 40"
+class StockReport extends Report {
+  title() { return "Stock"; }
+
+  body() { return "items 40"; }
+}
+// <<<
+@@
+const reports = [new SalesReport(), new StockReport()];
+for (const report of reports) {
+  console.log(report.render());
+}
+
+=== abstract-classes#3 ts
+abstract class Report {
+  render(): string { return `== ${this.title()} ==\n${this.body()}`; }
+
+  abstract title(): string;
+
+  abstract body(): string;
+}
+
+class SalesReport extends Report {
+  title(): string { return "Sales"; }
+
+  body(): string { return "total 5000"; }
+}
+
+// >>> اكتب StockReport: عنوانه Stock ومحتواه "items 40"
+class StockReport extends Report {
+  title(): string { return "Stock"; }
+
+  body(): string { return "items 40"; }
+}
+// <<<
+@@
+const reports: Report[] = [new SalesReport(), new StockReport()];
+for (const report of reports) {
+  console.log(report.render());
+}
+
+=== abstract-classes#3 java
+abstract class Report {
+    String render() { return "== " + this.title() + " ==\n" + this.body(); }
+
+    abstract String title();
+
+    abstract String body();
+}
+
+class SalesReport extends Report {
+    @Override String title() { return "Sales"; }
+
+    @Override String body() { return "total 5000"; }
+}
+
+// >>> اكتب StockReport: عنوانه Stock ومحتواه "items 40"
+class StockReport extends Report {
+    @Override String title() { return "Stock"; }
+
+    @Override String body() { return "items 40"; }
+}
+// <<<
+@@
+List<Report> reports = List.of(new SalesReport(), new StockReport());
+for (Report report : reports) {
+    System.out.println(report.render());
+}
+
+=== abstract-classes#3 cs
+abstract class Report
+{
+    public string Render() { return "== " + this.Title() + " ==\n" + this.Body(); }
+
+    public abstract string Title();
+
+    public abstract string Body();
+}
+
+class SalesReport : Report
+{
+    public override string Title() { return "Sales"; }
+
+    public override string Body() { return "total 5000"; }
+}
+
+// >>> اكتب StockReport: عنوانه Stock ومحتواه "items 40"
+class StockReport : Report
+{
+    public override string Title() { return "Stock"; }
+
+    public override string Body() { return "items 40"; }
+}
+// <<<
+@@
+List<Report> reports = new List<Report> { new SalesReport(), new StockReport() };
+foreach (Report report in reports)
+{
+    Console.WriteLine(report.Render());
+}
+
+=== abstract-classes#3 cpp
+class Report {
+public:
+    virtual ~Report() = default;
+
+    std::string render() const { return "== " + this->title() + " ==\n" + this->body(); }
+
+    virtual std::string title() const = 0;
+
+    virtual std::string body() const = 0;
+};
+
+class SalesReport : public Report {
+public:
+    std::string title() const override { return "Sales"; }
+
+    std::string body() const override { return "total 5000"; }
+};
+
+// >>> اكتب StockReport: عنوانه Stock ومحتواه "items 40"
+class StockReport : public Report {
+public:
+    std::string title() const override { return "Stock"; }
+
+    std::string body() const override { return "items 40"; }
+};
+// <<<
+@@
+std::vector<std::shared_ptr<Report>> reports = {std::make_shared<SalesReport>(), std::make_shared<StockReport>()};
+for (const auto& report : reports) {
+    std::cout << report->render() << "\n";
+}

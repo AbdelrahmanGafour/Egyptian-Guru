@@ -1,0 +1,1566 @@
+=== encapsulation php
+<?php
+class Cart {
+    private array $prices;
+
+    public function __construct() {
+        $this->prices = [];  // مقفولة: محدش برا يلمسها
+    }
+
+    public function add(int $price): bool {
+        if ($price <= 0) {
+            return false;  // القاعدة في مكان واحد
+        }
+        $this->prices[] = $price;
+        return true;
+    }
+
+    public function total(): int {
+        $sum = 0;
+        foreach ($this->prices as $price) {
+            $sum += $price;
+        }
+        return $sum;
+    }
+
+    public function count(): int {
+        return count($this->prices);
+    }
+}
+
+$cart = new Cart();
+foreach ([120, -5, 80] as $price) {
+    echo $cart->add($price) ? "added {$price}" : "rejected {$price}", PHP_EOL;
+}
+echo "{$cart->count()} items, total {$cart->total()}", PHP_EOL;
+
+=== encapsulation python
+class Cart:
+    def __init__(self):
+        self.__prices = []  # مقفولة: محدش برا يلمسها
+
+    def add(self, price):
+        if price <= 0:
+            return False  # القاعدة في مكان واحد
+        self.__prices.append(price)
+        return True
+
+    def total(self):
+        sum = 0
+        for price in self.__prices:
+            sum += price
+        return sum
+
+    def count(self):
+        return len(self.__prices)
+
+
+cart = Cart()
+for price in [120, -5, 80]:
+    print(f"added {price}" if cart.add(price) else f"rejected {price}")
+print(f"{cart.count()} items, total {cart.total()}")
+
+=== encapsulation js
+class Cart {
+  #prices;
+
+  constructor() {
+    this.#prices = [];  // مقفولة: محدش برا يلمسها
+  }
+
+  add(price) {
+    if (price <= 0) {
+      return false;  // القاعدة في مكان واحد
+    }
+    this.#prices.push(price);
+    return true;
+  }
+
+  total() {
+    let sum = 0;
+    for (const price of this.#prices) {
+      sum += price;
+    }
+    return sum;
+  }
+
+  count() {
+    return this.#prices.length;
+  }
+}
+
+const cart = new Cart();
+for (const price of [120, -5, 80]) {
+  console.log(cart.add(price) ? `added ${price}` : `rejected ${price}`);
+}
+console.log(`${cart.count()} items, total ${cart.total()}`);
+
+=== encapsulation ts
+class Cart {
+  private prices: number[];
+
+  constructor() {
+    this.prices = [];  // مقفولة: محدش برا يلمسها
+  }
+
+  add(price: number): boolean {
+    if (price <= 0) {
+      return false;  // القاعدة في مكان واحد
+    }
+    this.prices.push(price);
+    return true;
+  }
+
+  total(): number {
+    let sum = 0;
+    for (const price of this.prices) {
+      sum += price;
+    }
+    return sum;
+  }
+
+  count(): number {
+    return this.prices.length;
+  }
+}
+
+const cart = new Cart();
+for (const price of [120, -5, 80]) {
+  console.log(cart.add(price) ? `added ${price}` : `rejected ${price}`);
+}
+console.log(`${cart.count()} items, total ${cart.total()}`);
+
+=== encapsulation java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Cart cart = new Cart();
+        for (int price : List.of(120, -5, 80)) {
+            System.out.println(cart.add(price) ? "added " + price : "rejected " + price);
+        }
+        System.out.println(cart.count() + " items, total " + cart.total());
+    }
+}
+
+class Cart {
+    private List<Integer> prices;
+
+    Cart() {
+        this.prices = new ArrayList<>();  // مقفولة: محدش برا يلمسها
+    }
+
+    boolean add(int price) {
+        if (price <= 0) {
+            return false;  // القاعدة في مكان واحد
+        }
+        this.prices.add(price);
+        return true;
+    }
+
+    int total() {
+        int sum = 0;
+        for (int price : this.prices) {
+            sum += price;
+        }
+        return sum;
+    }
+
+    int count() {
+        return this.prices.size();
+    }
+}
+
+=== encapsulation cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Cart cart = new Cart();
+        foreach (int price in new List<int> { 120, -5, 80 })
+        {
+            Console.WriteLine(cart.Add(price) ? "added " + price : "rejected " + price);
+        }
+        Console.WriteLine(cart.Count() + " items, total " + cart.Total());
+    }
+}
+
+class Cart
+{
+    private List<int> prices;
+
+    public Cart()
+    {
+        this.prices = new List<int>();  // مقفولة: محدش برا يلمسها
+    }
+
+    public bool Add(int price)
+    {
+        if (price <= 0)
+        {
+            return false;  // القاعدة في مكان واحد
+        }
+        this.prices.Add(price);
+        return true;
+    }
+
+    public int Total()
+    {
+        int sum = 0;
+        foreach (int price in this.prices)
+        {
+            sum += price;
+        }
+        return sum;
+    }
+
+    public int Count()
+    {
+        return this.prices.Count;
+    }
+}
+
+=== encapsulation cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Cart {
+    std::vector<int> prices;
+
+public:
+    Cart() : prices() {}
+
+    bool add(int price) {
+        if (price <= 0) {
+            return false;  // القاعدة في مكان واحد
+        }
+        this->prices.push_back(price);
+        return true;
+    }
+
+    int total() const {
+        int sum = 0;
+        for (int price : this->prices) {
+            sum += price;
+        }
+        return sum;
+    }
+
+    int count() const {
+        return this->prices.size();
+    }
+};
+
+int main() {
+    Cart cart;
+    for (int price : std::vector<int>{120, -5, 80}) {
+        std::cout << (cart.add(price) ? "added " + std::to_string(price) : "rejected " + std::to_string(price)) << "\n";
+    }
+    std::cout << cart.count() << " items, total " << cart.total() << "\n";
+}
+
+=== encapsulation~ch php
+<?php
+class Cart {
+    private array $prices;
+    private int $discount;
+
+    public function __construct() {
+        $this->prices = [];
+        $this->discount = 0;
+    }
+
+    public function add(int $price): bool {
+        if ($price <= 0) {
+            return false;
+        }
+        $this->prices[] = $price;
+        return true;
+    }
+
+    public function total(): int {
+        $sum = 0;
+        foreach ($this->prices as $price) {
+            $sum += $price;
+        }
+        return $sum - $this->discount;
+    }
+
+    // >>> اكتب discount(amount): بترفض الصفر والسالب والأكبر من الإجمالي، وغير كده بتخزّن الخصم
+    public function discount(int $amount): bool {
+        if ($amount <= 0 || $amount > $this->total()) {
+            return false;
+        }
+        $this->discount = $amount;
+        return true;
+    }
+    // <<<
+}
+
+$cart = new Cart();
+$cart->add(120);
+$cart->add(80);
+echo "discount 500: ", $cart->discount(500) ? "ok" : "rejected", PHP_EOL;
+echo "discount 50: ", $cart->discount(50) ? "ok" : "rejected", PHP_EOL;
+echo "total: {$cart->total()}", PHP_EOL;
+
+=== encapsulation~ch python
+class Cart:
+    def __init__(self):
+        self.__prices = []
+        self.__discount = 0
+
+    def add(self, price):
+        if price <= 0:
+            return False
+        self.__prices.append(price)
+        return True
+
+    def total(self):
+        sum = 0
+        for price in self.__prices:
+            sum += price
+        return sum - self.__discount
+
+    # >>> اكتب discount(amount): بترفض الصفر والسالب والأكبر من الإجمالي، وغير كده بتخزّن الخصم
+    def discount(self, amount):
+        if amount <= 0 or amount > self.total():
+            return False
+        self.__discount = amount
+        return True
+    # <<<
+
+
+cart = Cart()
+cart.add(120)
+cart.add(80)
+print("discount 500:", "ok" if cart.discount(500) else "rejected")
+print("discount 50:", "ok" if cart.discount(50) else "rejected")
+print("total:", cart.total())
+
+=== encapsulation~ch js
+class Cart {
+  #prices;
+  #discount;
+
+  constructor() {
+    this.#prices = [];
+    this.#discount = 0;
+  }
+
+  add(price) {
+    if (price <= 0) {
+      return false;
+    }
+    this.#prices.push(price);
+    return true;
+  }
+
+  total() {
+    let sum = 0;
+    for (const price of this.#prices) {
+      sum += price;
+    }
+    return sum - this.#discount;
+  }
+
+  // >>> اكتب discount(amount): بترفض الصفر والسالب والأكبر من الإجمالي، وغير كده بتخزّن الخصم
+  discount(amount) {
+    if (amount <= 0 || amount > this.total()) {
+      return false;
+    }
+    this.#discount = amount;
+    return true;
+  }
+  // <<<
+}
+
+const cart = new Cart();
+cart.add(120);
+cart.add(80);
+console.log(`discount 500: ${cart.discount(500) ? "ok" : "rejected"}`);
+console.log(`discount 50: ${cart.discount(50) ? "ok" : "rejected"}`);
+console.log(`total: ${cart.total()}`);
+
+=== encapsulation~ch ts
+class Cart {
+  private prices: number[];
+  private _discount: number;
+
+  constructor() {
+    this.prices = [];
+    this._discount = 0;
+  }
+
+  add(price: number): boolean {
+    if (price <= 0) {
+      return false;
+    }
+    this.prices.push(price);
+    return true;
+  }
+
+  total(): number {
+    let sum = 0;
+    for (const price of this.prices) {
+      sum += price;
+    }
+    return sum - this._discount;
+  }
+
+  // >>> اكتب discount(amount): بترفض الصفر والسالب والأكبر من الإجمالي، وغير كده بتخزّن الخصم
+  discount(amount: number): boolean {
+    if (amount <= 0 || amount > this.total()) {
+      return false;
+    }
+    this._discount = amount;
+    return true;
+  }
+  // <<<
+}
+
+const cart = new Cart();
+cart.add(120);
+cart.add(80);
+console.log(`discount 500: ${cart.discount(500) ? "ok" : "rejected"}`);
+console.log(`discount 50: ${cart.discount(50) ? "ok" : "rejected"}`);
+console.log(`total: ${cart.total()}`);
+
+=== encapsulation~ch java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Cart cart = new Cart();
+        cart.add(120);
+        cart.add(80);
+        System.out.println("discount 500: " + (cart.discount(500) ? "ok" : "rejected"));
+        System.out.println("discount 50: " + (cart.discount(50) ? "ok" : "rejected"));
+        System.out.println("total: " + cart.total());
+    }
+}
+
+class Cart {
+    private List<Integer> prices;
+    private int discount;
+
+    Cart() {
+        this.prices = new ArrayList<>();
+        this.discount = 0;
+    }
+
+    boolean add(int price) {
+        if (price <= 0) {
+            return false;
+        }
+        this.prices.add(price);
+        return true;
+    }
+
+    int total() {
+        int sum = 0;
+        for (int price : this.prices) {
+            sum += price;
+        }
+        return sum - this.discount;
+    }
+
+    // >>> اكتب discount(amount): بترفض الصفر والسالب والأكبر من الإجمالي، وغير كده بتخزّن الخصم
+    boolean discount(int amount) {
+        if (amount <= 0 || amount > this.total()) {
+            return false;
+        }
+        this.discount = amount;
+        return true;
+    }
+    // <<<
+}
+
+=== encapsulation~ch cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Cart cart = new Cart();
+        cart.Add(120);
+        cart.Add(80);
+        Console.WriteLine("discount 500: " + (cart.Discount(500) ? "ok" : "rejected"));
+        Console.WriteLine("discount 50: " + (cart.Discount(50) ? "ok" : "rejected"));
+        Console.WriteLine("total: " + cart.Total());
+    }
+}
+
+class Cart
+{
+    private List<int> prices;
+    private int discount;
+
+    public Cart()
+    {
+        this.prices = new List<int>();
+        this.discount = 0;
+    }
+
+    public bool Add(int price)
+    {
+        if (price <= 0)
+        {
+            return false;
+        }
+        this.prices.Add(price);
+        return true;
+    }
+
+    public int Total()
+    {
+        int sum = 0;
+        foreach (int price in this.prices)
+        {
+            sum += price;
+        }
+        return sum - this.discount;
+    }
+
+    // >>> اكتب discount(amount): بترفض الصفر والسالب والأكبر من الإجمالي، وغير كده بتخزّن الخصم
+    public bool Discount(int amount)
+    {
+        if (amount <= 0 || amount > this.Total())
+        {
+            return false;
+        }
+        this.discount = amount;
+        return true;
+    }
+    // <<<
+}
+
+=== encapsulation~ch cpp
+#include <iostream>
+#include <vector>
+
+class Cart {
+    std::vector<int> prices;
+    int discount_;
+
+public:
+    Cart() : prices(), discount_(0) {}
+
+    bool add(int price) {
+        if (price <= 0) {
+            return false;
+        }
+        this->prices.push_back(price);
+        return true;
+    }
+
+    int total() const {
+        int sum = 0;
+        for (int price : this->prices) {
+            sum += price;
+        }
+        return sum - this->discount_;
+    }
+
+    // >>> اكتب discount(amount): بترفض الصفر والسالب والأكبر من الإجمالي، وغير كده بتخزّن الخصم
+    bool discount(int amount) {
+        if (amount <= 0 || amount > this->total()) {
+            return false;
+        }
+        this->discount_ = amount;
+        return true;
+    }
+    // <<<
+};
+
+int main() {
+    Cart cart;
+    cart.add(120);
+    cart.add(80);
+    std::cout << "discount 500: " << (cart.discount(500) ? "ok" : "rejected") << "\n";
+    std::cout << "discount 50: " << (cart.discount(50) ? "ok" : "rejected") << "\n";
+    std::cout << "total: " << cart.total() << "\n";
+}
+
+=== encapsulation#0 php
+class Cart {
+    public array $prices;
+
+    public function __construct() {
+        $this->prices = [];
+    }
+}
+@@
+$cart = new Cart();
+$cart->prices[] = 120;
+$cart->prices[] = -5;
+$cart->prices[] = 80;
+
+$total = 0;
+foreach ($cart->prices as $price) {
+    $total += $price;
+}
+echo "total: {$total}", PHP_EOL;
+
+=== encapsulation#0 python
+class Cart:
+    def __init__(self):
+        self.prices = []
+@@
+cart = Cart()
+cart.prices.append(120)
+cart.prices.append(-5)
+cart.prices.append(80)
+
+total = 0
+for price in cart.prices:
+    total += price
+print("total:", total)
+
+=== encapsulation#0 js
+class Cart {
+  constructor() {
+    this.prices = [];
+  }
+}
+@@
+const cart = new Cart();
+cart.prices.push(120);
+cart.prices.push(-5);
+cart.prices.push(80);
+
+let total = 0;
+for (const price of cart.prices) {
+  total += price;
+}
+console.log(`total: ${total}`);
+
+=== encapsulation#0 ts
+class Cart {
+  prices: number[];
+
+  constructor() {
+    this.prices = [];
+  }
+}
+@@
+const cart = new Cart();
+cart.prices.push(120);
+cart.prices.push(-5);
+cart.prices.push(80);
+
+let total = 0;
+for (const price of cart.prices) {
+  total += price;
+}
+console.log(`total: ${total}`);
+
+=== encapsulation#0 java
+class Cart {
+    List<Integer> prices;
+
+    Cart() {
+        this.prices = new ArrayList<>();
+    }
+}
+@@
+Cart cart = new Cart();
+cart.prices.add(120);
+cart.prices.add(-5);
+cart.prices.add(80);
+
+int total = 0;
+for (int price : cart.prices) {
+    total += price;
+}
+System.out.println("total: " + total);
+
+=== encapsulation#0 cs
+class Cart
+{
+    public List<int> Prices;
+
+    public Cart()
+    {
+        this.Prices = new List<int>();
+    }
+}
+@@
+Cart cart = new Cart();
+cart.Prices.Add(120);
+cart.Prices.Add(-5);
+cart.Prices.Add(80);
+
+int total = 0;
+foreach (int price in cart.Prices)
+{
+    total += price;
+}
+Console.WriteLine("total: " + total);
+
+=== encapsulation#0 cpp
+class Cart {
+public:
+    std::vector<int> prices;
+
+    Cart() : prices() {}
+};
+@@
+Cart cart;
+cart.prices.push_back(120);
+cart.prices.push_back(-5);
+cart.prices.push_back(80);
+
+int total = 0;
+for (int price : cart.prices) {
+    total += price;
+}
+std::cout << "total: " << total << "\n";
+
+=== encapsulation#1 php
+class Cart {
+    private array $prices;
+
+    public function __construct() {
+        $this->prices = [];  // محدش برا يلمسها
+    }
+
+    // >>> اكتب add(price): بتضيف السعر للقايمة
+    public function add(int $price): void {
+        $this->prices[] = $price;
+    }
+    // <<<
+
+    public function count(): int {
+        return count($this->prices);
+    }
+}
+@@
+$cart = new Cart();
+$cart->add(120);
+$cart->add(80);
+echo "{$cart->count()} items", PHP_EOL;
+
+=== encapsulation#1 python
+class Cart:
+    def __init__(self):
+        self.__prices = []  # محدش برا يلمسها
+
+    # >>> اكتب add(price): بتضيف السعر للقايمة
+    def add(self, price):
+        self.__prices.append(price)
+    # <<<
+
+    def count(self):
+        return len(self.__prices)
+@@
+cart = Cart()
+cart.add(120)
+cart.add(80)
+print(f"{cart.count()} items")
+
+=== encapsulation#1 js
+class Cart {
+  #prices;
+
+  constructor() {
+    this.#prices = [];  // محدش برا يلمسها
+  }
+
+  // >>> اكتب add(price): بتضيف السعر للقايمة
+  add(price) {
+    this.#prices.push(price);
+  }
+  // <<<
+
+  count() {
+    return this.#prices.length;
+  }
+}
+@@
+const cart = new Cart();
+cart.add(120);
+cart.add(80);
+console.log(`${cart.count()} items`);
+
+=== encapsulation#1 ts
+class Cart {
+  private prices: number[];
+
+  constructor() {
+    this.prices = [];  // محدش برا يلمسها
+  }
+
+  // >>> اكتب add(price): بتضيف السعر للقايمة
+  add(price: number): void {
+    this.prices.push(price);
+  }
+  // <<<
+
+  count(): number {
+    return this.prices.length;
+  }
+}
+@@
+const cart = new Cart();
+cart.add(120);
+cart.add(80);
+console.log(`${cart.count()} items`);
+
+=== encapsulation#1 java
+class Cart {
+    private List<Integer> prices;
+
+    Cart() {
+        this.prices = new ArrayList<>();  // محدش برا يلمسها
+    }
+
+    // >>> اكتب add(price): بتضيف السعر للقايمة
+    void add(int price) {
+        this.prices.add(price);
+    }
+    // <<<
+
+    int count() {
+        return this.prices.size();
+    }
+}
+@@
+Cart cart = new Cart();
+cart.add(120);
+cart.add(80);
+System.out.println(cart.count() + " items");
+
+=== encapsulation#1 cs
+class Cart
+{
+    private List<int> prices;
+
+    public Cart()
+    {
+        this.prices = new List<int>();  // محدش برا يلمسها
+    }
+
+    // >>> اكتب add(price): بتضيف السعر للقايمة
+    public void Add(int price)
+    {
+        this.prices.Add(price);
+    }
+    // <<<
+
+    public int Count()
+    {
+        return this.prices.Count;
+    }
+}
+@@
+Cart cart = new Cart();
+cart.Add(120);
+cart.Add(80);
+Console.WriteLine(cart.Count() + " items");
+
+=== encapsulation#1 cpp
+class Cart {
+    std::vector<int> prices;
+
+public:
+    Cart() : prices() {}
+
+    // >>> اكتب add(price): بتضيف السعر للقايمة
+    void add(int price) {
+        this->prices.push_back(price);
+    }
+    // <<<
+
+    int count() const {
+        return this->prices.size();
+    }
+};
+@@
+Cart cart;
+cart.add(120);
+cart.add(80);
+std::cout << cart.count() << " items" << "\n";
+
+=== encapsulation#2 php
+class Cart {
+    private array $prices;
+
+    public function __construct() {
+        $this->prices = [];
+    }
+
+    public function add(int $price): bool {
+        // >>> لو السعر صفر أو أقل، رجّع false من غير ما تضيفه
+        if ($price <= 0) {
+            return false;
+        }
+        // <<<
+        $this->prices[] = $price;
+        return true;
+    }
+
+    public function count(): int {
+        return count($this->prices);
+    }
+}
+@@
+$cart = new Cart();
+foreach ([120, -5, 80] as $price) {
+    echo $cart->add($price) ? "added {$price}" : "rejected {$price}", PHP_EOL;
+}
+echo "{$cart->count()} items", PHP_EOL;
+
+=== encapsulation#2 python
+class Cart:
+    def __init__(self):
+        self.__prices = []
+
+    def add(self, price):
+        # >>> لو السعر صفر أو أقل، رجّع false من غير ما تضيفه
+        if price <= 0:
+            return False
+        # <<<
+        self.__prices.append(price)
+        return True
+
+    def count(self):
+        return len(self.__prices)
+@@
+cart = Cart()
+for price in [120, -5, 80]:
+    print(f"added {price}" if cart.add(price) else f"rejected {price}")
+print(f"{cart.count()} items")
+
+=== encapsulation#2 js
+class Cart {
+  #prices;
+
+  constructor() {
+    this.#prices = [];
+  }
+
+  add(price) {
+    // >>> لو السعر صفر أو أقل، رجّع false من غير ما تضيفه
+    if (price <= 0) {
+      return false;
+    }
+    // <<<
+    this.#prices.push(price);
+    return true;
+  }
+
+  count() {
+    return this.#prices.length;
+  }
+}
+@@
+const cart = new Cart();
+for (const price of [120, -5, 80]) {
+  console.log(cart.add(price) ? `added ${price}` : `rejected ${price}`);
+}
+console.log(`${cart.count()} items`);
+
+=== encapsulation#2 ts
+class Cart {
+  private prices: number[];
+
+  constructor() {
+    this.prices = [];
+  }
+
+  add(price: number): boolean {
+    // >>> لو السعر صفر أو أقل، رجّع false من غير ما تضيفه
+    if (price <= 0) {
+      return false;
+    }
+    // <<<
+    this.prices.push(price);
+    return true;
+  }
+
+  count(): number {
+    return this.prices.length;
+  }
+}
+@@
+const cart = new Cart();
+for (const price of [120, -5, 80]) {
+  console.log(cart.add(price) ? `added ${price}` : `rejected ${price}`);
+}
+console.log(`${cart.count()} items`);
+
+=== encapsulation#2 java
+class Cart {
+    private List<Integer> prices;
+
+    Cart() {
+        this.prices = new ArrayList<>();
+    }
+
+    boolean add(int price) {
+        // >>> لو السعر صفر أو أقل، رجّع false من غير ما تضيفه
+        if (price <= 0) {
+            return false;
+        }
+        // <<<
+        this.prices.add(price);
+        return true;
+    }
+
+    int count() {
+        return this.prices.size();
+    }
+}
+@@
+Cart cart = new Cart();
+for (int price : List.of(120, -5, 80)) {
+    System.out.println(cart.add(price) ? "added " + price : "rejected " + price);
+}
+System.out.println(cart.count() + " items");
+
+=== encapsulation#2 cs
+class Cart
+{
+    private List<int> prices;
+
+    public Cart()
+    {
+        this.prices = new List<int>();
+    }
+
+    public bool Add(int price)
+    {
+        // >>> لو السعر صفر أو أقل، رجّع false من غير ما تضيفه
+        if (price <= 0)
+        {
+            return false;
+        }
+        // <<<
+        this.prices.Add(price);
+        return true;
+    }
+
+    public int Count()
+    {
+        return this.prices.Count;
+    }
+}
+@@
+Cart cart = new Cart();
+foreach (int price in new List<int> { 120, -5, 80 })
+{
+    Console.WriteLine(cart.Add(price) ? "added " + price : "rejected " + price);
+}
+Console.WriteLine(cart.Count() + " items");
+
+=== encapsulation#2 cpp
+class Cart {
+    std::vector<int> prices;
+
+public:
+    Cart() : prices() {}
+
+    bool add(int price) {
+        // >>> لو السعر صفر أو أقل، رجّع false من غير ما تضيفه
+        if (price <= 0) {
+            return false;
+        }
+        // <<<
+        this->prices.push_back(price);
+        return true;
+    }
+
+    int count() const {
+        return this->prices.size();
+    }
+};
+@@
+Cart cart;
+for (int price : std::vector<int>{120, -5, 80}) {
+    std::cout << (cart.add(price) ? "added " + std::to_string(price) : "rejected " + std::to_string(price)) << "\n";
+}
+std::cout << cart.count() << " items" << "\n";
+
+=== encapsulation#3 php
+class Cart {
+    private array $prices;
+
+    public function __construct() {
+        $this->prices = [];
+    }
+
+    public function add(int $price): bool {
+        if ($price <= 0) {
+            return false;
+        }
+        $this->prices[] = $price;
+        return true;
+    }
+
+    // >>> اكتب total(): بتجمع الأسعار وترجّع المجموع
+    public function total(): int {
+        $sum = 0;
+        foreach ($this->prices as $price) {
+            $sum += $price;
+        }
+        return $sum;
+    }
+    // <<<
+}
+@@
+$cart = new Cart();
+$cart->add(120);
+$cart->add(-5);
+$cart->add(80);
+echo "total: {$cart->total()}", PHP_EOL;
+
+=== encapsulation#3 python
+class Cart:
+    def __init__(self):
+        self.__prices = []
+
+    def add(self, price):
+        if price <= 0:
+            return False
+        self.__prices.append(price)
+        return True
+
+    # >>> اكتب total(): بتجمع الأسعار وترجّع المجموع
+    def total(self):
+        sum = 0
+        for price in self.__prices:
+            sum += price
+        return sum
+    # <<<
+@@
+cart = Cart()
+cart.add(120)
+cart.add(-5)
+cart.add(80)
+print("total:", cart.total())
+
+=== encapsulation#3 js
+class Cart {
+  #prices;
+
+  constructor() {
+    this.#prices = [];
+  }
+
+  add(price) {
+    if (price <= 0) {
+      return false;
+    }
+    this.#prices.push(price);
+    return true;
+  }
+
+  // >>> اكتب total(): بتجمع الأسعار وترجّع المجموع
+  total() {
+    let sum = 0;
+    for (const price of this.#prices) {
+      sum += price;
+    }
+    return sum;
+  }
+  // <<<
+}
+@@
+const cart = new Cart();
+cart.add(120);
+cart.add(-5);
+cart.add(80);
+console.log(`total: ${cart.total()}`);
+
+=== encapsulation#3 ts
+class Cart {
+  private prices: number[];
+
+  constructor() {
+    this.prices = [];
+  }
+
+  add(price: number): boolean {
+    if (price <= 0) {
+      return false;
+    }
+    this.prices.push(price);
+    return true;
+  }
+
+  // >>> اكتب total(): بتجمع الأسعار وترجّع المجموع
+  total(): number {
+    let sum = 0;
+    for (const price of this.prices) {
+      sum += price;
+    }
+    return sum;
+  }
+  // <<<
+}
+@@
+const cart = new Cart();
+cart.add(120);
+cart.add(-5);
+cart.add(80);
+console.log(`total: ${cart.total()}`);
+
+=== encapsulation#3 java
+class Cart {
+    private List<Integer> prices;
+
+    Cart() {
+        this.prices = new ArrayList<>();
+    }
+
+    boolean add(int price) {
+        if (price <= 0) {
+            return false;
+        }
+        this.prices.add(price);
+        return true;
+    }
+
+    // >>> اكتب total(): بتجمع الأسعار وترجّع المجموع
+    int total() {
+        int sum = 0;
+        for (int price : this.prices) {
+            sum += price;
+        }
+        return sum;
+    }
+    // <<<
+}
+@@
+Cart cart = new Cart();
+cart.add(120);
+cart.add(-5);
+cart.add(80);
+System.out.println("total: " + cart.total());
+
+=== encapsulation#3 cs
+class Cart
+{
+    private List<int> prices;
+
+    public Cart()
+    {
+        this.prices = new List<int>();
+    }
+
+    public bool Add(int price)
+    {
+        if (price <= 0)
+        {
+            return false;
+        }
+        this.prices.Add(price);
+        return true;
+    }
+
+    // >>> اكتب total(): بتجمع الأسعار وترجّع المجموع
+    public int Total()
+    {
+        int sum = 0;
+        foreach (int price in this.prices)
+        {
+            sum += price;
+        }
+        return sum;
+    }
+    // <<<
+}
+@@
+Cart cart = new Cart();
+cart.Add(120);
+cart.Add(-5);
+cart.Add(80);
+Console.WriteLine("total: " + cart.Total());
+
+=== encapsulation#3 cpp
+class Cart {
+    std::vector<int> prices;
+
+public:
+    Cart() : prices() {}
+
+    bool add(int price) {
+        if (price <= 0) {
+            return false;
+        }
+        this->prices.push_back(price);
+        return true;
+    }
+
+    // >>> اكتب total(): بتجمع الأسعار وترجّع المجموع
+    int total() const {
+        int sum = 0;
+        for (int price : this->prices) {
+            sum += price;
+        }
+        return sum;
+    }
+    // <<<
+};
+@@
+Cart cart;
+cart.add(120);
+cart.add(-5);
+cart.add(80);
+std::cout << "total: " << cart.total() << "\n";
+
+=== encapsulation#4 php
+class Cart {
+    private int $sum;
+    private int $items;
+
+    public function __construct() {
+        $this->sum = 0;  // بدل القايمة: مجموع وعدد
+        $this->items = 0;
+    }
+
+    public function add(int $price): bool {
+        if ($price <= 0) {
+            return false;
+        }
+        // >>> زوّد السعر على المجموع، وزوّد العدد بواحد
+        $this->sum += $price;
+        $this->items++;
+        // <<<
+        return true;
+    }
+
+    public function total(): int {
+        return $this->sum;
+    }
+
+    public function count(): int {
+        return $this->items;
+    }
+}
+@@
+$cart = new Cart();
+foreach ([120, -5, 80] as $price) {
+    echo $cart->add($price) ? "added {$price}" : "rejected {$price}", PHP_EOL;
+}
+echo "{$cart->count()} items, total {$cart->total()}", PHP_EOL;
+
+=== encapsulation#4 python
+class Cart:
+    def __init__(self):
+        self.__sum = 0  # بدل القايمة: مجموع وعدد
+        self.__items = 0
+
+    def add(self, price):
+        if price <= 0:
+            return False
+        # >>> زوّد السعر على المجموع، وزوّد العدد بواحد
+        self.__sum += price
+        self.__items += 1
+        # <<<
+        return True
+
+    def total(self):
+        return self.__sum
+
+    def count(self):
+        return self.__items
+@@
+cart = Cart()
+for price in [120, -5, 80]:
+    print(f"added {price}" if cart.add(price) else f"rejected {price}")
+print(f"{cart.count()} items, total {cart.total()}")
+
+=== encapsulation#4 js
+class Cart {
+  #sum;
+  #items;
+
+  constructor() {
+    this.#sum = 0;  // بدل القايمة: مجموع وعدد
+    this.#items = 0;
+  }
+
+  add(price) {
+    if (price <= 0) {
+      return false;
+    }
+    // >>> زوّد السعر على المجموع، وزوّد العدد بواحد
+    this.#sum += price;
+    this.#items++;
+    // <<<
+    return true;
+  }
+
+  total() {
+    return this.#sum;
+  }
+
+  count() {
+    return this.#items;
+  }
+}
+@@
+const cart = new Cart();
+for (const price of [120, -5, 80]) {
+  console.log(cart.add(price) ? `added ${price}` : `rejected ${price}`);
+}
+console.log(`${cart.count()} items, total ${cart.total()}`);
+
+=== encapsulation#4 ts
+class Cart {
+  private sum: number;
+  private items: number;
+
+  constructor() {
+    this.sum = 0;  // بدل القايمة: مجموع وعدد
+    this.items = 0;
+  }
+
+  add(price: number): boolean {
+    if (price <= 0) {
+      return false;
+    }
+    // >>> زوّد السعر على المجموع، وزوّد العدد بواحد
+    this.sum += price;
+    this.items++;
+    // <<<
+    return true;
+  }
+
+  total(): number {
+    return this.sum;
+  }
+
+  count(): number {
+    return this.items;
+  }
+}
+@@
+const cart = new Cart();
+for (const price of [120, -5, 80]) {
+  console.log(cart.add(price) ? `added ${price}` : `rejected ${price}`);
+}
+console.log(`${cart.count()} items, total ${cart.total()}`);
+
+=== encapsulation#4 java
+class Cart {
+    private int sum;
+    private int items;
+
+    Cart() {
+        this.sum = 0;  // بدل القايمة: مجموع وعدد
+        this.items = 0;
+    }
+
+    boolean add(int price) {
+        if (price <= 0) {
+            return false;
+        }
+        // >>> زوّد السعر على المجموع، وزوّد العدد بواحد
+        this.sum += price;
+        this.items++;
+        // <<<
+        return true;
+    }
+
+    int total() {
+        return this.sum;
+    }
+
+    int count() {
+        return this.items;
+    }
+}
+@@
+Cart cart = new Cart();
+for (int price : List.of(120, -5, 80)) {
+    System.out.println(cart.add(price) ? "added " + price : "rejected " + price);
+}
+System.out.println(cart.count() + " items, total " + cart.total());
+
+=== encapsulation#4 cs
+class Cart
+{
+    private int sum;
+    private int items;
+
+    public Cart()
+    {
+        this.sum = 0;  // بدل القايمة: مجموع وعدد
+        this.items = 0;
+    }
+
+    public bool Add(int price)
+    {
+        if (price <= 0)
+        {
+            return false;
+        }
+        // >>> زوّد السعر على المجموع، وزوّد العدد بواحد
+        this.sum += price;
+        this.items++;
+        // <<<
+        return true;
+    }
+
+    public int Total()
+    {
+        return this.sum;
+    }
+
+    public int Count()
+    {
+        return this.items;
+    }
+}
+@@
+Cart cart = new Cart();
+foreach (int price in new List<int> { 120, -5, 80 })
+{
+    Console.WriteLine(cart.Add(price) ? "added " + price : "rejected " + price);
+}
+Console.WriteLine(cart.Count() + " items, total " + cart.Total());
+
+=== encapsulation#4 cpp
+class Cart {
+    int sum;
+    int items;
+
+public:
+    Cart() : sum(0), items(0) {}
+
+    bool add(int price) {
+        if (price <= 0) {
+            return false;
+        }
+        // >>> زوّد السعر على المجموع، وزوّد العدد بواحد
+        this->sum += price;
+        this->items++;
+        // <<<
+        return true;
+    }
+
+    int total() const {
+        return this->sum;
+    }
+
+    int count() const {
+        return this->items;
+    }
+};
+@@
+Cart cart;
+for (int price : std::vector<int>{120, -5, 80}) {
+    std::cout << (cart.add(price) ? "added " + std::to_string(price) : "rejected " + std::to_string(price)) << "\n";
+}
+std::cout << cart.count() << " items, total " << cart.total() << "\n";

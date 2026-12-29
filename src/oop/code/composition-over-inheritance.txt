@@ -1,0 +1,1414 @@
+=== composition-over-inheritance php
+<?php
+interface FlyBehavior {
+    public function fly(): string;
+}
+
+class FlyWithWings implements FlyBehavior {
+    public function fly(): string { return "flies"; }
+}
+
+class NoFly implements FlyBehavior {
+    public function fly(): string { return "can't fly"; }
+}
+
+class Duck {
+    // البطة عندها behavior، مش هي نفسها طيّارة
+    public function __construct(public string $name, public FlyBehavior $behavior) {}
+
+    public function setBehavior(FlyBehavior $behavior): void {
+        $this->behavior = $behavior;  // بنبدّله وقت التشغيل
+    }
+
+    public function perform(): string {
+        return "{$this->name}: {$this->behavior->fly()}";
+    }
+}
+
+$mallard = new Duck("Mallard", new FlyWithWings());
+$rubber = new Duck("Rubber", new NoFly());
+echo $mallard->perform(), PHP_EOL;
+echo $rubber->perform(), PHP_EOL;
+$rubber->setBehavior(new FlyWithWings());
+echo $rubber->perform(), PHP_EOL;
+
+=== composition-over-inheritance python
+from abc import ABC, abstractmethod
+
+
+class FlyBehavior(ABC):
+    @abstractmethod
+    def fly(self): ...
+
+
+class FlyWithWings(FlyBehavior):
+    def fly(self):
+        return "flies"
+
+
+class NoFly(FlyBehavior):
+    def fly(self):
+        return "can't fly"
+
+
+class Duck:
+    # البطة عندها behavior، مش هي نفسها طيّارة
+    def __init__(self, name, behavior):
+        self.name = name
+        self.behavior = behavior
+
+    def set_behavior(self, behavior):
+        self.behavior = behavior  # بنبدّله وقت التشغيل
+
+    def perform(self):
+        return f"{self.name}: {self.behavior.fly()}"
+
+
+mallard = Duck("Mallard", FlyWithWings())
+rubber = Duck("Rubber", NoFly())
+print(mallard.perform())
+print(rubber.perform())
+rubber.set_behavior(FlyWithWings())
+print(rubber.perform())
+
+=== composition-over-inheritance js
+// العقد بالاتفاق: كل سلوك طيران فيه fly()
+
+class FlyWithWings {
+  fly() { return "flies"; }
+}
+
+class NoFly {
+  fly() { return "can't fly"; }
+}
+
+class Duck {
+  // البطة عندها behavior، مش هي نفسها طيّارة
+  constructor(name, behavior) {
+    this.name = name;
+    this.behavior = behavior;
+  }
+
+  setBehavior(behavior) {
+    this.behavior = behavior;  // بنبدّله وقت التشغيل
+  }
+
+  perform() {
+    return `${this.name}: ${this.behavior.fly()}`;
+  }
+}
+
+const mallard = new Duck("Mallard", new FlyWithWings());
+const rubber = new Duck("Rubber", new NoFly());
+console.log(mallard.perform());
+console.log(rubber.perform());
+rubber.setBehavior(new FlyWithWings());
+console.log(rubber.perform());
+
+=== composition-over-inheritance ts
+interface FlyBehavior {
+  fly(): string;
+}
+
+class FlyWithWings implements FlyBehavior {
+  fly(): string { return "flies"; }
+}
+
+class NoFly implements FlyBehavior {
+  fly(): string { return "can't fly"; }
+}
+
+class Duck {
+  name: string;
+  behavior: FlyBehavior;
+
+  // البطة عندها behavior، مش هي نفسها طيّارة
+  constructor(name: string, behavior: FlyBehavior) {
+    this.name = name;
+    this.behavior = behavior;
+  }
+
+  setBehavior(behavior: FlyBehavior): void {
+    this.behavior = behavior;  // بنبدّله وقت التشغيل
+  }
+
+  perform(): string {
+    return `${this.name}: ${this.behavior.fly()}`;
+  }
+}
+
+const mallard = new Duck("Mallard", new FlyWithWings());
+const rubber = new Duck("Rubber", new NoFly());
+console.log(mallard.perform());
+console.log(rubber.perform());
+rubber.setBehavior(new FlyWithWings());
+console.log(rubber.perform());
+
+=== composition-over-inheritance java
+public class Main {
+    public static void main(String[] args) {
+        Duck mallard = new Duck("Mallard", new FlyWithWings());
+        Duck rubber = new Duck("Rubber", new NoFly());
+        System.out.println(mallard.perform());
+        System.out.println(rubber.perform());
+        rubber.setBehavior(new FlyWithWings());
+        System.out.println(rubber.perform());
+    }
+}
+
+interface FlyBehavior {
+    String fly();
+}
+
+class FlyWithWings implements FlyBehavior {
+    @Override public String fly() { return "flies"; }
+}
+
+class NoFly implements FlyBehavior {
+    @Override public String fly() { return "can't fly"; }
+}
+
+class Duck {
+    String name;
+    FlyBehavior behavior;
+
+    // البطة عندها behavior، مش هي نفسها طيّارة
+    Duck(String name, FlyBehavior behavior) {
+        this.name = name;
+        this.behavior = behavior;
+    }
+
+    void setBehavior(FlyBehavior behavior) {
+        this.behavior = behavior;  // بنبدّله وقت التشغيل
+    }
+
+    String perform() {
+        return this.name + ": " + this.behavior.fly();
+    }
+}
+
+=== composition-over-inheritance cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Duck mallard = new Duck("Mallard", new FlyWithWings());
+        Duck rubber = new Duck("Rubber", new NoFly());
+        Console.WriteLine(mallard.Perform());
+        Console.WriteLine(rubber.Perform());
+        rubber.SetBehavior(new FlyWithWings());
+        Console.WriteLine(rubber.Perform());
+    }
+}
+
+interface IFlyBehavior
+{
+    string Fly();
+}
+
+class FlyWithWings : IFlyBehavior
+{
+    public string Fly() { return "flies"; }
+}
+
+class NoFly : IFlyBehavior
+{
+    public string Fly() { return "can't fly"; }
+}
+
+class Duck
+{
+    public string Name;
+    public IFlyBehavior Behavior;
+
+    // البطة عندها behavior، مش هي نفسها طيّارة
+    public Duck(string name, IFlyBehavior behavior)
+    {
+        this.Name = name;
+        this.Behavior = behavior;
+    }
+
+    public void SetBehavior(IFlyBehavior behavior)
+    {
+        this.Behavior = behavior;  // بنبدّله وقت التشغيل
+    }
+
+    public string Perform()
+    {
+        return this.Name + ": " + this.Behavior.Fly();
+    }
+}
+
+=== composition-over-inheritance cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class FlyBehavior {
+public:
+    virtual ~FlyBehavior() = default;
+    virtual std::string fly() const = 0;
+};
+
+class FlyWithWings : public FlyBehavior {
+public:
+    std::string fly() const override { return "flies"; }
+};
+
+class NoFly : public FlyBehavior {
+public:
+    std::string fly() const override { return "can't fly"; }
+};
+
+class Duck {
+public:
+    std::string name;
+    std::shared_ptr<FlyBehavior> behavior;
+
+    // البطة عندها behavior، مش هي نفسها طيّارة
+    Duck(std::string name, std::shared_ptr<FlyBehavior> behavior)
+        : name(name), behavior(behavior) {}
+
+    void setBehavior(const std::shared_ptr<FlyBehavior>& behavior) {
+        this->behavior = behavior;  // بنبدّله وقت التشغيل
+    }
+
+    std::string perform() const {
+        return this->name + ": " + this->behavior->fly();
+    }
+};
+
+int main() {
+    Duck mallard("Mallard", std::make_shared<FlyWithWings>());
+    Duck rubber("Rubber", std::make_shared<NoFly>());
+    std::cout << mallard.perform() << "\n";
+    std::cout << rubber.perform() << "\n";
+    rubber.setBehavior(std::make_shared<FlyWithWings>());
+    std::cout << rubber.perform() << "\n";
+}
+
+=== composition-over-inheritance~ch php
+<?php
+interface FlyBehavior {
+    public function fly(): string;
+}
+
+class NoFly implements FlyBehavior {
+    public function fly(): string { return "can't fly"; }
+}
+
+// >>> اكتب FlyWithRocket: بياخد speed، و fly() بترجّع "flies at" والسرعة
+class FlyWithRocket implements FlyBehavior {
+    public function __construct(public int $speed) {}
+
+    public function fly(): string { return "flies at {$this->speed}"; }
+}
+// <<<
+
+class Duck {
+    public function __construct(public string $name, public FlyBehavior $behavior) {}
+
+    public function setBehavior(FlyBehavior $behavior): void {
+        $this->behavior = $behavior;
+    }
+
+    public function perform(): string {
+        return "{$this->name}: {$this->behavior->fly()}";
+    }
+}
+
+$rubber = new Duck("Rubber", new NoFly());
+echo $rubber->perform(), PHP_EOL;
+$rubber->setBehavior(new FlyWithRocket(300));
+echo $rubber->perform(), PHP_EOL;
+
+=== composition-over-inheritance~ch python
+from abc import ABC, abstractmethod
+
+
+class FlyBehavior(ABC):
+    @abstractmethod
+    def fly(self): ...
+
+
+class NoFly(FlyBehavior):
+    def fly(self):
+        return "can't fly"
+
+
+# >>> اكتب FlyWithRocket: بياخد speed، و fly() بترجّع "flies at" والسرعة
+class FlyWithRocket(FlyBehavior):
+    def __init__(self, speed):
+        self.speed = speed
+
+    def fly(self):
+        return f"flies at {self.speed}"
+# <<<
+
+
+class Duck:
+    def __init__(self, name, behavior):
+        self.name = name
+        self.behavior = behavior
+
+    def set_behavior(self, behavior):
+        self.behavior = behavior
+
+    def perform(self):
+        return f"{self.name}: {self.behavior.fly()}"
+
+
+rubber = Duck("Rubber", NoFly())
+print(rubber.perform())
+rubber.set_behavior(FlyWithRocket(300))
+print(rubber.perform())
+
+=== composition-over-inheritance~ch js
+// العقد بالاتفاق: كل سلوك طيران فيه fly()
+
+class NoFly {
+  fly() { return "can't fly"; }
+}
+
+// >>> اكتب FlyWithRocket: بياخد speed، و fly() بترجّع "flies at" والسرعة
+class FlyWithRocket {
+  constructor(speed) {
+    this.speed = speed;
+  }
+
+  fly() { return `flies at ${this.speed}`; }
+}
+// <<<
+
+class Duck {
+  constructor(name, behavior) {
+    this.name = name;
+    this.behavior = behavior;
+  }
+
+  setBehavior(behavior) {
+    this.behavior = behavior;
+  }
+
+  perform() {
+    return `${this.name}: ${this.behavior.fly()}`;
+  }
+}
+
+const rubber = new Duck("Rubber", new NoFly());
+console.log(rubber.perform());
+rubber.setBehavior(new FlyWithRocket(300));
+console.log(rubber.perform());
+
+=== composition-over-inheritance~ch ts
+interface FlyBehavior {
+  fly(): string;
+}
+
+class NoFly implements FlyBehavior {
+  fly(): string { return "can't fly"; }
+}
+
+// >>> اكتب FlyWithRocket: بياخد speed، و fly() بترجّع "flies at" والسرعة
+class FlyWithRocket implements FlyBehavior {
+  speed: number;
+
+  constructor(speed: number) {
+    this.speed = speed;
+  }
+
+  fly(): string { return `flies at ${this.speed}`; }
+}
+// <<<
+
+class Duck {
+  name: string;
+  behavior: FlyBehavior;
+
+  constructor(name: string, behavior: FlyBehavior) {
+    this.name = name;
+    this.behavior = behavior;
+  }
+
+  setBehavior(behavior: FlyBehavior): void {
+    this.behavior = behavior;
+  }
+
+  perform(): string {
+    return `${this.name}: ${this.behavior.fly()}`;
+  }
+}
+
+const rubber = new Duck("Rubber", new NoFly());
+console.log(rubber.perform());
+rubber.setBehavior(new FlyWithRocket(300));
+console.log(rubber.perform());
+
+=== composition-over-inheritance~ch java
+public class Main {
+    public static void main(String[] args) {
+        Duck rubber = new Duck("Rubber", new NoFly());
+        System.out.println(rubber.perform());
+        rubber.setBehavior(new FlyWithRocket(300));
+        System.out.println(rubber.perform());
+    }
+}
+
+interface FlyBehavior {
+    String fly();
+}
+
+class NoFly implements FlyBehavior {
+    @Override public String fly() { return "can't fly"; }
+}
+
+// >>> اكتب FlyWithRocket: بياخد speed، و fly() بترجّع "flies at" والسرعة
+class FlyWithRocket implements FlyBehavior {
+    int speed;
+
+    FlyWithRocket(int speed) {
+        this.speed = speed;
+    }
+
+    @Override public String fly() { return "flies at " + this.speed; }
+}
+// <<<
+
+class Duck {
+    String name;
+    FlyBehavior behavior;
+
+    Duck(String name, FlyBehavior behavior) {
+        this.name = name;
+        this.behavior = behavior;
+    }
+
+    void setBehavior(FlyBehavior behavior) {
+        this.behavior = behavior;
+    }
+
+    String perform() {
+        return this.name + ": " + this.behavior.fly();
+    }
+}
+
+=== composition-over-inheritance~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Duck rubber = new Duck("Rubber", new NoFly());
+        Console.WriteLine(rubber.Perform());
+        rubber.SetBehavior(new FlyWithRocket(300));
+        Console.WriteLine(rubber.Perform());
+    }
+}
+
+interface IFlyBehavior
+{
+    string Fly();
+}
+
+class NoFly : IFlyBehavior
+{
+    public string Fly() { return "can't fly"; }
+}
+
+// >>> اكتب FlyWithRocket: بياخد speed، و fly() بترجّع "flies at" والسرعة
+class FlyWithRocket : IFlyBehavior
+{
+    public int Speed;
+
+    public FlyWithRocket(int speed)
+    {
+        this.Speed = speed;
+    }
+
+    public string Fly() { return "flies at " + this.Speed; }
+}
+// <<<
+
+class Duck
+{
+    public string Name;
+    public IFlyBehavior Behavior;
+
+    public Duck(string name, IFlyBehavior behavior)
+    {
+        this.Name = name;
+        this.Behavior = behavior;
+    }
+
+    public void SetBehavior(IFlyBehavior behavior)
+    {
+        this.Behavior = behavior;
+    }
+
+    public string Perform()
+    {
+        return this.Name + ": " + this.Behavior.Fly();
+    }
+}
+
+=== composition-over-inheritance~ch cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class FlyBehavior {
+public:
+    virtual ~FlyBehavior() = default;
+    virtual std::string fly() const = 0;
+};
+
+class NoFly : public FlyBehavior {
+public:
+    std::string fly() const override { return "can't fly"; }
+};
+
+// >>> اكتب FlyWithRocket: بياخد speed، و fly() بترجّع "flies at" والسرعة
+class FlyWithRocket : public FlyBehavior {
+public:
+    int speed;
+
+    explicit FlyWithRocket(int speed) : speed(speed) {}
+
+    std::string fly() const override { return "flies at " + std::to_string(this->speed); }
+};
+// <<<
+
+class Duck {
+public:
+    std::string name;
+    std::shared_ptr<FlyBehavior> behavior;
+
+    Duck(std::string name, std::shared_ptr<FlyBehavior> behavior)
+        : name(name), behavior(behavior) {}
+
+    void setBehavior(const std::shared_ptr<FlyBehavior>& behavior) {
+        this->behavior = behavior;
+    }
+
+    std::string perform() const {
+        return this->name + ": " + this->behavior->fly();
+    }
+};
+
+int main() {
+    Duck rubber("Rubber", std::make_shared<NoFly>());
+    std::cout << rubber.perform() << "\n";
+    rubber.setBehavior(std::make_shared<FlyWithRocket>(300));
+    std::cout << rubber.perform() << "\n";
+}
+
+=== composition-over-inheritance#0 php
+class Duck {
+    public function __construct(public string $name) {}
+
+    public function fly(): string { return "{$this->name}: flies"; }
+}
+
+// بطة البانيو
+class RubberDuck extends Duck {
+    public function squeak(): string { return "{$this->name}: squeak"; }
+}
+@@
+$mallard = new Duck("Mallard");
+$rubber = new RubberDuck("Rubber");
+echo $mallard->fly(), PHP_EOL;
+echo $rubber->squeak(), PHP_EOL;
+echo $rubber->fly(), PHP_EOL;
+
+=== composition-over-inheritance#0 python
+class Duck:
+    def __init__(self, name):
+        self.name = name
+
+    def fly(self):
+        return f"{self.name}: flies"
+
+
+# بطة البانيو
+class RubberDuck(Duck):
+    def squeak(self):
+        return f"{self.name}: squeak"
+@@
+mallard = Duck("Mallard")
+rubber = RubberDuck("Rubber")
+print(mallard.fly())
+print(rubber.squeak())
+print(rubber.fly())
+
+=== composition-over-inheritance#0 js
+class Duck {
+  constructor(name) {
+    this.name = name;
+  }
+
+  fly() { return `${this.name}: flies`; }
+}
+
+// بطة البانيو
+class RubberDuck extends Duck {
+  squeak() { return `${this.name}: squeak`; }
+}
+@@
+const mallard = new Duck("Mallard");
+const rubber = new RubberDuck("Rubber");
+console.log(mallard.fly());
+console.log(rubber.squeak());
+console.log(rubber.fly());
+
+=== composition-over-inheritance#0 ts
+class Duck {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  fly(): string { return `${this.name}: flies`; }
+}
+
+// بطة البانيو
+class RubberDuck extends Duck {
+  squeak(): string { return `${this.name}: squeak`; }
+}
+@@
+const mallard = new Duck("Mallard");
+const rubber = new RubberDuck("Rubber");
+console.log(mallard.fly());
+console.log(rubber.squeak());
+console.log(rubber.fly());
+
+=== composition-over-inheritance#0 java
+class Duck {
+    String name;
+
+    Duck(String name) {
+        this.name = name;
+    }
+
+    String fly() { return this.name + ": flies"; }
+}
+
+// بطة البانيو
+class RubberDuck extends Duck {
+    RubberDuck(String name) {
+        super(name);
+    }
+
+    String squeak() { return this.name + ": squeak"; }
+}
+@@
+Duck mallard = new Duck("Mallard");
+RubberDuck rubber = new RubberDuck("Rubber");
+System.out.println(mallard.fly());
+System.out.println(rubber.squeak());
+System.out.println(rubber.fly());
+
+=== composition-over-inheritance#0 cs
+class Duck
+{
+    public string Name;
+
+    public Duck(string name)
+    {
+        this.Name = name;
+    }
+
+    public string Fly() { return this.Name + ": flies"; }
+}
+
+// بطة البانيو
+class RubberDuck : Duck
+{
+    public RubberDuck(string name) : base(name) { }
+
+    public string Squeak() { return this.Name + ": squeak"; }
+}
+@@
+Duck mallard = new Duck("Mallard");
+RubberDuck rubber = new RubberDuck("Rubber");
+Console.WriteLine(mallard.Fly());
+Console.WriteLine(rubber.Squeak());
+Console.WriteLine(rubber.Fly());
+
+=== composition-over-inheritance#0 cpp
+class Duck {
+public:
+    std::string name;
+
+    explicit Duck(std::string name) : name(name) {}
+    virtual ~Duck() = default;
+
+    std::string fly() const { return this->name + ": flies"; }
+};
+
+// بطة البانيو
+class RubberDuck : public Duck {
+public:
+    using Duck::Duck;
+
+    std::string squeak() const { return this->name + ": squeak"; }
+};
+@@
+Duck mallard("Mallard");
+RubberDuck rubber("Rubber");
+std::cout << mallard.fly() << "\n";
+std::cout << rubber.squeak() << "\n";
+std::cout << rubber.fly() << "\n";
+
+=== composition-over-inheritance#1 php
+interface FlyBehavior {
+    public function fly(): string;
+}
+
+class FlyWithWings implements FlyBehavior {
+    public function fly(): string { return "flies"; }
+}
+
+// >>> اكتب NoFly: نفس العقد، و fly() بترجّع "can't fly"
+class NoFly implements FlyBehavior {
+    public function fly(): string { return "can't fly"; }
+}
+// <<<
+@@
+$wings = new FlyWithWings();
+$nothing = new NoFly();
+echo $wings->fly(), PHP_EOL;
+echo $nothing->fly(), PHP_EOL;
+
+=== composition-over-inheritance#1 python
+from abc import ABC, abstractmethod
+
+
+class FlyBehavior(ABC):
+    @abstractmethod
+    def fly(self): ...
+
+
+class FlyWithWings(FlyBehavior):
+    def fly(self):
+        return "flies"
+
+
+# >>> اكتب NoFly: نفس العقد، و fly() بترجّع "can't fly"
+class NoFly(FlyBehavior):
+    def fly(self):
+        return "can't fly"
+# <<<
+@@
+wings = FlyWithWings()
+nothing = NoFly()
+print(wings.fly())
+print(nothing.fly())
+
+=== composition-over-inheritance#1 js
+// العقد بالاتفاق: كل سلوك طيران فيه fly()
+
+class FlyWithWings {
+  fly() { return "flies"; }
+}
+
+// >>> اكتب NoFly: نفس العقد، و fly() بترجّع "can't fly"
+class NoFly {
+  fly() { return "can't fly"; }
+}
+// <<<
+@@
+const wings = new FlyWithWings();
+const nothing = new NoFly();
+console.log(wings.fly());
+console.log(nothing.fly());
+
+=== composition-over-inheritance#1 ts
+interface FlyBehavior {
+  fly(): string;
+}
+
+class FlyWithWings implements FlyBehavior {
+  fly(): string { return "flies"; }
+}
+
+// >>> اكتب NoFly: نفس العقد، و fly() بترجّع "can't fly"
+class NoFly implements FlyBehavior {
+  fly(): string { return "can't fly"; }
+}
+// <<<
+@@
+const wings = new FlyWithWings();
+const nothing = new NoFly();
+console.log(wings.fly());
+console.log(nothing.fly());
+
+=== composition-over-inheritance#1 java
+interface FlyBehavior {
+    String fly();
+}
+
+class FlyWithWings implements FlyBehavior {
+    @Override public String fly() { return "flies"; }
+}
+
+// >>> اكتب NoFly: نفس العقد، و fly() بترجّع "can't fly"
+class NoFly implements FlyBehavior {
+    @Override public String fly() { return "can't fly"; }
+}
+// <<<
+@@
+FlyWithWings wings = new FlyWithWings();
+NoFly nothing = new NoFly();
+System.out.println(wings.fly());
+System.out.println(nothing.fly());
+
+=== composition-over-inheritance#1 cs
+interface IFlyBehavior
+{
+    string Fly();
+}
+
+class FlyWithWings : IFlyBehavior
+{
+    public string Fly() { return "flies"; }
+}
+
+// >>> اكتب NoFly: نفس العقد، و fly() بترجّع "can't fly"
+class NoFly : IFlyBehavior
+{
+    public string Fly() { return "can't fly"; }
+}
+// <<<
+@@
+FlyWithWings wings = new FlyWithWings();
+NoFly nothing = new NoFly();
+Console.WriteLine(wings.Fly());
+Console.WriteLine(nothing.Fly());
+
+=== composition-over-inheritance#1 cpp
+class FlyBehavior {
+public:
+    virtual ~FlyBehavior() = default;
+    virtual std::string fly() const = 0;
+};
+
+class FlyWithWings : public FlyBehavior {
+public:
+    std::string fly() const override { return "flies"; }
+};
+
+// >>> اكتب NoFly: نفس العقد، و fly() بترجّع "can't fly"
+class NoFly : public FlyBehavior {
+public:
+    std::string fly() const override { return "can't fly"; }
+};
+// <<<
+@@
+FlyWithWings wings;
+NoFly nothing;
+std::cout << wings.fly() << "\n";
+std::cout << nothing.fly() << "\n";
+
+=== composition-over-inheritance#2 php
+interface FlyBehavior {
+    public function fly(): string;
+}
+
+class FlyWithWings implements FlyBehavior {
+    public function fly(): string { return "flies"; }
+}
+
+class NoFly implements FlyBehavior {
+    public function fly(): string { return "can't fly"; }
+}
+
+class Duck {
+    public function __construct(public string $name, public FlyBehavior $behavior) {}
+
+    // >>> اكتب perform(): اسم البطة، وبعده رد السلوك اللي معاها
+    public function perform(): string {
+        return "{$this->name}: {$this->behavior->fly()}";
+    }
+    // <<<
+}
+@@
+$mallard = new Duck("Mallard", new FlyWithWings());
+$rubber = new Duck("Rubber", new NoFly());
+echo $mallard->perform(), PHP_EOL;
+echo $rubber->perform(), PHP_EOL;
+
+=== composition-over-inheritance#2 python
+from abc import ABC, abstractmethod
+
+
+class FlyBehavior(ABC):
+    @abstractmethod
+    def fly(self): ...
+
+
+class FlyWithWings(FlyBehavior):
+    def fly(self):
+        return "flies"
+
+
+class NoFly(FlyBehavior):
+    def fly(self):
+        return "can't fly"
+
+
+class Duck:
+    def __init__(self, name, behavior):
+        self.name = name
+        self.behavior = behavior
+
+    # >>> اكتب perform(): اسم البطة، وبعده رد السلوك اللي معاها
+    def perform(self):
+        return f"{self.name}: {self.behavior.fly()}"
+    # <<<
+@@
+mallard = Duck("Mallard", FlyWithWings())
+rubber = Duck("Rubber", NoFly())
+print(mallard.perform())
+print(rubber.perform())
+
+=== composition-over-inheritance#2 js
+// العقد بالاتفاق: كل سلوك طيران فيه fly()
+
+class FlyWithWings {
+  fly() { return "flies"; }
+}
+
+class NoFly {
+  fly() { return "can't fly"; }
+}
+
+class Duck {
+  constructor(name, behavior) {
+    this.name = name;
+    this.behavior = behavior;
+  }
+
+  // >>> اكتب perform(): اسم البطة، وبعده رد السلوك اللي معاها
+  perform() {
+    return `${this.name}: ${this.behavior.fly()}`;
+  }
+  // <<<
+}
+@@
+const mallard = new Duck("Mallard", new FlyWithWings());
+const rubber = new Duck("Rubber", new NoFly());
+console.log(mallard.perform());
+console.log(rubber.perform());
+
+=== composition-over-inheritance#2 ts
+interface FlyBehavior {
+  fly(): string;
+}
+
+class FlyWithWings implements FlyBehavior {
+  fly(): string { return "flies"; }
+}
+
+class NoFly implements FlyBehavior {
+  fly(): string { return "can't fly"; }
+}
+
+class Duck {
+  name: string;
+  behavior: FlyBehavior;
+
+  constructor(name: string, behavior: FlyBehavior) {
+    this.name = name;
+    this.behavior = behavior;
+  }
+
+  // >>> اكتب perform(): اسم البطة، وبعده رد السلوك اللي معاها
+  perform(): string {
+    return `${this.name}: ${this.behavior.fly()}`;
+  }
+  // <<<
+}
+@@
+const mallard = new Duck("Mallard", new FlyWithWings());
+const rubber = new Duck("Rubber", new NoFly());
+console.log(mallard.perform());
+console.log(rubber.perform());
+
+=== composition-over-inheritance#2 java
+interface FlyBehavior {
+    String fly();
+}
+
+class FlyWithWings implements FlyBehavior {
+    @Override public String fly() { return "flies"; }
+}
+
+class NoFly implements FlyBehavior {
+    @Override public String fly() { return "can't fly"; }
+}
+
+class Duck {
+    String name;
+    FlyBehavior behavior;
+
+    Duck(String name, FlyBehavior behavior) {
+        this.name = name;
+        this.behavior = behavior;
+    }
+
+    // >>> اكتب perform(): اسم البطة، وبعده رد السلوك اللي معاها
+    String perform() {
+        return this.name + ": " + this.behavior.fly();
+    }
+    // <<<
+}
+@@
+Duck mallard = new Duck("Mallard", new FlyWithWings());
+Duck rubber = new Duck("Rubber", new NoFly());
+System.out.println(mallard.perform());
+System.out.println(rubber.perform());
+
+=== composition-over-inheritance#2 cs
+interface IFlyBehavior
+{
+    string Fly();
+}
+
+class FlyWithWings : IFlyBehavior
+{
+    public string Fly() { return "flies"; }
+}
+
+class NoFly : IFlyBehavior
+{
+    public string Fly() { return "can't fly"; }
+}
+
+class Duck
+{
+    public string Name;
+    public IFlyBehavior Behavior;
+
+    public Duck(string name, IFlyBehavior behavior)
+    {
+        this.Name = name;
+        this.Behavior = behavior;
+    }
+
+    // >>> اكتب perform(): اسم البطة، وبعده رد السلوك اللي معاها
+    public string Perform()
+    {
+        return this.Name + ": " + this.Behavior.Fly();
+    }
+    // <<<
+}
+@@
+Duck mallard = new Duck("Mallard", new FlyWithWings());
+Duck rubber = new Duck("Rubber", new NoFly());
+Console.WriteLine(mallard.Perform());
+Console.WriteLine(rubber.Perform());
+
+=== composition-over-inheritance#2 cpp
+class FlyBehavior {
+public:
+    virtual ~FlyBehavior() = default;
+    virtual std::string fly() const = 0;
+};
+
+class FlyWithWings : public FlyBehavior {
+public:
+    std::string fly() const override { return "flies"; }
+};
+
+class NoFly : public FlyBehavior {
+public:
+    std::string fly() const override { return "can't fly"; }
+};
+
+class Duck {
+public:
+    std::string name;
+    std::shared_ptr<FlyBehavior> behavior;
+
+    Duck(std::string name, std::shared_ptr<FlyBehavior> behavior)
+        : name(name), behavior(behavior) {}
+
+    // >>> اكتب perform(): اسم البطة، وبعده رد السلوك اللي معاها
+    std::string perform() const {
+        return this->name + ": " + this->behavior->fly();
+    }
+    // <<<
+};
+@@
+Duck mallard("Mallard", std::make_shared<FlyWithWings>());
+Duck rubber("Rubber", std::make_shared<NoFly>());
+std::cout << mallard.perform() << "\n";
+std::cout << rubber.perform() << "\n";
+
+=== composition-over-inheritance#3 php
+interface FlyBehavior {
+    public function fly(): string;
+}
+
+class FlyWithWings implements FlyBehavior {
+    public function fly(): string { return "flies"; }
+}
+
+class NoFly implements FlyBehavior {
+    public function fly(): string { return "can't fly"; }
+}
+
+class Duck {
+    public function __construct(public string $name, public FlyBehavior $behavior) {}
+
+    // >>> اكتب set_behavior(behavior): بتبدّل السلوك اللي مع البطة
+    public function setBehavior(FlyBehavior $behavior): void {
+        $this->behavior = $behavior;
+    }
+    // <<<
+
+    public function perform(): string {
+        return "{$this->name}: {$this->behavior->fly()}";
+    }
+}
+@@
+$rubber = new Duck("Rubber", new NoFly());
+echo $rubber->perform(), PHP_EOL;
+$rubber->setBehavior(new FlyWithWings());
+echo $rubber->perform(), PHP_EOL;
+
+=== composition-over-inheritance#3 python
+from abc import ABC, abstractmethod
+
+
+class FlyBehavior(ABC):
+    @abstractmethod
+    def fly(self): ...
+
+
+class FlyWithWings(FlyBehavior):
+    def fly(self):
+        return "flies"
+
+
+class NoFly(FlyBehavior):
+    def fly(self):
+        return "can't fly"
+
+
+class Duck:
+    def __init__(self, name, behavior):
+        self.name = name
+        self.behavior = behavior
+
+    # >>> اكتب set_behavior(behavior): بتبدّل السلوك اللي مع البطة
+    def set_behavior(self, behavior):
+        self.behavior = behavior
+    # <<<
+
+    def perform(self):
+        return f"{self.name}: {self.behavior.fly()}"
+@@
+rubber = Duck("Rubber", NoFly())
+print(rubber.perform())
+rubber.set_behavior(FlyWithWings())
+print(rubber.perform())
+
+=== composition-over-inheritance#3 js
+// العقد بالاتفاق: كل سلوك طيران فيه fly()
+
+class FlyWithWings {
+  fly() { return "flies"; }
+}
+
+class NoFly {
+  fly() { return "can't fly"; }
+}
+
+class Duck {
+  constructor(name, behavior) {
+    this.name = name;
+    this.behavior = behavior;
+  }
+
+  // >>> اكتب set_behavior(behavior): بتبدّل السلوك اللي مع البطة
+  setBehavior(behavior) {
+    this.behavior = behavior;
+  }
+  // <<<
+
+  perform() {
+    return `${this.name}: ${this.behavior.fly()}`;
+  }
+}
+@@
+const rubber = new Duck("Rubber", new NoFly());
+console.log(rubber.perform());
+rubber.setBehavior(new FlyWithWings());
+console.log(rubber.perform());
+
+=== composition-over-inheritance#3 ts
+interface FlyBehavior {
+  fly(): string;
+}
+
+class FlyWithWings implements FlyBehavior {
+  fly(): string { return "flies"; }
+}
+
+class NoFly implements FlyBehavior {
+  fly(): string { return "can't fly"; }
+}
+
+class Duck {
+  name: string;
+  behavior: FlyBehavior;
+
+  constructor(name: string, behavior: FlyBehavior) {
+    this.name = name;
+    this.behavior = behavior;
+  }
+
+  // >>> اكتب set_behavior(behavior): بتبدّل السلوك اللي مع البطة
+  setBehavior(behavior: FlyBehavior): void {
+    this.behavior = behavior;
+  }
+  // <<<
+
+  perform(): string {
+    return `${this.name}: ${this.behavior.fly()}`;
+  }
+}
+@@
+const rubber = new Duck("Rubber", new NoFly());
+console.log(rubber.perform());
+rubber.setBehavior(new FlyWithWings());
+console.log(rubber.perform());
+
+=== composition-over-inheritance#3 java
+interface FlyBehavior {
+    String fly();
+}
+
+class FlyWithWings implements FlyBehavior {
+    @Override public String fly() { return "flies"; }
+}
+
+class NoFly implements FlyBehavior {
+    @Override public String fly() { return "can't fly"; }
+}
+
+class Duck {
+    String name;
+    FlyBehavior behavior;
+
+    Duck(String name, FlyBehavior behavior) {
+        this.name = name;
+        this.behavior = behavior;
+    }
+
+    // >>> اكتب set_behavior(behavior): بتبدّل السلوك اللي مع البطة
+    void setBehavior(FlyBehavior behavior) {
+        this.behavior = behavior;
+    }
+    // <<<
+
+    String perform() {
+        return this.name + ": " + this.behavior.fly();
+    }
+}
+@@
+Duck rubber = new Duck("Rubber", new NoFly());
+System.out.println(rubber.perform());
+rubber.setBehavior(new FlyWithWings());
+System.out.println(rubber.perform());
+
+=== composition-over-inheritance#3 cs
+interface IFlyBehavior
+{
+    string Fly();
+}
+
+class FlyWithWings : IFlyBehavior
+{
+    public string Fly() { return "flies"; }
+}
+
+class NoFly : IFlyBehavior
+{
+    public string Fly() { return "can't fly"; }
+}
+
+class Duck
+{
+    public string Name;
+    public IFlyBehavior Behavior;
+
+    public Duck(string name, IFlyBehavior behavior)
+    {
+        this.Name = name;
+        this.Behavior = behavior;
+    }
+
+    // >>> اكتب set_behavior(behavior): بتبدّل السلوك اللي مع البطة
+    public void SetBehavior(IFlyBehavior behavior)
+    {
+        this.Behavior = behavior;
+    }
+    // <<<
+
+    public string Perform()
+    {
+        return this.Name + ": " + this.Behavior.Fly();
+    }
+}
+@@
+Duck rubber = new Duck("Rubber", new NoFly());
+Console.WriteLine(rubber.Perform());
+rubber.SetBehavior(new FlyWithWings());
+Console.WriteLine(rubber.Perform());
+
+=== composition-over-inheritance#3 cpp
+class FlyBehavior {
+public:
+    virtual ~FlyBehavior() = default;
+    virtual std::string fly() const = 0;
+};
+
+class FlyWithWings : public FlyBehavior {
+public:
+    std::string fly() const override { return "flies"; }
+};
+
+class NoFly : public FlyBehavior {
+public:
+    std::string fly() const override { return "can't fly"; }
+};
+
+class Duck {
+public:
+    std::string name;
+    std::shared_ptr<FlyBehavior> behavior;
+
+    Duck(std::string name, std::shared_ptr<FlyBehavior> behavior)
+        : name(name), behavior(behavior) {}
+
+    // >>> اكتب set_behavior(behavior): بتبدّل السلوك اللي مع البطة
+    void setBehavior(const std::shared_ptr<FlyBehavior>& behavior) {
+        this->behavior = behavior;
+    }
+    // <<<
+
+    std::string perform() const {
+        return this->name + ": " + this->behavior->fly();
+    }
+};
+@@
+Duck rubber("Rubber", std::make_shared<NoFly>());
+std::cout << rubber.perform() << "\n";
+rubber.setBehavior(std::make_shared<FlyWithWings>());
+std::cout << rubber.perform() << "\n";

@@ -7,3 +7,4 @@ site/_*.html
 .idea/
 .DS_Store
 Thumbs.db
+preview/

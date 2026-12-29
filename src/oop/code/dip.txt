@@ -1,0 +1,1313 @@
+=== dip php
+<?php
+interface Switchable {
+    public function turnOn(): string;
+
+    public function turnOff(): string;
+}
+
+class Bulb implements Switchable {
+    public function turnOn(): string { return "Bulb is on"; }
+
+    public function turnOff(): string { return "Bulb is off"; }
+}
+
+class Fan implements Switchable {
+    public function turnOn(): string { return "Fan is spinning"; }
+
+    public function turnOff(): string { return "Fan stopped"; }
+}
+
+// يعرف Switchable بس، لا مصباح ولا مروحة
+class LightSwitch {
+    private Switchable $device;
+    private bool $on;
+
+    public function __construct(Switchable $device) {
+        $this->device = $device;
+        $this->on = false;
+    }
+
+    public function press(): string {
+        $this->on = !$this->on;
+        if ($this->on) {
+            return $this->device->turnOn();
+        }
+        return $this->device->turnOff();
+    }
+}
+
+$lamp = new LightSwitch(new Bulb());
+$fan = new LightSwitch(new Fan());
+echo $lamp->press(), PHP_EOL;
+echo $lamp->press(), PHP_EOL;
+echo $fan->press(), PHP_EOL;
+
+=== dip python
+from abc import ABC, abstractmethod
+
+
+class Switchable(ABC):
+    @abstractmethod
+    def turn_on(self): ...
+
+    @abstractmethod
+    def turn_off(self): ...
+
+
+class Bulb(Switchable):
+    def turn_on(self):
+        return "Bulb is on"
+
+    def turn_off(self):
+        return "Bulb is off"
+
+
+class Fan(Switchable):
+    def turn_on(self):
+        return "Fan is spinning"
+
+    def turn_off(self):
+        return "Fan stopped"
+
+
+# يعرف Switchable بس، لا مصباح ولا مروحة
+class LightSwitch:
+    def __init__(self, device):
+        self.__device = device
+        self.__on = False
+
+    def press(self):
+        self.__on = not self.__on
+        if self.__on:
+            return self.__device.turn_on()
+        return self.__device.turn_off()
+
+
+lamp = LightSwitch(Bulb())
+fan = LightSwitch(Fan())
+print(lamp.press())
+print(lamp.press())
+print(fan.press())
+
+=== dip js
+class Bulb {
+  turnOn() { return "Bulb is on"; }
+
+  turnOff() { return "Bulb is off"; }
+}
+
+class Fan {
+  turnOn() { return "Fan is spinning"; }
+
+  turnOff() { return "Fan stopped"; }
+}
+
+// يعرف Switchable بس، لا مصباح ولا مروحة
+class LightSwitch {
+  #device;
+  #on;
+
+  constructor(device) {
+    this.#device = device;
+    this.#on = false;
+  }
+
+  press() {
+    this.#on = !this.#on;
+    if (this.#on) {
+      return this.#device.turnOn();
+    }
+    return this.#device.turnOff();
+  }
+}
+
+const lamp = new LightSwitch(new Bulb());
+const fan = new LightSwitch(new Fan());
+console.log(lamp.press());
+console.log(lamp.press());
+console.log(fan.press());
+
+=== dip ts
+interface Switchable {
+  turnOn(): string;
+
+  turnOff(): string;
+}
+
+class Bulb implements Switchable {
+  turnOn(): string { return "Bulb is on"; }
+
+  turnOff(): string { return "Bulb is off"; }
+}
+
+class Fan implements Switchable {
+  turnOn(): string { return "Fan is spinning"; }
+
+  turnOff(): string { return "Fan stopped"; }
+}
+
+// يعرف Switchable بس، لا مصباح ولا مروحة
+class LightSwitch {
+  private device: Switchable;
+  private on: boolean;
+
+  constructor(device: Switchable) {
+    this.device = device;
+    this.on = false;
+  }
+
+  press(): string {
+    this.on = !this.on;
+    if (this.on) {
+      return this.device.turnOn();
+    }
+    return this.device.turnOff();
+  }
+}
+
+const lamp = new LightSwitch(new Bulb());
+const fan = new LightSwitch(new Fan());
+console.log(lamp.press());
+console.log(lamp.press());
+console.log(fan.press());
+
+=== dip java
+public class Main {
+    public static void main(String[] args) {
+        LightSwitch lamp = new LightSwitch(new Bulb());
+        LightSwitch fan = new LightSwitch(new Fan());
+        System.out.println(lamp.press());
+        System.out.println(lamp.press());
+        System.out.println(fan.press());
+    }
+}
+
+interface Switchable {
+    String turnOn();
+
+    String turnOff();
+}
+
+class Bulb implements Switchable {
+    @Override public String turnOn() { return "Bulb is on"; }
+
+    @Override public String turnOff() { return "Bulb is off"; }
+}
+
+class Fan implements Switchable {
+    @Override public String turnOn() { return "Fan is spinning"; }
+
+    @Override public String turnOff() { return "Fan stopped"; }
+}
+
+// يعرف Switchable بس، لا مصباح ولا مروحة
+class LightSwitch {
+    private Switchable device;
+    private boolean on;
+
+    LightSwitch(Switchable device) {
+        this.device = device;
+        this.on = false;
+    }
+
+    String press() {
+        this.on = !this.on;
+        if (this.on) {
+            return this.device.turnOn();
+        }
+        return this.device.turnOff();
+    }
+}
+
+=== dip cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        LightSwitch lamp = new LightSwitch(new Bulb());
+        LightSwitch fan = new LightSwitch(new Fan());
+        Console.WriteLine(lamp.Press());
+        Console.WriteLine(lamp.Press());
+        Console.WriteLine(fan.Press());
+    }
+}
+
+interface ISwitchable
+{
+    string TurnOn();
+
+    string TurnOff();
+}
+
+class Bulb : ISwitchable
+{
+    public string TurnOn() { return "Bulb is on"; }
+
+    public string TurnOff() { return "Bulb is off"; }
+}
+
+class Fan : ISwitchable
+{
+    public string TurnOn() { return "Fan is spinning"; }
+
+    public string TurnOff() { return "Fan stopped"; }
+}
+
+// يعرف Switchable بس، لا مصباح ولا مروحة
+class LightSwitch
+{
+    private ISwitchable device;
+    private bool on;
+
+    public LightSwitch(ISwitchable device)
+    {
+        this.device = device;
+        this.on = false;
+    }
+
+    public string Press()
+    {
+        this.on = !this.on;
+        if (this.on)
+        {
+            return this.device.TurnOn();
+        }
+        return this.device.TurnOff();
+    }
+}
+
+=== dip cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class Switchable {
+public:
+    virtual ~Switchable() = default;
+    virtual std::string turnOn() const = 0;
+
+    virtual std::string turnOff() const = 0;
+};
+
+class Bulb : public Switchable {
+public:
+    std::string turnOn() const override { return "Bulb is on"; }
+
+    std::string turnOff() const override { return "Bulb is off"; }
+};
+
+class Fan : public Switchable {
+public:
+    std::string turnOn() const override { return "Fan is spinning"; }
+
+    std::string turnOff() const override { return "Fan stopped"; }
+};
+
+// يعرف Switchable بس، لا مصباح ولا مروحة
+class LightSwitch {
+    std::shared_ptr<Switchable> device;
+    bool on;
+
+public:
+    explicit LightSwitch(std::shared_ptr<Switchable> device) : device(device), on(false) {}
+
+    std::string press() {
+        this->on = !this->on;
+        if (this->on) {
+            return this->device->turnOn();
+        }
+        return this->device->turnOff();
+    }
+};
+
+int main() {
+    LightSwitch lamp(std::make_shared<Bulb>());
+    LightSwitch fan(std::make_shared<Fan>());
+    std::cout << lamp.press() << "\n";
+    std::cout << lamp.press() << "\n";
+    std::cout << fan.press() << "\n";
+}
+
+=== dip~ch php
+<?php
+interface Switchable {
+    public function turnOn(): string;
+}
+
+class Bulb implements Switchable {
+    public function turnOn(): string { return "Bulb is on"; }
+}
+
+class Fan implements Switchable {
+    public function turnOn(): string { return "Fan is spinning"; }
+}
+
+class LightSwitch {
+    public function __construct(private Switchable $device) {}
+
+    public function press(): string {
+        return $this->device->turnOn();
+    }
+}
+
+// >>> اكتب Meter: جهاز بياخد جهاز تاني، و turn_on بتشغّله وتزوّد قبل ردّه: [metered]
+class Meter implements Switchable {
+    public function __construct(private Switchable $device) {}
+
+    public function turnOn(): string { return "[metered] {$this->device->turnOn()}"; }
+}
+// <<<
+
+$lamp = new LightSwitch(new Bulb());
+$fan = new LightSwitch(new Meter(new Fan()));
+echo $lamp->press(), PHP_EOL;
+echo $fan->press(), PHP_EOL;
+
+=== dip~ch python
+from abc import ABC, abstractmethod
+
+
+class Switchable(ABC):
+    @abstractmethod
+    def turn_on(self): ...
+
+
+class Bulb(Switchable):
+    def turn_on(self):
+        return "Bulb is on"
+
+
+class Fan(Switchable):
+    def turn_on(self):
+        return "Fan is spinning"
+
+
+class LightSwitch:
+    def __init__(self, device):
+        self.__device = device
+
+    def press(self):
+        return self.__device.turn_on()
+
+
+# >>> اكتب Meter: جهاز بياخد جهاز تاني، و turn_on بتشغّله وتزوّد قبل ردّه: [metered]
+class Meter(Switchable):
+    def __init__(self, device):
+        self.__device = device
+
+    def turn_on(self):
+        return f"[metered] {self.__device.turn_on()}"
+# <<<
+
+
+lamp = LightSwitch(Bulb())
+fan = LightSwitch(Meter(Fan()))
+print(lamp.press())
+print(fan.press())
+
+=== dip~ch js
+class Bulb {
+  turnOn() { return "Bulb is on"; }
+}
+
+class Fan {
+  turnOn() { return "Fan is spinning"; }
+}
+
+class LightSwitch {
+  #device;
+
+  constructor(device) {
+    this.#device = device;
+  }
+
+  press() {
+    return this.#device.turnOn();
+  }
+}
+
+// >>> اكتب Meter: جهاز بياخد جهاز تاني، و turn_on بتشغّله وتزوّد قبل ردّه: [metered]
+class Meter {
+  #device;
+
+  constructor(device) {
+    this.#device = device;
+  }
+
+  turnOn() { return `[metered] ${this.#device.turnOn()}`; }
+}
+// <<<
+
+const lamp = new LightSwitch(new Bulb());
+const fan = new LightSwitch(new Meter(new Fan()));
+console.log(lamp.press());
+console.log(fan.press());
+
+=== dip~ch ts
+interface Switchable {
+  turnOn(): string;
+}
+
+class Bulb implements Switchable {
+  turnOn(): string { return "Bulb is on"; }
+}
+
+class Fan implements Switchable {
+  turnOn(): string { return "Fan is spinning"; }
+}
+
+class LightSwitch {
+  private device: Switchable;
+
+  constructor(device: Switchable) {
+    this.device = device;
+  }
+
+  press(): string {
+    return this.device.turnOn();
+  }
+}
+
+// >>> اكتب Meter: جهاز بياخد جهاز تاني، و turn_on بتشغّله وتزوّد قبل ردّه: [metered]
+class Meter implements Switchable {
+  private device: Switchable;
+
+  constructor(device: Switchable) {
+    this.device = device;
+  }
+
+  turnOn(): string { return `[metered] ${this.device.turnOn()}`; }
+}
+// <<<
+
+const lamp = new LightSwitch(new Bulb());
+const fan = new LightSwitch(new Meter(new Fan()));
+console.log(lamp.press());
+console.log(fan.press());
+
+=== dip~ch java
+public class Main {
+    public static void main(String[] args) {
+        LightSwitch lamp = new LightSwitch(new Bulb());
+        LightSwitch fan = new LightSwitch(new Meter(new Fan()));
+        System.out.println(lamp.press());
+        System.out.println(fan.press());
+    }
+}
+
+interface Switchable {
+    String turnOn();
+}
+
+class Bulb implements Switchable {
+    @Override public String turnOn() { return "Bulb is on"; }
+}
+
+class Fan implements Switchable {
+    @Override public String turnOn() { return "Fan is spinning"; }
+}
+
+class LightSwitch {
+    private Switchable device;
+
+    LightSwitch(Switchable device) {
+        this.device = device;
+    }
+
+    String press() {
+        return this.device.turnOn();
+    }
+}
+
+// >>> اكتب Meter: جهاز بياخد جهاز تاني، و turn_on بتشغّله وتزوّد قبل ردّه: [metered]
+class Meter implements Switchable {
+    private Switchable device;
+
+    Meter(Switchable device) {
+        this.device = device;
+    }
+
+    @Override public String turnOn() { return "[metered] " + this.device.turnOn(); }
+}
+// <<<
+
+=== dip~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        LightSwitch lamp = new LightSwitch(new Bulb());
+        LightSwitch fan = new LightSwitch(new Meter(new Fan()));
+        Console.WriteLine(lamp.Press());
+        Console.WriteLine(fan.Press());
+    }
+}
+
+interface ISwitchable
+{
+    string TurnOn();
+}
+
+class Bulb : ISwitchable
+{
+    public string TurnOn() { return "Bulb is on"; }
+}
+
+class Fan : ISwitchable
+{
+    public string TurnOn() { return "Fan is spinning"; }
+}
+
+class LightSwitch
+{
+    private ISwitchable device;
+
+    public LightSwitch(ISwitchable device)
+    {
+        this.device = device;
+    }
+
+    public string Press()
+    {
+        return this.device.TurnOn();
+    }
+}
+
+// >>> اكتب Meter: جهاز بياخد جهاز تاني، و turn_on بتشغّله وتزوّد قبل ردّه: [metered]
+class Meter : ISwitchable
+{
+    private ISwitchable device;
+
+    public Meter(ISwitchable device)
+    {
+        this.device = device;
+    }
+
+    public string TurnOn() { return "[metered] " + this.device.TurnOn(); }
+}
+// <<<
+
+=== dip~ch cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class Switchable {
+public:
+    virtual ~Switchable() = default;
+    virtual std::string turnOn() const = 0;
+};
+
+class Bulb : public Switchable {
+public:
+    std::string turnOn() const override { return "Bulb is on"; }
+};
+
+class Fan : public Switchable {
+public:
+    std::string turnOn() const override { return "Fan is spinning"; }
+};
+
+class LightSwitch {
+    std::shared_ptr<Switchable> device;
+
+public:
+    explicit LightSwitch(std::shared_ptr<Switchable> device) : device(device) {}
+
+    std::string press() const {
+        return this->device->turnOn();
+    }
+};
+
+// >>> اكتب Meter: جهاز بياخد جهاز تاني، و turn_on بتشغّله وتزوّد قبل ردّه: [metered]
+class Meter : public Switchable {
+    std::shared_ptr<Switchable> device;
+
+public:
+    explicit Meter(std::shared_ptr<Switchable> device) : device(device) {}
+
+    std::string turnOn() const override { return "[metered] " + this->device->turnOn(); }
+};
+// <<<
+
+int main() {
+    LightSwitch lamp(std::make_shared<Bulb>());
+    LightSwitch fan(std::make_shared<Meter>(std::make_shared<Fan>()));
+    std::cout << lamp.press() << "\n";
+    std::cout << fan.press() << "\n";
+}
+
+=== dip#0 php
+class Bulb {
+    public function turnOn(): string {
+        return "Bulb is on";
+    }
+}
+
+class LightSwitch {
+    private Bulb $bulb;
+
+    public function __construct() {
+        $this->bulb = new Bulb();
+    }
+
+    public function press(): string {
+        return $this->bulb->turnOn();
+    }
+}
+@@
+// ركّبنا مفتاح للمروحة
+$fanSwitch = new LightSwitch();
+echo "fan switch: {$fanSwitch->press()}", PHP_EOL;
+
+=== dip#0 python
+class Bulb:
+    def turn_on(self):
+        return "Bulb is on"
+
+
+class LightSwitch:
+    def __init__(self):
+        self.__bulb = Bulb()
+
+    def press(self):
+        return self.__bulb.turn_on()
+@@
+# ركّبنا مفتاح للمروحة
+fan_switch = LightSwitch()
+print("fan switch:", fan_switch.press())
+
+=== dip#0 js
+class Bulb {
+  turnOn() {
+    return "Bulb is on";
+  }
+}
+
+class LightSwitch {
+  #bulb;
+
+  constructor() {
+    this.#bulb = new Bulb();
+  }
+
+  press() {
+    return this.#bulb.turnOn();
+  }
+}
+@@
+// ركّبنا مفتاح للمروحة
+const fanSwitch = new LightSwitch();
+console.log(`fan switch: ${fanSwitch.press()}`);
+
+=== dip#0 ts
+class Bulb {
+  turnOn(): string {
+    return "Bulb is on";
+  }
+}
+
+class LightSwitch {
+  private bulb: Bulb;
+
+  constructor() {
+    this.bulb = new Bulb();
+  }
+
+  press(): string {
+    return this.bulb.turnOn();
+  }
+}
+@@
+// ركّبنا مفتاح للمروحة
+const fanSwitch = new LightSwitch();
+console.log(`fan switch: ${fanSwitch.press()}`);
+
+=== dip#0 java
+class Bulb {
+    String turnOn() {
+        return "Bulb is on";
+    }
+}
+
+class LightSwitch {
+    private Bulb bulb;
+
+    LightSwitch() {
+        this.bulb = new Bulb();
+    }
+
+    String press() {
+        return this.bulb.turnOn();
+    }
+}
+@@
+// ركّبنا مفتاح للمروحة
+LightSwitch fanSwitch = new LightSwitch();
+System.out.println("fan switch: " + fanSwitch.press());
+
+=== dip#0 cs
+class Bulb
+{
+    public string TurnOn()
+    {
+        return "Bulb is on";
+    }
+}
+
+class LightSwitch
+{
+    private Bulb bulb;
+
+    public LightSwitch()
+    {
+        this.bulb = new Bulb();
+    }
+
+    public string Press()
+    {
+        return this.bulb.TurnOn();
+    }
+}
+@@
+// ركّبنا مفتاح للمروحة
+LightSwitch fanSwitch = new LightSwitch();
+Console.WriteLine("fan switch: " + fanSwitch.Press());
+
+=== dip#0 cpp
+class Bulb {
+public:
+    std::string turnOn() const {
+        return "Bulb is on";
+    }
+};
+
+class LightSwitch {
+    Bulb bulb;
+
+public:
+    LightSwitch() : bulb() {}
+
+    std::string press() const {
+        return this->bulb.turnOn();
+    }
+};
+@@
+// ركّبنا مفتاح للمروحة
+LightSwitch fanSwitch;
+std::cout << "fan switch: " << fanSwitch.press() << "\n";
+
+=== dip#1 php
+interface Switchable {
+    public function turnOn(): string;
+}
+
+// >>> اكتب Bulb: بينفّذ Switchable، و turn_on بترجّع: Bulb is on
+class Bulb implements Switchable {
+    public function turnOn(): string { return "Bulb is on"; }
+}
+// <<<
+@@
+$bulb = new Bulb();
+echo $bulb->turnOn(), PHP_EOL;
+
+=== dip#1 python
+from abc import ABC, abstractmethod
+
+
+class Switchable(ABC):
+    @abstractmethod
+    def turn_on(self): ...
+
+
+# >>> اكتب Bulb: بينفّذ Switchable، و turn_on بترجّع: Bulb is on
+class Bulb(Switchable):
+    def turn_on(self):
+        return "Bulb is on"
+# <<<
+@@
+bulb = Bulb()
+print(bulb.turn_on())
+
+=== dip#1 js
+// >>> اكتب Bulb: بينفّذ Switchable، و turn_on بترجّع: Bulb is on
+class Bulb {
+  turnOn() { return "Bulb is on"; }
+}
+// <<<
+@@
+const bulb = new Bulb();
+console.log(bulb.turnOn());
+
+=== dip#1 ts
+interface Switchable {
+  turnOn(): string;
+}
+
+// >>> اكتب Bulb: بينفّذ Switchable، و turn_on بترجّع: Bulb is on
+class Bulb implements Switchable {
+  turnOn(): string { return "Bulb is on"; }
+}
+// <<<
+@@
+const bulb = new Bulb();
+console.log(bulb.turnOn());
+
+=== dip#1 java
+interface Switchable {
+    String turnOn();
+}
+
+// >>> اكتب Bulb: بينفّذ Switchable، و turn_on بترجّع: Bulb is on
+class Bulb implements Switchable {
+    @Override public String turnOn() { return "Bulb is on"; }
+}
+// <<<
+@@
+Bulb bulb = new Bulb();
+System.out.println(bulb.turnOn());
+
+=== dip#1 cs
+interface ISwitchable
+{
+    string TurnOn();
+}
+
+// >>> اكتب Bulb: بينفّذ Switchable، و turn_on بترجّع: Bulb is on
+class Bulb : ISwitchable
+{
+    public string TurnOn() { return "Bulb is on"; }
+}
+// <<<
+@@
+Bulb bulb = new Bulb();
+Console.WriteLine(bulb.TurnOn());
+
+=== dip#1 cpp
+class Switchable {
+public:
+    virtual ~Switchable() = default;
+    virtual std::string turnOn() const = 0;
+};
+
+// >>> اكتب Bulb: بينفّذ Switchable، و turn_on بترجّع: Bulb is on
+class Bulb : public Switchable {
+public:
+    std::string turnOn() const override { return "Bulb is on"; }
+};
+// <<<
+@@
+Bulb bulb;
+std::cout << bulb.turnOn() << "\n";
+
+=== dip#2 php
+interface Switchable {
+    public function turnOn(): string;
+}
+
+class Bulb implements Switchable {
+    public function turnOn(): string { return "Bulb is on"; }
+}
+
+class LightSwitch {
+    public function __construct(private Switchable $device) {}
+
+    // >>> اكتب press(): بتشغّل الجهاز اللي وصلك، وبترجّع ردّه
+    public function press(): string {
+        return $this->device->turnOn();
+    }
+    // <<<
+}
+@@
+$lamp = new LightSwitch(new Bulb());
+echo $lamp->press(), PHP_EOL;
+
+=== dip#2 python
+from abc import ABC, abstractmethod
+
+
+class Switchable(ABC):
+    @abstractmethod
+    def turn_on(self): ...
+
+
+class Bulb(Switchable):
+    def turn_on(self):
+        return "Bulb is on"
+
+
+class LightSwitch:
+    def __init__(self, device):
+        self.__device = device
+
+    # >>> اكتب press(): بتشغّل الجهاز اللي وصلك، وبترجّع ردّه
+    def press(self):
+        return self.__device.turn_on()
+    # <<<
+@@
+lamp = LightSwitch(Bulb())
+print(lamp.press())
+
+=== dip#2 js
+class Bulb {
+  turnOn() { return "Bulb is on"; }
+}
+
+class LightSwitch {
+  #device;
+
+  constructor(device) {
+    this.#device = device;
+  }
+
+  // >>> اكتب press(): بتشغّل الجهاز اللي وصلك، وبترجّع ردّه
+  press() {
+    return this.#device.turnOn();
+  }
+  // <<<
+}
+@@
+const lamp = new LightSwitch(new Bulb());
+console.log(lamp.press());
+
+=== dip#2 ts
+interface Switchable {
+  turnOn(): string;
+}
+
+class Bulb implements Switchable {
+  turnOn(): string { return "Bulb is on"; }
+}
+
+class LightSwitch {
+  private device: Switchable;
+
+  constructor(device: Switchable) {
+    this.device = device;
+  }
+
+  // >>> اكتب press(): بتشغّل الجهاز اللي وصلك، وبترجّع ردّه
+  press(): string {
+    return this.device.turnOn();
+  }
+  // <<<
+}
+@@
+const lamp = new LightSwitch(new Bulb());
+console.log(lamp.press());
+
+=== dip#2 java
+interface Switchable {
+    String turnOn();
+}
+
+class Bulb implements Switchable {
+    @Override public String turnOn() { return "Bulb is on"; }
+}
+
+class LightSwitch {
+    private Switchable device;
+
+    LightSwitch(Switchable device) {
+        this.device = device;
+    }
+
+    // >>> اكتب press(): بتشغّل الجهاز اللي وصلك، وبترجّع ردّه
+    String press() {
+        return this.device.turnOn();
+    }
+    // <<<
+}
+@@
+LightSwitch lamp = new LightSwitch(new Bulb());
+System.out.println(lamp.press());
+
+=== dip#2 cs
+interface ISwitchable
+{
+    string TurnOn();
+}
+
+class Bulb : ISwitchable
+{
+    public string TurnOn() { return "Bulb is on"; }
+}
+
+class LightSwitch
+{
+    private ISwitchable device;
+
+    public LightSwitch(ISwitchable device)
+    {
+        this.device = device;
+    }
+
+    // >>> اكتب press(): بتشغّل الجهاز اللي وصلك، وبترجّع ردّه
+    public string Press()
+    {
+        return this.device.TurnOn();
+    }
+    // <<<
+}
+@@
+LightSwitch lamp = new LightSwitch(new Bulb());
+Console.WriteLine(lamp.Press());
+
+=== dip#2 cpp
+class Switchable {
+public:
+    virtual ~Switchable() = default;
+    virtual std::string turnOn() const = 0;
+};
+
+class Bulb : public Switchable {
+public:
+    std::string turnOn() const override { return "Bulb is on"; }
+};
+
+class LightSwitch {
+    std::shared_ptr<Switchable> device;
+
+public:
+    explicit LightSwitch(std::shared_ptr<Switchable> device) : device(device) {}
+
+    // >>> اكتب press(): بتشغّل الجهاز اللي وصلك، وبترجّع ردّه
+    std::string press() const {
+        return this->device->turnOn();
+    }
+    // <<<
+};
+@@
+LightSwitch lamp(std::make_shared<Bulb>());
+std::cout << lamp.press() << "\n";
+
+=== dip#3 php
+interface Switchable {
+    public function turnOn(): string;
+}
+
+class Bulb implements Switchable {
+    public function turnOn(): string { return "Bulb is on"; }
+}
+
+class LightSwitch {
+    public function __construct(private Switchable $device) {}
+
+    public function press(): string {
+        return $this->device->turnOn();
+    }
+}
+
+// >>> اكتب Fan: بينفّذ Switchable، و turn_on بترجّع: Fan is spinning
+class Fan implements Switchable {
+    public function turnOn(): string { return "Fan is spinning"; }
+}
+// <<<
+@@
+$lamp = new LightSwitch(new Bulb());
+$fan = new LightSwitch(new Fan());
+echo $lamp->press(), PHP_EOL;
+echo $fan->press(), PHP_EOL;
+
+=== dip#3 python
+from abc import ABC, abstractmethod
+
+
+class Switchable(ABC):
+    @abstractmethod
+    def turn_on(self): ...
+
+
+class Bulb(Switchable):
+    def turn_on(self):
+        return "Bulb is on"
+
+
+class LightSwitch:
+    def __init__(self, device):
+        self.__device = device
+
+    def press(self):
+        return self.__device.turn_on()
+
+
+# >>> اكتب Fan: بينفّذ Switchable، و turn_on بترجّع: Fan is spinning
+class Fan(Switchable):
+    def turn_on(self):
+        return "Fan is spinning"
+# <<<
+@@
+lamp = LightSwitch(Bulb())
+fan = LightSwitch(Fan())
+print(lamp.press())
+print(fan.press())
+
+=== dip#3 js
+class Bulb {
+  turnOn() { return "Bulb is on"; }
+}
+
+class LightSwitch {
+  #device;
+
+  constructor(device) {
+    this.#device = device;
+  }
+
+  press() {
+    return this.#device.turnOn();
+  }
+}
+
+// >>> اكتب Fan: بينفّذ Switchable، و turn_on بترجّع: Fan is spinning
+class Fan {
+  turnOn() { return "Fan is spinning"; }
+}
+// <<<
+@@
+const lamp = new LightSwitch(new Bulb());
+const fan = new LightSwitch(new Fan());
+console.log(lamp.press());
+console.log(fan.press());
+
+=== dip#3 ts
+interface Switchable {
+  turnOn(): string;
+}
+
+class Bulb implements Switchable {
+  turnOn(): string { return "Bulb is on"; }
+}
+
+class LightSwitch {
+  private device: Switchable;
+
+  constructor(device: Switchable) {
+    this.device = device;
+  }
+
+  press(): string {
+    return this.device.turnOn();
+  }
+}
+
+// >>> اكتب Fan: بينفّذ Switchable، و turn_on بترجّع: Fan is spinning
+class Fan implements Switchable {
+  turnOn(): string { return "Fan is spinning"; }
+}
+// <<<
+@@
+const lamp = new LightSwitch(new Bulb());
+const fan = new LightSwitch(new Fan());
+console.log(lamp.press());
+console.log(fan.press());
+
+=== dip#3 java
+interface Switchable {
+    String turnOn();
+}
+
+class Bulb implements Switchable {
+    @Override public String turnOn() { return "Bulb is on"; }
+}
+
+class LightSwitch {
+    private Switchable device;
+
+    LightSwitch(Switchable device) {
+        this.device = device;
+    }
+
+    String press() {
+        return this.device.turnOn();
+    }
+}
+
+// >>> اكتب Fan: بينفّذ Switchable، و turn_on بترجّع: Fan is spinning
+class Fan implements Switchable {
+    @Override public String turnOn() { return "Fan is spinning"; }
+}
+// <<<
+@@
+LightSwitch lamp = new LightSwitch(new Bulb());
+LightSwitch fan = new LightSwitch(new Fan());
+System.out.println(lamp.press());
+System.out.println(fan.press());
+
+=== dip#3 cs
+interface ISwitchable
+{
+    string TurnOn();
+}
+
+class Bulb : ISwitchable
+{
+    public string TurnOn() { return "Bulb is on"; }
+}
+
+class LightSwitch
+{
+    private ISwitchable device;
+
+    public LightSwitch(ISwitchable device)
+    {
+        this.device = device;
+    }
+
+    public string Press()
+    {
+        return this.device.TurnOn();
+    }
+}
+
+// >>> اكتب Fan: بينفّذ Switchable، و turn_on بترجّع: Fan is spinning
+class Fan : ISwitchable
+{
+    public string TurnOn() { return "Fan is spinning"; }
+}
+// <<<
+@@
+LightSwitch lamp = new LightSwitch(new Bulb());
+LightSwitch fan = new LightSwitch(new Fan());
+Console.WriteLine(lamp.Press());
+Console.WriteLine(fan.Press());
+
+=== dip#3 cpp
+class Switchable {
+public:
+    virtual ~Switchable() = default;
+    virtual std::string turnOn() const = 0;
+};
+
+class Bulb : public Switchable {
+public:
+    std::string turnOn() const override { return "Bulb is on"; }
+};
+
+class LightSwitch {
+    std::shared_ptr<Switchable> device;
+
+public:
+    explicit LightSwitch(std::shared_ptr<Switchable> device) : device(device) {}
+
+    std::string press() const {
+        return this->device->turnOn();
+    }
+};
+
+// >>> اكتب Fan: بينفّذ Switchable، و turn_on بترجّع: Fan is spinning
+class Fan : public Switchable {
+public:
+    std::string turnOn() const override { return "Fan is spinning"; }
+};
+// <<<
+@@
+LightSwitch lamp(std::make_shared<Bulb>());
+LightSwitch fan(std::make_shared<Fan>());
+std::cout << lamp.press() << "\n";
+std::cout << fan.press() << "\n";

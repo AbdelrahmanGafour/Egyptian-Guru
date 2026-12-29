@@ -1,0 +1,1232 @@
+=== attributes-methods php
+<?php
+class Product {
+    public function __construct(public string $name, public int $price, public int $stock) {}
+
+    // بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+    public function sell(int $qty): bool {
+        if ($qty > $this->stock) {
+            return false;
+        }
+        $this->stock -= $qty;
+        return true;
+    }
+
+    // بتقرا الحالة من غير ما تغيّرها
+    public function label(): string {
+        return "{$this->name}: {$this->price} EGP, {$this->stock} left";
+    }
+}
+
+$laptop = new Product("Laptop", 18000, 10);
+echo $laptop->sell(3) ? "sold" : "not enough stock", PHP_EOL;
+echo $laptop->label(), PHP_EOL;
+echo $laptop->sell(20) ? "sold" : "not enough stock", PHP_EOL;
+echo $laptop->label(), PHP_EOL;
+
+=== attributes-methods python
+class Product:
+    def __init__(self, name, price, stock):
+        self.name = name
+        self.price = price
+        self.stock = stock
+
+    # بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+    def sell(self, qty):
+        if qty > self.stock:
+            return False
+        self.stock -= qty
+        return True
+
+    # بتقرا الحالة من غير ما تغيّرها
+    def label(self):
+        return f"{self.name}: {self.price} EGP, {self.stock} left"
+
+
+laptop = Product("Laptop", 18000, 10)
+print("sold" if laptop.sell(3) else "not enough stock")
+print(laptop.label())
+print("sold" if laptop.sell(20) else "not enough stock")
+print(laptop.label())
+
+=== attributes-methods js
+class Product {
+  constructor(name, price, stock) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+
+  // بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+  sell(qty) {
+    if (qty > this.stock) {
+      return false;
+    }
+    this.stock -= qty;
+    return true;
+  }
+
+  // بتقرا الحالة من غير ما تغيّرها
+  label() {
+    return `${this.name}: ${this.price} EGP, ${this.stock} left`;
+  }
+}
+
+const laptop = new Product("Laptop", 18000, 10);
+console.log(laptop.sell(3) ? "sold" : "not enough stock");
+console.log(laptop.label());
+console.log(laptop.sell(20) ? "sold" : "not enough stock");
+console.log(laptop.label());
+
+=== attributes-methods ts
+class Product {
+  name: string;
+  price: number;
+  stock: number;
+
+  constructor(name: string, price: number, stock: number) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+
+  // بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+  sell(qty: number): boolean {
+    if (qty > this.stock) {
+      return false;
+    }
+    this.stock -= qty;
+    return true;
+  }
+
+  // بتقرا الحالة من غير ما تغيّرها
+  label(): string {
+    return `${this.name}: ${this.price} EGP, ${this.stock} left`;
+  }
+}
+
+const laptop = new Product("Laptop", 18000, 10);
+console.log(laptop.sell(3) ? "sold" : "not enough stock");
+console.log(laptop.label());
+console.log(laptop.sell(20) ? "sold" : "not enough stock");
+console.log(laptop.label());
+
+=== attributes-methods java
+public class Main {
+    public static void main(String[] args) {
+        Product laptop = new Product("Laptop", 18000, 10);
+        System.out.println(laptop.sell(3) ? "sold" : "not enough stock");
+        System.out.println(laptop.label());
+        System.out.println(laptop.sell(20) ? "sold" : "not enough stock");
+        System.out.println(laptop.label());
+    }
+}
+
+class Product {
+    String name;
+    int price;
+    int stock;
+
+    Product(String name, int price, int stock) {
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
+    }
+
+    // بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+    boolean sell(int qty) {
+        if (qty > this.stock) {
+            return false;
+        }
+        this.stock -= qty;
+        return true;
+    }
+
+    // بتقرا الحالة من غير ما تغيّرها
+    String label() {
+        return this.name + ": " + this.price + " EGP, " + this.stock + " left";
+    }
+}
+
+=== attributes-methods cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Product laptop = new Product("Laptop", 18000, 10);
+        Console.WriteLine(laptop.Sell(3) ? "sold" : "not enough stock");
+        Console.WriteLine(laptop.Label());
+        Console.WriteLine(laptop.Sell(20) ? "sold" : "not enough stock");
+        Console.WriteLine(laptop.Label());
+    }
+}
+
+class Product
+{
+    public string Name;
+    public int Price;
+    public int Stock;
+
+    public Product(string name, int price, int stock)
+    {
+        this.Name = name;
+        this.Price = price;
+        this.Stock = stock;
+    }
+
+    // بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+    public bool Sell(int qty)
+    {
+        if (qty > this.Stock)
+        {
+            return false;
+        }
+        this.Stock -= qty;
+        return true;
+    }
+
+    // بتقرا الحالة من غير ما تغيّرها
+    public string Label()
+    {
+        return this.Name + ": " + this.Price + " EGP, " + this.Stock + " left";
+    }
+}
+
+=== attributes-methods cpp
+#include <iostream>
+#include <string>
+
+class Product {
+public:
+    std::string name;
+    int price;
+    int stock;
+
+    Product(std::string name, int price, int stock) : name(name), price(price), stock(stock) {}
+
+    // بتغيّر الحالة: بتطرح من المخزون لو الكمية متاحة
+    bool sell(int qty) {
+        if (qty > this->stock) {
+            return false;
+        }
+        this->stock -= qty;
+        return true;
+    }
+
+    // بتقرا الحالة من غير ما تغيّرها
+    std::string label() const {
+        return this->name + ": " + std::to_string(this->price) + " EGP, " + std::to_string(this->stock) + " left";
+    }
+};
+
+int main() {
+    Product laptop("Laptop", 18000, 10);
+    std::cout << (laptop.sell(3) ? "sold" : "not enough stock") << "\n";
+    std::cout << laptop.label() << "\n";
+    std::cout << (laptop.sell(20) ? "sold" : "not enough stock") << "\n";
+    std::cout << laptop.label() << "\n";
+}
+
+=== attributes-methods~ch php
+<?php
+class Product {
+    public function __construct(public string $name, public int $price, public int $stock) {}
+
+    public function sell(int $qty): bool {
+        if ($qty > $this->stock) {
+            return false;
+        }
+        $this->stock -= $qty;
+        return true;
+    }
+
+    public function label(): string {
+        return "{$this->name}: {$this->price} EGP, {$this->stock} left";
+    }
+
+    // >>> اكتب restock(qty): بتزوّد الكمية على المخزون
+    public function restock(int $qty): void {
+        $this->stock += $qty;
+    }
+    // <<<
+}
+
+$laptop = new Product("Laptop", 18000, 7);
+echo $laptop->sell(20) ? "sold" : "not enough stock", PHP_EOL;
+$laptop->restock(15);
+echo $laptop->sell(20) ? "sold" : "not enough stock", PHP_EOL;
+echo $laptop->label(), PHP_EOL;
+
+=== attributes-methods~ch python
+class Product:
+    def __init__(self, name, price, stock):
+        self.name = name
+        self.price = price
+        self.stock = stock
+
+    def sell(self, qty):
+        if qty > self.stock:
+            return False
+        self.stock -= qty
+        return True
+
+    def label(self):
+        return f"{self.name}: {self.price} EGP, {self.stock} left"
+
+    # >>> اكتب restock(qty): بتزوّد الكمية على المخزون
+    def restock(self, qty):
+        self.stock += qty
+    # <<<
+
+
+laptop = Product("Laptop", 18000, 7)
+print("sold" if laptop.sell(20) else "not enough stock")
+laptop.restock(15)
+print("sold" if laptop.sell(20) else "not enough stock")
+print(laptop.label())
+
+=== attributes-methods~ch js
+class Product {
+  constructor(name, price, stock) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+
+  sell(qty) {
+    if (qty > this.stock) {
+      return false;
+    }
+    this.stock -= qty;
+    return true;
+  }
+
+  label() {
+    return `${this.name}: ${this.price} EGP, ${this.stock} left`;
+  }
+
+  // >>> اكتب restock(qty): بتزوّد الكمية على المخزون
+  restock(qty) {
+    this.stock += qty;
+  }
+  // <<<
+}
+
+const laptop = new Product("Laptop", 18000, 7);
+console.log(laptop.sell(20) ? "sold" : "not enough stock");
+laptop.restock(15);
+console.log(laptop.sell(20) ? "sold" : "not enough stock");
+console.log(laptop.label());
+
+=== attributes-methods~ch ts
+class Product {
+  name: string;
+  price: number;
+  stock: number;
+
+  constructor(name: string, price: number, stock: number) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+
+  sell(qty: number): boolean {
+    if (qty > this.stock) {
+      return false;
+    }
+    this.stock -= qty;
+    return true;
+  }
+
+  label(): string {
+    return `${this.name}: ${this.price} EGP, ${this.stock} left`;
+  }
+
+  // >>> اكتب restock(qty): بتزوّد الكمية على المخزون
+  restock(qty: number): void {
+    this.stock += qty;
+  }
+  // <<<
+}
+
+const laptop = new Product("Laptop", 18000, 7);
+console.log(laptop.sell(20) ? "sold" : "not enough stock");
+laptop.restock(15);
+console.log(laptop.sell(20) ? "sold" : "not enough stock");
+console.log(laptop.label());
+
+=== attributes-methods~ch java
+public class Main {
+    public static void main(String[] args) {
+        Product laptop = new Product("Laptop", 18000, 7);
+        System.out.println(laptop.sell(20) ? "sold" : "not enough stock");
+        laptop.restock(15);
+        System.out.println(laptop.sell(20) ? "sold" : "not enough stock");
+        System.out.println(laptop.label());
+    }
+}
+
+class Product {
+    String name;
+    int price;
+    int stock;
+
+    Product(String name, int price, int stock) {
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
+    }
+
+    boolean sell(int qty) {
+        if (qty > this.stock) {
+            return false;
+        }
+        this.stock -= qty;
+        return true;
+    }
+
+    String label() {
+        return this.name + ": " + this.price + " EGP, " + this.stock + " left";
+    }
+
+    // >>> اكتب restock(qty): بتزوّد الكمية على المخزون
+    void restock(int qty) {
+        this.stock += qty;
+    }
+    // <<<
+}
+
+=== attributes-methods~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Product laptop = new Product("Laptop", 18000, 7);
+        Console.WriteLine(laptop.Sell(20) ? "sold" : "not enough stock");
+        laptop.Restock(15);
+        Console.WriteLine(laptop.Sell(20) ? "sold" : "not enough stock");
+        Console.WriteLine(laptop.Label());
+    }
+}
+
+class Product
+{
+    public string Name;
+    public int Price;
+    public int Stock;
+
+    public Product(string name, int price, int stock)
+    {
+        this.Name = name;
+        this.Price = price;
+        this.Stock = stock;
+    }
+
+    public bool Sell(int qty)
+    {
+        if (qty > this.Stock)
+        {
+            return false;
+        }
+        this.Stock -= qty;
+        return true;
+    }
+
+    public string Label()
+    {
+        return this.Name + ": " + this.Price + " EGP, " + this.Stock + " left";
+    }
+
+    // >>> اكتب restock(qty): بتزوّد الكمية على المخزون
+    public void Restock(int qty)
+    {
+        this.Stock += qty;
+    }
+    // <<<
+}
+
+=== attributes-methods~ch cpp
+#include <iostream>
+#include <string>
+
+class Product {
+public:
+    std::string name;
+    int price;
+    int stock;
+
+    Product(std::string name, int price, int stock) : name(name), price(price), stock(stock) {}
+
+    bool sell(int qty) {
+        if (qty > this->stock) {
+            return false;
+        }
+        this->stock -= qty;
+        return true;
+    }
+
+    std::string label() const {
+        return this->name + ": " + std::to_string(this->price) + " EGP, " + std::to_string(this->stock) + " left";
+    }
+
+    // >>> اكتب restock(qty): بتزوّد الكمية على المخزون
+    void restock(int qty) {
+        this->stock += qty;
+    }
+    // <<<
+};
+
+int main() {
+    Product laptop("Laptop", 18000, 7);
+    std::cout << (laptop.sell(20) ? "sold" : "not enough stock") << "\n";
+    laptop.restock(15);
+    std::cout << (laptop.sell(20) ? "sold" : "not enough stock") << "\n";
+    std::cout << laptop.label() << "\n";
+}
+
+=== attributes-methods#0 php
+@@
+$stock = 10;
+
+// صفحة البيع
+$stock = $stock - 3;
+echo "left: {$stock}", PHP_EOL;
+
+// صفحة العروض
+$stock = $stock - 20;
+echo "left: {$stock}", PHP_EOL;
+
+=== attributes-methods#0 python
+@@
+stock = 10
+
+# صفحة البيع
+stock = stock - 3
+print("left:", stock)
+
+# صفحة العروض
+stock = stock - 20
+print("left:", stock)
+
+=== attributes-methods#0 js
+@@
+let stock = 10;
+
+// صفحة البيع
+stock = stock - 3;
+console.log(`left: ${stock}`);
+
+// صفحة العروض
+stock = stock - 20;
+console.log(`left: ${stock}`);
+
+=== attributes-methods#0 ts
+@@
+let stock = 10;
+
+// صفحة البيع
+stock = stock - 3;
+console.log(`left: ${stock}`);
+
+// صفحة العروض
+stock = stock - 20;
+console.log(`left: ${stock}`);
+
+=== attributes-methods#0 java
+@@
+int stock = 10;
+
+// صفحة البيع
+stock = stock - 3;
+System.out.println("left: " + stock);
+
+// صفحة العروض
+stock = stock - 20;
+System.out.println("left: " + stock);
+
+=== attributes-methods#0 cs
+@@
+int stock = 10;
+
+// صفحة البيع
+stock = stock - 3;
+Console.WriteLine("left: " + stock);
+
+// صفحة العروض
+stock = stock - 20;
+Console.WriteLine("left: " + stock);
+
+=== attributes-methods#0 cpp
+@@
+int stock = 10;
+
+// صفحة البيع
+stock = stock - 3;
+std::cout << "left: " << stock << "\n";
+
+// صفحة العروض
+stock = stock - 20;
+std::cout << "left: " << stock << "\n";
+
+=== attributes-methods#1 php
+class Product {
+    public function __construct(public string $name, public int $price, public int $stock) {}
+}
+@@
+$laptop = new Product("Laptop", 18000, 10);
+echo "{$laptop->name}: {$laptop->price} EGP", PHP_EOL;
+// >>> خلّي سعر laptop يبقى 17000
+$laptop->price = 17000;
+// <<<
+echo "{$laptop->name}: {$laptop->price} EGP", PHP_EOL;
+
+=== attributes-methods#1 python
+class Product:
+    def __init__(self, name, price, stock):
+        self.name = name
+        self.price = price
+        self.stock = stock
+@@
+laptop = Product("Laptop", 18000, 10)
+print(f"{laptop.name}: {laptop.price} EGP")
+# >>> خلّي سعر laptop يبقى 17000
+laptop.price = 17000
+# <<<
+print(f"{laptop.name}: {laptop.price} EGP")
+
+=== attributes-methods#1 js
+class Product {
+  constructor(name, price, stock) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+}
+@@
+const laptop = new Product("Laptop", 18000, 10);
+console.log(`${laptop.name}: ${laptop.price} EGP`);
+// >>> خلّي سعر laptop يبقى 17000
+laptop.price = 17000;
+// <<<
+console.log(`${laptop.name}: ${laptop.price} EGP`);
+
+=== attributes-methods#1 ts
+class Product {
+  name: string;
+  price: number;
+  stock: number;
+
+  constructor(name: string, price: number, stock: number) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+}
+@@
+const laptop = new Product("Laptop", 18000, 10);
+console.log(`${laptop.name}: ${laptop.price} EGP`);
+// >>> خلّي سعر laptop يبقى 17000
+laptop.price = 17000;
+// <<<
+console.log(`${laptop.name}: ${laptop.price} EGP`);
+
+=== attributes-methods#1 java
+class Product {
+    String name;
+    int price;
+    int stock;
+
+    Product(String name, int price, int stock) {
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
+    }
+}
+@@
+Product laptop = new Product("Laptop", 18000, 10);
+System.out.println(laptop.name + ": " + laptop.price + " EGP");
+// >>> خلّي سعر laptop يبقى 17000
+laptop.price = 17000;
+// <<<
+System.out.println(laptop.name + ": " + laptop.price + " EGP");
+
+=== attributes-methods#1 cs
+class Product
+{
+    public string Name;
+    public int Price;
+    public int Stock;
+
+    public Product(string name, int price, int stock)
+    {
+        this.Name = name;
+        this.Price = price;
+        this.Stock = stock;
+    }
+}
+@@
+Product laptop = new Product("Laptop", 18000, 10);
+Console.WriteLine(laptop.Name + ": " + laptop.Price + " EGP");
+// >>> خلّي سعر laptop يبقى 17000
+laptop.Price = 17000;
+// <<<
+Console.WriteLine(laptop.Name + ": " + laptop.Price + " EGP");
+
+=== attributes-methods#1 cpp
+class Product {
+public:
+    std::string name;
+    int price;
+    int stock;
+
+    Product(std::string name, int price, int stock) : name(name), price(price), stock(stock) {}
+};
+@@
+Product laptop("Laptop", 18000, 10);
+std::cout << laptop.name << ": " << laptop.price << " EGP" << "\n";
+// >>> خلّي سعر laptop يبقى 17000
+laptop.price = 17000;
+// <<<
+std::cout << laptop.name << ": " << laptop.price << " EGP" << "\n";
+
+=== attributes-methods#2 php
+class Product {
+    public function __construct(public string $name, public int $price, public int $stock) {}
+
+    // >>> اكتب sell(qty): بتطرح الكمية من المخزون
+    public function sell(int $qty): void {
+        $this->stock -= $qty;
+    }
+    // <<<
+}
+@@
+$laptop = new Product("Laptop", 18000, 10);
+$laptop->sell(3);
+echo "left: {$laptop->stock}", PHP_EOL;
+$laptop->sell(2);
+echo "left: {$laptop->stock}", PHP_EOL;
+
+=== attributes-methods#2 python
+class Product:
+    def __init__(self, name, price, stock):
+        self.name = name
+        self.price = price
+        self.stock = stock
+
+    # >>> اكتب sell(qty): بتطرح الكمية من المخزون
+    def sell(self, qty):
+        self.stock -= qty
+    # <<<
+@@
+laptop = Product("Laptop", 18000, 10)
+laptop.sell(3)
+print("left:", laptop.stock)
+laptop.sell(2)
+print("left:", laptop.stock)
+
+=== attributes-methods#2 js
+class Product {
+  constructor(name, price, stock) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+
+  // >>> اكتب sell(qty): بتطرح الكمية من المخزون
+  sell(qty) {
+    this.stock -= qty;
+  }
+  // <<<
+}
+@@
+const laptop = new Product("Laptop", 18000, 10);
+laptop.sell(3);
+console.log(`left: ${laptop.stock}`);
+laptop.sell(2);
+console.log(`left: ${laptop.stock}`);
+
+=== attributes-methods#2 ts
+class Product {
+  name: string;
+  price: number;
+  stock: number;
+
+  constructor(name: string, price: number, stock: number) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+
+  // >>> اكتب sell(qty): بتطرح الكمية من المخزون
+  sell(qty: number): void {
+    this.stock -= qty;
+  }
+  // <<<
+}
+@@
+const laptop = new Product("Laptop", 18000, 10);
+laptop.sell(3);
+console.log(`left: ${laptop.stock}`);
+laptop.sell(2);
+console.log(`left: ${laptop.stock}`);
+
+=== attributes-methods#2 java
+class Product {
+    String name;
+    int price;
+    int stock;
+
+    Product(String name, int price, int stock) {
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
+    }
+
+    // >>> اكتب sell(qty): بتطرح الكمية من المخزون
+    void sell(int qty) {
+        this.stock -= qty;
+    }
+    // <<<
+}
+@@
+Product laptop = new Product("Laptop", 18000, 10);
+laptop.sell(3);
+System.out.println("left: " + laptop.stock);
+laptop.sell(2);
+System.out.println("left: " + laptop.stock);
+
+=== attributes-methods#2 cs
+class Product
+{
+    public string Name;
+    public int Price;
+    public int Stock;
+
+    public Product(string name, int price, int stock)
+    {
+        this.Name = name;
+        this.Price = price;
+        this.Stock = stock;
+    }
+
+    // >>> اكتب sell(qty): بتطرح الكمية من المخزون
+    public void Sell(int qty)
+    {
+        this.Stock -= qty;
+    }
+    // <<<
+}
+@@
+Product laptop = new Product("Laptop", 18000, 10);
+laptop.Sell(3);
+Console.WriteLine("left: " + laptop.Stock);
+laptop.Sell(2);
+Console.WriteLine("left: " + laptop.Stock);
+
+=== attributes-methods#2 cpp
+class Product {
+public:
+    std::string name;
+    int price;
+    int stock;
+
+    Product(std::string name, int price, int stock) : name(name), price(price), stock(stock) {}
+
+    // >>> اكتب sell(qty): بتطرح الكمية من المخزون
+    void sell(int qty) {
+        this->stock -= qty;
+    }
+    // <<<
+};
+@@
+Product laptop("Laptop", 18000, 10);
+laptop.sell(3);
+std::cout << "left: " << laptop.stock << "\n";
+laptop.sell(2);
+std::cout << "left: " << laptop.stock << "\n";
+
+=== attributes-methods#3 php
+class Product {
+    public function __construct(public string $name, public int $price, public int $stock) {}
+
+    public function sell(int $qty): bool {
+        // >>> لو الكمية أكتر من المخزون رجّع false من غير ما تطرح
+        if ($qty > $this->stock) {
+            return false;
+        }
+        // <<<
+        $this->stock -= $qty;
+        return true;
+    }
+}
+@@
+$laptop = new Product("Laptop", 18000, 10);
+echo $laptop->sell(3) ? "sold" : "not enough stock", PHP_EOL;
+echo $laptop->sell(20) ? "sold" : "not enough stock", PHP_EOL;
+echo "left: {$laptop->stock}", PHP_EOL;
+
+=== attributes-methods#3 python
+class Product:
+    def __init__(self, name, price, stock):
+        self.name = name
+        self.price = price
+        self.stock = stock
+
+    def sell(self, qty):
+        # >>> لو الكمية أكتر من المخزون رجّع false من غير ما تطرح
+        if qty > self.stock:
+            return False
+        # <<<
+        self.stock -= qty
+        return True
+@@
+laptop = Product("Laptop", 18000, 10)
+print("sold" if laptop.sell(3) else "not enough stock")
+print("sold" if laptop.sell(20) else "not enough stock")
+print("left:", laptop.stock)
+
+=== attributes-methods#3 js
+class Product {
+  constructor(name, price, stock) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+
+  sell(qty) {
+    // >>> لو الكمية أكتر من المخزون رجّع false من غير ما تطرح
+    if (qty > this.stock) {
+      return false;
+    }
+    // <<<
+    this.stock -= qty;
+    return true;
+  }
+}
+@@
+const laptop = new Product("Laptop", 18000, 10);
+console.log(laptop.sell(3) ? "sold" : "not enough stock");
+console.log(laptop.sell(20) ? "sold" : "not enough stock");
+console.log(`left: ${laptop.stock}`);
+
+=== attributes-methods#3 ts
+class Product {
+  name: string;
+  price: number;
+  stock: number;
+
+  constructor(name: string, price: number, stock: number) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+
+  sell(qty: number): boolean {
+    // >>> لو الكمية أكتر من المخزون رجّع false من غير ما تطرح
+    if (qty > this.stock) {
+      return false;
+    }
+    // <<<
+    this.stock -= qty;
+    return true;
+  }
+}
+@@
+const laptop = new Product("Laptop", 18000, 10);
+console.log(laptop.sell(3) ? "sold" : "not enough stock");
+console.log(laptop.sell(20) ? "sold" : "not enough stock");
+console.log(`left: ${laptop.stock}`);
+
+=== attributes-methods#3 java
+class Product {
+    String name;
+    int price;
+    int stock;
+
+    Product(String name, int price, int stock) {
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
+    }
+
+    boolean sell(int qty) {
+        // >>> لو الكمية أكتر من المخزون رجّع false من غير ما تطرح
+        if (qty > this.stock) {
+            return false;
+        }
+        // <<<
+        this.stock -= qty;
+        return true;
+    }
+}
+@@
+Product laptop = new Product("Laptop", 18000, 10);
+System.out.println(laptop.sell(3) ? "sold" : "not enough stock");
+System.out.println(laptop.sell(20) ? "sold" : "not enough stock");
+System.out.println("left: " + laptop.stock);
+
+=== attributes-methods#3 cs
+class Product
+{
+    public string Name;
+    public int Price;
+    public int Stock;
+
+    public Product(string name, int price, int stock)
+    {
+        this.Name = name;
+        this.Price = price;
+        this.Stock = stock;
+    }
+
+    public bool Sell(int qty)
+    {
+        // >>> لو الكمية أكتر من المخزون رجّع false من غير ما تطرح
+        if (qty > this.Stock)
+        {
+            return false;
+        }
+        // <<<
+        this.Stock -= qty;
+        return true;
+    }
+}
+@@
+Product laptop = new Product("Laptop", 18000, 10);
+Console.WriteLine(laptop.Sell(3) ? "sold" : "not enough stock");
+Console.WriteLine(laptop.Sell(20) ? "sold" : "not enough stock");
+Console.WriteLine("left: " + laptop.Stock);
+
+=== attributes-methods#3 cpp
+class Product {
+public:
+    std::string name;
+    int price;
+    int stock;
+
+    Product(std::string name, int price, int stock) : name(name), price(price), stock(stock) {}
+
+    bool sell(int qty) {
+        // >>> لو الكمية أكتر من المخزون رجّع false من غير ما تطرح
+        if (qty > this->stock) {
+            return false;
+        }
+        // <<<
+        this->stock -= qty;
+        return true;
+    }
+};
+@@
+Product laptop("Laptop", 18000, 10);
+std::cout << (laptop.sell(3) ? "sold" : "not enough stock") << "\n";
+std::cout << (laptop.sell(20) ? "sold" : "not enough stock") << "\n";
+std::cout << "left: " << laptop.stock << "\n";
+
+=== attributes-methods#4 php
+class Product {
+    public function __construct(public string $name, public int $price, public int $stock) {}
+
+    public function sell(int $qty): bool {
+        if ($qty > $this->stock) {
+            return false;
+        }
+        $this->stock -= $qty;
+        return true;
+    }
+
+    // >>> اكتب label(): بترجّع "الاسم: السعر EGP, المخزون left"
+    public function label(): string {
+        return "{$this->name}: {$this->price} EGP, {$this->stock} left";
+    }
+    // <<<
+}
+@@
+$laptop = new Product("Laptop", 18000, 10);
+echo $laptop->label(), PHP_EOL;
+$laptop->sell(3);
+echo $laptop->label(), PHP_EOL;
+
+=== attributes-methods#4 python
+class Product:
+    def __init__(self, name, price, stock):
+        self.name = name
+        self.price = price
+        self.stock = stock
+
+    def sell(self, qty):
+        if qty > self.stock:
+            return False
+        self.stock -= qty
+        return True
+
+    # >>> اكتب label(): بترجّع "الاسم: السعر EGP, المخزون left"
+    def label(self):
+        return f"{self.name}: {self.price} EGP, {self.stock} left"
+    # <<<
+@@
+laptop = Product("Laptop", 18000, 10)
+print(laptop.label())
+laptop.sell(3)
+print(laptop.label())
+
+=== attributes-methods#4 js
+class Product {
+  constructor(name, price, stock) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+
+  sell(qty) {
+    if (qty > this.stock) {
+      return false;
+    }
+    this.stock -= qty;
+    return true;
+  }
+
+  // >>> اكتب label(): بترجّع "الاسم: السعر EGP, المخزون left"
+  label() {
+    return `${this.name}: ${this.price} EGP, ${this.stock} left`;
+  }
+  // <<<
+}
+@@
+const laptop = new Product("Laptop", 18000, 10);
+console.log(laptop.label());
+laptop.sell(3);
+console.log(laptop.label());
+
+=== attributes-methods#4 ts
+class Product {
+  name: string;
+  price: number;
+  stock: number;
+
+  constructor(name: string, price: number, stock: number) {
+    this.name = name;
+    this.price = price;
+    this.stock = stock;
+  }
+
+  sell(qty: number): boolean {
+    if (qty > this.stock) {
+      return false;
+    }
+    this.stock -= qty;
+    return true;
+  }
+
+  // >>> اكتب label(): بترجّع "الاسم: السعر EGP, المخزون left"
+  label(): string {
+    return `${this.name}: ${this.price} EGP, ${this.stock} left`;
+  }
+  // <<<
+}
+@@
+const laptop = new Product("Laptop", 18000, 10);
+console.log(laptop.label());
+laptop.sell(3);
+console.log(laptop.label());
+
+=== attributes-methods#4 java
+class Product {
+    String name;
+    int price;
+    int stock;
+
+    Product(String name, int price, int stock) {
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
+    }
+
+    boolean sell(int qty) {
+        if (qty > this.stock) {
+            return false;
+        }
+        this.stock -= qty;
+        return true;
+    }
+
+    // >>> اكتب label(): بترجّع "الاسم: السعر EGP, المخزون left"
+    String label() {
+        return this.name + ": " + this.price + " EGP, " + this.stock + " left";
+    }
+    // <<<
+}
+@@
+Product laptop = new Product("Laptop", 18000, 10);
+System.out.println(laptop.label());
+laptop.sell(3);
+System.out.println(laptop.label());
+
+=== attributes-methods#4 cs
+class Product
+{
+    public string Name;
+    public int Price;
+    public int Stock;
+
+    public Product(string name, int price, int stock)
+    {
+        this.Name = name;
+        this.Price = price;
+        this.Stock = stock;
+    }
+
+    public bool Sell(int qty)
+    {
+        if (qty > this.Stock)
+        {
+            return false;
+        }
+        this.Stock -= qty;
+        return true;
+    }
+
+    // >>> اكتب label(): بترجّع "الاسم: السعر EGP, المخزون left"
+    public string Label()
+    {
+        return this.Name + ": " + this.Price + " EGP, " + this.Stock + " left";
+    }
+    // <<<
+}
+@@
+Product laptop = new Product("Laptop", 18000, 10);
+Console.WriteLine(laptop.Label());
+laptop.Sell(3);
+Console.WriteLine(laptop.Label());
+
+=== attributes-methods#4 cpp
+class Product {
+public:
+    std::string name;
+    int price;
+    int stock;
+
+    Product(std::string name, int price, int stock) : name(name), price(price), stock(stock) {}
+
+    bool sell(int qty) {
+        if (qty > this->stock) {
+            return false;
+        }
+        this->stock -= qty;
+        return true;
+    }
+
+    // >>> اكتب label(): بترجّع "الاسم: السعر EGP, المخزون left"
+    std::string label() const {
+        return this->name + ": " + std::to_string(this->price) + " EGP, " + std::to_string(this->stock) + " left";
+    }
+    // <<<
+};
+@@
+Product laptop("Laptop", 18000, 10);
+std::cout << laptop.label() << "\n";
+laptop.sell(3);
+std::cout << laptop.label() << "\n";

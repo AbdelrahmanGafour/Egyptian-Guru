@@ -34,7 +34,10 @@ def split_challenge(code, lang):
         m = MARK.match(line)
         if m and m[2] == ">>>":
             inside = True
+            opened = next((x for x in reversed(starter) if x.strip() and not x.strip().startswith("#")), "").rstrip().endswith(":")
             starter.append(f"{m[1]}{token} TODO: {m[3] or 'اكتب الكود هنا'}")
+            if lang == "python" and opened and len(m[1]) > 0:
+                starter.append(f"{m[1]}pass")  # keeps an empty block valid
         elif m and m[2] == "<<<":
             inside = False
         else:
@@ -45,10 +48,13 @@ def split_challenge(code, lang):
 
 
 def wrap(lang, code):
-    """Guide steps (`slug#n`) are written as declarations, a line `@@`, then the statements of main: add the program boilerplate."""
+    """Guide steps (`slug#n`) are written as declarations, a line `@@`, then the statements of main: add the program boilerplate.
+    A second `@@` starts the static functions of the Main class (Java, C#)."""
     lines = code.strip("\n").split("\n")
     decl, main = (lines[:lines.index("@@")], lines[lines.index("@@") + 1:]) if "@@" in lines else ([], lines)
+    main, extra_fns = (main[:main.index("@@")], main[main.index("@@") + 1:]) if "@@" in main else (main, [])
     ind = lambda ls, n: "\n".join((" " * n + x) if x.strip() else x for x in ls)
+    fns = "\n" + ind(extra_fns, 4) + "\n" if extra_fns else ""
     body = "\n".join(decl)
     if lang == "php":
         return "<?php\n" + body + ("\n\n" if body else "") + "\n".join(main) + "\n"
@@ -59,16 +65,30 @@ def wrap(lang, code):
     body = "\n".join(x for x in decl if not x.startswith(head))
     if lang == "java":
         imports = list(dict.fromkeys(["import java.util.*;"] + extra))
-        return "\n".join(imports) + "\n\npublic class Main {\n    public static void main(String[] args) {\n" + ind(main, 8) + "\n    }\n}\n" + ("\n" + body + "\n" if body else "")
+        return "\n".join(imports) + "\n\npublic class Main {\n    public static void main(String[] args) {\n" + ind(main, 8) + "\n    }\n" + fns + "}\n" + ("\n" + body + "\n" if body else "")
     if lang == "cs":
         usings = list(dict.fromkeys(["using System;", "using System.Collections.Generic;", "using System.Linq;"] + extra))
-        return "\n".join(usings) + "\n\nclass Program\n{\n    static void Main()\n    {\n" + ind(main, 8) + "\n    }\n}\n" + ("\n" + body + "\n" if body else "")
+        return "\n".join(usings) + "\n\nclass Program\n{\n    static void Main()\n    {\n" + ind(main, 8) + "\n    }\n" + fns + "}\n" + ("\n" + body + "\n" if body else "")
     includes = list(dict.fromkeys(f"#include <{h}>" for h in "iostream string vector memory map sstream algorithm".split())) + extra
     return "\n".join(includes) + "\n\n" + body + ("\n\n" if body else "") + "int main() {\n" + ind(main, 4) + "\n}\n"
 
 
 def run(cmd, cwd=None, timeout=120):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", timeout=timeout)
+
+
+def csharp_compiler(dotnet):
+    """The SDK's own C# compiler and the .NET 8 reference assemblies: the same compiler `dotnet build` calls, without MSBuild's startup.
+    None when they are not where the SDK normally puts them (the caller then uses `dotnet build`)."""
+    home = pathlib.Path(dotnet).resolve().parent
+    num = lambda p: [int(x) for x in re.findall(r"\d+", p.name)]
+    csc = sorted((home / "sdk").glob("*/Roslyn/bincore/csc.dll"), key=lambda p: num(p.parents[2]))
+    refs = sorted((home / "packs" / "Microsoft.NETCore.App.Ref").glob("8.*"), key=num)
+    libs = sorted((refs[-1] / "ref" / "net8.0").glob("*.dll")) if refs else []
+    return (csc[-1], libs) if csc and libs else None
+
+
+RUNTIME = '{"runtimeOptions": {"tfm": "net8.0", "framework": {"name": "Microsoft.NETCore.App", "version": "8.0.0"}, "configProperties": {"System.Globalization.Invariant": true}}}'
 
 
 def execute(lang, path, work, python_exe, opts):
@@ -86,6 +106,11 @@ def execute(lang, path, work, python_exe, opts):
         dotnet = shutil.which("dotnet")
         if not dotnet:
             return None
+        if tools := csharp_compiler(dotnet):
+            (work / "app.rsp").write_text("\n".join(["-nologo", "-noconfig", "-optimize+", "-langversion:" + opts["cs"], "-out:app.dll"] + [f'-r:"{x}"' for x in tools[1]] + [f'"{path}"']), encoding="utf-8")
+            (work / "app.runtimeconfig.json").write_text(RUNTIME)
+            built = run([dotnet, "exec", str(tools[0]), "@app.rsp"], cwd=work)
+            return built if built.returncode else run([dotnet, "exec", str(work / "app.dll")], timeout=60)
         (work / "app.csproj").write_text(CSPROJ.replace("{lang}", opts["cs"]))
         (work / "Program.cs").write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
         built = run([dotnet, "build", "-c", "Release", "-o", str(work / "out"), "--nologo", "-v", "q"], cwd=work, timeout=300)

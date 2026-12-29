@@ -1,0 +1,942 @@
+=== constructors php
+<?php
+class Coffee {
+    // sugar له قيمة افتراضية 1
+    public function __construct(public string $name, public int $sugar = 1) {}
+
+    public function describe(): string {
+        return "{$this->name} with {$this->sugar} sugar";
+    }
+}
+
+$espresso = new Coffee("Espresso");
+$latte = new Coffee("Latte", 2);
+echo $espresso->describe(), PHP_EOL;
+echo $latte->describe(), PHP_EOL;
+
+=== constructors python
+class Coffee:
+    # sugar له قيمة افتراضية 1
+    def __init__(self, name, sugar=1):
+        self.name = name
+        self.sugar = sugar
+
+    def describe(self):
+        return f"{self.name} with {self.sugar} sugar"
+
+
+espresso = Coffee("Espresso")
+latte = Coffee("Latte", 2)
+print(espresso.describe())
+print(latte.describe())
+
+=== constructors js
+class Coffee {
+  // sugar له قيمة افتراضية 1
+  constructor(name, sugar = 1) {
+    this.name = name;
+    this.sugar = sugar;
+  }
+
+  describe() {
+    return `${this.name} with ${this.sugar} sugar`;
+  }
+}
+
+const espresso = new Coffee("Espresso");
+const latte = new Coffee("Latte", 2);
+console.log(espresso.describe());
+console.log(latte.describe());
+
+=== constructors ts
+class Coffee {
+  name: string;
+  sugar: number;
+
+  // sugar له قيمة افتراضية 1
+  constructor(name: string, sugar: number = 1) {
+    this.name = name;
+    this.sugar = sugar;
+  }
+
+  describe(): string {
+    return `${this.name} with ${this.sugar} sugar`;
+  }
+}
+
+const espresso = new Coffee("Espresso");
+const latte = new Coffee("Latte", 2);
+console.log(espresso.describe());
+console.log(latte.describe());
+
+=== constructors java
+public class Main {
+    public static void main(String[] args) {
+        Coffee espresso = new Coffee("Espresso");
+        Coffee latte = new Coffee("Latte", 2);
+        System.out.println(espresso.describe());
+        System.out.println(latte.describe());
+    }
+}
+
+class Coffee {
+    String name;
+    int sugar;
+
+    // sugar له قيمة افتراضية 1
+    Coffee(String name, int sugar) {
+        this.name = name;
+        this.sugar = sugar;
+    }
+
+    Coffee(String name) {
+        this(name, 1);
+    }
+
+    String describe() {
+        return this.name + " with " + this.sugar + " sugar";
+    }
+}
+
+=== constructors cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Coffee espresso = new Coffee("Espresso");
+        Coffee latte = new Coffee("Latte", 2);
+        Console.WriteLine(espresso.Describe());
+        Console.WriteLine(latte.Describe());
+    }
+}
+
+class Coffee
+{
+    public string Name;
+    public int Sugar;
+
+    // sugar له قيمة افتراضية 1
+    public Coffee(string name, int sugar = 1)
+    {
+        this.Name = name;
+        this.Sugar = sugar;
+    }
+
+    public string Describe()
+    {
+        return this.Name + " with " + this.Sugar + " sugar";
+    }
+}
+
+=== constructors cpp
+#include <iostream>
+#include <string>
+
+class Coffee {
+public:
+    std::string name;
+    int sugar;
+
+    // sugar له قيمة افتراضية 1
+    Coffee(std::string name, int sugar = 1) : name(name), sugar(sugar) {}
+
+    std::string describe() const {
+        return this->name + " with " + std::to_string(this->sugar) + " sugar";
+    }
+};
+
+int main() {
+    Coffee espresso("Espresso");
+    Coffee latte("Latte", 2);
+    std::cout << espresso.describe() << "\n";
+    std::cout << latte.describe() << "\n";
+}
+
+=== constructors~ch php
+<?php
+class Coffee {
+    // >>> اكتب الـ constructor: name و sugar (الافتراضي 1) و size (الافتراضي "medium")
+    public function __construct(
+        public string $name,
+        public int $sugar = 1,
+        public string $size = "medium",
+    ) {}
+    // <<<
+
+    public function describe(): string {
+        return "{$this->size} {$this->name} with {$this->sugar} sugar";
+    }
+}
+
+$espresso = new Coffee("Espresso");
+$latte = new Coffee("Latte", 2);
+$mocha = new Coffee("Mocha", 3, "large");
+echo $espresso->describe(), PHP_EOL;
+echo $latte->describe(), PHP_EOL;
+echo $mocha->describe(), PHP_EOL;
+
+=== constructors~ch python
+class Coffee:
+    # >>> اكتب الـ constructor: name و sugar (الافتراضي 1) و size (الافتراضي "medium")
+    def __init__(self, name, sugar=1, size="medium"):
+        self.name = name
+        self.sugar = sugar
+        self.size = size
+    # <<<
+
+    def describe(self):
+        return f"{self.size} {self.name} with {self.sugar} sugar"
+
+
+espresso = Coffee("Espresso")
+latte = Coffee("Latte", 2)
+mocha = Coffee("Mocha", 3, "large")
+print(espresso.describe())
+print(latte.describe())
+print(mocha.describe())
+
+=== constructors~ch js
+class Coffee {
+  // >>> اكتب الـ constructor: name و sugar (الافتراضي 1) و size (الافتراضي "medium")
+  constructor(name, sugar = 1, size = "medium") {
+    this.name = name;
+    this.sugar = sugar;
+    this.size = size;
+  }
+  // <<<
+
+  describe() {
+    return `${this.size} ${this.name} with ${this.sugar} sugar`;
+  }
+}
+
+const espresso = new Coffee("Espresso");
+const latte = new Coffee("Latte", 2);
+const mocha = new Coffee("Mocha", 3, "large");
+console.log(espresso.describe());
+console.log(latte.describe());
+console.log(mocha.describe());
+
+=== constructors~ch ts
+class Coffee {
+  name: string;
+  sugar: number;
+  size: string;
+
+  // >>> اكتب الـ constructor: name و sugar (الافتراضي 1) و size (الافتراضي "medium")
+  constructor(name: string, sugar: number = 1, size: string = "medium") {
+    this.name = name;
+    this.sugar = sugar;
+    this.size = size;
+  }
+  // <<<
+
+  describe(): string {
+    return `${this.size} ${this.name} with ${this.sugar} sugar`;
+  }
+}
+
+const espresso = new Coffee("Espresso");
+const latte = new Coffee("Latte", 2);
+const mocha = new Coffee("Mocha", 3, "large");
+console.log(espresso.describe());
+console.log(latte.describe());
+console.log(mocha.describe());
+
+=== constructors~ch java
+public class Main {
+    public static void main(String[] args) {
+        Coffee espresso = new Coffee("Espresso");
+        Coffee latte = new Coffee("Latte", 2);
+        Coffee mocha = new Coffee("Mocha", 3, "large");
+        System.out.println(espresso.describe());
+        System.out.println(latte.describe());
+        System.out.println(mocha.describe());
+    }
+}
+
+class Coffee {
+    String name;
+    int sugar;
+    String size;
+
+    // >>> اكتب الـ constructor: name و sugar (الافتراضي 1) و size (الافتراضي "medium")
+    Coffee(String name, int sugar, String size) {
+        this.name = name;
+        this.sugar = sugar;
+        this.size = size;
+    }
+
+    Coffee(String name, int sugar) {
+        this(name, sugar, "medium");
+    }
+
+    Coffee(String name) {
+        this(name, 1, "medium");
+    }
+    // <<<
+
+    String describe() {
+        return this.size + " " + this.name + " with " + this.sugar + " sugar";
+    }
+}
+
+=== constructors~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Coffee espresso = new Coffee("Espresso");
+        Coffee latte = new Coffee("Latte", 2);
+        Coffee mocha = new Coffee("Mocha", 3, "large");
+        Console.WriteLine(espresso.Describe());
+        Console.WriteLine(latte.Describe());
+        Console.WriteLine(mocha.Describe());
+    }
+}
+
+class Coffee
+{
+    public string Name;
+    public int Sugar;
+    public string Size;
+
+    // >>> اكتب الـ constructor: name و sugar (الافتراضي 1) و size (الافتراضي "medium")
+    public Coffee(string name, int sugar = 1, string size = "medium")
+    {
+        this.Name = name;
+        this.Sugar = sugar;
+        this.Size = size;
+    }
+    // <<<
+
+    public string Describe()
+    {
+        return this.Size + " " + this.Name + " with " + this.Sugar + " sugar";
+    }
+}
+
+=== constructors~ch cpp
+#include <iostream>
+#include <string>
+
+class Coffee {
+public:
+    std::string name;
+    int sugar;
+    std::string size;
+
+    // >>> اكتب الـ constructor: name و sugar (الافتراضي 1) و size (الافتراضي "medium")
+    Coffee(std::string name, int sugar = 1, std::string size = "medium")
+        : name(name), sugar(sugar), size(size) {}
+    // <<<
+
+    std::string describe() const {
+        return this->size + " " + this->name + " with " + std::to_string(this->sugar) + " sugar";
+    }
+};
+
+int main() {
+    Coffee espresso("Espresso");
+    Coffee latte("Latte", 2);
+    Coffee mocha("Mocha", 3, "large");
+    std::cout << espresso.describe() << "\n";
+    std::cout << latte.describe() << "\n";
+    std::cout << mocha.describe() << "\n";
+}
+
+=== constructors#0 php
+class Coffee {
+    public string $name;
+    public int $sugar;
+
+    public function __construct() {
+        $this->name = "?";
+        $this->sugar = 0;
+    }
+}
+@@
+$espresso = new Coffee();
+$espresso->name = "Espresso";
+$espresso->sugar = 1;
+
+$latte = new Coffee();
+$latte->sugar = 2;
+
+echo "{$espresso->name} with {$espresso->sugar} sugar", PHP_EOL;
+echo "{$latte->name} with {$latte->sugar} sugar", PHP_EOL;
+
+=== constructors#0 python
+class Coffee:
+    def __init__(self):
+        self.name = "?"
+        self.sugar = 0
+@@
+espresso = Coffee()
+espresso.name = "Espresso"
+espresso.sugar = 1
+
+latte = Coffee()
+latte.sugar = 2
+
+print(f"{espresso.name} with {espresso.sugar} sugar")
+print(f"{latte.name} with {latte.sugar} sugar")
+
+=== constructors#0 js
+class Coffee {
+  constructor() {
+    this.name = "?";
+    this.sugar = 0;
+  }
+}
+@@
+const espresso = new Coffee();
+espresso.name = "Espresso";
+espresso.sugar = 1;
+
+const latte = new Coffee();
+latte.sugar = 2;
+
+console.log(`${espresso.name} with ${espresso.sugar} sugar`);
+console.log(`${latte.name} with ${latte.sugar} sugar`);
+
+=== constructors#0 ts
+class Coffee {
+  name: string;
+  sugar: number;
+
+  constructor() {
+    this.name = "?";
+    this.sugar = 0;
+  }
+}
+@@
+const espresso = new Coffee();
+espresso.name = "Espresso";
+espresso.sugar = 1;
+
+const latte = new Coffee();
+latte.sugar = 2;
+
+console.log(`${espresso.name} with ${espresso.sugar} sugar`);
+console.log(`${latte.name} with ${latte.sugar} sugar`);
+
+=== constructors#0 java
+class Coffee {
+    String name;
+    int sugar;
+
+    Coffee() {
+        this.name = "?";
+        this.sugar = 0;
+    }
+}
+@@
+Coffee espresso = new Coffee();
+espresso.name = "Espresso";
+espresso.sugar = 1;
+
+Coffee latte = new Coffee();
+latte.sugar = 2;
+
+System.out.println(espresso.name + " with " + espresso.sugar + " sugar");
+System.out.println(latte.name + " with " + latte.sugar + " sugar");
+
+=== constructors#0 cs
+class Coffee
+{
+    public string Name;
+    public int Sugar;
+
+    public Coffee()
+    {
+        this.Name = "?";
+        this.Sugar = 0;
+    }
+}
+@@
+Coffee espresso = new Coffee();
+espresso.Name = "Espresso";
+espresso.Sugar = 1;
+
+Coffee latte = new Coffee();
+latte.Sugar = 2;
+
+Console.WriteLine(espresso.Name + " with " + espresso.Sugar + " sugar");
+Console.WriteLine(latte.Name + " with " + latte.Sugar + " sugar");
+
+=== constructors#0 cpp
+class Coffee {
+public:
+    std::string name;
+    int sugar;
+
+    Coffee() : name("?"), sugar(0) {}
+};
+@@
+Coffee espresso;
+espresso.name = "Espresso";
+espresso.sugar = 1;
+
+Coffee latte;
+latte.sugar = 2;
+
+std::cout << espresso.name << " with " << espresso.sugar << " sugar" << "\n";
+std::cout << latte.name << " with " << latte.sugar << " sugar" << "\n";
+
+=== constructors#1 php
+class Coffee {
+    public string $name;
+    public int $sugar;
+
+    public function __construct(string $name, int $sugar) {
+        $this->name = $name;
+        // >>> خزّن sugar في خاصية الـ object
+        $this->sugar = $sugar;
+        // <<<
+    }
+
+    public function describe(): string {
+        return "{$this->name} with {$this->sugar} sugar";
+    }
+}
+@@
+$latte = new Coffee("Latte", 2);
+echo $latte->describe(), PHP_EOL;
+
+=== constructors#1 python
+class Coffee:
+    def __init__(self, name, sugar):
+        self.name = name
+        # >>> خزّن sugar في خاصية الـ object
+        self.sugar = sugar
+        # <<<
+
+    def describe(self):
+        return f"{self.name} with {self.sugar} sugar"
+@@
+latte = Coffee("Latte", 2)
+print(latte.describe())
+
+=== constructors#1 js
+class Coffee {
+  constructor(name, sugar) {
+    this.name = name;
+    // >>> خزّن sugar في خاصية الـ object
+    this.sugar = sugar;
+    // <<<
+  }
+
+  describe() {
+    return `${this.name} with ${this.sugar} sugar`;
+  }
+}
+@@
+const latte = new Coffee("Latte", 2);
+console.log(latte.describe());
+
+=== constructors#1 ts
+class Coffee {
+  name: string;
+  sugar: number;
+
+  constructor(name: string, sugar: number) {
+    this.name = name;
+    // >>> خزّن sugar في خاصية الـ object
+    this.sugar = sugar;
+    // <<<
+  }
+
+  describe(): string {
+    return `${this.name} with ${this.sugar} sugar`;
+  }
+}
+@@
+const latte = new Coffee("Latte", 2);
+console.log(latte.describe());
+
+=== constructors#1 java
+class Coffee {
+    String name;
+    int sugar;
+
+    Coffee(String name, int sugar) {
+        this.name = name;
+        // >>> خزّن sugar في خاصية الـ object
+        this.sugar = sugar;
+        // <<<
+    }
+
+    String describe() {
+        return this.name + " with " + this.sugar + " sugar";
+    }
+}
+@@
+Coffee latte = new Coffee("Latte", 2);
+System.out.println(latte.describe());
+
+=== constructors#1 cs
+class Coffee
+{
+    public string Name;
+    public int Sugar;
+
+    public Coffee(string name, int sugar)
+    {
+        this.Name = name;
+        // >>> خزّن sugar في خاصية الـ object
+        this.Sugar = sugar;
+        // <<<
+    }
+
+    public string Describe()
+    {
+        return this.Name + " with " + this.Sugar + " sugar";
+    }
+}
+@@
+Coffee latte = new Coffee("Latte", 2);
+Console.WriteLine(latte.Describe());
+
+=== constructors#1 cpp
+class Coffee {
+public:
+    std::string name;
+    int sugar;
+
+    Coffee(std::string name, int sugar) {
+        this->name = name;
+        // >>> خزّن sugar في خاصية الـ object
+        this->sugar = sugar;
+        // <<<
+    }
+
+    std::string describe() const {
+        return this->name + " with " + std::to_string(this->sugar) + " sugar";
+    }
+};
+@@
+Coffee latte("Latte", 2);
+std::cout << latte.describe() << "\n";
+
+=== constructors#2 php
+class Coffee {
+    // >>> اكتب constructor بياخد name و sugar، ولو محدش بعت sugar يبقى 1
+    public function __construct(public string $name, public int $sugar = 1) {}
+    // <<<
+
+    public function describe(): string {
+        return "{$this->name} with {$this->sugar} sugar";
+    }
+}
+@@
+$espresso = new Coffee("Espresso");
+$latte = new Coffee("Latte", 2);
+echo $espresso->describe(), PHP_EOL;
+echo $latte->describe(), PHP_EOL;
+
+=== constructors#2 python
+class Coffee:
+    # >>> اكتب constructor بياخد name و sugar، ولو محدش بعت sugar يبقى 1
+    def __init__(self, name, sugar=1):
+        self.name = name
+        self.sugar = sugar
+    # <<<
+
+    def describe(self):
+        return f"{self.name} with {self.sugar} sugar"
+@@
+espresso = Coffee("Espresso")
+latte = Coffee("Latte", 2)
+print(espresso.describe())
+print(latte.describe())
+
+=== constructors#2 js
+class Coffee {
+  // >>> اكتب constructor بياخد name و sugar، ولو محدش بعت sugar يبقى 1
+  constructor(name, sugar = 1) {
+    this.name = name;
+    this.sugar = sugar;
+  }
+  // <<<
+
+  describe() {
+    return `${this.name} with ${this.sugar} sugar`;
+  }
+}
+@@
+const espresso = new Coffee("Espresso");
+const latte = new Coffee("Latte", 2);
+console.log(espresso.describe());
+console.log(latte.describe());
+
+=== constructors#2 ts
+class Coffee {
+  name: string;
+  sugar: number;
+
+  // >>> اكتب constructor بياخد name و sugar، ولو محدش بعت sugar يبقى 1
+  constructor(name: string, sugar: number = 1) {
+    this.name = name;
+    this.sugar = sugar;
+  }
+  // <<<
+
+  describe(): string {
+    return `${this.name} with ${this.sugar} sugar`;
+  }
+}
+@@
+const espresso = new Coffee("Espresso");
+const latte = new Coffee("Latte", 2);
+console.log(espresso.describe());
+console.log(latte.describe());
+
+=== constructors#2 java
+class Coffee {
+    String name;
+    int sugar;
+
+    // >>> اكتب constructor بياخد name و sugar، ولو محدش بعت sugar يبقى 1
+    Coffee(String name, int sugar) {
+        this.name = name;
+        this.sugar = sugar;
+    }
+
+    Coffee(String name) {
+        this(name, 1);
+    }
+    // <<<
+
+    String describe() {
+        return this.name + " with " + this.sugar + " sugar";
+    }
+}
+@@
+Coffee espresso = new Coffee("Espresso");
+Coffee latte = new Coffee("Latte", 2);
+System.out.println(espresso.describe());
+System.out.println(latte.describe());
+
+=== constructors#2 cs
+class Coffee
+{
+    public string Name;
+    public int Sugar;
+
+    // >>> اكتب constructor بياخد name و sugar، ولو محدش بعت sugar يبقى 1
+    public Coffee(string name, int sugar = 1)
+    {
+        this.Name = name;
+        this.Sugar = sugar;
+    }
+    // <<<
+
+    public string Describe()
+    {
+        return this.Name + " with " + this.Sugar + " sugar";
+    }
+}
+@@
+Coffee espresso = new Coffee("Espresso");
+Coffee latte = new Coffee("Latte", 2);
+Console.WriteLine(espresso.Describe());
+Console.WriteLine(latte.Describe());
+
+=== constructors#2 cpp
+class Coffee {
+public:
+    std::string name;
+    int sugar;
+
+    // >>> اكتب constructor بياخد name و sugar، ولو محدش بعت sugar يبقى 1
+    Coffee(std::string name, int sugar = 1) : name(name), sugar(sugar) {}
+    // <<<
+
+    std::string describe() const {
+        return this->name + " with " + std::to_string(this->sugar) + " sugar";
+    }
+};
+@@
+Coffee espresso("Espresso");
+Coffee latte("Latte", 2);
+std::cout << espresso.describe() << "\n";
+std::cout << latte.describe() << "\n";
+
+=== constructors#3 php
+class Coffee {
+    public string $name;
+    public int $sugar;
+
+    public function __construct(string $name, int $sugar = 1) {
+        // >>> لو sugar أقل من صفر خلّيه صفر
+        if ($sugar < 0) {
+            $sugar = 0;
+        }
+        // <<<
+        $this->name = $name;
+        $this->sugar = $sugar;
+    }
+
+    public function describe(): string {
+        return "{$this->name} with {$this->sugar} sugar";
+    }
+}
+@@
+$latte = new Coffee("Latte", 2);
+$mocha = new Coffee("Mocha", -4);
+echo $latte->describe(), PHP_EOL;
+echo $mocha->describe(), PHP_EOL;
+
+=== constructors#3 python
+class Coffee:
+    def __init__(self, name, sugar=1):
+        # >>> لو sugar أقل من صفر خلّيه صفر
+        if sugar < 0:
+            sugar = 0
+        # <<<
+        self.name = name
+        self.sugar = sugar
+
+    def describe(self):
+        return f"{self.name} with {self.sugar} sugar"
+@@
+latte = Coffee("Latte", 2)
+mocha = Coffee("Mocha", -4)
+print(latte.describe())
+print(mocha.describe())
+
+=== constructors#3 js
+class Coffee {
+  constructor(name, sugar = 1) {
+    // >>> لو sugar أقل من صفر خلّيه صفر
+    if (sugar < 0) {
+      sugar = 0;
+    }
+    // <<<
+    this.name = name;
+    this.sugar = sugar;
+  }
+
+  describe() {
+    return `${this.name} with ${this.sugar} sugar`;
+  }
+}
+@@
+const latte = new Coffee("Latte", 2);
+const mocha = new Coffee("Mocha", -4);
+console.log(latte.describe());
+console.log(mocha.describe());
+
+=== constructors#3 ts
+class Coffee {
+  name: string;
+  sugar: number;
+
+  constructor(name: string, sugar: number = 1) {
+    // >>> لو sugar أقل من صفر خلّيه صفر
+    if (sugar < 0) {
+      sugar = 0;
+    }
+    // <<<
+    this.name = name;
+    this.sugar = sugar;
+  }
+
+  describe(): string {
+    return `${this.name} with ${this.sugar} sugar`;
+  }
+}
+@@
+const latte = new Coffee("Latte", 2);
+const mocha = new Coffee("Mocha", -4);
+console.log(latte.describe());
+console.log(mocha.describe());
+
+=== constructors#3 java
+class Coffee {
+    String name;
+    int sugar;
+
+    Coffee(String name, int sugar) {
+        // >>> لو sugar أقل من صفر خلّيه صفر
+        if (sugar < 0) {
+            sugar = 0;
+        }
+        // <<<
+        this.name = name;
+        this.sugar = sugar;
+    }
+
+    Coffee(String name) {
+        this(name, 1);
+    }
+
+    String describe() {
+        return this.name + " with " + this.sugar + " sugar";
+    }
+}
+@@
+Coffee latte = new Coffee("Latte", 2);
+Coffee mocha = new Coffee("Mocha", -4);
+System.out.println(latte.describe());
+System.out.println(mocha.describe());
+
+=== constructors#3 cs
+class Coffee
+{
+    public string Name;
+    public int Sugar;
+
+    public Coffee(string name, int sugar = 1)
+    {
+        // >>> لو sugar أقل من صفر خلّيه صفر
+        if (sugar < 0)
+        {
+            sugar = 0;
+        }
+        // <<<
+        this.Name = name;
+        this.Sugar = sugar;
+    }
+
+    public string Describe()
+    {
+        return this.Name + " with " + this.Sugar + " sugar";
+    }
+}
+@@
+Coffee latte = new Coffee("Latte", 2);
+Coffee mocha = new Coffee("Mocha", -4);
+Console.WriteLine(latte.Describe());
+Console.WriteLine(mocha.Describe());
+
+=== constructors#3 cpp
+class Coffee {
+public:
+    std::string name;
+    int sugar;
+
+    Coffee(std::string name, int sugar = 1) {
+        // >>> لو sugar أقل من صفر خلّيه صفر
+        if (sugar < 0) {
+            sugar = 0;
+        }
+        // <<<
+        this->name = name;
+        this->sugar = sugar;
+    }
+
+    std::string describe() const {
+        return this->name + " with " + std::to_string(this->sugar) + " sugar";
+    }
+};
+@@
+Coffee latte("Latte", 2);
+Coffee mocha("Mocha", -4);
+std::cout << latte.describe() << "\n";
+std::cout << mocha.describe() << "\n";

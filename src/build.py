@@ -1,12 +1,13 @@
-"""Build Egyptian Guru: one static site, three courses, shared sidebar, quizzes and progress."""
-import json, pathlib, shutil, sys, tarfile
+"""Build Egyptian Guru: one static site, four courses, shared sidebar, quizzes and progress."""
+import json, os, pathlib, shutil, sys, tarfile
 import visuals
 from common import e, inline, parse_quiz, quiz_block, done_block
 from visuals import icon, scene, SCENES
 
 SRC = pathlib.Path(__file__).parent
 ROOT = SRC.parent
-OUT = ROOT / "site"
+PREVIEW = "--preview" in sys.argv or bool(os.environ.get("PREVIEW"))  # build into preview/ with the unpublished courses
+OUT = ROOT / ("preview" if PREVIEW else "site")
 SITE = "Egyptian Guru"
 
 import course_patterns, course_sql
@@ -16,8 +17,8 @@ try:
     COURSES.append(course_refactoring)
 except ModuleNotFoundError:
     pass
-PUBLISH_OOP = False  # the OOP course is off the site while it is restructured; its source stays in src/oop
-if PUBLISH_OOP:
+PUBLISH_OOP = True  # False takes the OOP course off the site; its source stays in src/oop
+if PUBLISH_OOP or PREVIEW:
     import course_oop
     COURSES.insert(0, course_oop)  # the foundation comes first
 BY_ID = {c.ID: c for c in COURSES}
@@ -71,8 +72,7 @@ def layout(cid, slug, title, main, cls="", desc=""):
         pager += "</nav>"
     full = SITE + ": تعلّم البرمجة بالمصري" if cid is None else (f"{BY_ID[cid].TITLE_AR}" if slug == "index" else f"{title} | {BY_ID[cid].TITLE_AR} | {SITE}")
     page_id = "" if cid is None else f"{cid}/{slug}"
-    js = getattr(BY_ID.get(cid), "EXTRA_JS", None) if cid else None
-    extra_js = f'<script src="{base}assets/{js}"></script>\n' if js else ""
+    extra_js = "".join(f'<script src="{base}assets/{js}"></script>\n' for js in getattr(BY_ID.get(cid), "EXTRA_JS", []))
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -133,7 +133,7 @@ def assets():
     (a / "style.css").write_text("\n".join(faces) + "\n" + (SRC / "style.css").read_text())
     (a / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#132238"/>'
                                 '<path d="M12 9l-6 7 6 7M20 9l6 7-6 7" fill="none" stroke="#ffd45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    for f in ["theme.js", "highlight.js", "app.js"] + [c.EXTRA_JS for c in COURSES if hasattr(c, "EXTRA_JS")]:
+    for f in ["theme.js", "highlight.js", "app.js"] + [js for c in COURSES for js in getattr(c, "EXTRA_JS", [])]:
         shutil.copy(SRC / f, a / f)
     for c in COURSES:
         if hasattr(c, "write_assets"):
@@ -171,7 +171,8 @@ def build():
         for slug in c.ORDER + [x for x in getattr(c, "EXTRA", [])]:
             main, cls, lesson = c.render(slug)
             if lesson:
-                main = main.replace("</article>", quiz_block(c.ID, slug, QUIZ[c.ID].get(slug, [])) + done_block(c.ID, slug) + "</article>")
+                end = "<!--quiz-->" if "<!--quiz-->" in main else "</article>"
+                main = main.replace(end, quiz_block(c.ID, slug, QUIZ[c.ID].get(slug, []), c.quiz_text(slug) if hasattr(c, "quiz_text") else inline) + done_block(c.ID, slug) + ("" if end == "<!--quiz-->" else end))
             (OUT / c.ID / f"{slug}.html").write_text(layout(c.ID, slug, c.title_of(slug), main, cls, c.description(slug)))
             count += 1
     print(count, "pages,", len(SCENES), "scenes")

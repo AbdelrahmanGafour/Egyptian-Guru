@@ -1,0 +1,1057 @@
+=== immutability php
+<?php
+// بعد الإنشاء مفيش خاصية بتتغيّر
+class Money {
+    public function __construct(
+        public readonly int $amount,
+        public readonly string $currency,
+    ) {}
+
+    // بترجّع Money جديد، والأصل زي ما هو
+    public function add(int $n): Money {
+        return new Money($this->amount + $n, $this->currency);
+    }
+
+    public function describe(): string {
+        return "{$this->amount} {$this->currency}";
+    }
+}
+
+$a = new Money(100, "EGP");
+$b = $a->add(50);
+echo "a = {$a->describe()}", PHP_EOL;
+echo "b = {$b->describe()}", PHP_EOL;
+echo "a still = {$a->describe()}", PHP_EOL;
+
+=== immutability python
+from dataclasses import dataclass
+
+
+# بعد الإنشاء مفيش خاصية بتتغيّر
+@dataclass(frozen=True)
+class Money:
+    amount: int
+    currency: str
+
+    # بترجّع Money جديد، والأصل زي ما هو
+    def add(self, n):
+        return Money(self.amount + n, self.currency)
+
+    def describe(self):
+        return f"{self.amount} {self.currency}"
+
+
+a = Money(100, "EGP")
+b = a.add(50)
+print("a =", a.describe())
+print("b =", b.describe())
+print("a still =", a.describe())
+
+=== immutability js
+// بعد الإنشاء مفيش خاصية بتتغيّر
+class Money {
+  constructor(amount, currency) {
+    this.amount = amount;
+    this.currency = currency;
+    Object.freeze(this);
+  }
+
+  // بترجّع Money جديد، والأصل زي ما هو
+  add(n) {
+    return new Money(this.amount + n, this.currency);
+  }
+
+  describe() {
+    return `${this.amount} ${this.currency}`;
+  }
+}
+
+const a = new Money(100, "EGP");
+const b = a.add(50);
+console.log(`a = ${a.describe()}`);
+console.log(`b = ${b.describe()}`);
+console.log(`a still = ${a.describe()}`);
+
+=== immutability ts
+// بعد الإنشاء مفيش خاصية بتتغيّر
+class Money {
+  readonly amount: number;
+  readonly currency: string;
+
+  constructor(amount: number, currency: string) {
+    this.amount = amount;
+    this.currency = currency;
+  }
+
+  // بترجّع Money جديد، والأصل زي ما هو
+  add(n: number): Money {
+    return new Money(this.amount + n, this.currency);
+  }
+
+  describe(): string {
+    return `${this.amount} ${this.currency}`;
+  }
+}
+
+const a = new Money(100, "EGP");
+const b = a.add(50);
+console.log(`a = ${a.describe()}`);
+console.log(`b = ${b.describe()}`);
+console.log(`a still = ${a.describe()}`);
+
+=== immutability java
+public class Main {
+    public static void main(String[] args) {
+        Money a = new Money(100, "EGP");
+        Money b = a.add(50);
+        System.out.println("a = " + a.describe());
+        System.out.println("b = " + b.describe());
+        System.out.println("a still = " + a.describe());
+    }
+}
+
+// بعد الإنشاء مفيش خاصية بتتغيّر
+class Money {
+    final int amount;
+    final String currency;
+
+    Money(int amount, String currency) {
+        this.amount = amount;
+        this.currency = currency;
+    }
+
+    // بترجّع Money جديد، والأصل زي ما هو
+    Money add(int n) {
+        return new Money(this.amount + n, this.currency);
+    }
+
+    String describe() {
+        return this.amount + " " + this.currency;
+    }
+}
+
+=== immutability cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Money a = new Money(100, "EGP");
+        Money b = a.Add(50);
+        Console.WriteLine("a = " + a.Describe());
+        Console.WriteLine("b = " + b.Describe());
+        Console.WriteLine("a still = " + a.Describe());
+    }
+}
+
+// بعد الإنشاء مفيش خاصية بتتغيّر
+class Money
+{
+    public readonly int Amount;
+    public readonly string Currency;
+
+    public Money(int amount, string currency)
+    {
+        this.Amount = amount;
+        this.Currency = currency;
+    }
+
+    // بترجّع Money جديد، والأصل زي ما هو
+    public Money Add(int n)
+    {
+        return new Money(this.Amount + n, this.Currency);
+    }
+
+    public string Describe()
+    {
+        return this.Amount + " " + this.Currency;
+    }
+}
+
+=== immutability cpp
+#include <iostream>
+#include <string>
+
+// بعد الإنشاء مفيش خاصية بتتغيّر
+class Money {
+public:
+    const int amount;
+    const std::string currency;
+
+    Money(int amount, std::string currency) : amount(amount), currency(currency) {}
+
+    // بترجّع Money جديد، والأصل زي ما هو
+    Money add(int n) const {
+        return Money(this->amount + n, this->currency);
+    }
+
+    std::string describe() const {
+        return std::to_string(this->amount) + " " + this->currency;
+    }
+};
+
+int main() {
+    Money a(100, "EGP");
+    Money b = a.add(50);
+    std::cout << "a = " << a.describe() << "\n";
+    std::cout << "b = " << b.describe() << "\n";
+    std::cout << "a still = " << a.describe() << "\n";
+}
+
+=== immutability~ch php
+<?php
+class Money {
+    public function __construct(
+        public readonly int $amount,
+        public readonly string $currency,
+    ) {}
+
+    public function describe(): string {
+        return "{$this->amount} {$this->currency}";
+    }
+
+    // >>> اكتب discount(percent): بترجّع Money جديد بعد خصم النسبة (قسمة صحيحة)
+    public function discount(int $percent): Money {
+        return new Money($this->amount - intdiv($this->amount * $percent, 100), $this->currency);
+    }
+    // <<<
+}
+
+$price = new Money(200, "EGP");
+$sale = $price->discount(10);
+echo "sale: {$sale->describe()}", PHP_EOL;
+echo "price: {$price->describe()}", PHP_EOL;
+
+=== immutability~ch python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Money:
+    amount: int
+    currency: str
+
+    def describe(self):
+        return f"{self.amount} {self.currency}"
+
+    # >>> اكتب discount(percent): بترجّع Money جديد بعد خصم النسبة (قسمة صحيحة)
+    def discount(self, percent):
+        return Money(self.amount - self.amount * percent // 100, self.currency)
+    # <<<
+
+
+price = Money(200, "EGP")
+sale = price.discount(10)
+print("sale:", sale.describe())
+print("price:", price.describe())
+
+=== immutability~ch js
+class Money {
+  constructor(amount, currency) {
+    this.amount = amount;
+    this.currency = currency;
+    Object.freeze(this);
+  }
+
+  describe() {
+    return `${this.amount} ${this.currency}`;
+  }
+
+  // >>> اكتب discount(percent): بترجّع Money جديد بعد خصم النسبة (قسمة صحيحة)
+  discount(percent) {
+    return new Money(this.amount - Math.floor(this.amount * percent / 100), this.currency);
+  }
+  // <<<
+}
+
+const price = new Money(200, "EGP");
+const sale = price.discount(10);
+console.log(`sale: ${sale.describe()}`);
+console.log(`price: ${price.describe()}`);
+
+=== immutability~ch ts
+class Money {
+  readonly amount: number;
+  readonly currency: string;
+
+  constructor(amount: number, currency: string) {
+    this.amount = amount;
+    this.currency = currency;
+  }
+
+  describe(): string {
+    return `${this.amount} ${this.currency}`;
+  }
+
+  // >>> اكتب discount(percent): بترجّع Money جديد بعد خصم النسبة (قسمة صحيحة)
+  discount(percent: number): Money {
+    return new Money(this.amount - Math.floor(this.amount * percent / 100), this.currency);
+  }
+  // <<<
+}
+
+const price = new Money(200, "EGP");
+const sale = price.discount(10);
+console.log(`sale: ${sale.describe()}`);
+console.log(`price: ${price.describe()}`);
+
+=== immutability~ch java
+public class Main {
+    public static void main(String[] args) {
+        Money price = new Money(200, "EGP");
+        Money sale = price.discount(10);
+        System.out.println("sale: " + sale.describe());
+        System.out.println("price: " + price.describe());
+    }
+}
+
+class Money {
+    final int amount;
+    final String currency;
+
+    Money(int amount, String currency) {
+        this.amount = amount;
+        this.currency = currency;
+    }
+
+    String describe() {
+        return this.amount + " " + this.currency;
+    }
+
+    // >>> اكتب discount(percent): بترجّع Money جديد بعد خصم النسبة (قسمة صحيحة)
+    Money discount(int percent) {
+        return new Money(this.amount - this.amount * percent / 100, this.currency);
+    }
+    // <<<
+}
+
+=== immutability~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Money price = new Money(200, "EGP");
+        Money sale = price.Discount(10);
+        Console.WriteLine("sale: " + sale.Describe());
+        Console.WriteLine("price: " + price.Describe());
+    }
+}
+
+class Money
+{
+    public readonly int Amount;
+    public readonly string Currency;
+
+    public Money(int amount, string currency)
+    {
+        this.Amount = amount;
+        this.Currency = currency;
+    }
+
+    public string Describe()
+    {
+        return this.Amount + " " + this.Currency;
+    }
+
+    // >>> اكتب discount(percent): بترجّع Money جديد بعد خصم النسبة (قسمة صحيحة)
+    public Money Discount(int percent)
+    {
+        return new Money(this.Amount - this.Amount * percent / 100, this.Currency);
+    }
+    // <<<
+}
+
+=== immutability~ch cpp
+#include <iostream>
+#include <string>
+
+class Money {
+public:
+    const int amount;
+    const std::string currency;
+
+    Money(int amount, std::string currency) : amount(amount), currency(currency) {}
+
+    std::string describe() const {
+        return std::to_string(this->amount) + " " + this->currency;
+    }
+
+    // >>> اكتب discount(percent): بترجّع Money جديد بعد خصم النسبة (قسمة صحيحة)
+    Money discount(int percent) const {
+        return Money(this->amount - this->amount * percent / 100, this->currency);
+    }
+    // <<<
+};
+
+int main() {
+    Money price(200, "EGP");
+    Money sale = price.discount(10);
+    std::cout << "sale: " << sale.describe() << "\n";
+    std::cout << "price: " << price.describe() << "\n";
+}
+
+=== immutability#0 php
+class Money {
+    public function __construct(public int $amount) {}
+
+    public function add(int $n): void {
+        $this->amount += $n;
+    }
+}
+@@
+$invoice = new Money(100);
+
+// التقرير بيحسب حاجة عنده
+$report = $invoice;
+$report->add(50);
+
+echo "invoice: {$invoice->amount}", PHP_EOL;
+
+=== immutability#0 python
+class Money:
+    def __init__(self, amount):
+        self.amount = amount
+
+    def add(self, n):
+        self.amount += n
+@@
+invoice = Money(100)
+
+# التقرير بيحسب حاجة عنده
+report = invoice
+report.add(50)
+
+print("invoice:", invoice.amount)
+
+=== immutability#0 js
+class Money {
+  constructor(amount) {
+    this.amount = amount;
+  }
+
+  add(n) {
+    this.amount += n;
+  }
+}
+@@
+const invoice = new Money(100);
+
+// التقرير بيحسب حاجة عنده
+const report = invoice;
+report.add(50);
+
+console.log(`invoice: ${invoice.amount}`);
+
+=== immutability#0 ts
+class Money {
+  amount: number;
+
+  constructor(amount: number) {
+    this.amount = amount;
+  }
+
+  add(n: number): void {
+    this.amount += n;
+  }
+}
+@@
+const invoice = new Money(100);
+
+// التقرير بيحسب حاجة عنده
+const report = invoice;
+report.add(50);
+
+console.log(`invoice: ${invoice.amount}`);
+
+=== immutability#0 java
+class Money {
+    int amount;
+
+    Money(int amount) {
+        this.amount = amount;
+    }
+
+    void add(int n) {
+        this.amount += n;
+    }
+}
+@@
+Money invoice = new Money(100);
+
+// التقرير بيحسب حاجة عنده
+Money report = invoice;
+report.add(50);
+
+System.out.println("invoice: " + invoice.amount);
+
+=== immutability#0 cs
+class Money
+{
+    public int Amount;
+
+    public Money(int amount)
+    {
+        this.Amount = amount;
+    }
+
+    public void Add(int n)
+    {
+        this.Amount += n;
+    }
+}
+@@
+Money invoice = new Money(100);
+
+// التقرير بيحسب حاجة عنده
+Money report = invoice;
+report.Add(50);
+
+Console.WriteLine("invoice: " + invoice.Amount);
+
+=== immutability#0 cpp
+class Money {
+public:
+    int amount;
+
+    explicit Money(int amount) : amount(amount) {}
+
+    void add(int n) {
+        this->amount += n;
+    }
+};
+@@
+Money invoice(100);
+
+// التقرير بيحسب حاجة عنده
+Money& report = invoice;
+report.add(50);
+
+std::cout << "invoice: " << invoice.amount << "\n";
+
+=== immutability#1 php
+class Money {
+    public function __construct(
+        public readonly int $amount,
+        public readonly string $currency,
+    ) {}
+
+    // >>> اكتب add(n): بترجّع Money جديد بالمبلغ بعد الزيادة، وبنفس العملة
+    public function add(int $n): Money {
+        return new Money($this->amount + $n, $this->currency);
+    }
+    // <<<
+
+    public function describe(): string {
+        return "{$this->amount} {$this->currency}";
+    }
+}
+@@
+$invoice = new Money(100, "EGP");
+$report = $invoice->add(50);
+echo "report: {$report->describe()}", PHP_EOL;
+echo "invoice: {$invoice->describe()}", PHP_EOL;
+
+=== immutability#1 python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Money:
+    amount: int
+    currency: str
+
+    # >>> اكتب add(n): بترجّع Money جديد بالمبلغ بعد الزيادة، وبنفس العملة
+    def add(self, n):
+        return Money(self.amount + n, self.currency)
+    # <<<
+
+    def describe(self):
+        return f"{self.amount} {self.currency}"
+@@
+invoice = Money(100, "EGP")
+report = invoice.add(50)
+print("report:", report.describe())
+print("invoice:", invoice.describe())
+
+=== immutability#1 js
+class Money {
+  constructor(amount, currency) {
+    this.amount = amount;
+    this.currency = currency;
+    Object.freeze(this);
+  }
+
+  // >>> اكتب add(n): بترجّع Money جديد بالمبلغ بعد الزيادة، وبنفس العملة
+  add(n) {
+    return new Money(this.amount + n, this.currency);
+  }
+  // <<<
+
+  describe() {
+    return `${this.amount} ${this.currency}`;
+  }
+}
+@@
+const invoice = new Money(100, "EGP");
+const report = invoice.add(50);
+console.log(`report: ${report.describe()}`);
+console.log(`invoice: ${invoice.describe()}`);
+
+=== immutability#1 ts
+class Money {
+  readonly amount: number;
+  readonly currency: string;
+
+  constructor(amount: number, currency: string) {
+    this.amount = amount;
+    this.currency = currency;
+  }
+
+  // >>> اكتب add(n): بترجّع Money جديد بالمبلغ بعد الزيادة، وبنفس العملة
+  add(n: number): Money {
+    return new Money(this.amount + n, this.currency);
+  }
+  // <<<
+
+  describe(): string {
+    return `${this.amount} ${this.currency}`;
+  }
+}
+@@
+const invoice = new Money(100, "EGP");
+const report = invoice.add(50);
+console.log(`report: ${report.describe()}`);
+console.log(`invoice: ${invoice.describe()}`);
+
+=== immutability#1 java
+class Money {
+    final int amount;
+    final String currency;
+
+    Money(int amount, String currency) {
+        this.amount = amount;
+        this.currency = currency;
+    }
+
+    // >>> اكتب add(n): بترجّع Money جديد بالمبلغ بعد الزيادة، وبنفس العملة
+    Money add(int n) {
+        return new Money(this.amount + n, this.currency);
+    }
+    // <<<
+
+    String describe() {
+        return this.amount + " " + this.currency;
+    }
+}
+@@
+Money invoice = new Money(100, "EGP");
+Money report = invoice.add(50);
+System.out.println("report: " + report.describe());
+System.out.println("invoice: " + invoice.describe());
+
+=== immutability#1 cs
+class Money
+{
+    public readonly int Amount;
+    public readonly string Currency;
+
+    public Money(int amount, string currency)
+    {
+        this.Amount = amount;
+        this.Currency = currency;
+    }
+
+    // >>> اكتب add(n): بترجّع Money جديد بالمبلغ بعد الزيادة، وبنفس العملة
+    public Money Add(int n)
+    {
+        return new Money(this.Amount + n, this.Currency);
+    }
+    // <<<
+
+    public string Describe()
+    {
+        return this.Amount + " " + this.Currency;
+    }
+}
+@@
+Money invoice = new Money(100, "EGP");
+Money report = invoice.Add(50);
+Console.WriteLine("report: " + report.Describe());
+Console.WriteLine("invoice: " + invoice.Describe());
+
+=== immutability#1 cpp
+class Money {
+public:
+    const int amount;
+    const std::string currency;
+
+    Money(int amount, std::string currency) : amount(amount), currency(currency) {}
+
+    // >>> اكتب add(n): بترجّع Money جديد بالمبلغ بعد الزيادة، وبنفس العملة
+    Money add(int n) const {
+        return Money(this->amount + n, this->currency);
+    }
+    // <<<
+
+    std::string describe() const {
+        return std::to_string(this->amount) + " " + this->currency;
+    }
+};
+@@
+Money invoice(100, "EGP");
+Money report = invoice.add(50);
+std::cout << "report: " << report.describe() << "\n";
+std::cout << "invoice: " << invoice.describe() << "\n";
+
+=== immutability#2 php
+class Money {
+    public function __construct(
+        public readonly int $amount,
+        public readonly string $currency,
+    ) {}
+
+    // >>> اكتب with_currency(currency): نفس المبلغ بعملة تانية، في object جديد
+    public function withCurrency(string $currency): Money {
+        return new Money($this->amount, $currency);
+    }
+    // <<<
+
+    public function describe(): string {
+        return "{$this->amount} {$this->currency}";
+    }
+}
+@@
+$invoice = new Money(100, "EGP");
+$abroad = $invoice->withCurrency("USD");
+echo "abroad: {$abroad->describe()}", PHP_EOL;
+echo "invoice: {$invoice->describe()}", PHP_EOL;
+
+=== immutability#2 python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Money:
+    amount: int
+    currency: str
+
+    # >>> اكتب with_currency(currency): نفس المبلغ بعملة تانية، في object جديد
+    def with_currency(self, currency):
+        return Money(self.amount, currency)
+    # <<<
+
+    def describe(self):
+        return f"{self.amount} {self.currency}"
+@@
+invoice = Money(100, "EGP")
+abroad = invoice.with_currency("USD")
+print("abroad:", abroad.describe())
+print("invoice:", invoice.describe())
+
+=== immutability#2 js
+class Money {
+  constructor(amount, currency) {
+    this.amount = amount;
+    this.currency = currency;
+    Object.freeze(this);
+  }
+
+  // >>> اكتب with_currency(currency): نفس المبلغ بعملة تانية، في object جديد
+  withCurrency(currency) {
+    return new Money(this.amount, currency);
+  }
+  // <<<
+
+  describe() {
+    return `${this.amount} ${this.currency}`;
+  }
+}
+@@
+const invoice = new Money(100, "EGP");
+const abroad = invoice.withCurrency("USD");
+console.log(`abroad: ${abroad.describe()}`);
+console.log(`invoice: ${invoice.describe()}`);
+
+=== immutability#2 ts
+class Money {
+  readonly amount: number;
+  readonly currency: string;
+
+  constructor(amount: number, currency: string) {
+    this.amount = amount;
+    this.currency = currency;
+  }
+
+  // >>> اكتب with_currency(currency): نفس المبلغ بعملة تانية، في object جديد
+  withCurrency(currency: string): Money {
+    return new Money(this.amount, currency);
+  }
+  // <<<
+
+  describe(): string {
+    return `${this.amount} ${this.currency}`;
+  }
+}
+@@
+const invoice = new Money(100, "EGP");
+const abroad = invoice.withCurrency("USD");
+console.log(`abroad: ${abroad.describe()}`);
+console.log(`invoice: ${invoice.describe()}`);
+
+=== immutability#2 java
+class Money {
+    final int amount;
+    final String currency;
+
+    Money(int amount, String currency) {
+        this.amount = amount;
+        this.currency = currency;
+    }
+
+    // >>> اكتب with_currency(currency): نفس المبلغ بعملة تانية، في object جديد
+    Money withCurrency(String currency) {
+        return new Money(this.amount, currency);
+    }
+    // <<<
+
+    String describe() {
+        return this.amount + " " + this.currency;
+    }
+}
+@@
+Money invoice = new Money(100, "EGP");
+Money abroad = invoice.withCurrency("USD");
+System.out.println("abroad: " + abroad.describe());
+System.out.println("invoice: " + invoice.describe());
+
+=== immutability#2 cs
+class Money
+{
+    public readonly int Amount;
+    public readonly string Currency;
+
+    public Money(int amount, string currency)
+    {
+        this.Amount = amount;
+        this.Currency = currency;
+    }
+
+    // >>> اكتب with_currency(currency): نفس المبلغ بعملة تانية، في object جديد
+    public Money WithCurrency(string currency)
+    {
+        return new Money(this.Amount, currency);
+    }
+    // <<<
+
+    public string Describe()
+    {
+        return this.Amount + " " + this.Currency;
+    }
+}
+@@
+Money invoice = new Money(100, "EGP");
+Money abroad = invoice.WithCurrency("USD");
+Console.WriteLine("abroad: " + abroad.Describe());
+Console.WriteLine("invoice: " + invoice.Describe());
+
+=== immutability#2 cpp
+class Money {
+public:
+    const int amount;
+    const std::string currency;
+
+    Money(int amount, std::string currency) : amount(amount), currency(currency) {}
+
+    // >>> اكتب with_currency(currency): نفس المبلغ بعملة تانية، في object جديد
+    Money withCurrency(const std::string& currency) const {
+        return Money(this->amount, currency);
+    }
+    // <<<
+
+    std::string describe() const {
+        return std::to_string(this->amount) + " " + this->currency;
+    }
+};
+@@
+Money invoice(100, "EGP");
+Money abroad = invoice.withCurrency("USD");
+std::cout << "abroad: " << abroad.describe() << "\n";
+std::cout << "invoice: " << invoice.describe() << "\n";
+
+=== immutability#3 php
+class Money {
+    public function __construct(
+        public readonly int $amount,
+        public readonly string $currency,
+    ) {}
+
+    public function add(int $n): Money {
+        return new Money($this->amount + $n, $this->currency);
+    }
+
+    public function describe(): string {
+        return "{$this->amount} {$this->currency}";
+    }
+}
+@@
+$invoice = new Money(100, "EGP");
+// >>> اعمل total: الفاتورة وعليها 50 وبعدها 25، في سطر واحد
+$total = $invoice->add(50)->add(25);
+// <<<
+echo "total: {$total->describe()}", PHP_EOL;
+echo "invoice: {$invoice->describe()}", PHP_EOL;
+
+=== immutability#3 python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Money:
+    amount: int
+    currency: str
+
+    def add(self, n):
+        return Money(self.amount + n, self.currency)
+
+    def describe(self):
+        return f"{self.amount} {self.currency}"
+@@
+invoice = Money(100, "EGP")
+# >>> اعمل total: الفاتورة وعليها 50 وبعدها 25، في سطر واحد
+total = invoice.add(50).add(25)
+# <<<
+print("total:", total.describe())
+print("invoice:", invoice.describe())
+
+=== immutability#3 js
+class Money {
+  constructor(amount, currency) {
+    this.amount = amount;
+    this.currency = currency;
+    Object.freeze(this);
+  }
+
+  add(n) {
+    return new Money(this.amount + n, this.currency);
+  }
+
+  describe() {
+    return `${this.amount} ${this.currency}`;
+  }
+}
+@@
+const invoice = new Money(100, "EGP");
+// >>> اعمل total: الفاتورة وعليها 50 وبعدها 25، في سطر واحد
+const total = invoice.add(50).add(25);
+// <<<
+console.log(`total: ${total.describe()}`);
+console.log(`invoice: ${invoice.describe()}`);
+
+=== immutability#3 ts
+class Money {
+  readonly amount: number;
+  readonly currency: string;
+
+  constructor(amount: number, currency: string) {
+    this.amount = amount;
+    this.currency = currency;
+  }
+
+  add(n: number): Money {
+    return new Money(this.amount + n, this.currency);
+  }
+
+  describe(): string {
+    return `${this.amount} ${this.currency}`;
+  }
+}
+@@
+const invoice = new Money(100, "EGP");
+// >>> اعمل total: الفاتورة وعليها 50 وبعدها 25، في سطر واحد
+const total = invoice.add(50).add(25);
+// <<<
+console.log(`total: ${total.describe()}`);
+console.log(`invoice: ${invoice.describe()}`);
+
+=== immutability#3 java
+class Money {
+    final int amount;
+    final String currency;
+
+    Money(int amount, String currency) {
+        this.amount = amount;
+        this.currency = currency;
+    }
+
+    Money add(int n) {
+        return new Money(this.amount + n, this.currency);
+    }
+
+    String describe() {
+        return this.amount + " " + this.currency;
+    }
+}
+@@
+Money invoice = new Money(100, "EGP");
+// >>> اعمل total: الفاتورة وعليها 50 وبعدها 25، في سطر واحد
+Money total = invoice.add(50).add(25);
+// <<<
+System.out.println("total: " + total.describe());
+System.out.println("invoice: " + invoice.describe());
+
+=== immutability#3 cs
+class Money
+{
+    public readonly int Amount;
+    public readonly string Currency;
+
+    public Money(int amount, string currency)
+    {
+        this.Amount = amount;
+        this.Currency = currency;
+    }
+
+    public Money Add(int n)
+    {
+        return new Money(this.Amount + n, this.Currency);
+    }
+
+    public string Describe()
+    {
+        return this.Amount + " " + this.Currency;
+    }
+}
+@@
+Money invoice = new Money(100, "EGP");
+// >>> اعمل total: الفاتورة وعليها 50 وبعدها 25، في سطر واحد
+Money total = invoice.Add(50).Add(25);
+// <<<
+Console.WriteLine("total: " + total.Describe());
+Console.WriteLine("invoice: " + invoice.Describe());
+
+=== immutability#3 cpp
+class Money {
+public:
+    const int amount;
+    const std::string currency;
+
+    Money(int amount, std::string currency) : amount(amount), currency(currency) {}
+
+    Money add(int n) const {
+        return Money(this->amount + n, this->currency);
+    }
+
+    std::string describe() const {
+        return std::to_string(this->amount) + " " + this->currency;
+    }
+};
+@@
+Money invoice(100, "EGP");
+// >>> اعمل total: الفاتورة وعليها 50 وبعدها 25، في سطر واحد
+Money total = invoice.add(50).add(25);
+// <<<
+std::cout << "total: " << total.describe() << "\n";
+std::cout << "invoice: " << invoice.describe() << "\n";

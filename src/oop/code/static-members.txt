@@ -1,0 +1,984 @@
+=== static-members php
+<?php
+class Ticket {
+    public static int $nextId = 1;  // static: نسخة واحدة للـ class كله
+    public int $id;
+
+    public function __construct() {
+        $this->id = self::$nextId;  // عادية: نسخة لكل object
+        self::$nextId++;
+    }
+
+    public static function issued(): int {
+        return self::$nextId - 1;
+    }
+}
+
+for ($i = 0; $i < 3; $i++) {
+    $ticket = new Ticket();
+    echo "Ticket #{$ticket->id}", PHP_EOL;
+}
+echo Ticket::issued(), " tickets issued", PHP_EOL;
+
+=== static-members python
+class Ticket:
+    next_id = 1  # static: نسخة واحدة للـ class كله
+
+    def __init__(self):
+        self.id = Ticket.next_id  # عادية: نسخة لكل object
+        Ticket.next_id += 1
+
+    @staticmethod
+    def issued():
+        return Ticket.next_id - 1
+
+
+for _ in range(3):
+    ticket = Ticket()
+    print(f"Ticket #{ticket.id}")
+print(f"{Ticket.issued()} tickets issued")
+
+=== static-members js
+class Ticket {
+  static nextId = 1;  // static: نسخة واحدة للـ class كله
+
+  constructor() {
+    this.id = Ticket.nextId;  // عادية: نسخة لكل object
+    Ticket.nextId++;
+  }
+
+  static issued() {
+    return Ticket.nextId - 1;
+  }
+}
+
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+console.log(`${Ticket.issued()} tickets issued`);
+
+=== static-members ts
+class Ticket {
+  static nextId = 1;  // static: نسخة واحدة للـ class كله
+  id: number;
+
+  constructor() {
+    this.id = Ticket.nextId;  // عادية: نسخة لكل object
+    Ticket.nextId++;
+  }
+
+  static issued(): number {
+    return Ticket.nextId - 1;
+  }
+}
+
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+console.log(`${Ticket.issued()} tickets issued`);
+
+=== static-members java
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) {
+            Ticket ticket = new Ticket();
+            System.out.println("Ticket #" + ticket.id);
+        }
+        System.out.println(Ticket.issued() + " tickets issued");
+    }
+}
+
+class Ticket {
+    static int nextId = 1;  // static: نسخة واحدة للـ class كله
+    int id;
+
+    Ticket() {
+        this.id = Ticket.nextId;  // عادية: نسخة لكل object
+        Ticket.nextId++;
+    }
+
+    static int issued() {
+        return Ticket.nextId - 1;
+    }
+}
+
+=== static-members cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            Ticket ticket = new Ticket();
+            Console.WriteLine("Ticket #" + ticket.Id);
+        }
+        Console.WriteLine(Ticket.Issued() + " tickets issued");
+    }
+}
+
+class Ticket
+{
+    public static int NextId = 1;  // static: نسخة واحدة للـ class كله
+    public int Id;
+
+    public Ticket()
+    {
+        this.Id = Ticket.NextId;  // عادية: نسخة لكل object
+        Ticket.NextId++;
+    }
+
+    public static int Issued()
+    {
+        return Ticket.NextId - 1;
+    }
+}
+
+=== static-members cpp
+#include <iostream>
+
+class Ticket {
+public:
+    inline static int nextId = 1;  // static: نسخة واحدة للـ class كله
+    int id;
+
+    Ticket() : id(Ticket::nextId) {
+        Ticket::nextId++;
+    }
+
+    static int issued() {
+        return Ticket::nextId - 1;
+    }
+};
+
+int main() {
+    for (int i = 0; i < 3; i++) {
+        Ticket ticket;
+        std::cout << "Ticket #" << ticket.id << "\n";
+    }
+    std::cout << Ticket::issued() << " tickets issued" << "\n";
+}
+
+=== static-members~ch php
+<?php
+class Ticket {
+    public const SEATS = 5;  // ثابت للـ class كله
+    public static int $nextId = 1;
+    public int $id;
+
+    public function __construct() {
+        $this->id = self::$nextId;
+        self::$nextId++;
+    }
+
+    public static function issued(): int {
+        return self::$nextId - 1;
+    }
+
+    // >>> اكتب left(): دالة static بترجّع كام كرسي لسه فاضي
+    public static function left(): int {
+        return self::SEATS - self::issued();
+    }
+    // <<<
+}
+
+echo Ticket::left(), " seats left", PHP_EOL;
+for ($i = 0; $i < 3; $i++) {
+    $ticket = new Ticket();
+    echo "Ticket #{$ticket->id}", PHP_EOL;
+}
+echo Ticket::left(), " seats left", PHP_EOL;
+
+=== static-members~ch python
+class Ticket:
+    SEATS = 5  # ثابت للـ class كله
+    next_id = 1
+
+    def __init__(self):
+        self.id = Ticket.next_id
+        Ticket.next_id += 1
+
+    @staticmethod
+    def issued():
+        return Ticket.next_id - 1
+
+    # >>> اكتب left(): دالة static بترجّع كام كرسي لسه فاضي
+    @staticmethod
+    def left():
+        return Ticket.SEATS - Ticket.issued()
+    # <<<
+
+
+print(f"{Ticket.left()} seats left")
+for _ in range(3):
+    ticket = Ticket()
+    print(f"Ticket #{ticket.id}")
+print(f"{Ticket.left()} seats left")
+
+=== static-members~ch js
+class Ticket {
+  static SEATS = 5;  // ثابت للـ class كله
+  static nextId = 1;
+
+  constructor() {
+    this.id = Ticket.nextId;
+    Ticket.nextId++;
+  }
+
+  static issued() {
+    return Ticket.nextId - 1;
+  }
+
+  // >>> اكتب left(): دالة static بترجّع كام كرسي لسه فاضي
+  static left() {
+    return Ticket.SEATS - Ticket.issued();
+  }
+  // <<<
+}
+
+console.log(`${Ticket.left()} seats left`);
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+console.log(`${Ticket.left()} seats left`);
+
+=== static-members~ch ts
+class Ticket {
+  static readonly SEATS = 5;  // ثابت للـ class كله
+  static nextId = 1;
+  id: number;
+
+  constructor() {
+    this.id = Ticket.nextId;
+    Ticket.nextId++;
+  }
+
+  static issued(): number {
+    return Ticket.nextId - 1;
+  }
+
+  // >>> اكتب left(): دالة static بترجّع كام كرسي لسه فاضي
+  static left(): number {
+    return Ticket.SEATS - Ticket.issued();
+  }
+  // <<<
+}
+
+console.log(`${Ticket.left()} seats left`);
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+console.log(`${Ticket.left()} seats left`);
+
+=== static-members~ch java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(Ticket.left() + " seats left");
+        for (int i = 0; i < 3; i++) {
+            Ticket ticket = new Ticket();
+            System.out.println("Ticket #" + ticket.id);
+        }
+        System.out.println(Ticket.left() + " seats left");
+    }
+}
+
+class Ticket {
+    static final int SEATS = 5;  // ثابت للـ class كله
+    static int nextId = 1;
+    int id;
+
+    Ticket() {
+        this.id = Ticket.nextId;
+        Ticket.nextId++;
+    }
+
+    static int issued() {
+        return Ticket.nextId - 1;
+    }
+
+    // >>> اكتب left(): دالة static بترجّع كام كرسي لسه فاضي
+    static int left() {
+        return Ticket.SEATS - Ticket.issued();
+    }
+    // <<<
+}
+
+=== static-members~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine(Ticket.Left() + " seats left");
+        for (int i = 0; i < 3; i++)
+        {
+            Ticket ticket = new Ticket();
+            Console.WriteLine("Ticket #" + ticket.Id);
+        }
+        Console.WriteLine(Ticket.Left() + " seats left");
+    }
+}
+
+class Ticket
+{
+    public const int Seats = 5;  // ثابت للـ class كله
+    public static int NextId = 1;
+    public int Id;
+
+    public Ticket()
+    {
+        this.Id = Ticket.NextId;
+        Ticket.NextId++;
+    }
+
+    public static int Issued()
+    {
+        return Ticket.NextId - 1;
+    }
+
+    // >>> اكتب left(): دالة static بترجّع كام كرسي لسه فاضي
+    public static int Left()
+    {
+        return Ticket.Seats - Ticket.Issued();
+    }
+    // <<<
+}
+
+=== static-members~ch cpp
+#include <iostream>
+
+class Ticket {
+public:
+    static constexpr int SEATS = 5;  // ثابت للـ class كله
+    inline static int nextId = 1;
+    int id;
+
+    Ticket() : id(Ticket::nextId) {
+        Ticket::nextId++;
+    }
+
+    static int issued() {
+        return Ticket::nextId - 1;
+    }
+
+    // >>> اكتب left(): دالة static بترجّع كام كرسي لسه فاضي
+    static int left() {
+        return Ticket::SEATS - Ticket::issued();
+    }
+    // <<<
+};
+
+int main() {
+    std::cout << Ticket::left() << " seats left" << "\n";
+    for (int i = 0; i < 3; i++) {
+        Ticket ticket;
+        std::cout << "Ticket #" << ticket.id << "\n";
+    }
+    std::cout << Ticket::left() << " seats left" << "\n";
+}
+
+=== static-members#0 php
+class Ticket {
+    public int $nextId;
+    public int $id;
+
+    public function __construct() {
+        $this->nextId = 1;
+        $this->id = $this->nextId;
+        $this->nextId++;
+    }
+}
+@@
+for ($i = 0; $i < 3; $i++) {
+    $ticket = new Ticket();
+    echo "Ticket #{$ticket->id}", PHP_EOL;
+}
+
+=== static-members#0 python
+class Ticket:
+    def __init__(self):
+        self.next_id = 1
+        self.id = self.next_id
+        self.next_id += 1
+@@
+for _ in range(3):
+    ticket = Ticket()
+    print(f"Ticket #{ticket.id}")
+
+=== static-members#0 js
+class Ticket {
+  constructor() {
+    this.nextId = 1;
+    this.id = this.nextId;
+    this.nextId++;
+  }
+}
+@@
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+
+=== static-members#0 ts
+class Ticket {
+  nextId: number;
+  id: number;
+
+  constructor() {
+    this.nextId = 1;
+    this.id = this.nextId;
+    this.nextId++;
+  }
+}
+@@
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+
+=== static-members#0 java
+class Ticket {
+    int nextId;
+    int id;
+
+    Ticket() {
+        this.nextId = 1;
+        this.id = this.nextId;
+        this.nextId++;
+    }
+}
+@@
+for (int i = 0; i < 3; i++) {
+    Ticket ticket = new Ticket();
+    System.out.println("Ticket #" + ticket.id);
+}
+
+=== static-members#0 cs
+class Ticket
+{
+    public int NextId;
+    public int Id;
+
+    public Ticket()
+    {
+        this.NextId = 1;
+        this.Id = this.NextId;
+        this.NextId++;
+    }
+}
+@@
+for (int i = 0; i < 3; i++)
+{
+    Ticket ticket = new Ticket();
+    Console.WriteLine("Ticket #" + ticket.Id);
+}
+
+=== static-members#0 cpp
+class Ticket {
+public:
+    int nextId;
+    int id;
+
+    Ticket() : nextId(1), id(this->nextId) {
+        this->nextId++;
+    }
+};
+@@
+for (int i = 0; i < 3; i++) {
+    Ticket ticket;
+    std::cout << "Ticket #" << ticket.id << "\n";
+}
+
+=== static-members#1 php
+class Ticket {
+    public static int $nextId = 1;  // نسخة واحدة للـ class كله
+    public int $id;
+
+    public function __construct() {
+        $this->id = self::$nextId;
+        // >>> زوّد العدّاد المشترك بواحد
+        self::$nextId++;
+        // <<<
+    }
+}
+@@
+for ($i = 0; $i < 3; $i++) {
+    $ticket = new Ticket();
+    echo "Ticket #{$ticket->id}", PHP_EOL;
+}
+
+=== static-members#1 python
+class Ticket:
+    next_id = 1  # نسخة واحدة للـ class كله
+
+    def __init__(self):
+        self.id = Ticket.next_id
+        # >>> زوّد العدّاد المشترك بواحد
+        Ticket.next_id += 1
+        # <<<
+@@
+for _ in range(3):
+    ticket = Ticket()
+    print(f"Ticket #{ticket.id}")
+
+=== static-members#1 js
+class Ticket {
+  static nextId = 1;  // نسخة واحدة للـ class كله
+
+  constructor() {
+    this.id = Ticket.nextId;
+    // >>> زوّد العدّاد المشترك بواحد
+    Ticket.nextId++;
+    // <<<
+  }
+}
+@@
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+
+=== static-members#1 ts
+class Ticket {
+  static nextId = 1;  // نسخة واحدة للـ class كله
+  id: number;
+
+  constructor() {
+    this.id = Ticket.nextId;
+    // >>> زوّد العدّاد المشترك بواحد
+    Ticket.nextId++;
+    // <<<
+  }
+}
+@@
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+
+=== static-members#1 java
+class Ticket {
+    static int nextId = 1;  // نسخة واحدة للـ class كله
+    int id;
+
+    Ticket() {
+        this.id = Ticket.nextId;
+        // >>> زوّد العدّاد المشترك بواحد
+        Ticket.nextId++;
+        // <<<
+    }
+}
+@@
+for (int i = 0; i < 3; i++) {
+    Ticket ticket = new Ticket();
+    System.out.println("Ticket #" + ticket.id);
+}
+
+=== static-members#1 cs
+class Ticket
+{
+    public static int NextId = 1;  // نسخة واحدة للـ class كله
+    public int Id;
+
+    public Ticket()
+    {
+        this.Id = Ticket.NextId;
+        // >>> زوّد العدّاد المشترك بواحد
+        Ticket.NextId++;
+        // <<<
+    }
+}
+@@
+for (int i = 0; i < 3; i++)
+{
+    Ticket ticket = new Ticket();
+    Console.WriteLine("Ticket #" + ticket.Id);
+}
+
+=== static-members#1 cpp
+class Ticket {
+public:
+    inline static int nextId = 1;  // نسخة واحدة للـ class كله
+    int id;
+
+    Ticket() {
+        this->id = Ticket::nextId;
+        // >>> زوّد العدّاد المشترك بواحد
+        Ticket::nextId++;
+        // <<<
+    }
+};
+@@
+for (int i = 0; i < 3; i++) {
+    Ticket ticket;
+    std::cout << "Ticket #" << ticket.id << "\n";
+}
+
+=== static-members#2 php
+class Ticket {
+    public static int $nextId = 1;
+    public int $id;
+
+    public function __construct() {
+        $this->id = self::$nextId;
+        self::$nextId++;
+    }
+
+    // >>> اكتب issued(): دالة static بترجّع كام تذكرة اتعملت
+    public static function issued(): int {
+        return self::$nextId - 1;
+    }
+    // <<<
+}
+@@
+echo Ticket::issued(), " tickets issued", PHP_EOL;
+for ($i = 0; $i < 3; $i++) {
+    $ticket = new Ticket();
+    echo "Ticket #{$ticket->id}", PHP_EOL;
+}
+echo Ticket::issued(), " tickets issued", PHP_EOL;
+
+=== static-members#2 python
+class Ticket:
+    next_id = 1
+
+    def __init__(self):
+        self.id = Ticket.next_id
+        Ticket.next_id += 1
+
+    # >>> اكتب issued(): دالة static بترجّع كام تذكرة اتعملت
+    @staticmethod
+    def issued():
+        return Ticket.next_id - 1
+    # <<<
+@@
+print(f"{Ticket.issued()} tickets issued")
+for _ in range(3):
+    ticket = Ticket()
+    print(f"Ticket #{ticket.id}")
+print(f"{Ticket.issued()} tickets issued")
+
+=== static-members#2 js
+class Ticket {
+  static nextId = 1;
+
+  constructor() {
+    this.id = Ticket.nextId;
+    Ticket.nextId++;
+  }
+
+  // >>> اكتب issued(): دالة static بترجّع كام تذكرة اتعملت
+  static issued() {
+    return Ticket.nextId - 1;
+  }
+  // <<<
+}
+@@
+console.log(`${Ticket.issued()} tickets issued`);
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+console.log(`${Ticket.issued()} tickets issued`);
+
+=== static-members#2 ts
+class Ticket {
+  static nextId = 1;
+  id: number;
+
+  constructor() {
+    this.id = Ticket.nextId;
+    Ticket.nextId++;
+  }
+
+  // >>> اكتب issued(): دالة static بترجّع كام تذكرة اتعملت
+  static issued(): number {
+    return Ticket.nextId - 1;
+  }
+  // <<<
+}
+@@
+console.log(`${Ticket.issued()} tickets issued`);
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+console.log(`${Ticket.issued()} tickets issued`);
+
+=== static-members#2 java
+class Ticket {
+    static int nextId = 1;
+    int id;
+
+    Ticket() {
+        this.id = Ticket.nextId;
+        Ticket.nextId++;
+    }
+
+    // >>> اكتب issued(): دالة static بترجّع كام تذكرة اتعملت
+    static int issued() {
+        return Ticket.nextId - 1;
+    }
+    // <<<
+}
+@@
+System.out.println(Ticket.issued() + " tickets issued");
+for (int i = 0; i < 3; i++) {
+    Ticket ticket = new Ticket();
+    System.out.println("Ticket #" + ticket.id);
+}
+System.out.println(Ticket.issued() + " tickets issued");
+
+=== static-members#2 cs
+class Ticket
+{
+    public static int NextId = 1;
+    public int Id;
+
+    public Ticket()
+    {
+        this.Id = Ticket.NextId;
+        Ticket.NextId++;
+    }
+
+    // >>> اكتب issued(): دالة static بترجّع كام تذكرة اتعملت
+    public static int Issued()
+    {
+        return Ticket.NextId - 1;
+    }
+    // <<<
+}
+@@
+Console.WriteLine(Ticket.Issued() + " tickets issued");
+for (int i = 0; i < 3; i++)
+{
+    Ticket ticket = new Ticket();
+    Console.WriteLine("Ticket #" + ticket.Id);
+}
+Console.WriteLine(Ticket.Issued() + " tickets issued");
+
+=== static-members#2 cpp
+class Ticket {
+public:
+    inline static int nextId = 1;
+    int id;
+
+    Ticket() : id(Ticket::nextId) {
+        Ticket::nextId++;
+    }
+
+    // >>> اكتب issued(): دالة static بترجّع كام تذكرة اتعملت
+    static int issued() {
+        return Ticket::nextId - 1;
+    }
+    // <<<
+};
+@@
+std::cout << Ticket::issued() << " tickets issued" << "\n";
+for (int i = 0; i < 3; i++) {
+    Ticket ticket;
+    std::cout << "Ticket #" << ticket.id << "\n";
+}
+std::cout << Ticket::issued() << " tickets issued" << "\n";
+
+=== static-members#3 php
+class Ticket {
+    public const PRICE = 50;  // سعر واحد لكل التذاكر
+    public static int $nextId = 1;
+    public int $id;
+
+    public function __construct() {
+        $this->id = self::$nextId;
+        self::$nextId++;
+    }
+
+    public static function issued(): int {
+        return self::$nextId - 1;
+    }
+
+    // >>> اكتب income(): دالة static بترجّع عدد التذاكر × السعر
+    public static function income(): int {
+        return self::issued() * self::PRICE;
+    }
+    // <<<
+}
+@@
+for ($i = 0; $i < 3; $i++) {
+    $ticket = new Ticket();
+    echo "Ticket #{$ticket->id}", PHP_EOL;
+}
+echo "income: ", Ticket::income(), PHP_EOL;
+
+=== static-members#3 python
+class Ticket:
+    PRICE = 50  # سعر واحد لكل التذاكر
+    next_id = 1
+
+    def __init__(self):
+        self.id = Ticket.next_id
+        Ticket.next_id += 1
+
+    @staticmethod
+    def issued():
+        return Ticket.next_id - 1
+
+    # >>> اكتب income(): دالة static بترجّع عدد التذاكر × السعر
+    @staticmethod
+    def income():
+        return Ticket.issued() * Ticket.PRICE
+    # <<<
+@@
+for _ in range(3):
+    ticket = Ticket()
+    print(f"Ticket #{ticket.id}")
+print("income:", Ticket.income())
+
+=== static-members#3 js
+class Ticket {
+  static PRICE = 50;  // سعر واحد لكل التذاكر
+  static nextId = 1;
+
+  constructor() {
+    this.id = Ticket.nextId;
+    Ticket.nextId++;
+  }
+
+  static issued() {
+    return Ticket.nextId - 1;
+  }
+
+  // >>> اكتب income(): دالة static بترجّع عدد التذاكر × السعر
+  static income() {
+    return Ticket.issued() * Ticket.PRICE;
+  }
+  // <<<
+}
+@@
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+console.log(`income: ${Ticket.income()}`);
+
+=== static-members#3 ts
+class Ticket {
+  static readonly PRICE = 50;  // سعر واحد لكل التذاكر
+  static nextId = 1;
+  id: number;
+
+  constructor() {
+    this.id = Ticket.nextId;
+    Ticket.nextId++;
+  }
+
+  static issued(): number {
+    return Ticket.nextId - 1;
+  }
+
+  // >>> اكتب income(): دالة static بترجّع عدد التذاكر × السعر
+  static income(): number {
+    return Ticket.issued() * Ticket.PRICE;
+  }
+  // <<<
+}
+@@
+for (let i = 0; i < 3; i++) {
+  const ticket = new Ticket();
+  console.log(`Ticket #${ticket.id}`);
+}
+console.log(`income: ${Ticket.income()}`);
+
+=== static-members#3 java
+class Ticket {
+    static final int PRICE = 50;  // سعر واحد لكل التذاكر
+    static int nextId = 1;
+    int id;
+
+    Ticket() {
+        this.id = Ticket.nextId;
+        Ticket.nextId++;
+    }
+
+    static int issued() {
+        return Ticket.nextId - 1;
+    }
+
+    // >>> اكتب income(): دالة static بترجّع عدد التذاكر × السعر
+    static int income() {
+        return Ticket.issued() * Ticket.PRICE;
+    }
+    // <<<
+}
+@@
+for (int i = 0; i < 3; i++) {
+    Ticket ticket = new Ticket();
+    System.out.println("Ticket #" + ticket.id);
+}
+System.out.println("income: " + Ticket.income());
+
+=== static-members#3 cs
+class Ticket
+{
+    public const int Price = 50;  // سعر واحد لكل التذاكر
+    public static int NextId = 1;
+    public int Id;
+
+    public Ticket()
+    {
+        this.Id = Ticket.NextId;
+        Ticket.NextId++;
+    }
+
+    public static int Issued()
+    {
+        return Ticket.NextId - 1;
+    }
+
+    // >>> اكتب income(): دالة static بترجّع عدد التذاكر × السعر
+    public static int Income()
+    {
+        return Ticket.Issued() * Ticket.Price;
+    }
+    // <<<
+}
+@@
+for (int i = 0; i < 3; i++)
+{
+    Ticket ticket = new Ticket();
+    Console.WriteLine("Ticket #" + ticket.Id);
+}
+Console.WriteLine("income: " + Ticket.Income());
+
+=== static-members#3 cpp
+class Ticket {
+public:
+    static constexpr int PRICE = 50;  // سعر واحد لكل التذاكر
+    inline static int nextId = 1;
+    int id;
+
+    Ticket() : id(Ticket::nextId) {
+        Ticket::nextId++;
+    }
+
+    static int issued() {
+        return Ticket::nextId - 1;
+    }
+
+    // >>> اكتب income(): دالة static بترجّع عدد التذاكر × السعر
+    static int income() {
+        return Ticket::issued() * Ticket::PRICE;
+    }
+    // <<<
+};
+@@
+for (int i = 0; i < 3; i++) {
+    Ticket ticket;
+    std::cout << "Ticket #" << ticket.id << "\n";
+}
+std::cout << "income: " << Ticket::income() << "\n";

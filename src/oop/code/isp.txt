@@ -1,0 +1,1211 @@
+=== isp php
+<?php
+interface Workable {
+    public function work(): string;
+}
+
+interface Eatable {
+    public function eat(): string;
+}
+
+class Human implements Workable, Eatable {
+    public function work(): string { return "Human is working"; }
+
+    public function eat(): string { return "Human is eating"; }
+}
+
+// الروبوت بيشتغل بس
+class Robot implements Workable {
+    public function work(): string { return "Robot is working"; }
+}
+
+function startShift(Workable $worker): string {
+    return $worker->work();
+}
+
+function lunchBreak(Eatable $eater): string {
+    return $eater->eat();
+}
+
+$human = new Human();
+$robot = new Robot();
+echo startShift($human), PHP_EOL;
+echo startShift($robot), PHP_EOL;
+echo lunchBreak($human), PHP_EOL;
+
+=== isp python
+from abc import ABC, abstractmethod
+
+
+class Workable(ABC):
+    @abstractmethod
+    def work(self): ...
+
+
+class Eatable(ABC):
+    @abstractmethod
+    def eat(self): ...
+
+
+class Human(Workable, Eatable):
+    def work(self):
+        return "Human is working"
+
+    def eat(self):
+        return "Human is eating"
+
+
+# الروبوت بيشتغل بس
+class Robot(Workable):
+    def work(self):
+        return "Robot is working"
+
+
+def start_shift(worker):
+    return worker.work()
+
+
+def lunch_break(eater):
+    return eater.eat()
+
+
+human = Human()
+robot = Robot()
+print(start_shift(human))
+print(start_shift(robot))
+print(lunch_break(human))
+
+=== isp js
+class Human {
+  work() { return "Human is working"; }
+
+  eat() { return "Human is eating"; }
+}
+
+// الروبوت بيشتغل بس
+class Robot {
+  work() { return "Robot is working"; }
+}
+
+function startShift(worker) {
+  return worker.work();
+}
+
+function lunchBreak(eater) {
+  return eater.eat();
+}
+
+const human = new Human();
+const robot = new Robot();
+console.log(startShift(human));
+console.log(startShift(robot));
+console.log(lunchBreak(human));
+
+=== isp ts
+interface Workable {
+  work(): string;
+}
+
+interface Eatable {
+  eat(): string;
+}
+
+class Human implements Workable, Eatable {
+  work(): string { return "Human is working"; }
+
+  eat(): string { return "Human is eating"; }
+}
+
+// الروبوت بيشتغل بس
+class Robot implements Workable {
+  work(): string { return "Robot is working"; }
+}
+
+function startShift(worker: Workable): string {
+  return worker.work();
+}
+
+function lunchBreak(eater: Eatable): string {
+  return eater.eat();
+}
+
+const human = new Human();
+const robot = new Robot();
+console.log(startShift(human));
+console.log(startShift(robot));
+console.log(lunchBreak(human));
+
+=== isp java
+public class Main {
+    public static void main(String[] args) {
+        Human human = new Human();
+        Robot robot = new Robot();
+        System.out.println(startShift(human));
+        System.out.println(startShift(robot));
+        System.out.println(lunchBreak(human));
+    }
+
+    static String startShift(Workable worker) {
+        return worker.work();
+    }
+
+    static String lunchBreak(Eatable eater) {
+        return eater.eat();
+    }
+}
+
+interface Workable {
+    String work();
+}
+
+interface Eatable {
+    String eat();
+}
+
+class Human implements Workable, Eatable {
+    @Override public String work() { return "Human is working"; }
+
+    @Override public String eat() { return "Human is eating"; }
+}
+
+// الروبوت بيشتغل بس
+class Robot implements Workable {
+    @Override public String work() { return "Robot is working"; }
+}
+
+=== isp cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Human human = new Human();
+        Robot robot = new Robot();
+        Console.WriteLine(StartShift(human));
+        Console.WriteLine(StartShift(robot));
+        Console.WriteLine(LunchBreak(human));
+    }
+
+    static string StartShift(IWorkable worker)
+    {
+        return worker.Work();
+    }
+
+    static string LunchBreak(IEatable eater)
+    {
+        return eater.Eat();
+    }
+}
+
+interface IWorkable
+{
+    string Work();
+}
+
+interface IEatable
+{
+    string Eat();
+}
+
+class Human : IWorkable, IEatable
+{
+    public string Work() { return "Human is working"; }
+
+    public string Eat() { return "Human is eating"; }
+}
+
+// الروبوت بيشتغل بس
+class Robot : IWorkable
+{
+    public string Work() { return "Robot is working"; }
+}
+
+=== isp cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class Workable {
+public:
+    virtual ~Workable() = default;
+    virtual std::string work() const = 0;
+};
+
+class Eatable {
+public:
+    virtual ~Eatable() = default;
+    virtual std::string eat() const = 0;
+};
+
+class Human : public Workable, public Eatable {
+public:
+    std::string work() const override { return "Human is working"; }
+
+    std::string eat() const override { return "Human is eating"; }
+};
+
+// الروبوت بيشتغل بس
+class Robot : public Workable {
+public:
+    std::string work() const override { return "Robot is working"; }
+};
+
+std::string startShift(const std::shared_ptr<Workable>& worker) {
+    return worker->work();
+}
+
+std::string lunchBreak(const std::shared_ptr<Eatable>& eater) {
+    return eater->eat();
+}
+
+int main() {
+    auto human = std::make_shared<Human>();
+    auto robot = std::make_shared<Robot>();
+    std::cout << startShift(human) << "\n";
+    std::cout << startShift(robot) << "\n";
+    std::cout << lunchBreak(human) << "\n";
+}
+
+=== isp~ch php
+<?php
+interface Workable {
+    public function work(): string;
+}
+
+interface Rechargeable {
+    public function charge(): string;
+}
+
+class Human implements Workable {
+    public function work(): string { return "Human is working"; }
+}
+
+// >>> اكتب Robot: بيشتغل وبيتشحن. الردود: Robot is working و Robot is charging
+class Robot implements Workable, Rechargeable {
+    public function work(): string { return "Robot is working"; }
+
+    public function charge(): string { return "Robot is charging"; }
+}
+// <<<
+
+function startShift(Workable $worker): string {
+    return $worker->work();
+}
+
+function nightMode(Rechargeable $machine): string {
+    return $machine->charge();
+}
+
+$human = new Human();
+$robot = new Robot();
+echo startShift($human), PHP_EOL;
+echo startShift($robot), PHP_EOL;
+echo nightMode($robot), PHP_EOL;
+
+=== isp~ch python
+from abc import ABC, abstractmethod
+
+
+class Workable(ABC):
+    @abstractmethod
+    def work(self): ...
+
+
+class Rechargeable(ABC):
+    @abstractmethod
+    def charge(self): ...
+
+
+class Human(Workable):
+    def work(self):
+        return "Human is working"
+
+
+# >>> اكتب Robot: بيشتغل وبيتشحن. الردود: Robot is working و Robot is charging
+class Robot(Workable, Rechargeable):
+    def work(self):
+        return "Robot is working"
+
+    def charge(self):
+        return "Robot is charging"
+# <<<
+
+
+def start_shift(worker):
+    return worker.work()
+
+
+def night_mode(machine):
+    return machine.charge()
+
+
+human = Human()
+robot = Robot()
+print(start_shift(human))
+print(start_shift(robot))
+print(night_mode(robot))
+
+=== isp~ch js
+class Human {
+  work() { return "Human is working"; }
+}
+
+// >>> اكتب Robot: بيشتغل وبيتشحن. الردود: Robot is working و Robot is charging
+class Robot {
+  work() { return "Robot is working"; }
+
+  charge() { return "Robot is charging"; }
+}
+// <<<
+
+function startShift(worker) {
+  return worker.work();
+}
+
+function nightMode(machine) {
+  return machine.charge();
+}
+
+const human = new Human();
+const robot = new Robot();
+console.log(startShift(human));
+console.log(startShift(robot));
+console.log(nightMode(robot));
+
+=== isp~ch ts
+interface Workable {
+  work(): string;
+}
+
+interface Rechargeable {
+  charge(): string;
+}
+
+class Human implements Workable {
+  work(): string { return "Human is working"; }
+}
+
+// >>> اكتب Robot: بيشتغل وبيتشحن. الردود: Robot is working و Robot is charging
+class Robot implements Workable, Rechargeable {
+  work(): string { return "Robot is working"; }
+
+  charge(): string { return "Robot is charging"; }
+}
+// <<<
+
+function startShift(worker: Workable): string {
+  return worker.work();
+}
+
+function nightMode(machine: Rechargeable): string {
+  return machine.charge();
+}
+
+const human = new Human();
+const robot = new Robot();
+console.log(startShift(human));
+console.log(startShift(robot));
+console.log(nightMode(robot));
+
+=== isp~ch java
+public class Main {
+    public static void main(String[] args) {
+        Human human = new Human();
+        Robot robot = new Robot();
+        System.out.println(startShift(human));
+        System.out.println(startShift(robot));
+        System.out.println(nightMode(robot));
+    }
+
+    static String startShift(Workable worker) {
+        return worker.work();
+    }
+
+    static String nightMode(Rechargeable machine) {
+        return machine.charge();
+    }
+}
+
+interface Workable {
+    String work();
+}
+
+interface Rechargeable {
+    String charge();
+}
+
+class Human implements Workable {
+    @Override public String work() { return "Human is working"; }
+}
+
+// >>> اكتب Robot: بيشتغل وبيتشحن. الردود: Robot is working و Robot is charging
+class Robot implements Workable, Rechargeable {
+    @Override public String work() { return "Robot is working"; }
+
+    @Override public String charge() { return "Robot is charging"; }
+}
+// <<<
+
+=== isp~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Human human = new Human();
+        Robot robot = new Robot();
+        Console.WriteLine(StartShift(human));
+        Console.WriteLine(StartShift(robot));
+        Console.WriteLine(NightMode(robot));
+    }
+
+    static string StartShift(IWorkable worker)
+    {
+        return worker.Work();
+    }
+
+    static string NightMode(IRechargeable machine)
+    {
+        return machine.Charge();
+    }
+}
+
+interface IWorkable
+{
+    string Work();
+}
+
+interface IRechargeable
+{
+    string Charge();
+}
+
+class Human : IWorkable
+{
+    public string Work() { return "Human is working"; }
+}
+
+// >>> اكتب Robot: بيشتغل وبيتشحن. الردود: Robot is working و Robot is charging
+class Robot : IWorkable, IRechargeable
+{
+    public string Work() { return "Robot is working"; }
+
+    public string Charge() { return "Robot is charging"; }
+}
+// <<<
+
+=== isp~ch cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class Workable {
+public:
+    virtual ~Workable() = default;
+    virtual std::string work() const = 0;
+};
+
+class Rechargeable {
+public:
+    virtual ~Rechargeable() = default;
+    virtual std::string charge() const = 0;
+};
+
+class Human : public Workable {
+public:
+    std::string work() const override { return "Human is working"; }
+};
+
+// >>> اكتب Robot: بيشتغل وبيتشحن. الردود: Robot is working و Robot is charging
+class Robot : public Workable, public Rechargeable {
+public:
+    std::string work() const override { return "Robot is working"; }
+
+    std::string charge() const override { return "Robot is charging"; }
+};
+// <<<
+
+std::string startShift(const std::shared_ptr<Workable>& worker) {
+    return worker->work();
+}
+
+std::string nightMode(const std::shared_ptr<Rechargeable>& machine) {
+    return machine->charge();
+}
+
+int main() {
+    auto human = std::make_shared<Human>();
+    auto robot = std::make_shared<Robot>();
+    std::cout << startShift(human) << "\n";
+    std::cout << startShift(robot) << "\n";
+    std::cout << nightMode(robot) << "\n";
+}
+
+=== isp#0 php
+interface Worker {
+    public function work(): string;
+
+    public function eat(): string;
+}
+
+class Human implements Worker {
+    public function work(): string { return "Human is working"; }
+
+    public function eat(): string { return "Human"; }
+}
+
+class Robot implements Worker {
+    public function work(): string { return "Robot is working"; }
+
+    // مبياكلش، بس لازم نكتبها
+    public function eat(): string { return ""; }
+}
+@@
+$team = [new Human(), new Robot()];
+$meals = 0;
+foreach ($team as $worker) {
+    echo "lunch for: {$worker->eat()}", PHP_EOL;
+    $meals++;
+}
+echo "meals ordered: {$meals}", PHP_EOL;
+
+=== isp#0 python
+from abc import ABC, abstractmethod
+
+
+class Worker(ABC):
+    @abstractmethod
+    def work(self): ...
+
+    @abstractmethod
+    def eat(self): ...
+
+
+class Human(Worker):
+    def work(self):
+        return "Human is working"
+
+    def eat(self):
+        return "Human"
+
+
+class Robot(Worker):
+    def work(self):
+        return "Robot is working"
+
+    # مبياكلش، بس لازم نكتبها
+    def eat(self):
+        return ""
+@@
+team = [Human(), Robot()]
+meals = 0
+for worker in team:
+    print("lunch for:", worker.eat())
+    meals += 1
+print("meals ordered:", meals)
+
+=== isp#0 js
+class Human {
+  work() { return "Human is working"; }
+
+  eat() { return "Human"; }
+}
+
+class Robot {
+  work() { return "Robot is working"; }
+
+  // مبياكلش، بس لازم نكتبها
+  eat() { return ""; }
+}
+@@
+const team = [new Human(), new Robot()];
+let meals = 0;
+for (const worker of team) {
+  console.log(`lunch for: ${worker.eat()}`);
+  meals++;
+}
+console.log(`meals ordered: ${meals}`);
+
+=== isp#0 ts
+interface Worker {
+  work(): string;
+
+  eat(): string;
+}
+
+class Human implements Worker {
+  work(): string { return "Human is working"; }
+
+  eat(): string { return "Human"; }
+}
+
+class Robot implements Worker {
+  work(): string { return "Robot is working"; }
+
+  // مبياكلش، بس لازم نكتبها
+  eat(): string { return ""; }
+}
+@@
+const team: Worker[] = [new Human(), new Robot()];
+let meals = 0;
+for (const worker of team) {
+  console.log(`lunch for: ${worker.eat()}`);
+  meals++;
+}
+console.log(`meals ordered: ${meals}`);
+
+=== isp#0 java
+interface Worker {
+    String work();
+
+    String eat();
+}
+
+class Human implements Worker {
+    @Override public String work() { return "Human is working"; }
+
+    @Override public String eat() { return "Human"; }
+}
+
+class Robot implements Worker {
+    @Override public String work() { return "Robot is working"; }
+
+    // مبياكلش، بس لازم نكتبها
+    @Override public String eat() { return ""; }
+}
+@@
+List<Worker> team = List.of(new Human(), new Robot());
+int meals = 0;
+for (Worker worker : team) {
+    System.out.println("lunch for: " + worker.eat());
+    meals++;
+}
+System.out.println("meals ordered: " + meals);
+
+=== isp#0 cs
+interface IWorker
+{
+    string Work();
+
+    string Eat();
+}
+
+class Human : IWorker
+{
+    public string Work() { return "Human is working"; }
+
+    public string Eat() { return "Human"; }
+}
+
+class Robot : IWorker
+{
+    public string Work() { return "Robot is working"; }
+
+    // مبياكلش، بس لازم نكتبها
+    public string Eat() { return ""; }
+}
+@@
+List<IWorker> team = new List<IWorker> { new Human(), new Robot() };
+int meals = 0;
+foreach (IWorker worker in team)
+{
+    Console.WriteLine("lunch for: " + worker.Eat());
+    meals++;
+}
+Console.WriteLine("meals ordered: " + meals);
+
+=== isp#0 cpp
+class Worker {
+public:
+    virtual ~Worker() = default;
+    virtual std::string work() const = 0;
+
+    virtual std::string eat() const = 0;
+};
+
+class Human : public Worker {
+public:
+    std::string work() const override { return "Human is working"; }
+
+    std::string eat() const override { return "Human"; }
+};
+
+class Robot : public Worker {
+public:
+    std::string work() const override { return "Robot is working"; }
+
+    // مبياكلش، بس لازم نكتبها
+    std::string eat() const override { return ""; }
+};
+@@
+std::vector<std::shared_ptr<Worker>> team = {std::make_shared<Human>(), std::make_shared<Robot>()};
+int meals = 0;
+for (const auto& worker : team) {
+    std::cout << "lunch for: " << worker->eat() << "\n";
+    meals++;
+}
+std::cout << "meals ordered: " << meals << "\n";
+
+=== isp#1 php
+interface Workable {
+    public function work(): string;
+}
+
+// >>> اكتب Robot: بينفّذ Workable، و work بترجّع: Robot is working
+class Robot implements Workable {
+    public function work(): string { return "Robot is working"; }
+}
+// <<<
+@@
+$robot = new Robot();
+echo $robot->work(), PHP_EOL;
+
+=== isp#1 python
+from abc import ABC, abstractmethod
+
+
+class Workable(ABC):
+    @abstractmethod
+    def work(self): ...
+
+
+# >>> اكتب Robot: بينفّذ Workable، و work بترجّع: Robot is working
+class Robot(Workable):
+    def work(self):
+        return "Robot is working"
+# <<<
+@@
+robot = Robot()
+print(robot.work())
+
+=== isp#1 js
+// >>> اكتب Robot: بينفّذ Workable، و work بترجّع: Robot is working
+class Robot {
+  work() { return "Robot is working"; }
+}
+// <<<
+@@
+const robot = new Robot();
+console.log(robot.work());
+
+=== isp#1 ts
+interface Workable {
+  work(): string;
+}
+
+// >>> اكتب Robot: بينفّذ Workable، و work بترجّع: Robot is working
+class Robot implements Workable {
+  work(): string { return "Robot is working"; }
+}
+// <<<
+@@
+const robot = new Robot();
+console.log(robot.work());
+
+=== isp#1 java
+interface Workable {
+    String work();
+}
+
+// >>> اكتب Robot: بينفّذ Workable، و work بترجّع: Robot is working
+class Robot implements Workable {
+    @Override public String work() { return "Robot is working"; }
+}
+// <<<
+@@
+Robot robot = new Robot();
+System.out.println(robot.work());
+
+=== isp#1 cs
+interface IWorkable
+{
+    string Work();
+}
+
+// >>> اكتب Robot: بينفّذ Workable، و work بترجّع: Robot is working
+class Robot : IWorkable
+{
+    public string Work() { return "Robot is working"; }
+}
+// <<<
+@@
+Robot robot = new Robot();
+Console.WriteLine(robot.Work());
+
+=== isp#1 cpp
+class Workable {
+public:
+    virtual ~Workable() = default;
+    virtual std::string work() const = 0;
+};
+
+// >>> اكتب Robot: بينفّذ Workable، و work بترجّع: Robot is working
+class Robot : public Workable {
+public:
+    std::string work() const override { return "Robot is working"; }
+};
+// <<<
+@@
+Robot robot;
+std::cout << robot.work() << "\n";
+
+=== isp#2 php
+interface Workable {
+    public function work(): string;
+}
+
+interface Eatable {
+    public function eat(): string;
+}
+
+// >>> اكتب Human: بينفّذ الاتنين. الردود: Human is working و Human is eating
+class Human implements Workable, Eatable {
+    public function work(): string { return "Human is working"; }
+
+    public function eat(): string { return "Human is eating"; }
+}
+// <<<
+@@
+$human = new Human();
+echo $human->work(), PHP_EOL;
+echo $human->eat(), PHP_EOL;
+
+=== isp#2 python
+from abc import ABC, abstractmethod
+
+
+class Workable(ABC):
+    @abstractmethod
+    def work(self): ...
+
+
+class Eatable(ABC):
+    @abstractmethod
+    def eat(self): ...
+
+
+# >>> اكتب Human: بينفّذ الاتنين. الردود: Human is working و Human is eating
+class Human(Workable, Eatable):
+    def work(self):
+        return "Human is working"
+
+    def eat(self):
+        return "Human is eating"
+# <<<
+@@
+human = Human()
+print(human.work())
+print(human.eat())
+
+=== isp#2 js
+// >>> اكتب Human: بينفّذ الاتنين. الردود: Human is working و Human is eating
+class Human {
+  work() { return "Human is working"; }
+
+  eat() { return "Human is eating"; }
+}
+// <<<
+@@
+const human = new Human();
+console.log(human.work());
+console.log(human.eat());
+
+=== isp#2 ts
+interface Workable {
+  work(): string;
+}
+
+interface Eatable {
+  eat(): string;
+}
+
+// >>> اكتب Human: بينفّذ الاتنين. الردود: Human is working و Human is eating
+class Human implements Workable, Eatable {
+  work(): string { return "Human is working"; }
+
+  eat(): string { return "Human is eating"; }
+}
+// <<<
+@@
+const human = new Human();
+console.log(human.work());
+console.log(human.eat());
+
+=== isp#2 java
+interface Workable {
+    String work();
+}
+
+interface Eatable {
+    String eat();
+}
+
+// >>> اكتب Human: بينفّذ الاتنين. الردود: Human is working و Human is eating
+class Human implements Workable, Eatable {
+    @Override public String work() { return "Human is working"; }
+
+    @Override public String eat() { return "Human is eating"; }
+}
+// <<<
+@@
+Human human = new Human();
+System.out.println(human.work());
+System.out.println(human.eat());
+
+=== isp#2 cs
+interface IWorkable
+{
+    string Work();
+}
+
+interface IEatable
+{
+    string Eat();
+}
+
+// >>> اكتب Human: بينفّذ الاتنين. الردود: Human is working و Human is eating
+class Human : IWorkable, IEatable
+{
+    public string Work() { return "Human is working"; }
+
+    public string Eat() { return "Human is eating"; }
+}
+// <<<
+@@
+Human human = new Human();
+Console.WriteLine(human.Work());
+Console.WriteLine(human.Eat());
+
+=== isp#2 cpp
+class Workable {
+public:
+    virtual ~Workable() = default;
+    virtual std::string work() const = 0;
+};
+
+class Eatable {
+public:
+    virtual ~Eatable() = default;
+    virtual std::string eat() const = 0;
+};
+
+// >>> اكتب Human: بينفّذ الاتنين. الردود: Human is working و Human is eating
+class Human : public Workable, public Eatable {
+public:
+    std::string work() const override { return "Human is working"; }
+
+    std::string eat() const override { return "Human is eating"; }
+};
+// <<<
+@@
+Human human;
+std::cout << human.work() << "\n";
+std::cout << human.eat() << "\n";
+
+=== isp#3 php
+interface Workable {
+    public function work(): string;
+}
+
+interface Eatable {
+    public function eat(): string;
+}
+
+class Human implements Workable, Eatable {
+    public function work(): string { return "Human is working"; }
+
+    public function eat(): string { return "Human is eating"; }
+}
+
+class Robot implements Workable {
+    public function work(): string { return "Robot is working"; }
+}
+
+// >>> اكتب start_shift(worker): بتاخد أي حد بيشتغل، وبترجّع ناتج work
+function startShift(Workable $worker): string {
+    return $worker->work();
+}
+// <<<
+@@
+echo startShift(new Human()), PHP_EOL;
+echo startShift(new Robot()), PHP_EOL;
+
+=== isp#3 python
+from abc import ABC, abstractmethod
+
+
+class Workable(ABC):
+    @abstractmethod
+    def work(self): ...
+
+
+class Eatable(ABC):
+    @abstractmethod
+    def eat(self): ...
+
+
+class Human(Workable, Eatable):
+    def work(self):
+        return "Human is working"
+
+    def eat(self):
+        return "Human is eating"
+
+
+class Robot(Workable):
+    def work(self):
+        return "Robot is working"
+
+
+# >>> اكتب start_shift(worker): بتاخد أي حد بيشتغل، وبترجّع ناتج work
+def start_shift(worker):
+    return worker.work()
+# <<<
+@@
+print(start_shift(Human()))
+print(start_shift(Robot()))
+
+=== isp#3 js
+class Human {
+  work() { return "Human is working"; }
+
+  eat() { return "Human is eating"; }
+}
+
+class Robot {
+  work() { return "Robot is working"; }
+}
+
+// >>> اكتب start_shift(worker): بتاخد أي حد بيشتغل، وبترجّع ناتج work
+function startShift(worker) {
+  return worker.work();
+}
+// <<<
+@@
+console.log(startShift(new Human()));
+console.log(startShift(new Robot()));
+
+=== isp#3 ts
+interface Workable {
+  work(): string;
+}
+
+interface Eatable {
+  eat(): string;
+}
+
+class Human implements Workable, Eatable {
+  work(): string { return "Human is working"; }
+
+  eat(): string { return "Human is eating"; }
+}
+
+class Robot implements Workable {
+  work(): string { return "Robot is working"; }
+}
+
+// >>> اكتب start_shift(worker): بتاخد أي حد بيشتغل، وبترجّع ناتج work
+function startShift(worker: Workable): string {
+  return worker.work();
+}
+// <<<
+@@
+console.log(startShift(new Human()));
+console.log(startShift(new Robot()));
+
+=== isp#3 java
+interface Workable {
+    String work();
+}
+
+interface Eatable {
+    String eat();
+}
+
+class Human implements Workable, Eatable {
+    @Override public String work() { return "Human is working"; }
+
+    @Override public String eat() { return "Human is eating"; }
+}
+
+class Robot implements Workable {
+    @Override public String work() { return "Robot is working"; }
+}
+@@
+System.out.println(startShift(new Human()));
+System.out.println(startShift(new Robot()));
+@@
+// >>> اكتب start_shift(worker): بتاخد أي حد بيشتغل، وبترجّع ناتج work
+static String startShift(Workable worker) {
+    return worker.work();
+}
+// <<<
+
+=== isp#3 cs
+interface IWorkable
+{
+    string Work();
+}
+
+interface IEatable
+{
+    string Eat();
+}
+
+class Human : IWorkable, IEatable
+{
+    public string Work() { return "Human is working"; }
+
+    public string Eat() { return "Human is eating"; }
+}
+
+class Robot : IWorkable
+{
+    public string Work() { return "Robot is working"; }
+}
+@@
+Console.WriteLine(StartShift(new Human()));
+Console.WriteLine(StartShift(new Robot()));
+@@
+// >>> اكتب start_shift(worker): بتاخد أي حد بيشتغل، وبترجّع ناتج work
+static string StartShift(IWorkable worker)
+{
+    return worker.Work();
+}
+// <<<
+
+=== isp#3 cpp
+class Workable {
+public:
+    virtual ~Workable() = default;
+    virtual std::string work() const = 0;
+};
+
+class Eatable {
+public:
+    virtual ~Eatable() = default;
+    virtual std::string eat() const = 0;
+};
+
+class Human : public Workable, public Eatable {
+public:
+    std::string work() const override { return "Human is working"; }
+
+    std::string eat() const override { return "Human is eating"; }
+};
+
+class Robot : public Workable {
+public:
+    std::string work() const override { return "Robot is working"; }
+};
+
+// >>> اكتب start_shift(worker): بتاخد أي حد بيشتغل، وبترجّع ناتج work
+std::string startShift(const std::shared_ptr<Workable>& worker) {
+    return worker->work();
+}
+// <<<
+@@
+std::cout << startShift(std::make_shared<Human>()) << "\n";
+std::cout << startShift(std::make_shared<Robot>()) << "\n";

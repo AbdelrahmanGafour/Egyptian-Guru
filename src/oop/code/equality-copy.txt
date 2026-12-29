@@ -1,0 +1,1007 @@
+=== equality-copy php
+<?php
+class Profile {
+    public function __construct(public string $name, public array $tags) {}
+
+    // object جديد، وقايمة جديدة كمان
+    public function copy(): Profile {
+        return new Profile($this->name, $this->tags);
+    }
+
+    // مقارنة بسيطة: الاسم وعدد الـ tags
+    public function equals(Profile $other): bool {
+        return $this->name === $other->name && count($this->tags) === count($other->tags);
+    }
+}
+
+$original = new Profile("Mona", ["admin"]);
+$alias = $original;  // اسم تاني لنفس الـ object
+$backup = $original->copy();  // object تاني خالص
+echo "alias is original: ", $alias === $original ? "yes" : "no", PHP_EOL;
+echo "backup is original: ", $backup === $original ? "yes" : "no", PHP_EOL;
+echo "backup equals original: ", $backup->equals($original) ? "yes" : "no", PHP_EOL;
+
+$original->name = "Omar";
+$original->tags[] = "editor";
+echo "alias: ", $alias->name, ", ", count($alias->tags), " tags", PHP_EOL;
+echo "backup: ", $backup->name, ", ", count($backup->tags), " tags", PHP_EOL;
+
+=== equality-copy python
+class Profile:
+    def __init__(self, name, tags):
+        self.name = name
+        self.tags = tags
+
+    # object جديد، وقايمة جديدة كمان
+    def copy(self):
+        return Profile(self.name, list(self.tags))
+
+    # مقارنة بسيطة: الاسم وعدد الـ tags
+    def equals(self, other):
+        return self.name == other.name and len(self.tags) == len(other.tags)
+
+
+original = Profile("Mona", ["admin"])
+alias = original  # اسم تاني لنفس الـ object
+backup = original.copy()  # object تاني خالص
+print("alias is original:", "yes" if alias is original else "no")
+print("backup is original:", "yes" if backup is original else "no")
+print("backup equals original:", "yes" if backup.equals(original) else "no")
+
+original.name = "Omar"
+original.tags.append("editor")
+print(f"alias: {alias.name}, {len(alias.tags)} tags")
+print(f"backup: {backup.name}, {len(backup.tags)} tags")
+
+=== equality-copy js
+class Profile {
+  constructor(name, tags) {
+    this.name = name;
+    this.tags = tags;
+  }
+
+  // object جديد، وقايمة جديدة كمان
+  copy() {
+    return new Profile(this.name, [...this.tags]);
+  }
+
+  // مقارنة بسيطة: الاسم وعدد الـ tags
+  equals(other) {
+    return this.name === other.name && this.tags.length === other.tags.length;
+  }
+}
+
+const original = new Profile("Mona", ["admin"]);
+const alias = original;  // اسم تاني لنفس الـ object
+const backup = original.copy();  // object تاني خالص
+console.log(`alias is original: ${alias === original ? "yes" : "no"}`);
+console.log(`backup is original: ${backup === original ? "yes" : "no"}`);
+console.log(`backup equals original: ${backup.equals(original) ? "yes" : "no"}`);
+
+original.name = "Omar";
+original.tags.push("editor");
+console.log(`alias: ${alias.name}, ${alias.tags.length} tags`);
+console.log(`backup: ${backup.name}, ${backup.tags.length} tags`);
+
+=== equality-copy ts
+class Profile {
+  name: string;
+  tags: string[];
+
+  constructor(name: string, tags: string[]) {
+    this.name = name;
+    this.tags = tags;
+  }
+
+  // object جديد، وقايمة جديدة كمان
+  copy(): Profile {
+    return new Profile(this.name, [...this.tags]);
+  }
+
+  // مقارنة بسيطة: الاسم وعدد الـ tags
+  equals(other: Profile): boolean {
+    return this.name === other.name && this.tags.length === other.tags.length;
+  }
+}
+
+const original = new Profile("Mona", ["admin"]);
+const alias = original;  // اسم تاني لنفس الـ object
+const backup = original.copy();  // object تاني خالص
+console.log(`alias is original: ${alias === original ? "yes" : "no"}`);
+console.log(`backup is original: ${backup === original ? "yes" : "no"}`);
+console.log(`backup equals original: ${backup.equals(original) ? "yes" : "no"}`);
+
+original.name = "Omar";
+original.tags.push("editor");
+console.log(`alias: ${alias.name}, ${alias.tags.length} tags`);
+console.log(`backup: ${backup.name}, ${backup.tags.length} tags`);
+
+=== equality-copy java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Profile original = new Profile("Mona", new ArrayList<>(List.of("admin")));
+        Profile alias = original;  // اسم تاني لنفس الـ object
+        Profile backup = original.copy();  // object تاني خالص
+        System.out.println("alias is original: " + (alias == original ? "yes" : "no"));
+        System.out.println("backup is original: " + (backup == original ? "yes" : "no"));
+        System.out.println("backup equals original: " + (backup.equals(original) ? "yes" : "no"));
+
+        original.name = "Omar";
+        original.tags.add("editor");
+        System.out.println("alias: " + alias.name + ", " + alias.tags.size() + " tags");
+        System.out.println("backup: " + backup.name + ", " + backup.tags.size() + " tags");
+    }
+}
+
+class Profile {
+    String name;
+    List<String> tags;
+
+    Profile(String name, List<String> tags) {
+        this.name = name;
+        this.tags = tags;
+    }
+
+    // object جديد، وقايمة جديدة كمان
+    Profile copy() {
+        return new Profile(this.name, new ArrayList<>(this.tags));
+    }
+
+    // مقارنة بسيطة: الاسم وعدد الـ tags
+    boolean equals(Profile other) {
+        return this.name.equals(other.name) && this.tags.size() == other.tags.size();
+    }
+}
+
+=== equality-copy cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Profile original = new Profile("Mona", new List<string> { "admin" });
+        Profile alias = original;  // اسم تاني لنفس الـ object
+        Profile backup = original.Copy();  // object تاني خالص
+        Console.WriteLine("alias is original: " + (alias == original ? "yes" : "no"));
+        Console.WriteLine("backup is original: " + (backup == original ? "yes" : "no"));
+        Console.WriteLine("backup equals original: " + (backup.Equals(original) ? "yes" : "no"));
+
+        original.Name = "Omar";
+        original.Tags.Add("editor");
+        Console.WriteLine("alias: " + alias.Name + ", " + alias.Tags.Count + " tags");
+        Console.WriteLine("backup: " + backup.Name + ", " + backup.Tags.Count + " tags");
+    }
+}
+
+class Profile
+{
+    public string Name;
+    public List<string> Tags;
+
+    public Profile(string name, List<string> tags)
+    {
+        this.Name = name;
+        this.Tags = tags;
+    }
+
+    // object جديد، وقايمة جديدة كمان
+    public Profile Copy()
+    {
+        return new Profile(this.Name, new List<string>(this.Tags));
+    }
+
+    // مقارنة بسيطة: الاسم وعدد الـ tags
+    public bool Equals(Profile other)
+    {
+        return this.Name == other.Name && this.Tags.Count == other.Tags.Count;
+    }
+}
+
+=== equality-copy cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Profile {
+public:
+    std::string name;
+    std::vector<std::string> tags;
+
+    Profile(std::string name, const std::vector<std::string>& tags) : name(name), tags(tags) {}
+
+    // object جديد، وقايمة جديدة كمان
+    Profile copy() const {
+        return Profile(this->name, this->tags);
+    }
+
+    // مقارنة بسيطة: الاسم وعدد الـ tags
+    bool equals(const Profile& other) const {
+        return this->name == other.name && this->tags.size() == other.tags.size();
+    }
+};
+
+int main() {
+    Profile original("Mona", std::vector<std::string>{"admin"});
+    Profile& alias = original;  // اسم تاني لنفس الـ object
+    Profile backup = original.copy();  // object تاني خالص
+    std::cout << "alias is original: " << (&alias == &original ? "yes" : "no") << "\n";
+    std::cout << "backup is original: " << (&backup == &original ? "yes" : "no") << "\n";
+    std::cout << "backup equals original: " << (backup.equals(original) ? "yes" : "no") << "\n";
+
+    original.name = "Omar";
+    original.tags.push_back("editor");
+    std::cout << "alias: " << alias.name << ", " << alias.tags.size() << " tags" << "\n";
+    std::cout << "backup: " << backup.name << ", " << backup.tags.size() << " tags" << "\n";
+}
+
+=== equality-copy~ch php
+<?php
+class Profile {
+    public function __construct(public string $name, public array $tags) {}
+
+    public function copy(): Profile {
+        return new Profile($this->name, $this->tags);
+    }
+
+    // >>> اكتب renamed(name): بترجّع نسخة بالاسم الجديد، والأصل زي ما هو
+    public function renamed(string $name): Profile {
+        $other = $this->copy();
+        $other->name = $name;
+        return $other;
+    }
+    // <<<
+}
+
+$original = new Profile("Mona", ["admin"]);
+$twin = $original->renamed("Sara");
+$twin->tags[] = "editor";
+echo "original: ", $original->name, ", ", count($original->tags), " tags", PHP_EOL;
+echo "twin: ", $twin->name, ", ", count($twin->tags), " tags", PHP_EOL;
+
+=== equality-copy~ch python
+class Profile:
+    def __init__(self, name, tags):
+        self.name = name
+        self.tags = tags
+
+    def copy(self):
+        return Profile(self.name, list(self.tags))
+
+    # >>> اكتب renamed(name): بترجّع نسخة بالاسم الجديد، والأصل زي ما هو
+    def renamed(self, name):
+        other = self.copy()
+        other.name = name
+        return other
+    # <<<
+
+
+original = Profile("Mona", ["admin"])
+twin = original.renamed("Sara")
+twin.tags.append("editor")
+print(f"original: {original.name}, {len(original.tags)} tags")
+print(f"twin: {twin.name}, {len(twin.tags)} tags")
+
+=== equality-copy~ch js
+class Profile {
+  constructor(name, tags) {
+    this.name = name;
+    this.tags = tags;
+  }
+
+  copy() {
+    return new Profile(this.name, [...this.tags]);
+  }
+
+  // >>> اكتب renamed(name): بترجّع نسخة بالاسم الجديد، والأصل زي ما هو
+  renamed(name) {
+    const other = this.copy();
+    other.name = name;
+    return other;
+  }
+  // <<<
+}
+
+const original = new Profile("Mona", ["admin"]);
+const twin = original.renamed("Sara");
+twin.tags.push("editor");
+console.log(`original: ${original.name}, ${original.tags.length} tags`);
+console.log(`twin: ${twin.name}, ${twin.tags.length} tags`);
+
+=== equality-copy~ch ts
+class Profile {
+  name: string;
+  tags: string[];
+
+  constructor(name: string, tags: string[]) {
+    this.name = name;
+    this.tags = tags;
+  }
+
+  copy(): Profile {
+    return new Profile(this.name, [...this.tags]);
+  }
+
+  // >>> اكتب renamed(name): بترجّع نسخة بالاسم الجديد، والأصل زي ما هو
+  renamed(name: string): Profile {
+    const other = this.copy();
+    other.name = name;
+    return other;
+  }
+  // <<<
+}
+
+const original = new Profile("Mona", ["admin"]);
+const twin = original.renamed("Sara");
+twin.tags.push("editor");
+console.log(`original: ${original.name}, ${original.tags.length} tags`);
+console.log(`twin: ${twin.name}, ${twin.tags.length} tags`);
+
+=== equality-copy~ch java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Profile original = new Profile("Mona", new ArrayList<>(List.of("admin")));
+        Profile twin = original.renamed("Sara");
+        twin.tags.add("editor");
+        System.out.println("original: " + original.name + ", " + original.tags.size() + " tags");
+        System.out.println("twin: " + twin.name + ", " + twin.tags.size() + " tags");
+    }
+}
+
+class Profile {
+    String name;
+    List<String> tags;
+
+    Profile(String name, List<String> tags) {
+        this.name = name;
+        this.tags = tags;
+    }
+
+    Profile copy() {
+        return new Profile(this.name, new ArrayList<>(this.tags));
+    }
+
+    // >>> اكتب renamed(name): بترجّع نسخة بالاسم الجديد، والأصل زي ما هو
+    Profile renamed(String name) {
+        Profile other = this.copy();
+        other.name = name;
+        return other;
+    }
+    // <<<
+}
+
+=== equality-copy~ch cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Profile original = new Profile("Mona", new List<string> { "admin" });
+        Profile twin = original.Renamed("Sara");
+        twin.Tags.Add("editor");
+        Console.WriteLine("original: " + original.Name + ", " + original.Tags.Count + " tags");
+        Console.WriteLine("twin: " + twin.Name + ", " + twin.Tags.Count + " tags");
+    }
+}
+
+class Profile
+{
+    public string Name;
+    public List<string> Tags;
+
+    public Profile(string name, List<string> tags)
+    {
+        this.Name = name;
+        this.Tags = tags;
+    }
+
+    public Profile Copy()
+    {
+        return new Profile(this.Name, new List<string>(this.Tags));
+    }
+
+    // >>> اكتب renamed(name): بترجّع نسخة بالاسم الجديد، والأصل زي ما هو
+    public Profile Renamed(string name)
+    {
+        Profile other = this.Copy();
+        other.Name = name;
+        return other;
+    }
+    // <<<
+}
+
+=== equality-copy~ch cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Profile {
+public:
+    std::string name;
+    std::vector<std::string> tags;
+
+    Profile(std::string name, const std::vector<std::string>& tags) : name(name), tags(tags) {}
+
+    Profile copy() const {
+        return Profile(this->name, this->tags);
+    }
+
+    // >>> اكتب renamed(name): بترجّع نسخة بالاسم الجديد، والأصل زي ما هو
+    Profile renamed(const std::string& name) const {
+        Profile other = this->copy();
+        other.name = name;
+        return other;
+    }
+    // <<<
+};
+
+int main() {
+    Profile original("Mona", std::vector<std::string>{"admin"});
+    Profile twin = original.renamed("Sara");
+    twin.tags.push_back("editor");
+    std::cout << "original: " << original.name << ", " << original.tags.size() << " tags" << "\n";
+    std::cout << "twin: " << twin.name << ", " << twin.tags.size() << " tags" << "\n";
+}
+
+=== equality-copy#0 php
+class Profile {
+    public function __construct(public string $name) {}
+}
+@@
+$original = new Profile("Mona");
+$backup = $original;
+
+// عدّلنا الأصل، ومعانا نسخة احتياطي
+$original->name = "Omar";
+echo "original: {$original->name}", PHP_EOL;
+echo "backup: {$backup->name}", PHP_EOL;
+
+=== equality-copy#0 python
+class Profile:
+    def __init__(self, name):
+        self.name = name
+@@
+original = Profile("Mona")
+backup = original
+
+# عدّلنا الأصل، ومعانا نسخة احتياطي
+original.name = "Omar"
+print("original:", original.name)
+print("backup:", backup.name)
+
+=== equality-copy#0 js
+class Profile {
+  constructor(name) {
+    this.name = name;
+  }
+}
+@@
+const original = new Profile("Mona");
+const backup = original;
+
+// عدّلنا الأصل، ومعانا نسخة احتياطي
+original.name = "Omar";
+console.log(`original: ${original.name}`);
+console.log(`backup: ${backup.name}`);
+
+=== equality-copy#0 ts
+class Profile {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+}
+@@
+const original = new Profile("Mona");
+const backup = original;
+
+// عدّلنا الأصل، ومعانا نسخة احتياطي
+original.name = "Omar";
+console.log(`original: ${original.name}`);
+console.log(`backup: ${backup.name}`);
+
+=== equality-copy#0 java
+class Profile {
+    String name;
+
+    Profile(String name) {
+        this.name = name;
+    }
+}
+@@
+Profile original = new Profile("Mona");
+Profile backup = original;
+
+// عدّلنا الأصل، ومعانا نسخة احتياطي
+original.name = "Omar";
+System.out.println("original: " + original.name);
+System.out.println("backup: " + backup.name);
+
+=== equality-copy#0 cs
+class Profile
+{
+    public string Name;
+
+    public Profile(string name)
+    {
+        this.Name = name;
+    }
+}
+@@
+Profile original = new Profile("Mona");
+Profile backup = original;
+
+// عدّلنا الأصل، ومعانا نسخة احتياطي
+original.Name = "Omar";
+Console.WriteLine("original: " + original.Name);
+Console.WriteLine("backup: " + backup.Name);
+
+=== equality-copy#0 cpp
+class Profile {
+public:
+    std::string name;
+
+    explicit Profile(std::string name) : name(name) {}
+};
+@@
+Profile original("Mona");
+Profile& backup = original;
+
+// عدّلنا الأصل، ومعانا نسخة احتياطي
+original.name = "Omar";
+std::cout << "original: " << original.name << "\n";
+std::cout << "backup: " << backup.name << "\n";
+
+=== equality-copy#1 php
+class Profile {
+    public function __construct(public string $name) {}
+
+    // >>> اكتب copy(): بترجّع Profile جديد بنفس الاسم
+    public function copy(): Profile {
+        return new Profile($this->name);
+    }
+    // <<<
+}
+@@
+$original = new Profile("Mona");
+$backup = $original->copy();
+$original->name = "Omar";
+echo "original: {$original->name}", PHP_EOL;
+echo "backup: {$backup->name}", PHP_EOL;
+
+=== equality-copy#1 python
+class Profile:
+    def __init__(self, name):
+        self.name = name
+
+    # >>> اكتب copy(): بترجّع Profile جديد بنفس الاسم
+    def copy(self):
+        return Profile(self.name)
+    # <<<
+@@
+original = Profile("Mona")
+backup = original.copy()
+original.name = "Omar"
+print("original:", original.name)
+print("backup:", backup.name)
+
+=== equality-copy#1 js
+class Profile {
+  constructor(name) {
+    this.name = name;
+  }
+
+  // >>> اكتب copy(): بترجّع Profile جديد بنفس الاسم
+  copy() {
+    return new Profile(this.name);
+  }
+  // <<<
+}
+@@
+const original = new Profile("Mona");
+const backup = original.copy();
+original.name = "Omar";
+console.log(`original: ${original.name}`);
+console.log(`backup: ${backup.name}`);
+
+=== equality-copy#1 ts
+class Profile {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  // >>> اكتب copy(): بترجّع Profile جديد بنفس الاسم
+  copy(): Profile {
+    return new Profile(this.name);
+  }
+  // <<<
+}
+@@
+const original = new Profile("Mona");
+const backup = original.copy();
+original.name = "Omar";
+console.log(`original: ${original.name}`);
+console.log(`backup: ${backup.name}`);
+
+=== equality-copy#1 java
+class Profile {
+    String name;
+
+    Profile(String name) {
+        this.name = name;
+    }
+
+    // >>> اكتب copy(): بترجّع Profile جديد بنفس الاسم
+    Profile copy() {
+        return new Profile(this.name);
+    }
+    // <<<
+}
+@@
+Profile original = new Profile("Mona");
+Profile backup = original.copy();
+original.name = "Omar";
+System.out.println("original: " + original.name);
+System.out.println("backup: " + backup.name);
+
+=== equality-copy#1 cs
+class Profile
+{
+    public string Name;
+
+    public Profile(string name)
+    {
+        this.Name = name;
+    }
+
+    // >>> اكتب copy(): بترجّع Profile جديد بنفس الاسم
+    public Profile Copy()
+    {
+        return new Profile(this.Name);
+    }
+    // <<<
+}
+@@
+Profile original = new Profile("Mona");
+Profile backup = original.Copy();
+original.Name = "Omar";
+Console.WriteLine("original: " + original.Name);
+Console.WriteLine("backup: " + backup.Name);
+
+=== equality-copy#1 cpp
+class Profile {
+public:
+    std::string name;
+
+    explicit Profile(std::string name) : name(name) {}
+
+    // >>> اكتب copy(): بترجّع Profile جديد بنفس الاسم
+    Profile copy() const {
+        return Profile(this->name);
+    }
+    // <<<
+};
+@@
+Profile original("Mona");
+Profile backup = original.copy();
+original.name = "Omar";
+std::cout << "original: " << original.name << "\n";
+std::cout << "backup: " << backup.name << "\n";
+
+=== equality-copy#2 php
+class Profile {
+    public function __construct(public string $name, public array $tags) {}
+
+    // >>> اكتب copy(): Profile جديد، ومعاه نسخة من القايمة مش نفس القايمة
+    public function copy(): Profile {
+        return new Profile($this->name, $this->tags);
+    }
+    // <<<
+}
+@@
+$original = new Profile("Mona", ["admin"]);
+$backup = $original->copy();
+$original->tags[] = "editor";
+echo "original tags: ", count($original->tags), PHP_EOL;
+echo "backup tags: ", count($backup->tags), PHP_EOL;
+
+=== equality-copy#2 python
+class Profile:
+    def __init__(self, name, tags):
+        self.name = name
+        self.tags = tags
+
+    # >>> اكتب copy(): Profile جديد، ومعاه نسخة من القايمة مش نفس القايمة
+    def copy(self):
+        return Profile(self.name, list(self.tags))
+    # <<<
+@@
+original = Profile("Mona", ["admin"])
+backup = original.copy()
+original.tags.append("editor")
+print("original tags:", len(original.tags))
+print("backup tags:", len(backup.tags))
+
+=== equality-copy#2 js
+class Profile {
+  constructor(name, tags) {
+    this.name = name;
+    this.tags = tags;
+  }
+
+  // >>> اكتب copy(): Profile جديد، ومعاه نسخة من القايمة مش نفس القايمة
+  copy() {
+    return new Profile(this.name, [...this.tags]);
+  }
+  // <<<
+}
+@@
+const original = new Profile("Mona", ["admin"]);
+const backup = original.copy();
+original.tags.push("editor");
+console.log(`original tags: ${original.tags.length}`);
+console.log(`backup tags: ${backup.tags.length}`);
+
+=== equality-copy#2 ts
+class Profile {
+  name: string;
+  tags: string[];
+
+  constructor(name: string, tags: string[]) {
+    this.name = name;
+    this.tags = tags;
+  }
+
+  // >>> اكتب copy(): Profile جديد، ومعاه نسخة من القايمة مش نفس القايمة
+  copy(): Profile {
+    return new Profile(this.name, [...this.tags]);
+  }
+  // <<<
+}
+@@
+const original = new Profile("Mona", ["admin"]);
+const backup = original.copy();
+original.tags.push("editor");
+console.log(`original tags: ${original.tags.length}`);
+console.log(`backup tags: ${backup.tags.length}`);
+
+=== equality-copy#2 java
+class Profile {
+    String name;
+    List<String> tags;
+
+    Profile(String name, List<String> tags) {
+        this.name = name;
+        this.tags = tags;
+    }
+
+    // >>> اكتب copy(): Profile جديد، ومعاه نسخة من القايمة مش نفس القايمة
+    Profile copy() {
+        return new Profile(this.name, new ArrayList<>(this.tags));
+    }
+    // <<<
+}
+@@
+Profile original = new Profile("Mona", new ArrayList<>(List.of("admin")));
+Profile backup = original.copy();
+original.tags.add("editor");
+System.out.println("original tags: " + original.tags.size());
+System.out.println("backup tags: " + backup.tags.size());
+
+=== equality-copy#2 cs
+class Profile
+{
+    public string Name;
+    public List<string> Tags;
+
+    public Profile(string name, List<string> tags)
+    {
+        this.Name = name;
+        this.Tags = tags;
+    }
+
+    // >>> اكتب copy(): Profile جديد، ومعاه نسخة من القايمة مش نفس القايمة
+    public Profile Copy()
+    {
+        return new Profile(this.Name, new List<string>(this.Tags));
+    }
+    // <<<
+}
+@@
+Profile original = new Profile("Mona", new List<string> { "admin" });
+Profile backup = original.Copy();
+original.Tags.Add("editor");
+Console.WriteLine("original tags: " + original.Tags.Count);
+Console.WriteLine("backup tags: " + backup.Tags.Count);
+
+=== equality-copy#2 cpp
+class Profile {
+public:
+    std::string name;
+    std::vector<std::string> tags;
+
+    Profile(std::string name, const std::vector<std::string>& tags) : name(name), tags(tags) {}
+
+    // >>> اكتب copy(): Profile جديد، ومعاه نسخة من القايمة مش نفس القايمة
+    Profile copy() const {
+        return Profile(this->name, this->tags);
+    }
+    // <<<
+};
+@@
+Profile original("Mona", std::vector<std::string>{"admin"});
+Profile backup = original.copy();
+original.tags.push_back("editor");
+std::cout << "original tags: " << original.tags.size() << "\n";
+std::cout << "backup tags: " << backup.tags.size() << "\n";
+
+=== equality-copy#3 php
+class Profile {
+    public function __construct(public string $name) {}
+
+    public function copy(): Profile {
+        return new Profile($this->name);
+    }
+
+    // >>> اكتب equals(other): true لو الاسم زي الاسم
+    public function equals(Profile $other): bool {
+        return $this->name === $other->name;
+    }
+    // <<<
+}
+@@
+$original = new Profile("Mona");
+$backup = $original->copy();
+echo "same object: ", $backup === $original ? "yes" : "no", PHP_EOL;
+echo "same value: ", $backup->equals($original) ? "yes" : "no", PHP_EOL;
+
+=== equality-copy#3 python
+class Profile:
+    def __init__(self, name):
+        self.name = name
+
+    def copy(self):
+        return Profile(self.name)
+
+    # >>> اكتب equals(other): true لو الاسم زي الاسم
+    def equals(self, other):
+        return self.name == other.name
+    # <<<
+@@
+original = Profile("Mona")
+backup = original.copy()
+print("same object:", "yes" if backup is original else "no")
+print("same value:", "yes" if backup.equals(original) else "no")
+
+=== equality-copy#3 js
+class Profile {
+  constructor(name) {
+    this.name = name;
+  }
+
+  copy() {
+    return new Profile(this.name);
+  }
+
+  // >>> اكتب equals(other): true لو الاسم زي الاسم
+  equals(other) {
+    return this.name === other.name;
+  }
+  // <<<
+}
+@@
+const original = new Profile("Mona");
+const backup = original.copy();
+console.log(`same object: ${backup === original ? "yes" : "no"}`);
+console.log(`same value: ${backup.equals(original) ? "yes" : "no"}`);
+
+=== equality-copy#3 ts
+class Profile {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  copy(): Profile {
+    return new Profile(this.name);
+  }
+
+  // >>> اكتب equals(other): true لو الاسم زي الاسم
+  equals(other: Profile): boolean {
+    return this.name === other.name;
+  }
+  // <<<
+}
+@@
+const original = new Profile("Mona");
+const backup = original.copy();
+console.log(`same object: ${backup === original ? "yes" : "no"}`);
+console.log(`same value: ${backup.equals(original) ? "yes" : "no"}`);
+
+=== equality-copy#3 java
+class Profile {
+    String name;
+
+    Profile(String name) {
+        this.name = name;
+    }
+
+    Profile copy() {
+        return new Profile(this.name);
+    }
+
+    // >>> اكتب equals(other): true لو الاسم زي الاسم
+    boolean equals(Profile other) {
+        return this.name.equals(other.name);
+    }
+    // <<<
+}
+@@
+Profile original = new Profile("Mona");
+Profile backup = original.copy();
+System.out.println("same object: " + (backup == original ? "yes" : "no"));
+System.out.println("same value: " + (backup.equals(original) ? "yes" : "no"));
+
+=== equality-copy#3 cs
+class Profile
+{
+    public string Name;
+
+    public Profile(string name)
+    {
+        this.Name = name;
+    }
+
+    public Profile Copy()
+    {
+        return new Profile(this.Name);
+    }
+
+    // >>> اكتب equals(other): true لو الاسم زي الاسم
+    public bool Equals(Profile other)
+    {
+        return this.Name == other.Name;
+    }
+    // <<<
+}
+@@
+Profile original = new Profile("Mona");
+Profile backup = original.Copy();
+Console.WriteLine("same object: " + (backup == original ? "yes" : "no"));
+Console.WriteLine("same value: " + (backup.Equals(original) ? "yes" : "no"));
+
+=== equality-copy#3 cpp
+class Profile {
+public:
+    std::string name;
+
+    explicit Profile(std::string name) : name(name) {}
+
+    Profile copy() const {
+        return Profile(this->name);
+    }
+
+    // >>> اكتب equals(other): true لو الاسم زي الاسم
+    bool equals(const Profile& other) const {
+        return this->name == other.name;
+    }
+    // <<<
+};
+@@
+Profile original("Mona");
+Profile backup = original.copy();
+std::cout << "same object: " << (&backup == &original ? "yes" : "no") << "\n";
+std::cout << "same value: " << (backup.equals(original) ? "yes" : "no") << "\n";

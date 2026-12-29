@@ -126,12 +126,15 @@
       id = data.id + '#ch';
       box.dataset.cid = data.id; // the script tag is replaced below, so remember the id here
     }
-    var pref = load('lang');
+    var mine = page.indexOf('oop/') === 0 && page !== 'oop/playground' && document.documentElement.dataset.code; // lessons use the chosen language only
+    var pref = mine || load('lang');
     current = LANGS.some(function (l) { return l[0] === pref; }) ? pref : 'php';
     if (mode === 'example') {
       var shown = $('[role=tab][aria-selected=true]', box.closest('details').previousElementSibling);
       if (shown) current = shown.dataset.lang;
     }
+    if (mine) box.classList.add('one-lang');
+    var hints = data && (data.hints[current] || data.hints);
 
     box.classList.add('ready');
     box.innerHTML =
@@ -155,7 +158,7 @@
     function original(lang) {
       if (mode === 'challenge') return data.starter[lang] || '';
       if (mode === 'example') {
-        var panel = $('[role=tabpanel][data-lang="' + lang + '"] pre code', box.closest('details').previousElementSibling);
+        var panel = $('[data-lang="' + lang + '"] pre code', box.closest('details').previousElementSibling);
         return panel ? panel.textContent : '';
       }
       var sel = $('#tpl'), ex = window.OOP_EX && sel && sel.value && window.OOP_EX[sel.value];
@@ -243,10 +246,10 @@
     });
     if (mode === 'challenge') {
       $('.cb-hint', box).addEventListener('click', function () {
-        if (!data.hints.length) { hintBox.hidden = false; hintBox.textContent = 'فكّر في الـ output المطلوب وارجع للكود فوق.'; return; }
+        if (!hints.length) { hintBox.hidden = false; hintBox.textContent = 'فكّر في الـ output المطلوب وارجع للكود فوق.'; return; }
         hintBox.hidden = false;
-        hintBox.textContent = 'لمحة ' + (hintAt + 1) + ' من ' + data.hints.length + ': ' + data.hints[hintAt];
-        hintAt = (hintAt + 1) % data.hints.length;
+        hintBox.textContent = 'لمحة ' + (hintAt + 1) + ' من ' + hints.length + ': ' + hints[hintAt];
+        hintAt = (hintAt + 1) % hints.length;
       });
       $('.cb-sol', box).addEventListener('click', function () {
         var b = $('.cb-sol', box);

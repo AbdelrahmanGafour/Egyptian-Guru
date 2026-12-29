@@ -1,0 +1,942 @@
+=== generics php
+<?php
+class Box {
+    public function __construct(public mixed $value) {}
+
+    public function describe(): string {
+        return "Box({$this->value})";
+    }
+
+    // القديمة بترجع، والجديدة بتقعد مكانها
+    public function replace(mixed $value): mixed {
+        $old = $this->value;
+        $this->value = $value;
+        return $old;
+    }
+}
+
+$number = new Box(5);
+$word = new Box("hi");
+echo $number->replace(9), PHP_EOL;
+echo $number->describe(), PHP_EOL;
+echo $word->replace("bye"), PHP_EOL;
+echo $word->describe(), PHP_EOL;
+
+=== generics python
+from typing import Generic, TypeVar
+
+T = TypeVar("T")
+
+
+class Box(Generic[T]):
+    def __init__(self, value: T):
+        self.value = value
+
+    def describe(self):
+        return f"Box({self.value})"
+
+    # النوع T بيدخل، ونفس النوع بيطلع
+    def replace(self, value: T) -> T:
+        old = self.value
+        self.value = value
+        return old
+
+
+number = Box(5)
+word = Box("hi")
+print(number.replace(9))
+print(number.describe())
+print(word.replace("bye"))
+print(word.describe())
+
+=== generics js
+class Box {
+  constructor(value) {
+    this.value = value;
+  }
+
+  describe() {
+    return `Box(${this.value})`;
+  }
+
+  // القديمة بترجع، والجديدة بتقعد مكانها
+  replace(value) {
+    const old = this.value;
+    this.value = value;
+    return old;
+  }
+}
+
+const number = new Box(5);
+const word = new Box("hi");
+console.log(number.replace(9));
+console.log(number.describe());
+console.log(word.replace("bye"));
+console.log(word.describe());
+
+=== generics ts
+class Box<T> {
+  value: T;
+
+  constructor(value: T) {
+    this.value = value;
+  }
+
+  describe(): string {
+    return `Box(${this.value})`;
+  }
+
+  // النوع T بيدخل، ونفس النوع بيطلع
+  replace(value: T): T {
+    const old = this.value;
+    this.value = value;
+    return old;
+  }
+}
+
+const number = new Box<number>(5);
+const word = new Box<string>("hi");
+console.log(number.replace(9));
+console.log(number.describe());
+console.log(word.replace("bye"));
+console.log(word.describe());
+
+=== generics java
+public class Main {
+    public static void main(String[] args) {
+        Box<Integer> number = new Box<>(5);
+        Box<String> word = new Box<>("hi");
+        System.out.println(number.replace(9));
+        System.out.println(number.describe());
+        System.out.println(word.replace("bye"));
+        System.out.println(word.describe());
+    }
+}
+
+class Box<T> {
+    T value;
+
+    Box(T value) {
+        this.value = value;
+    }
+
+    String describe() {
+        return "Box(" + this.value + ")";
+    }
+
+    // النوع T بيدخل، ونفس النوع بيطلع
+    T replace(T value) {
+        T old = this.value;
+        this.value = value;
+        return old;
+    }
+}
+
+=== generics cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Box<int> number = new Box<int>(5);
+        Box<string> word = new Box<string>("hi");
+        Console.WriteLine(number.Replace(9));
+        Console.WriteLine(number.Describe());
+        Console.WriteLine(word.Replace("bye"));
+        Console.WriteLine(word.Describe());
+    }
+}
+
+class Box<T>
+{
+    public T Value;
+
+    public Box(T value)
+    {
+        this.Value = value;
+    }
+
+    public string Describe()
+    {
+        return "Box(" + this.Value + ")";
+    }
+
+    // النوع T بيدخل، ونفس النوع بيطلع
+    public T Replace(T value)
+    {
+        T old = this.Value;
+        this.Value = value;
+        return old;
+    }
+}
+
+=== generics cpp
+#include <iostream>
+#include <sstream>
+#include <string>
+
+template <typename T>
+class Box {
+public:
+    T value;
+
+    explicit Box(T value) : value(value) {}
+
+    std::string describe() const {
+        std::ostringstream text;
+        text << "Box(" << this->value << ")";
+        return text.str();
+    }
+
+    // النوع T بيدخل، ونفس النوع بيطلع
+    T replace(T value) {
+        T old = this->value;
+        this->value = value;
+        return old;
+    }
+};
+
+int main() {
+    Box<int> number(5);
+    Box<std::string> word("hi");
+    std::cout << number.replace(9) << "\n";
+    std::cout << number.describe() << "\n";
+    std::cout << word.replace("bye") << "\n";
+    std::cout << word.describe() << "\n";
+}
+
+=== generics~ch php
+<?php
+class Pair {
+    public function __construct(public mixed $first, public mixed $second) {}
+
+    // >>> اكتب swap(): بترجّع Pair جديد، وكل قيمة خدت مكان التانية
+    public function swap(): Pair {
+        return new Pair($this->second, $this->first);
+    }
+    // <<<
+
+    public function describe(): string {
+        return "{$this->first} -> {$this->second}";
+    }
+}
+
+$pair = new Pair("Mona", 3);
+echo $pair->describe(), PHP_EOL;
+echo $pair->swap()->describe(), PHP_EOL;
+
+=== generics~ch python
+from typing import Generic, TypeVar
+
+A = TypeVar("A")
+B = TypeVar("B")
+
+
+class Pair(Generic[A, B]):
+    def __init__(self, first: A, second: B):
+        self.first = first
+        self.second = second
+
+    # >>> اكتب swap(): بترجّع Pair جديد، وكل قيمة خدت مكان التانية
+    def swap(self) -> "Pair[B, A]":
+        return Pair(self.second, self.first)
+    # <<<
+
+    def describe(self):
+        return f"{self.first} -> {self.second}"
+
+
+pair = Pair("Mona", 3)
+print(pair.describe())
+print(pair.swap().describe())
+
+=== generics~ch js
+class Pair {
+  constructor(first, second) {
+    this.first = first;
+    this.second = second;
+  }
+
+  // >>> اكتب swap(): بترجّع Pair جديد، وكل قيمة خدت مكان التانية
+  swap() {
+    return new Pair(this.second, this.first);
+  }
+  // <<<
+
+  describe() {
+    return `${this.first} -> ${this.second}`;
+  }
+}
+
+const pair = new Pair("Mona", 3);
+console.log(pair.describe());
+console.log(pair.swap().describe());
+
+=== generics~ch ts
+class Pair<A, B> {
+  first: A;
+  second: B;
+
+  constructor(first: A, second: B) {
+    this.first = first;
+    this.second = second;
+  }
+
+  // >>> اكتب swap(): بترجّع Pair جديد، وكل قيمة خدت مكان التانية
+  swap(): Pair<B, A> {
+    return new Pair(this.second, this.first);
+  }
+  // <<<
+
+  describe(): string {
+    return `${this.first} -> ${this.second}`;
+  }
+}
+
+const pair = new Pair<string, number>("Mona", 3);
+console.log(pair.describe());
+console.log(pair.swap().describe());
+
+=== generics~ch java
+public class Main {
+    public static void main(String[] args) {
+        Pair<String, Integer> pair = new Pair<>("Mona", 3);
+        System.out.println(pair.describe());
+        System.out.println(pair.swap().describe());
+    }
+}
+
+class Pair<A, B> {
+    A first;
+    B second;
+
+    Pair(A first, B second) {
+        this.first = first;
+        this.second = second;
+    }
+
+    // >>> اكتب swap(): بترجّع Pair جديد، وكل قيمة خدت مكان التانية
+    Pair<B, A> swap() {
+        return new Pair<>(this.second, this.first);
+    }
+    // <<<
+
+    String describe() {
+        return this.first + " -> " + this.second;
+    }
+}
+
+=== generics~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Pair<string, int> pair = new Pair<string, int>("Mona", 3);
+        Console.WriteLine(pair.Describe());
+        Console.WriteLine(pair.Swap().Describe());
+    }
+}
+
+class Pair<A, B>
+{
+    public A First;
+    public B Second;
+
+    public Pair(A first, B second)
+    {
+        this.First = first;
+        this.Second = second;
+    }
+
+    // >>> اكتب swap(): بترجّع Pair جديد، وكل قيمة خدت مكان التانية
+    public Pair<B, A> Swap()
+    {
+        return new Pair<B, A>(this.Second, this.First);
+    }
+    // <<<
+
+    public string Describe()
+    {
+        return this.First + " -> " + this.Second;
+    }
+}
+
+=== generics~ch cpp
+#include <iostream>
+#include <sstream>
+#include <string>
+
+template <typename A, typename B>
+class Pair {
+public:
+    A first;
+    B second;
+
+    Pair(A first, B second) : first(first), second(second) {}
+
+    // >>> اكتب swap(): بترجّع Pair جديد، وكل قيمة خدت مكان التانية
+    Pair<B, A> swap() const {
+        return Pair<B, A>(this->second, this->first);
+    }
+    // <<<
+
+    std::string describe() const {
+        std::ostringstream text;
+        text << this->first << " -> " << this->second;
+        return text.str();
+    }
+};
+
+int main() {
+    Pair<std::string, int> pair("Mona", 3);
+    std::cout << pair.describe() << "\n";
+    std::cout << pair.swap().describe() << "\n";
+}
+
+=== generics#0 php
+class IntBox {
+    public function __construct(public int $value) {}
+
+    public function describe(): string {
+        return "IntBox holds {$this->value}";
+    }
+}
+
+class StringBox {
+    public function __construct(public string $value) {}
+
+    public function describe(): string {
+        return "IntBox holds {$this->value}";
+    }
+}
+@@
+$number = new IntBox(5);
+$word = new StringBox("hi");
+echo $number->describe(), PHP_EOL;
+echo $word->describe(), PHP_EOL;
+
+=== generics#0 python
+class IntBox:
+    def __init__(self, value):
+        self.value = value
+
+    def describe(self):
+        return f"IntBox holds {self.value}"
+
+
+class StringBox:
+    def __init__(self, value):
+        self.value = value
+
+    def describe(self):
+        return f"IntBox holds {self.value}"
+@@
+number = IntBox(5)
+word = StringBox("hi")
+print(number.describe())
+print(word.describe())
+
+=== generics#0 js
+class IntBox {
+  constructor(value) {
+    this.value = value;
+  }
+
+  describe() {
+    return `IntBox holds ${this.value}`;
+  }
+}
+
+class StringBox {
+  constructor(value) {
+    this.value = value;
+  }
+
+  describe() {
+    return `IntBox holds ${this.value}`;
+  }
+}
+@@
+const number = new IntBox(5);
+const word = new StringBox("hi");
+console.log(number.describe());
+console.log(word.describe());
+
+=== generics#0 ts
+class IntBox {
+  value: number;
+
+  constructor(value: number) {
+    this.value = value;
+  }
+
+  describe(): string {
+    return `IntBox holds ${this.value}`;
+  }
+}
+
+class StringBox {
+  value: string;
+
+  constructor(value: string) {
+    this.value = value;
+  }
+
+  describe(): string {
+    return `IntBox holds ${this.value}`;
+  }
+}
+@@
+const number = new IntBox(5);
+const word = new StringBox("hi");
+console.log(number.describe());
+console.log(word.describe());
+
+=== generics#0 java
+class IntBox {
+    int value;
+
+    IntBox(int value) {
+        this.value = value;
+    }
+
+    String describe() {
+        return "IntBox holds " + this.value;
+    }
+}
+
+class StringBox {
+    String value;
+
+    StringBox(String value) {
+        this.value = value;
+    }
+
+    String describe() {
+        return "IntBox holds " + this.value;
+    }
+}
+@@
+IntBox number = new IntBox(5);
+StringBox word = new StringBox("hi");
+System.out.println(number.describe());
+System.out.println(word.describe());
+
+=== generics#0 cs
+class IntBox
+{
+    public int Value;
+
+    public IntBox(int value)
+    {
+        this.Value = value;
+    }
+
+    public string Describe()
+    {
+        return "IntBox holds " + this.Value;
+    }
+}
+
+class StringBox
+{
+    public string Value;
+
+    public StringBox(string value)
+    {
+        this.Value = value;
+    }
+
+    public string Describe()
+    {
+        return "IntBox holds " + this.Value;
+    }
+}
+@@
+IntBox number = new IntBox(5);
+StringBox word = new StringBox("hi");
+Console.WriteLine(number.Describe());
+Console.WriteLine(word.Describe());
+
+=== generics#0 cpp
+class IntBox {
+public:
+    int value;
+
+    explicit IntBox(int value) : value(value) {}
+
+    std::string describe() const {
+        return "IntBox holds " + std::to_string(this->value);
+    }
+};
+
+class StringBox {
+public:
+    std::string value;
+
+    explicit StringBox(std::string value) : value(value) {}
+
+    std::string describe() const {
+        return "IntBox holds " + this->value;
+    }
+};
+@@
+IntBox number(5);
+StringBox word("hi");
+std::cout << number.describe() << "\n";
+std::cout << word.describe() << "\n";
+
+=== generics#1 php
+// >>> اكتب Box: بتشيل قيمة واحدة من أي نوع، في خاصية اسمها value
+class Box {
+    public function __construct(public mixed $value) {}
+}
+// <<<
+@@
+$number = new Box(5);
+$word = new Box("hi");
+echo $number->value, PHP_EOL;
+echo $word->value, PHP_EOL;
+
+=== generics#1 python
+from typing import Generic, TypeVar
+
+T = TypeVar("T")
+
+
+# >>> اكتب Box: بتشيل قيمة واحدة من أي نوع، في خاصية اسمها value
+class Box(Generic[T]):
+    def __init__(self, value: T):
+        self.value = value
+# <<<
+@@
+number = Box(5)
+word = Box("hi")
+print(number.value)
+print(word.value)
+
+=== generics#1 js
+// >>> اكتب Box: بتشيل قيمة واحدة من أي نوع، في خاصية اسمها value
+class Box {
+  constructor(value) {
+    this.value = value;
+  }
+}
+// <<<
+@@
+const number = new Box(5);
+const word = new Box("hi");
+console.log(number.value);
+console.log(word.value);
+
+=== generics#1 ts
+// >>> اكتب Box: بتشيل قيمة واحدة من أي نوع، في خاصية اسمها value
+class Box<T> {
+  value: T;
+
+  constructor(value: T) {
+    this.value = value;
+  }
+}
+// <<<
+@@
+const number = new Box<number>(5);
+const word = new Box<string>("hi");
+console.log(number.value);
+console.log(word.value);
+
+=== generics#1 java
+// >>> اكتب Box: بتشيل قيمة واحدة من أي نوع، في خاصية اسمها value
+class Box<T> {
+    T value;
+
+    Box(T value) {
+        this.value = value;
+    }
+}
+// <<<
+@@
+Box<Integer> number = new Box<>(5);
+Box<String> word = new Box<>("hi");
+System.out.println(number.value);
+System.out.println(word.value);
+
+=== generics#1 cs
+// >>> اكتب Box: بتشيل قيمة واحدة من أي نوع، في خاصية اسمها value
+class Box<T>
+{
+    public T Value;
+
+    public Box(T value)
+    {
+        this.Value = value;
+    }
+}
+// <<<
+@@
+Box<int> number = new Box<int>(5);
+Box<string> word = new Box<string>("hi");
+Console.WriteLine(number.Value);
+Console.WriteLine(word.Value);
+
+=== generics#1 cpp
+// >>> اكتب Box: بتشيل قيمة واحدة من أي نوع، في خاصية اسمها value
+template <typename T>
+class Box {
+public:
+    T value;
+
+    explicit Box(T value) : value(value) {}
+};
+// <<<
+@@
+Box<int> number(5);
+Box<std::string> word("hi");
+std::cout << number.value << "\n";
+std::cout << word.value << "\n";
+
+=== generics#2 php
+class Box {
+    public function __construct(public mixed $value) {}
+
+    // >>> اكتب replace(value): بتحط القيمة الجديدة، وبترجّع القديمة
+    public function replace(mixed $value): mixed {
+        $old = $this->value;
+        $this->value = $value;
+        return $old;
+    }
+    // <<<
+}
+@@
+$number = new Box(5);
+$word = new Box("hi");
+echo $number->replace(9), PHP_EOL;
+echo $number->value, PHP_EOL;
+echo $word->replace("bye"), PHP_EOL;
+echo $word->value, PHP_EOL;
+
+=== generics#2 python
+from typing import Generic, TypeVar
+
+T = TypeVar("T")
+
+
+class Box(Generic[T]):
+    def __init__(self, value: T):
+        self.value = value
+
+    # >>> اكتب replace(value): بتحط القيمة الجديدة، وبترجّع القديمة
+    def replace(self, value: T) -> T:
+        old = self.value
+        self.value = value
+        return old
+    # <<<
+@@
+number = Box(5)
+word = Box("hi")
+print(number.replace(9))
+print(number.value)
+print(word.replace("bye"))
+print(word.value)
+
+=== generics#2 js
+class Box {
+  constructor(value) {
+    this.value = value;
+  }
+
+  // >>> اكتب replace(value): بتحط القيمة الجديدة، وبترجّع القديمة
+  replace(value) {
+    const old = this.value;
+    this.value = value;
+    return old;
+  }
+  // <<<
+}
+@@
+const number = new Box(5);
+const word = new Box("hi");
+console.log(number.replace(9));
+console.log(number.value);
+console.log(word.replace("bye"));
+console.log(word.value);
+
+=== generics#2 ts
+class Box<T> {
+  value: T;
+
+  constructor(value: T) {
+    this.value = value;
+  }
+
+  // >>> اكتب replace(value): بتحط القيمة الجديدة، وبترجّع القديمة
+  replace(value: T): T {
+    const old = this.value;
+    this.value = value;
+    return old;
+  }
+  // <<<
+}
+@@
+const number = new Box<number>(5);
+const word = new Box<string>("hi");
+console.log(number.replace(9));
+console.log(number.value);
+console.log(word.replace("bye"));
+console.log(word.value);
+
+=== generics#2 java
+class Box<T> {
+    T value;
+
+    Box(T value) {
+        this.value = value;
+    }
+
+    // >>> اكتب replace(value): بتحط القيمة الجديدة، وبترجّع القديمة
+    T replace(T value) {
+        T old = this.value;
+        this.value = value;
+        return old;
+    }
+    // <<<
+}
+@@
+Box<Integer> number = new Box<>(5);
+Box<String> word = new Box<>("hi");
+System.out.println(number.replace(9));
+System.out.println(number.value);
+System.out.println(word.replace("bye"));
+System.out.println(word.value);
+
+=== generics#2 cs
+class Box<T>
+{
+    public T Value;
+
+    public Box(T value)
+    {
+        this.Value = value;
+    }
+
+    // >>> اكتب replace(value): بتحط القيمة الجديدة، وبترجّع القديمة
+    public T Replace(T value)
+    {
+        T old = this.Value;
+        this.Value = value;
+        return old;
+    }
+    // <<<
+}
+@@
+Box<int> number = new Box<int>(5);
+Box<string> word = new Box<string>("hi");
+Console.WriteLine(number.Replace(9));
+Console.WriteLine(number.Value);
+Console.WriteLine(word.Replace("bye"));
+Console.WriteLine(word.Value);
+
+=== generics#2 cpp
+template <typename T>
+class Box {
+public:
+    T value;
+
+    explicit Box(T value) : value(value) {}
+
+    // >>> اكتب replace(value): بتحط القيمة الجديدة، وبترجّع القديمة
+    T replace(T value) {
+        T old = this->value;
+        this->value = value;
+        return old;
+    }
+    // <<<
+};
+@@
+Box<int> number(5);
+Box<std::string> word("hi");
+std::cout << number.replace(9) << "\n";
+std::cout << number.value << "\n";
+std::cout << word.replace("bye") << "\n";
+std::cout << word.value << "\n";
+
+=== generics#3 php
+// >>> اكتب first(items): بترجّع أول عنصر، مهما كان نوع القايمة
+function first(array $items): mixed {
+    return $items[0];
+}
+// <<<
+@@
+echo first([7, 8, 9]), PHP_EOL;
+echo first(["Mona", "Omar"]), PHP_EOL;
+
+=== generics#3 python
+from typing import TypeVar
+
+T = TypeVar("T")
+
+
+# >>> اكتب first(items): بترجّع أول عنصر، مهما كان نوع القايمة
+def first(items: list[T]) -> T:
+    return items[0]
+# <<<
+@@
+print(first([7, 8, 9]))
+print(first(["Mona", "Omar"]))
+
+=== generics#3 js
+// >>> اكتب first(items): بترجّع أول عنصر، مهما كان نوع القايمة
+function first(items) {
+  return items[0];
+}
+// <<<
+@@
+console.log(first([7, 8, 9]));
+console.log(first(["Mona", "Omar"]));
+
+=== generics#3 ts
+// >>> اكتب first(items): بترجّع أول عنصر، مهما كان نوع القايمة
+function first<T>(items: T[]): T {
+  return items[0];
+}
+// <<<
+@@
+console.log(first([7, 8, 9]));
+console.log(first(["Mona", "Omar"]));
+
+=== generics#3 java
+@@
+System.out.println(first(List.of(7, 8, 9)));
+System.out.println(first(List.of("Mona", "Omar")));
+@@
+// >>> اكتب first(items): بترجّع أول عنصر، مهما كان نوع القايمة
+static <T> T first(List<T> items) {
+    return items.get(0);
+}
+// <<<
+
+=== generics#3 cs
+@@
+Console.WriteLine(First(new List<int> { 7, 8, 9 }));
+Console.WriteLine(First(new List<string> { "Mona", "Omar" }));
+@@
+// >>> اكتب first(items): بترجّع أول عنصر، مهما كان نوع القايمة
+static T First<T>(List<T> items)
+{
+    return items[0];
+}
+// <<<
+
+=== generics#3 cpp
+// >>> اكتب first(items): بترجّع أول عنصر، مهما كان نوع القايمة
+template <typename T>
+T first(const std::vector<T>& items) {
+    return items[0];
+}
+// <<<
+@@
+std::cout << first(std::vector<int>{7, 8, 9}) << "\n";
+std::cout << first(std::vector<std::string>{"Mona", "Omar"}) << "\n";

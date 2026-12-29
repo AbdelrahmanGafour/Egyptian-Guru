@@ -153,18 +153,23 @@ Each lesson needs at least 2 wrong answers and an explanation (`!`). The build s
 
 ## Writing an OOP lesson
 
-> The OOP course is currently off the site while it is restructured. Its source is kept in the repo; set `PUBLISH_OOP = True` in `src/build.py` to include it in the build.
+The learner picks one language and sees that one only, so write lesson text for all seven:
+
+- `[[python: text | java,cs: text | *: text]]` keeps the part for the learner's language (`*` is everyone else; a line that ends up empty is dropped). Never name another language.
+- Write names in `code` as in the JavaScript version (`car.speed`, `this.name`, `describe()`). They are rewritten for each language (`$car->speed`, `self.name`, `Describe()`).
+- One example per lesson, growing from the problem to the challenge. `classes-objects` is the model. The `slug#0` code is a short program with the problem still in it, shown on the first screen (it runs and prints a surprising result), and `## after` is what the learner reads once they have revealed its output.
+- After changing code run `python src/oop/run_examples.py <slug>`, `python src/oop/make_traces.py` and `python src/check_oop.py`. `python src/oop/trace_coverage.py --why` lists the examples that have no line-by-line player in some language.
 
 Lessons live in `src/oop/content/<family>.txt` (any file name: the group of a lesson is the `family` in its header: `classes`, `encap`, `inherit`, `abstract`, `relations`, `solid`; the order of the course is `SEQ` in `src/course_oop.py`), one `@ slug | English title | Arabic title | family | level` block each, with the same sections as a pattern lesson plus `challenge` (the task, in Arabic) and `hint` (3 lines, shown one by one).
 
-Code goes in `src/oop/code/*.txt` as `=== slug lang` blocks for all 7 languages (`php python js ts java cs cpp`), plus `=== slug~ch lang` for the challenge. Mark the part the learner writes with `// >>> what to write` and `// <<<` (`# >>>` in Python). Rules: every language must print exactly the same text (print booleans as words like `yes`/`no`, use integers); C# must stay C# 7.3 (classic `class Program { static void Main() }`); Java's first class is `public class Main`; C++ is C++17 and must compile with no warnings; TypeScript must run in Node strip-only mode (no enums, no parameter properties).
+Code goes in `src/oop/code/<slug>.txt`, one file per lesson, as `=== slug lang` blocks for all 7 languages (`php python js ts java cs cpp`), plus `=== slug~ch lang` for the challenge. Mark the part the learner writes with `// >>> what to write` and `// <<<` (`# >>>` in Python). Rules: every language must print exactly the same text (print booleans as words like `yes`/`no`, use integers); C# must stay C# 7.3 (classic `class Program { static void Main() }`); Java's first class is `public class Main`; C++ is C++17 and must compile with no warnings; TypeScript must run in Node strip-only mode (no enums, no parameter properties).
 
 ### The step-by-step guide (every lesson needs 3 or more steps)
 
 Each lesson also has a "Step by step" section: small steps, each with a short explanation, the same code in 7 languages with its real output, and a fill-in-the-blank exercise that is checked automatically.
 
 - **Text** goes in `src/oop/content/guide_*.txt`: `@ slug`, then one `# step title` per step, `- ` bullet lines (one idea each), `? the exercise` (one line) and `! hint 1 | hint 2 | hint 3`.
-- **Code** goes in `src/oop/code/guide_*.txt` as `=== slug#1 lang` blocks (`#1`, `#2`, ... match the steps). Write the declarations, then a line `@@`, then the statements of `main`. The runner adds the boilerplate (`<?php`, `import java.util.*;`, `public class Main`, `using System;`, `#include <iostream>`, `int main()`), and hoists your own `import`/`using`/`#include` lines. Put the `>>>`/`<<<` markers around the exercise: the learner gets a starter with a `TODO` in its place.
+- **Code** goes in the lesson's own file, `src/oop/code/<slug>.txt`, as `=== slug#1 lang` blocks (`#1`, `#2`, ... match the steps). Write the declarations, then a line `@@`, then the statements of `main`. In Java and C#, functions outside any class go after a second `@@` and end up in the main class. The runner adds the boilerplate (`<?php`, `import java.util.*;`, `public class Main`, `using System;`, `#include <iostream>`, `int main()`), and hoists your own `import`/`using`/`#include` lines. Put the `>>>`/`<<<` markers around the exercise: the learner gets a starter with a `TODO` in its place.
 - Make the starter fail: if the exercise code is removed, the output must change (the check in the browser verifies that the solution passes and the starter does not).
 - Avoid reserved words as names (`print` is fine as a method, but not `double` or `Fn` in PHP), and keep the output identical in all 7 languages.
 

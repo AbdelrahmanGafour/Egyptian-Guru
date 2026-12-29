@@ -1,0 +1,1104 @@
+=== abstraction php
+<?php
+class CoffeeMachine {
+    // الواجهة: دالة واحدة بس
+    public function make(string $kind): string {
+        return "{$kind}: {$this->grind()}, {$this->boil()}, {$this->pour()}";
+    }
+
+    // التفاصيل مخفية
+    private function grind(): string {
+        return "grind";
+    }
+
+    private function boil(): string {
+        return "boil";
+    }
+
+    private function pour(): string {
+        return "pour";
+    }
+}
+
+$machine = new CoffeeMachine();
+echo $machine->make("Latte"), PHP_EOL;
+echo $machine->make("Espresso"), PHP_EOL;
+
+=== abstraction python
+class CoffeeMachine:
+    # الواجهة: دالة واحدة بس
+    def make(self, kind):
+        return f"{kind}: {self.__grind()}, {self.__boil()}, {self.__pour()}"
+
+    # التفاصيل مخفية
+    def __grind(self):
+        return "grind"
+
+    def __boil(self):
+        return "boil"
+
+    def __pour(self):
+        return "pour"
+
+
+machine = CoffeeMachine()
+print(machine.make("Latte"))
+print(machine.make("Espresso"))
+
+=== abstraction js
+class CoffeeMachine {
+  // الواجهة: دالة واحدة بس
+  make(kind) {
+    return `${kind}: ${this.#grind()}, ${this.#boil()}, ${this.#pour()}`;
+  }
+
+  // التفاصيل مخفية
+  #grind() {
+    return "grind";
+  }
+
+  #boil() {
+    return "boil";
+  }
+
+  #pour() {
+    return "pour";
+  }
+}
+
+const machine = new CoffeeMachine();
+console.log(machine.make("Latte"));
+console.log(machine.make("Espresso"));
+
+=== abstraction ts
+class CoffeeMachine {
+  // الواجهة: دالة واحدة بس
+  make(kind: string): string {
+    return `${kind}: ${this.grind()}, ${this.boil()}, ${this.pour()}`;
+  }
+
+  // التفاصيل مخفية
+  private grind(): string {
+    return "grind";
+  }
+
+  private boil(): string {
+    return "boil";
+  }
+
+  private pour(): string {
+    return "pour";
+  }
+}
+
+const machine = new CoffeeMachine();
+console.log(machine.make("Latte"));
+console.log(machine.make("Espresso"));
+
+=== abstraction java
+public class Main {
+    public static void main(String[] args) {
+        CoffeeMachine machine = new CoffeeMachine();
+        System.out.println(machine.make("Latte"));
+        System.out.println(machine.make("Espresso"));
+    }
+}
+
+class CoffeeMachine {
+    // الواجهة: دالة واحدة بس
+    String make(String kind) {
+        return kind + ": " + this.grind() + ", " + this.boil() + ", " + this.pour();
+    }
+
+    // التفاصيل مخفية
+    private String grind() {
+        return "grind";
+    }
+
+    private String boil() {
+        return "boil";
+    }
+
+    private String pour() {
+        return "pour";
+    }
+}
+
+=== abstraction cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        CoffeeMachine machine = new CoffeeMachine();
+        Console.WriteLine(machine.Make("Latte"));
+        Console.WriteLine(machine.Make("Espresso"));
+    }
+}
+
+class CoffeeMachine
+{
+    // الواجهة: دالة واحدة بس
+    public string Make(string kind)
+    {
+        return kind + ": " + this.Grind() + ", " + this.Boil() + ", " + this.Pour();
+    }
+
+    // التفاصيل مخفية
+    private string Grind()
+    {
+        return "grind";
+    }
+
+    private string Boil()
+    {
+        return "boil";
+    }
+
+    private string Pour()
+    {
+        return "pour";
+    }
+}
+
+=== abstraction cpp
+#include <iostream>
+#include <string>
+
+class CoffeeMachine {
+public:
+    // الواجهة: دالة واحدة بس
+    std::string make(const std::string& kind) const {
+        return kind + ": " + this->grind() + ", " + this->boil() + ", " + this->pour();
+    }
+
+private:
+    // التفاصيل مخفية
+    std::string grind() const {
+        return "grind";
+    }
+
+    std::string boil() const {
+        return "boil";
+    }
+
+    std::string pour() const {
+        return "pour";
+    }
+};
+
+int main() {
+    CoffeeMachine machine;
+    std::cout << machine.make("Latte") << "\n";
+    std::cout << machine.make("Espresso") << "\n";
+}
+
+=== abstraction~ch php
+<?php
+class CoffeeMachine {
+    public function make(string $kind): string {
+        return "{$kind}: {$this->grind()}, {$this->boil()}, {$this->pour()}";
+    }
+
+    // >>> اكتب tea(): "Tea: " وبعدها الغلي والصب بس، من غير طحن
+    public function tea(): string {
+        return "Tea: {$this->boil()}, {$this->pour()}";
+    }
+    // <<<
+
+    private function grind(): string {
+        return "grind";
+    }
+
+    private function boil(): string {
+        return "boil";
+    }
+
+    private function pour(): string {
+        return "pour";
+    }
+}
+
+$machine = new CoffeeMachine();
+echo $machine->make("Latte"), PHP_EOL;
+echo $machine->tea(), PHP_EOL;
+
+=== abstraction~ch python
+class CoffeeMachine:
+    def make(self, kind):
+        return f"{kind}: {self.__grind()}, {self.__boil()}, {self.__pour()}"
+
+    # >>> اكتب tea(): "Tea: " وبعدها الغلي والصب بس، من غير طحن
+    def tea(self):
+        return f"Tea: {self.__boil()}, {self.__pour()}"
+    # <<<
+
+    def __grind(self):
+        return "grind"
+
+    def __boil(self):
+        return "boil"
+
+    def __pour(self):
+        return "pour"
+
+
+machine = CoffeeMachine()
+print(machine.make("Latte"))
+print(machine.tea())
+
+=== abstraction~ch js
+class CoffeeMachine {
+  make(kind) {
+    return `${kind}: ${this.#grind()}, ${this.#boil()}, ${this.#pour()}`;
+  }
+
+  // >>> اكتب tea(): "Tea: " وبعدها الغلي والصب بس، من غير طحن
+  tea() {
+    return `Tea: ${this.#boil()}, ${this.#pour()}`;
+  }
+  // <<<
+
+  #grind() {
+    return "grind";
+  }
+
+  #boil() {
+    return "boil";
+  }
+
+  #pour() {
+    return "pour";
+  }
+}
+
+const machine = new CoffeeMachine();
+console.log(machine.make("Latte"));
+console.log(machine.tea());
+
+=== abstraction~ch ts
+class CoffeeMachine {
+  make(kind: string): string {
+    return `${kind}: ${this.grind()}, ${this.boil()}, ${this.pour()}`;
+  }
+
+  // >>> اكتب tea(): "Tea: " وبعدها الغلي والصب بس، من غير طحن
+  tea(): string {
+    return `Tea: ${this.boil()}, ${this.pour()}`;
+  }
+  // <<<
+
+  private grind(): string {
+    return "grind";
+  }
+
+  private boil(): string {
+    return "boil";
+  }
+
+  private pour(): string {
+    return "pour";
+  }
+}
+
+const machine = new CoffeeMachine();
+console.log(machine.make("Latte"));
+console.log(machine.tea());
+
+=== abstraction~ch java
+public class Main {
+    public static void main(String[] args) {
+        CoffeeMachine machine = new CoffeeMachine();
+        System.out.println(machine.make("Latte"));
+        System.out.println(machine.tea());
+    }
+}
+
+class CoffeeMachine {
+    String make(String kind) {
+        return kind + ": " + this.grind() + ", " + this.boil() + ", " + this.pour();
+    }
+
+    // >>> اكتب tea(): "Tea: " وبعدها الغلي والصب بس، من غير طحن
+    String tea() {
+        return "Tea: " + this.boil() + ", " + this.pour();
+    }
+    // <<<
+
+    private String grind() {
+        return "grind";
+    }
+
+    private String boil() {
+        return "boil";
+    }
+
+    private String pour() {
+        return "pour";
+    }
+}
+
+=== abstraction~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        CoffeeMachine machine = new CoffeeMachine();
+        Console.WriteLine(machine.Make("Latte"));
+        Console.WriteLine(machine.Tea());
+    }
+}
+
+class CoffeeMachine
+{
+    public string Make(string kind)
+    {
+        return kind + ": " + this.Grind() + ", " + this.Boil() + ", " + this.Pour();
+    }
+
+    // >>> اكتب tea(): "Tea: " وبعدها الغلي والصب بس، من غير طحن
+    public string Tea()
+    {
+        return "Tea: " + this.Boil() + ", " + this.Pour();
+    }
+    // <<<
+
+    private string Grind()
+    {
+        return "grind";
+    }
+
+    private string Boil()
+    {
+        return "boil";
+    }
+
+    private string Pour()
+    {
+        return "pour";
+    }
+}
+
+=== abstraction~ch cpp
+#include <iostream>
+#include <string>
+
+class CoffeeMachine {
+public:
+    std::string make(const std::string& kind) const {
+        return kind + ": " + this->grind() + ", " + this->boil() + ", " + this->pour();
+    }
+
+    // >>> اكتب tea(): "Tea: " وبعدها الغلي والصب بس، من غير طحن
+    std::string tea() const {
+        return "Tea: " + this->boil() + ", " + this->pour();
+    }
+    // <<<
+
+private:
+    std::string grind() const {
+        return "grind";
+    }
+
+    std::string boil() const {
+        return "boil";
+    }
+
+    std::string pour() const {
+        return "pour";
+    }
+};
+
+int main() {
+    CoffeeMachine machine;
+    std::cout << machine.make("Latte") << "\n";
+    std::cout << machine.tea() << "\n";
+}
+
+=== abstraction#0 php
+class CoffeeMachine {
+    public function grind(): string {
+        return "grind";
+    }
+
+    public function boil(): string {
+        return "boil";
+    }
+
+    public function pour(): string {
+        return "pour";
+    }
+}
+@@
+$machine = new CoffeeMachine();
+echo "Latte: {$machine->grind()}, {$machine->boil()}, {$machine->pour()}", PHP_EOL;
+echo "Espresso: {$machine->grind()}, {$machine->pour()}", PHP_EOL;
+
+=== abstraction#0 python
+class CoffeeMachine:
+    def grind(self):
+        return "grind"
+
+    def boil(self):
+        return "boil"
+
+    def pour(self):
+        return "pour"
+@@
+machine = CoffeeMachine()
+print(f"Latte: {machine.grind()}, {machine.boil()}, {machine.pour()}")
+print(f"Espresso: {machine.grind()}, {machine.pour()}")
+
+=== abstraction#0 js
+class CoffeeMachine {
+  grind() {
+    return "grind";
+  }
+
+  boil() {
+    return "boil";
+  }
+
+  pour() {
+    return "pour";
+  }
+}
+@@
+const machine = new CoffeeMachine();
+console.log(`Latte: ${machine.grind()}, ${machine.boil()}, ${machine.pour()}`);
+console.log(`Espresso: ${machine.grind()}, ${machine.pour()}`);
+
+=== abstraction#0 ts
+class CoffeeMachine {
+  grind(): string {
+    return "grind";
+  }
+
+  boil(): string {
+    return "boil";
+  }
+
+  pour(): string {
+    return "pour";
+  }
+}
+@@
+const machine = new CoffeeMachine();
+console.log(`Latte: ${machine.grind()}, ${machine.boil()}, ${machine.pour()}`);
+console.log(`Espresso: ${machine.grind()}, ${machine.pour()}`);
+
+=== abstraction#0 java
+class CoffeeMachine {
+    String grind() {
+        return "grind";
+    }
+
+    String boil() {
+        return "boil";
+    }
+
+    String pour() {
+        return "pour";
+    }
+}
+@@
+CoffeeMachine machine = new CoffeeMachine();
+System.out.println("Latte: " + machine.grind() + ", " + machine.boil() + ", " + machine.pour());
+System.out.println("Espresso: " + machine.grind() + ", " + machine.pour());
+
+=== abstraction#0 cs
+class CoffeeMachine
+{
+    public string Grind()
+    {
+        return "grind";
+    }
+
+    public string Boil()
+    {
+        return "boil";
+    }
+
+    public string Pour()
+    {
+        return "pour";
+    }
+}
+@@
+CoffeeMachine machine = new CoffeeMachine();
+Console.WriteLine("Latte: " + machine.Grind() + ", " + machine.Boil() + ", " + machine.Pour());
+Console.WriteLine("Espresso: " + machine.Grind() + ", " + machine.Pour());
+
+=== abstraction#0 cpp
+class CoffeeMachine {
+public:
+    std::string grind() const {
+        return "grind";
+    }
+
+    std::string boil() const {
+        return "boil";
+    }
+
+    std::string pour() const {
+        return "pour";
+    }
+};
+@@
+CoffeeMachine machine;
+std::cout << "Latte: " << machine.grind() << ", " << machine.boil() << ", " << machine.pour() << "\n";
+std::cout << "Espresso: " << machine.grind() << ", " << machine.pour() << "\n";
+
+=== abstraction#1 php
+class CoffeeMachine {
+    // >>> اكتب make(kind): بترجّع النوع، وبعده الخطوات التلاتة بالترتيب
+    public function make(string $kind): string {
+        return "{$kind}: {$this->grind()}, {$this->boil()}, {$this->pour()}";
+    }
+    // <<<
+
+    public function grind(): string {
+        return "grind";
+    }
+
+    public function boil(): string {
+        return "boil";
+    }
+
+    public function pour(): string {
+        return "pour";
+    }
+}
+@@
+$machine = new CoffeeMachine();
+echo $machine->make("Latte"), PHP_EOL;
+echo $machine->make("Espresso"), PHP_EOL;
+
+=== abstraction#1 python
+class CoffeeMachine:
+    # >>> اكتب make(kind): بترجّع النوع، وبعده الخطوات التلاتة بالترتيب
+    def make(self, kind):
+        return f"{kind}: {self.grind()}, {self.boil()}, {self.pour()}"
+    # <<<
+
+    def grind(self):
+        return "grind"
+
+    def boil(self):
+        return "boil"
+
+    def pour(self):
+        return "pour"
+@@
+machine = CoffeeMachine()
+print(machine.make("Latte"))
+print(machine.make("Espresso"))
+
+=== abstraction#1 js
+class CoffeeMachine {
+  // >>> اكتب make(kind): بترجّع النوع، وبعده الخطوات التلاتة بالترتيب
+  make(kind) {
+    return `${kind}: ${this.grind()}, ${this.boil()}, ${this.pour()}`;
+  }
+  // <<<
+
+  grind() {
+    return "grind";
+  }
+
+  boil() {
+    return "boil";
+  }
+
+  pour() {
+    return "pour";
+  }
+}
+@@
+const machine = new CoffeeMachine();
+console.log(machine.make("Latte"));
+console.log(machine.make("Espresso"));
+
+=== abstraction#1 ts
+class CoffeeMachine {
+  // >>> اكتب make(kind): بترجّع النوع، وبعده الخطوات التلاتة بالترتيب
+  make(kind: string): string {
+    return `${kind}: ${this.grind()}, ${this.boil()}, ${this.pour()}`;
+  }
+  // <<<
+
+  grind(): string {
+    return "grind";
+  }
+
+  boil(): string {
+    return "boil";
+  }
+
+  pour(): string {
+    return "pour";
+  }
+}
+@@
+const machine = new CoffeeMachine();
+console.log(machine.make("Latte"));
+console.log(machine.make("Espresso"));
+
+=== abstraction#1 java
+class CoffeeMachine {
+    // >>> اكتب make(kind): بترجّع النوع، وبعده الخطوات التلاتة بالترتيب
+    String make(String kind) {
+        return kind + ": " + this.grind() + ", " + this.boil() + ", " + this.pour();
+    }
+    // <<<
+
+    String grind() {
+        return "grind";
+    }
+
+    String boil() {
+        return "boil";
+    }
+
+    String pour() {
+        return "pour";
+    }
+}
+@@
+CoffeeMachine machine = new CoffeeMachine();
+System.out.println(machine.make("Latte"));
+System.out.println(machine.make("Espresso"));
+
+=== abstraction#1 cs
+class CoffeeMachine
+{
+    // >>> اكتب make(kind): بترجّع النوع، وبعده الخطوات التلاتة بالترتيب
+    public string Make(string kind)
+    {
+        return kind + ": " + this.Grind() + ", " + this.Boil() + ", " + this.Pour();
+    }
+    // <<<
+
+    public string Grind()
+    {
+        return "grind";
+    }
+
+    public string Boil()
+    {
+        return "boil";
+    }
+
+    public string Pour()
+    {
+        return "pour";
+    }
+}
+@@
+CoffeeMachine machine = new CoffeeMachine();
+Console.WriteLine(machine.Make("Latte"));
+Console.WriteLine(machine.Make("Espresso"));
+
+=== abstraction#1 cpp
+class CoffeeMachine {
+public:
+    // >>> اكتب make(kind): بترجّع النوع، وبعده الخطوات التلاتة بالترتيب
+    std::string make(const std::string& kind) const {
+        return kind + ": " + this->grind() + ", " + this->boil() + ", " + this->pour();
+    }
+    // <<<
+
+    std::string grind() const {
+        return "grind";
+    }
+
+    std::string boil() const {
+        return "boil";
+    }
+
+    std::string pour() const {
+        return "pour";
+    }
+};
+@@
+CoffeeMachine machine;
+std::cout << machine.make("Latte") << "\n";
+std::cout << machine.make("Espresso") << "\n";
+
+=== abstraction#2 php
+class CoffeeMachine {
+    public function make(string $kind): string {
+        return "{$kind}: {$this->grind()}, {$this->boil()}, {$this->pour()}";
+    }
+
+    private function grind(): string {
+        return "grind";
+    }
+
+    // >>> اكتب boil(): خطوة private بترجّع "boil"
+    private function boil(): string {
+        return "boil";
+    }
+    // <<<
+
+    private function pour(): string {
+        return "pour";
+    }
+}
+@@
+$machine = new CoffeeMachine();
+echo $machine->make("Latte"), PHP_EOL;
+
+=== abstraction#2 python
+class CoffeeMachine:
+    def make(self, kind):
+        return f"{kind}: {self.__grind()}, {self.__boil()}, {self.__pour()}"
+
+    def __grind(self):
+        return "grind"
+
+    # >>> اكتب boil(): خطوة private بترجّع "boil"
+    def __boil(self):
+        return "boil"
+    # <<<
+
+    def __pour(self):
+        return "pour"
+@@
+machine = CoffeeMachine()
+print(machine.make("Latte"))
+
+=== abstraction#2 js
+class CoffeeMachine {
+  make(kind) {
+    return `${kind}: ${this.#grind()}, ${this.#boil()}, ${this.#pour()}`;
+  }
+
+  #grind() {
+    return "grind";
+  }
+
+  // >>> اكتب boil(): خطوة private بترجّع "boil"
+  #boil() {
+    return "boil";
+  }
+  // <<<
+
+  #pour() {
+    return "pour";
+  }
+}
+@@
+const machine = new CoffeeMachine();
+console.log(machine.make("Latte"));
+
+=== abstraction#2 ts
+class CoffeeMachine {
+  make(kind: string): string {
+    return `${kind}: ${this.grind()}, ${this.boil()}, ${this.pour()}`;
+  }
+
+  private grind(): string {
+    return "grind";
+  }
+
+  // >>> اكتب boil(): خطوة private بترجّع "boil"
+  private boil(): string {
+    return "boil";
+  }
+  // <<<
+
+  private pour(): string {
+    return "pour";
+  }
+}
+@@
+const machine = new CoffeeMachine();
+console.log(machine.make("Latte"));
+
+=== abstraction#2 java
+class CoffeeMachine {
+    String make(String kind) {
+        return kind + ": " + this.grind() + ", " + this.boil() + ", " + this.pour();
+    }
+
+    private String grind() {
+        return "grind";
+    }
+
+    // >>> اكتب boil(): خطوة private بترجّع "boil"
+    private String boil() {
+        return "boil";
+    }
+    // <<<
+
+    private String pour() {
+        return "pour";
+    }
+}
+@@
+CoffeeMachine machine = new CoffeeMachine();
+System.out.println(machine.make("Latte"));
+
+=== abstraction#2 cs
+class CoffeeMachine
+{
+    public string Make(string kind)
+    {
+        return kind + ": " + this.Grind() + ", " + this.Boil() + ", " + this.Pour();
+    }
+
+    private string Grind()
+    {
+        return "grind";
+    }
+
+    // >>> اكتب boil(): خطوة private بترجّع "boil"
+    private string Boil()
+    {
+        return "boil";
+    }
+    // <<<
+
+    private string Pour()
+    {
+        return "pour";
+    }
+}
+@@
+CoffeeMachine machine = new CoffeeMachine();
+Console.WriteLine(machine.Make("Latte"));
+
+=== abstraction#2 cpp
+class CoffeeMachine {
+public:
+    std::string make(const std::string& kind) const {
+        return kind + ": " + this->grind() + ", " + this->boil() + ", " + this->pour();
+    }
+
+private:
+    std::string grind() const {
+        return "grind";
+    }
+
+    // >>> اكتب boil(): خطوة private بترجّع "boil"
+    std::string boil() const {
+        return "boil";
+    }
+    // <<<
+
+    std::string pour() const {
+        return "pour";
+    }
+};
+@@
+CoffeeMachine machine;
+std::cout << machine.make("Latte") << "\n";
+
+=== abstraction#3 php
+class CoffeeMachine {
+    public function make(string $kind): string {
+        // >>> زوّد خطوة الـ filter بين الغلي والصب
+        return "{$kind}: {$this->grind()}, {$this->boil()}, {$this->filter()}, {$this->pour()}";
+        // <<<
+    }
+
+    private function grind(): string {
+        return "grind";
+    }
+
+    private function boil(): string {
+        return "boil";
+    }
+
+    private function filter(): string {
+        return "filter";
+    }
+
+    private function pour(): string {
+        return "pour";
+    }
+}
+@@
+$machine = new CoffeeMachine();
+echo $machine->make("Latte"), PHP_EOL;
+echo $machine->make("Espresso"), PHP_EOL;
+
+=== abstraction#3 python
+class CoffeeMachine:
+    def make(self, kind):
+        # >>> زوّد خطوة الـ filter بين الغلي والصب
+        return f"{kind}: {self.__grind()}, {self.__boil()}, {self.__filter()}, {self.__pour()}"
+        # <<<
+
+    def __grind(self):
+        return "grind"
+
+    def __boil(self):
+        return "boil"
+
+    def __filter(self):
+        return "filter"
+
+    def __pour(self):
+        return "pour"
+@@
+machine = CoffeeMachine()
+print(machine.make("Latte"))
+print(machine.make("Espresso"))
+
+=== abstraction#3 js
+class CoffeeMachine {
+  make(kind) {
+    // >>> زوّد خطوة الـ filter بين الغلي والصب
+    return `${kind}: ${this.#grind()}, ${this.#boil()}, ${this.#filter()}, ${this.#pour()}`;
+    // <<<
+  }
+
+  #grind() {
+    return "grind";
+  }
+
+  #boil() {
+    return "boil";
+  }
+
+  #filter() {
+    return "filter";
+  }
+
+  #pour() {
+    return "pour";
+  }
+}
+@@
+const machine = new CoffeeMachine();
+console.log(machine.make("Latte"));
+console.log(machine.make("Espresso"));
+
+=== abstraction#3 ts
+class CoffeeMachine {
+  make(kind: string): string {
+    // >>> زوّد خطوة الـ filter بين الغلي والصب
+    return `${kind}: ${this.grind()}, ${this.boil()}, ${this.filter()}, ${this.pour()}`;
+    // <<<
+  }
+
+  private grind(): string {
+    return "grind";
+  }
+
+  private boil(): string {
+    return "boil";
+  }
+
+  private filter(): string {
+    return "filter";
+  }
+
+  private pour(): string {
+    return "pour";
+  }
+}
+@@
+const machine = new CoffeeMachine();
+console.log(machine.make("Latte"));
+console.log(machine.make("Espresso"));
+
+=== abstraction#3 java
+class CoffeeMachine {
+    String make(String kind) {
+        // >>> زوّد خطوة الـ filter بين الغلي والصب
+        return kind + ": " + this.grind() + ", " + this.boil() + ", " + this.filter() + ", " + this.pour();
+        // <<<
+    }
+
+    private String grind() {
+        return "grind";
+    }
+
+    private String boil() {
+        return "boil";
+    }
+
+    private String filter() {
+        return "filter";
+    }
+
+    private String pour() {
+        return "pour";
+    }
+}
+@@
+CoffeeMachine machine = new CoffeeMachine();
+System.out.println(machine.make("Latte"));
+System.out.println(machine.make("Espresso"));
+
+=== abstraction#3 cs
+class CoffeeMachine
+{
+    public string Make(string kind)
+    {
+        // >>> زوّد خطوة الـ filter بين الغلي والصب
+        return kind + ": " + this.Grind() + ", " + this.Boil() + ", " + this.Filter() + ", " + this.Pour();
+        // <<<
+    }
+
+    private string Grind()
+    {
+        return "grind";
+    }
+
+    private string Boil()
+    {
+        return "boil";
+    }
+
+    private string Filter()
+    {
+        return "filter";
+    }
+
+    private string Pour()
+    {
+        return "pour";
+    }
+}
+@@
+CoffeeMachine machine = new CoffeeMachine();
+Console.WriteLine(machine.Make("Latte"));
+Console.WriteLine(machine.Make("Espresso"));
+
+=== abstraction#3 cpp
+class CoffeeMachine {
+public:
+    std::string make(const std::string& kind) const {
+        // >>> زوّد خطوة الـ filter بين الغلي والصب
+        return kind + ": " + this->grind() + ", " + this->boil() + ", " + this->filter() + ", " + this->pour();
+        // <<<
+    }
+
+private:
+    std::string grind() const {
+        return "grind";
+    }
+
+    std::string boil() const {
+        return "boil";
+    }
+
+    std::string filter() const {
+        return "filter";
+    }
+
+    std::string pour() const {
+        return "pour";
+    }
+};
+@@
+CoffeeMachine machine;
+std::cout << machine.make("Latte") << "\n";
+std::cout << machine.make("Espresso") << "\n";

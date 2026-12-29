@@ -1,0 +1,1547 @@
+=== polymorphism php
+<?php
+class Shape {
+    public function name(): string { return "Shape"; }
+
+    public function area(): int { return 0; }
+}
+
+class Rectangle extends Shape {
+    public function __construct(public int $w, public int $h) {}
+
+    public function name(): string { return "Rectangle"; }
+
+    public function area(): int { return $this->w * $this->h; }
+}
+
+class Square extends Shape {
+    public function __construct(public int $side) {}
+
+    public function name(): string { return "Square"; }
+
+    public function area(): int { return $this->side * $this->side; }
+}
+
+class Triangle extends Shape {
+    public function __construct(public int $w, public int $h) {}
+
+    public function name(): string { return "Triangle"; }
+
+    public function area(): int { return intdiv($this->w * $this->h, 2); }
+}
+
+$shapes = [new Rectangle(4, 3), new Square(5), new Triangle(6, 4)];
+$total = 0;
+// مفيش if على النوع
+foreach ($shapes as $shape) {
+    echo "{$shape->name()}: {$shape->area()}", PHP_EOL;
+    $total += $shape->area();
+}
+echo "total area: {$total}", PHP_EOL;
+
+=== polymorphism python
+class Shape:
+    def name(self):
+        return "Shape"
+
+    def area(self):
+        return 0
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def name(self):
+        return "Rectangle"
+
+    def area(self):
+        return self.w * self.h
+
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def name(self):
+        return "Square"
+
+    def area(self):
+        return self.side * self.side
+
+
+class Triangle(Shape):
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def name(self):
+        return "Triangle"
+
+    def area(self):
+        return self.w * self.h // 2
+
+
+shapes = [Rectangle(4, 3), Square(5), Triangle(6, 4)]
+total = 0
+# مفيش if على النوع
+for shape in shapes:
+    print(f"{shape.name()}: {shape.area()}")
+    total += shape.area()
+print(f"total area: {total}")
+
+=== polymorphism js
+class Shape {
+  name() { return "Shape"; }
+
+  area() { return 0; }
+}
+
+class Rectangle extends Shape {
+  constructor(w, h) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  name() { return "Rectangle"; }
+
+  area() { return this.w * this.h; }
+}
+
+class Square extends Shape {
+  constructor(side) {
+    super();
+    this.side = side;
+  }
+
+  name() { return "Square"; }
+
+  area() { return this.side * this.side; }
+}
+
+class Triangle extends Shape {
+  constructor(w, h) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  name() { return "Triangle"; }
+
+  area() { return Math.floor(this.w * this.h / 2); }
+}
+
+const shapes = [new Rectangle(4, 3), new Square(5), new Triangle(6, 4)];
+let total = 0;
+// مفيش if على النوع
+for (const shape of shapes) {
+  console.log(`${shape.name()}: ${shape.area()}`);
+  total += shape.area();
+}
+console.log(`total area: ${total}`);
+
+=== polymorphism ts
+class Shape {
+  name(): string { return "Shape"; }
+
+  area(): number { return 0; }
+}
+
+class Rectangle extends Shape {
+  w: number;
+  h: number;
+
+  constructor(w: number, h: number) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  name(): string { return "Rectangle"; }
+
+  area(): number { return this.w * this.h; }
+}
+
+class Square extends Shape {
+  side: number;
+
+  constructor(side: number) {
+    super();
+    this.side = side;
+  }
+
+  name(): string { return "Square"; }
+
+  area(): number { return this.side * this.side; }
+}
+
+class Triangle extends Shape {
+  w: number;
+  h: number;
+
+  constructor(w: number, h: number) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  name(): string { return "Triangle"; }
+
+  area(): number { return Math.floor(this.w * this.h / 2); }
+}
+
+const shapes: Shape[] = [new Rectangle(4, 3), new Square(5), new Triangle(6, 4)];
+let total = 0;
+// مفيش if على النوع
+for (const shape of shapes) {
+  console.log(`${shape.name()}: ${shape.area()}`);
+  total += shape.area();
+}
+console.log(`total area: ${total}`);
+
+=== polymorphism java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Shape> shapes = List.of(new Rectangle(4, 3), new Square(5), new Triangle(6, 4));
+        int total = 0;
+        // مفيش if على النوع
+        for (Shape shape : shapes) {
+            System.out.println(shape.name() + ": " + shape.area());
+            total += shape.area();
+        }
+        System.out.println("total area: " + total);
+    }
+}
+
+class Shape {
+    String name() { return "Shape"; }
+
+    int area() { return 0; }
+}
+
+class Rectangle extends Shape {
+    int w;
+    int h;
+
+    Rectangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override String name() { return "Rectangle"; }
+
+    @Override int area() { return this.w * this.h; }
+}
+
+class Square extends Shape {
+    int side;
+
+    Square(int side) {
+        this.side = side;
+    }
+
+    @Override String name() { return "Square"; }
+
+    @Override int area() { return this.side * this.side; }
+}
+
+class Triangle extends Shape {
+    int w;
+    int h;
+
+    Triangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override String name() { return "Triangle"; }
+
+    @Override int area() { return this.w * this.h / 2; }
+}
+
+=== polymorphism cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        List<Shape> shapes = new List<Shape> { new Rectangle(4, 3), new Square(5), new Triangle(6, 4) };
+        int total = 0;
+        // مفيش if على النوع
+        foreach (Shape shape in shapes)
+        {
+            Console.WriteLine(shape.Name() + ": " + shape.Area());
+            total += shape.Area();
+        }
+        Console.WriteLine("total area: " + total);
+    }
+}
+
+class Shape
+{
+    public virtual string Name() { return "Shape"; }
+
+    public virtual int Area() { return 0; }
+}
+
+class Rectangle : Shape
+{
+    public int W;
+    public int H;
+
+    public Rectangle(int w, int h)
+    {
+        this.W = w;
+        this.H = h;
+    }
+
+    public override string Name() { return "Rectangle"; }
+
+    public override int Area() { return this.W * this.H; }
+}
+
+class Square : Shape
+{
+    public int Side;
+
+    public Square(int side)
+    {
+        this.Side = side;
+    }
+
+    public override string Name() { return "Square"; }
+
+    public override int Area() { return this.Side * this.Side; }
+}
+
+class Triangle : Shape
+{
+    public int W;
+    public int H;
+
+    public Triangle(int w, int h)
+    {
+        this.W = w;
+        this.H = h;
+    }
+
+    public override string Name() { return "Triangle"; }
+
+    public override int Area() { return this.W * this.H / 2; }
+}
+
+=== polymorphism cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Shape {
+public:
+    virtual ~Shape() = default;
+
+    virtual std::string name() const { return "Shape"; }
+
+    virtual int area() const { return 0; }
+};
+
+class Rectangle : public Shape {
+public:
+    int w;
+    int h;
+
+    Rectangle(int w, int h) : w(w), h(h) {}
+
+    std::string name() const override { return "Rectangle"; }
+
+    int area() const override { return this->w * this->h; }
+};
+
+class Square : public Shape {
+public:
+    int side;
+
+    explicit Square(int side) : side(side) {}
+
+    std::string name() const override { return "Square"; }
+
+    int area() const override { return this->side * this->side; }
+};
+
+class Triangle : public Shape {
+public:
+    int w;
+    int h;
+
+    Triangle(int w, int h) : w(w), h(h) {}
+
+    std::string name() const override { return "Triangle"; }
+
+    int area() const override { return this->w * this->h / 2; }
+};
+
+int main() {
+    std::vector<std::shared_ptr<Shape>> shapes = {std::make_shared<Rectangle>(4, 3), std::make_shared<Square>(5), std::make_shared<Triangle>(6, 4)};
+    int total = 0;
+    // مفيش if على النوع
+    for (const auto& shape : shapes) {
+        std::cout << shape->name() << ": " << shape->area() << "\n";
+        total += shape->area();
+    }
+    std::cout << "total area: " << total << "\n";
+}
+
+=== polymorphism~ch php
+<?php
+class Shape {
+    public function name(): string { return "Shape"; }
+
+    public function area(): int { return 0; }
+
+    // >>> اكتب describe() مرة واحدة هنا: "الاسم covers المساحة"
+    public function describe(): string { return "{$this->name()} covers {$this->area()}"; }
+    // <<<
+}
+
+class Rectangle extends Shape {
+    public function __construct(public int $w, public int $h) {}
+
+    public function name(): string { return "Rectangle"; }
+
+    public function area(): int { return $this->w * $this->h; }
+}
+
+class Square extends Shape {
+    public function __construct(public int $side) {}
+
+    public function name(): string { return "Square"; }
+
+    public function area(): int { return $this->side * $this->side; }
+}
+
+$shapes = [new Rectangle(4, 3), new Square(5)];
+foreach ($shapes as $shape) {
+    echo $shape->describe(), PHP_EOL;
+}
+
+=== polymorphism~ch python
+class Shape:
+    def name(self):
+        return "Shape"
+
+    def area(self):
+        return 0
+
+    # >>> اكتب describe() مرة واحدة هنا: "الاسم covers المساحة"
+    def describe(self):
+        return f"{self.name()} covers {self.area()}"
+    # <<<
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def name(self):
+        return "Rectangle"
+
+    def area(self):
+        return self.w * self.h
+
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def name(self):
+        return "Square"
+
+    def area(self):
+        return self.side * self.side
+
+
+shapes = [Rectangle(4, 3), Square(5)]
+for shape in shapes:
+    print(shape.describe())
+
+=== polymorphism~ch js
+class Shape {
+  name() { return "Shape"; }
+
+  area() { return 0; }
+
+  // >>> اكتب describe() مرة واحدة هنا: "الاسم covers المساحة"
+  describe() { return `${this.name()} covers ${this.area()}`; }
+  // <<<
+}
+
+class Rectangle extends Shape {
+  constructor(w, h) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  name() { return "Rectangle"; }
+
+  area() { return this.w * this.h; }
+}
+
+class Square extends Shape {
+  constructor(side) {
+    super();
+    this.side = side;
+  }
+
+  name() { return "Square"; }
+
+  area() { return this.side * this.side; }
+}
+
+const shapes = [new Rectangle(4, 3), new Square(5)];
+for (const shape of shapes) {
+  console.log(shape.describe());
+}
+
+=== polymorphism~ch ts
+class Shape {
+  name(): string { return "Shape"; }
+
+  area(): number { return 0; }
+
+  // >>> اكتب describe() مرة واحدة هنا: "الاسم covers المساحة"
+  describe(): string { return `${this.name()} covers ${this.area()}`; }
+  // <<<
+}
+
+class Rectangle extends Shape {
+  w: number;
+  h: number;
+
+  constructor(w: number, h: number) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  name(): string { return "Rectangle"; }
+
+  area(): number { return this.w * this.h; }
+}
+
+class Square extends Shape {
+  side: number;
+
+  constructor(side: number) {
+    super();
+    this.side = side;
+  }
+
+  name(): string { return "Square"; }
+
+  area(): number { return this.side * this.side; }
+}
+
+const shapes: Shape[] = [new Rectangle(4, 3), new Square(5)];
+for (const shape of shapes) {
+  console.log(shape.describe());
+}
+
+=== polymorphism~ch java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Shape> shapes = List.of(new Rectangle(4, 3), new Square(5));
+        for (Shape shape : shapes) {
+            System.out.println(shape.describe());
+        }
+    }
+}
+
+class Shape {
+    String name() { return "Shape"; }
+
+    int area() { return 0; }
+
+    // >>> اكتب describe() مرة واحدة هنا: "الاسم covers المساحة"
+    String describe() { return this.name() + " covers " + this.area(); }
+    // <<<
+}
+
+class Rectangle extends Shape {
+    int w;
+    int h;
+
+    Rectangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override String name() { return "Rectangle"; }
+
+    @Override int area() { return this.w * this.h; }
+}
+
+class Square extends Shape {
+    int side;
+
+    Square(int side) {
+        this.side = side;
+    }
+
+    @Override String name() { return "Square"; }
+
+    @Override int area() { return this.side * this.side; }
+}
+
+=== polymorphism~ch cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        List<Shape> shapes = new List<Shape> { new Rectangle(4, 3), new Square(5) };
+        foreach (Shape shape in shapes)
+        {
+            Console.WriteLine(shape.Describe());
+        }
+    }
+}
+
+class Shape
+{
+    public virtual string Name() { return "Shape"; }
+
+    public virtual int Area() { return 0; }
+
+    // >>> اكتب describe() مرة واحدة هنا: "الاسم covers المساحة"
+    public string Describe() { return this.Name() + " covers " + this.Area(); }
+    // <<<
+}
+
+class Rectangle : Shape
+{
+    public int W;
+    public int H;
+
+    public Rectangle(int w, int h)
+    {
+        this.W = w;
+        this.H = h;
+    }
+
+    public override string Name() { return "Rectangle"; }
+
+    public override int Area() { return this.W * this.H; }
+}
+
+class Square : Shape
+{
+    public int Side;
+
+    public Square(int side)
+    {
+        this.Side = side;
+    }
+
+    public override string Name() { return "Square"; }
+
+    public override int Area() { return this.Side * this.Side; }
+}
+
+=== polymorphism~ch cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Shape {
+public:
+    virtual ~Shape() = default;
+
+    virtual std::string name() const { return "Shape"; }
+
+    virtual int area() const { return 0; }
+
+    // >>> اكتب describe() مرة واحدة هنا: "الاسم covers المساحة"
+    std::string describe() const { return this->name() + " covers " + std::to_string(this->area()); }
+    // <<<
+};
+
+class Rectangle : public Shape {
+public:
+    int w;
+    int h;
+
+    Rectangle(int w, int h) : w(w), h(h) {}
+
+    std::string name() const override { return "Rectangle"; }
+
+    int area() const override { return this->w * this->h; }
+};
+
+class Square : public Shape {
+public:
+    int side;
+
+    explicit Square(int side) : side(side) {}
+
+    std::string name() const override { return "Square"; }
+
+    int area() const override { return this->side * this->side; }
+};
+
+int main() {
+    std::vector<std::shared_ptr<Shape>> shapes = {std::make_shared<Rectangle>(4, 3), std::make_shared<Square>(5)};
+    for (const auto& shape : shapes) {
+        std::cout << shape->describe() << "\n";
+    }
+}
+
+=== polymorphism#0 php
+class Shape {
+    public function __construct(public string $kind, public int $w, public int $h) {}
+}
+
+function area(Shape $shape): int {
+    if ($shape->kind === "rectangle") {
+        return $shape->w * $shape->h;
+    }
+    if ($shape->kind === "square") {
+        return $shape->w * $shape->w;
+    }
+    return 0;
+}
+@@
+$shapes = [new Shape("rectangle", 4, 3), new Shape("square", 5, 5), new Shape("triangle", 6, 4)];
+$total = 0;
+foreach ($shapes as $shape) {
+    $total += area($shape);
+}
+echo "total area: {$total}", PHP_EOL;
+
+=== polymorphism#0 python
+class Shape:
+    def __init__(self, kind, w, h):
+        self.kind = kind
+        self.w = w
+        self.h = h
+
+
+def area(shape):
+    if shape.kind == "rectangle":
+        return shape.w * shape.h
+    if shape.kind == "square":
+        return shape.w * shape.w
+    return 0
+@@
+shapes = [Shape("rectangle", 4, 3), Shape("square", 5, 5), Shape("triangle", 6, 4)]
+total = 0
+for shape in shapes:
+    total += area(shape)
+print(f"total area: {total}")
+
+=== polymorphism#0 js
+class Shape {
+  constructor(kind, w, h) {
+    this.kind = kind;
+    this.w = w;
+    this.h = h;
+  }
+}
+
+function area(shape) {
+  if (shape.kind === "rectangle") {
+    return shape.w * shape.h;
+  }
+  if (shape.kind === "square") {
+    return shape.w * shape.w;
+  }
+  return 0;
+}
+@@
+const shapes = [new Shape("rectangle", 4, 3), new Shape("square", 5, 5), new Shape("triangle", 6, 4)];
+let total = 0;
+for (const shape of shapes) {
+  total += area(shape);
+}
+console.log(`total area: ${total}`);
+
+=== polymorphism#0 ts
+class Shape {
+  kind: string;
+  w: number;
+  h: number;
+
+  constructor(kind: string, w: number, h: number) {
+    this.kind = kind;
+    this.w = w;
+    this.h = h;
+  }
+}
+
+function area(shape: Shape): number {
+  if (shape.kind === "rectangle") {
+    return shape.w * shape.h;
+  }
+  if (shape.kind === "square") {
+    return shape.w * shape.w;
+  }
+  return 0;
+}
+@@
+const shapes = [new Shape("rectangle", 4, 3), new Shape("square", 5, 5), new Shape("triangle", 6, 4)];
+let total = 0;
+for (const shape of shapes) {
+  total += area(shape);
+}
+console.log(`total area: ${total}`);
+
+=== polymorphism#0 java
+class Shape {
+    String kind;
+    int w;
+    int h;
+
+    Shape(String kind, int w, int h) {
+        this.kind = kind;
+        this.w = w;
+        this.h = h;
+    }
+}
+@@
+List<Shape> shapes = List.of(new Shape("rectangle", 4, 3), new Shape("square", 5, 5), new Shape("triangle", 6, 4));
+int total = 0;
+for (Shape shape : shapes) {
+    total += area(shape);
+}
+System.out.println("total area: " + total);
+@@
+static int area(Shape shape) {
+    if (shape.kind.equals("rectangle")) {
+        return shape.w * shape.h;
+    }
+    if (shape.kind.equals("square")) {
+        return shape.w * shape.w;
+    }
+    return 0;
+}
+
+=== polymorphism#0 cs
+class Shape
+{
+    public string Kind;
+    public int W;
+    public int H;
+
+    public Shape(string kind, int w, int h)
+    {
+        this.Kind = kind;
+        this.W = w;
+        this.H = h;
+    }
+}
+@@
+List<Shape> shapes = new List<Shape> { new Shape("rectangle", 4, 3), new Shape("square", 5, 5), new Shape("triangle", 6, 4) };
+int total = 0;
+foreach (Shape shape in shapes)
+{
+    total += Area(shape);
+}
+Console.WriteLine("total area: " + total);
+@@
+static int Area(Shape shape)
+{
+    if (shape.Kind == "rectangle")
+    {
+        return shape.W * shape.H;
+    }
+    if (shape.Kind == "square")
+    {
+        return shape.W * shape.W;
+    }
+    return 0;
+}
+
+=== polymorphism#0 cpp
+class Shape {
+public:
+    std::string kind;
+    int w;
+    int h;
+
+    Shape(std::string kind, int w, int h) : kind(kind), w(w), h(h) {}
+};
+
+int area(const Shape& shape) {
+    if (shape.kind == "rectangle") {
+        return shape.w * shape.h;
+    }
+    if (shape.kind == "square") {
+        return shape.w * shape.w;
+    }
+    return 0;
+}
+@@
+std::vector<Shape> shapes = {Shape("rectangle", 4, 3), Shape("square", 5, 5), Shape("triangle", 6, 4)};
+int total = 0;
+for (const Shape& shape : shapes) {
+    total += area(shape);
+}
+std::cout << "total area: " << total << "\n";
+
+=== polymorphism#1 php
+class Shape {
+    public function area(): int { return 0; }
+}
+
+class Rectangle extends Shape {
+    public function __construct(public int $w, public int $h) {}
+
+    // >>> اكتب area(): العرض × الارتفاع
+    public function area(): int { return $this->w * $this->h; }
+    // <<<
+}
+@@
+$room = new Rectangle(4, 3);
+echo $room->area(), PHP_EOL;
+
+=== polymorphism#1 python
+class Shape:
+    def area(self):
+        return 0
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    # >>> اكتب area(): العرض × الارتفاع
+    def area(self):
+        return self.w * self.h
+    # <<<
+@@
+room = Rectangle(4, 3)
+print(room.area())
+
+=== polymorphism#1 js
+class Shape {
+  area() { return 0; }
+}
+
+class Rectangle extends Shape {
+  constructor(w, h) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  // >>> اكتب area(): العرض × الارتفاع
+  area() { return this.w * this.h; }
+  // <<<
+}
+@@
+const room = new Rectangle(4, 3);
+console.log(room.area());
+
+=== polymorphism#1 ts
+class Shape {
+  area(): number { return 0; }
+}
+
+class Rectangle extends Shape {
+  w: number;
+  h: number;
+
+  constructor(w: number, h: number) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  // >>> اكتب area(): العرض × الارتفاع
+  area(): number { return this.w * this.h; }
+  // <<<
+}
+@@
+const room = new Rectangle(4, 3);
+console.log(room.area());
+
+=== polymorphism#1 java
+class Shape {
+    int area() { return 0; }
+}
+
+class Rectangle extends Shape {
+    int w;
+    int h;
+
+    Rectangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    // >>> اكتب area(): العرض × الارتفاع
+    @Override int area() { return this.w * this.h; }
+    // <<<
+}
+@@
+Rectangle room = new Rectangle(4, 3);
+System.out.println(room.area());
+
+=== polymorphism#1 cs
+class Shape
+{
+    public virtual int Area() { return 0; }
+}
+
+class Rectangle : Shape
+{
+    public int W;
+    public int H;
+
+    public Rectangle(int w, int h)
+    {
+        this.W = w;
+        this.H = h;
+    }
+
+    // >>> اكتب area(): العرض × الارتفاع
+    public override int Area() { return this.W * this.H; }
+    // <<<
+}
+@@
+Rectangle room = new Rectangle(4, 3);
+Console.WriteLine(room.Area());
+
+=== polymorphism#1 cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+
+    virtual int area() const { return 0; }
+};
+
+class Rectangle : public Shape {
+public:
+    int w;
+    int h;
+
+    Rectangle(int w, int h) : w(w), h(h) {}
+
+    // >>> اكتب area(): العرض × الارتفاع
+    int area() const override { return this->w * this->h; }
+    // <<<
+};
+@@
+Rectangle room(4, 3);
+std::cout << room.area() << "\n";
+
+=== polymorphism#2 php
+class Shape {
+    public function area(): int { return 0; }
+}
+
+class Rectangle extends Shape {
+    public function __construct(public int $w, public int $h) {}
+
+    public function area(): int { return $this->w * $this->h; }
+}
+
+class Square extends Shape {
+    public function __construct(public int $side) {}
+
+    public function area(): int { return $this->side * $this->side; }
+}
+@@
+$shapes = [new Rectangle(4, 3), new Square(5)];
+$total = 0;
+foreach ($shapes as $shape) {
+    // >>> زوّد مساحة الشكل الحالي على total
+    $total += $shape->area();
+    // <<<
+}
+echo "total area: {$total}", PHP_EOL;
+
+=== polymorphism#2 python
+class Shape:
+    def area(self):
+        return 0
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def area(self):
+        return self.w * self.h
+
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
+@@
+shapes = [Rectangle(4, 3), Square(5)]
+total = 0
+for shape in shapes:
+    # >>> زوّد مساحة الشكل الحالي على total
+    total += shape.area()
+    # <<<
+print(f"total area: {total}")
+
+=== polymorphism#2 js
+class Shape {
+  area() { return 0; }
+}
+
+class Rectangle extends Shape {
+  constructor(w, h) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  area() { return this.w * this.h; }
+}
+
+class Square extends Shape {
+  constructor(side) {
+    super();
+    this.side = side;
+  }
+
+  area() { return this.side * this.side; }
+}
+@@
+const shapes = [new Rectangle(4, 3), new Square(5)];
+let total = 0;
+for (const shape of shapes) {
+  // >>> زوّد مساحة الشكل الحالي على total
+  total += shape.area();
+  // <<<
+}
+console.log(`total area: ${total}`);
+
+=== polymorphism#2 ts
+class Shape {
+  area(): number { return 0; }
+}
+
+class Rectangle extends Shape {
+  w: number;
+  h: number;
+
+  constructor(w: number, h: number) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  area(): number { return this.w * this.h; }
+}
+
+class Square extends Shape {
+  side: number;
+
+  constructor(side: number) {
+    super();
+    this.side = side;
+  }
+
+  area(): number { return this.side * this.side; }
+}
+@@
+const shapes: Shape[] = [new Rectangle(4, 3), new Square(5)];
+let total = 0;
+for (const shape of shapes) {
+  // >>> زوّد مساحة الشكل الحالي على total
+  total += shape.area();
+  // <<<
+}
+console.log(`total area: ${total}`);
+
+=== polymorphism#2 java
+class Shape {
+    int area() { return 0; }
+}
+
+class Rectangle extends Shape {
+    int w;
+    int h;
+
+    Rectangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override int area() { return this.w * this.h; }
+}
+
+class Square extends Shape {
+    int side;
+
+    Square(int side) {
+        this.side = side;
+    }
+
+    @Override int area() { return this.side * this.side; }
+}
+@@
+List<Shape> shapes = List.of(new Rectangle(4, 3), new Square(5));
+int total = 0;
+for (Shape shape : shapes) {
+    // >>> زوّد مساحة الشكل الحالي على total
+    total += shape.area();
+    // <<<
+}
+System.out.println("total area: " + total);
+
+=== polymorphism#2 cs
+class Shape
+{
+    public virtual int Area() { return 0; }
+}
+
+class Rectangle : Shape
+{
+    public int W;
+    public int H;
+
+    public Rectangle(int w, int h)
+    {
+        this.W = w;
+        this.H = h;
+    }
+
+    public override int Area() { return this.W * this.H; }
+}
+
+class Square : Shape
+{
+    public int Side;
+
+    public Square(int side)
+    {
+        this.Side = side;
+    }
+
+    public override int Area() { return this.Side * this.Side; }
+}
+@@
+List<Shape> shapes = new List<Shape> { new Rectangle(4, 3), new Square(5) };
+int total = 0;
+foreach (Shape shape in shapes)
+{
+    // >>> زوّد مساحة الشكل الحالي على total
+    total += shape.Area();
+    // <<<
+}
+Console.WriteLine("total area: " + total);
+
+=== polymorphism#2 cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+
+    virtual int area() const { return 0; }
+};
+
+class Rectangle : public Shape {
+public:
+    int w;
+    int h;
+
+    Rectangle(int w, int h) : w(w), h(h) {}
+
+    int area() const override { return this->w * this->h; }
+};
+
+class Square : public Shape {
+public:
+    int side;
+
+    explicit Square(int side) : side(side) {}
+
+    int area() const override { return this->side * this->side; }
+};
+@@
+std::vector<std::shared_ptr<Shape>> shapes = {std::make_shared<Rectangle>(4, 3), std::make_shared<Square>(5)};
+int total = 0;
+for (const auto& shape : shapes) {
+    // >>> زوّد مساحة الشكل الحالي على total
+    total += shape->area();
+    // <<<
+}
+std::cout << "total area: " << total << "\n";
+
+=== polymorphism#3 php
+class Shape {
+    public function area(): int { return 0; }
+}
+
+class Rectangle extends Shape {
+    public function __construct(public int $w, public int $h) {}
+
+    public function area(): int { return $this->w * $this->h; }
+}
+
+// >>> اكتب Triangle: بياخد w و h، ومساحته نص حاصل ضربهم
+class Triangle extends Shape {
+    public function __construct(public int $w, public int $h) {}
+
+    public function area(): int { return intdiv($this->w * $this->h, 2); }
+}
+// <<<
+@@
+$shapes = [new Rectangle(4, 3), new Triangle(6, 4)];
+$total = 0;
+foreach ($shapes as $shape) {
+    echo $shape->area(), PHP_EOL;
+    $total += $shape->area();
+}
+echo "total area: {$total}", PHP_EOL;
+
+=== polymorphism#3 python
+class Shape:
+    def area(self):
+        return 0
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def area(self):
+        return self.w * self.h
+
+
+# >>> اكتب Triangle: بياخد w و h، ومساحته نص حاصل ضربهم
+class Triangle(Shape):
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def area(self):
+        return self.w * self.h // 2
+# <<<
+@@
+shapes = [Rectangle(4, 3), Triangle(6, 4)]
+total = 0
+for shape in shapes:
+    print(shape.area())
+    total += shape.area()
+print(f"total area: {total}")
+
+=== polymorphism#3 js
+class Shape {
+  area() { return 0; }
+}
+
+class Rectangle extends Shape {
+  constructor(w, h) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  area() { return this.w * this.h; }
+}
+
+// >>> اكتب Triangle: بياخد w و h، ومساحته نص حاصل ضربهم
+class Triangle extends Shape {
+  constructor(w, h) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  area() { return Math.floor(this.w * this.h / 2); }
+}
+// <<<
+@@
+const shapes = [new Rectangle(4, 3), new Triangle(6, 4)];
+let total = 0;
+for (const shape of shapes) {
+  console.log(shape.area());
+  total += shape.area();
+}
+console.log(`total area: ${total}`);
+
+=== polymorphism#3 ts
+class Shape {
+  area(): number { return 0; }
+}
+
+class Rectangle extends Shape {
+  w: number;
+  h: number;
+
+  constructor(w: number, h: number) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  area(): number { return this.w * this.h; }
+}
+
+// >>> اكتب Triangle: بياخد w و h، ومساحته نص حاصل ضربهم
+class Triangle extends Shape {
+  w: number;
+  h: number;
+
+  constructor(w: number, h: number) {
+    super();
+    this.w = w;
+    this.h = h;
+  }
+
+  area(): number { return Math.floor(this.w * this.h / 2); }
+}
+// <<<
+@@
+const shapes: Shape[] = [new Rectangle(4, 3), new Triangle(6, 4)];
+let total = 0;
+for (const shape of shapes) {
+  console.log(shape.area());
+  total += shape.area();
+}
+console.log(`total area: ${total}`);
+
+=== polymorphism#3 java
+class Shape {
+    int area() { return 0; }
+}
+
+class Rectangle extends Shape {
+    int w;
+    int h;
+
+    Rectangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override int area() { return this.w * this.h; }
+}
+
+// >>> اكتب Triangle: بياخد w و h، ومساحته نص حاصل ضربهم
+class Triangle extends Shape {
+    int w;
+    int h;
+
+    Triangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override int area() { return this.w * this.h / 2; }
+}
+// <<<
+@@
+List<Shape> shapes = List.of(new Rectangle(4, 3), new Triangle(6, 4));
+int total = 0;
+for (Shape shape : shapes) {
+    System.out.println(shape.area());
+    total += shape.area();
+}
+System.out.println("total area: " + total);
+
+=== polymorphism#3 cs
+class Shape
+{
+    public virtual int Area() { return 0; }
+}
+
+class Rectangle : Shape
+{
+    public int W;
+    public int H;
+
+    public Rectangle(int w, int h)
+    {
+        this.W = w;
+        this.H = h;
+    }
+
+    public override int Area() { return this.W * this.H; }
+}
+
+// >>> اكتب Triangle: بياخد w و h، ومساحته نص حاصل ضربهم
+class Triangle : Shape
+{
+    public int W;
+    public int H;
+
+    public Triangle(int w, int h)
+    {
+        this.W = w;
+        this.H = h;
+    }
+
+    public override int Area() { return this.W * this.H / 2; }
+}
+// <<<
+@@
+List<Shape> shapes = new List<Shape> { new Rectangle(4, 3), new Triangle(6, 4) };
+int total = 0;
+foreach (Shape shape in shapes)
+{
+    Console.WriteLine(shape.Area());
+    total += shape.Area();
+}
+Console.WriteLine("total area: " + total);
+
+=== polymorphism#3 cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+
+    virtual int area() const { return 0; }
+};
+
+class Rectangle : public Shape {
+public:
+    int w;
+    int h;
+
+    Rectangle(int w, int h) : w(w), h(h) {}
+
+    int area() const override { return this->w * this->h; }
+};
+
+// >>> اكتب Triangle: بياخد w و h، ومساحته نص حاصل ضربهم
+class Triangle : public Shape {
+public:
+    int w;
+    int h;
+
+    Triangle(int w, int h) : w(w), h(h) {}
+
+    int area() const override { return this->w * this->h / 2; }
+};
+// <<<
+@@
+std::vector<std::shared_ptr<Shape>> shapes = {std::make_shared<Rectangle>(4, 3), std::make_shared<Triangle>(6, 4)};
+int total = 0;
+for (const auto& shape : shapes) {
+    std::cout << shape->area() << "\n";
+    total += shape->area();
+}
+std::cout << "total area: " << total << "\n";

@@ -1,0 +1,983 @@
+=== classes-objects php
+<?php
+class Student {
+    public function __construct(public string $name, public int $grade) {}
+
+    public function describe(): string {
+        return "{$this->name} is in grade {$this->grade}";
+    }
+}
+
+$students = [
+    new Student("Mona", 3),
+    new Student("Omar", 5),
+    new Student("Sara", 4),
+];
+$students[1]->grade = 6;  // بيغيّر الطالب التاني بس
+
+foreach ($students as $student) {
+    echo $student->describe(), PHP_EOL;
+}
+
+=== classes-objects python
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+    def describe(self):
+        return f"{self.name} is in grade {self.grade}"
+
+
+students = [
+    Student("Mona", 3),
+    Student("Omar", 5),
+    Student("Sara", 4),
+]
+students[1].grade = 6  # بيغيّر الطالب التاني بس
+
+for student in students:
+    print(student.describe())
+
+=== classes-objects js
+class Student {
+  constructor(name, grade) {
+    this.name = name;
+    this.grade = grade;
+  }
+
+  describe() {
+    return `${this.name} is in grade ${this.grade}`;
+  }
+}
+
+const students = [
+  new Student("Mona", 3),
+  new Student("Omar", 5),
+  new Student("Sara", 4),
+];
+students[1].grade = 6;  // بيغيّر الطالب التاني بس
+
+for (const student of students) {
+  console.log(student.describe());
+}
+
+=== classes-objects ts
+class Student {
+  name: string;
+  grade: number;
+
+  constructor(name: string, grade: number) {
+    this.name = name;
+    this.grade = grade;
+  }
+
+  describe(): string {
+    return `${this.name} is in grade ${this.grade}`;
+  }
+}
+
+const students = [
+  new Student("Mona", 3),
+  new Student("Omar", 5),
+  new Student("Sara", 4),
+];
+students[1].grade = 6;  // بيغيّر الطالب التاني بس
+
+for (const student of students) {
+  console.log(student.describe());
+}
+
+=== classes-objects java
+public class Main {
+    public static void main(String[] args) {
+        Student[] students = {
+            new Student("Mona", 3),
+            new Student("Omar", 5),
+            new Student("Sara", 4)
+        };
+        students[1].grade = 6;  // بيغيّر الطالب التاني بس
+
+        for (Student student : students) {
+            System.out.println(student.describe());
+        }
+    }
+}
+
+class Student {
+    String name;
+    int grade;
+
+    Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    String describe() {
+        return this.name + " is in grade " + this.grade;
+    }
+}
+
+=== classes-objects cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Student[] students =
+        {
+            new Student("Mona", 3),
+            new Student("Omar", 5),
+            new Student("Sara", 4)
+        };
+        students[1].Grade = 6;  // بيغيّر الطالب التاني بس
+
+        foreach (Student student in students)
+        {
+            Console.WriteLine(student.Describe());
+        }
+    }
+}
+
+class Student
+{
+    public string Name;
+    public int Grade;
+
+    public Student(string name, int grade)
+    {
+        this.Name = name;
+        this.Grade = grade;
+    }
+
+    public string Describe()
+    {
+        return this.Name + " is in grade " + this.Grade;
+    }
+}
+
+=== classes-objects cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Student {
+public:
+    std::string name;
+    int grade;
+
+    Student(std::string name, int grade) : name(name), grade(grade) {}
+
+    std::string describe() const {
+        return this->name + " is in grade " + std::to_string(this->grade);
+    }
+};
+
+int main() {
+    std::vector<Student> students = {
+        Student("Mona", 3),
+        Student("Omar", 5),
+        Student("Sara", 4)
+    };
+    students[1].grade = 6;  // بيغيّر الطالب التاني بس
+
+    for (const Student& student : students) {
+        std::cout << student.describe() << "\n";
+    }
+}
+
+=== classes-objects~ch php
+<?php
+class Student {
+    public function __construct(public string $name, public int $grade) {}
+
+    public function describe(): string {
+        return "{$this->name} is in grade {$this->grade}";
+    }
+
+    // >>> اكتب promote(): بتزوّد الصف بواحد
+    public function promote(): void {
+        $this->grade++;
+    }
+    // <<<
+}
+
+$mona = new Student("Mona", 3);
+$omar = new Student("Omar", 5);
+$omar->promote();
+echo $mona->describe(), PHP_EOL;
+echo $omar->describe(), PHP_EOL;
+
+=== classes-objects~ch python
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+    def describe(self):
+        return f"{self.name} is in grade {self.grade}"
+
+    # >>> اكتب promote(): بتزوّد الصف بواحد
+    def promote(self):
+        self.grade += 1
+    # <<<
+
+
+mona = Student("Mona", 3)
+omar = Student("Omar", 5)
+omar.promote()
+print(mona.describe())
+print(omar.describe())
+
+=== classes-objects~ch js
+class Student {
+  constructor(name, grade) {
+    this.name = name;
+    this.grade = grade;
+  }
+
+  describe() {
+    return `${this.name} is in grade ${this.grade}`;
+  }
+
+  // >>> اكتب promote(): بتزوّد الصف بواحد
+  promote() {
+    this.grade++;
+  }
+  // <<<
+}
+
+const mona = new Student("Mona", 3);
+const omar = new Student("Omar", 5);
+omar.promote();
+console.log(mona.describe());
+console.log(omar.describe());
+
+=== classes-objects~ch ts
+class Student {
+  name: string;
+  grade: number;
+
+  constructor(name: string, grade: number) {
+    this.name = name;
+    this.grade = grade;
+  }
+
+  describe(): string {
+    return `${this.name} is in grade ${this.grade}`;
+  }
+
+  // >>> اكتب promote(): بتزوّد الصف بواحد
+  promote(): void {
+    this.grade++;
+  }
+  // <<<
+}
+
+const mona = new Student("Mona", 3);
+const omar = new Student("Omar", 5);
+omar.promote();
+console.log(mona.describe());
+console.log(omar.describe());
+
+=== classes-objects~ch java
+public class Main {
+    public static void main(String[] args) {
+        Student mona = new Student("Mona", 3);
+        Student omar = new Student("Omar", 5);
+        omar.promote();
+        System.out.println(mona.describe());
+        System.out.println(omar.describe());
+    }
+}
+
+class Student {
+    String name;
+    int grade;
+
+    Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    String describe() {
+        return this.name + " is in grade " + this.grade;
+    }
+
+    // >>> اكتب promote(): بتزوّد الصف بواحد
+    void promote() {
+        this.grade++;
+    }
+    // <<<
+}
+
+=== classes-objects~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Student mona = new Student("Mona", 3);
+        Student omar = new Student("Omar", 5);
+        omar.Promote();
+        Console.WriteLine(mona.Describe());
+        Console.WriteLine(omar.Describe());
+    }
+}
+
+class Student
+{
+    public string Name;
+    public int Grade;
+
+    public Student(string name, int grade)
+    {
+        this.Name = name;
+        this.Grade = grade;
+    }
+
+    public string Describe()
+    {
+        return this.Name + " is in grade " + this.Grade;
+    }
+
+    // >>> اكتب promote(): بتزوّد الصف بواحد
+    public void Promote()
+    {
+        this.Grade++;
+    }
+    // <<<
+}
+
+=== classes-objects~ch cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Student {
+public:
+    std::string name;
+    int grade;
+
+    Student(std::string name, int grade) : name(name), grade(grade) {}
+
+    std::string describe() const {
+        return this->name + " is in grade " + std::to_string(this->grade);
+    }
+
+    // >>> اكتب promote(): بتزوّد الصف بواحد
+    void promote() {
+        this->grade++;
+    }
+    // <<<
+};
+
+int main() {
+    Student mona("Mona", 3);
+    Student omar("Omar", 5);
+    omar.promote();
+    std::cout << mona.describe() << "\n";
+    std::cout << omar.describe() << "\n";
+}
+
+=== classes-objects#0 php
+@@
+$name1 = "Mona";
+$grade1 = 3;
+$name2 = "Omar";
+$grade2 = 5;
+echo "$name1 is in grade $grade2", PHP_EOL;
+echo "$name2 is in grade $grade1", PHP_EOL;
+
+=== classes-objects#1 php
+class Student {
+    public function __construct(public string $name, public int $grade) {}
+}
+@@
+// >>> اعمل object اسمه mona: الاسم Mona والصف 3
+$mona = new Student("Mona", 3);
+// <<<
+echo $mona->name, PHP_EOL;
+echo $mona->grade, PHP_EOL;
+
+=== classes-objects#2 php
+class Student {
+    public function __construct(public string $name, public int $grade) {}
+}
+@@
+$mona = new Student("Mona", 3);
+$omar = new Student("Omar", 5);
+// >>> خلّي صف omar يبقى 6
+$omar->grade = 6;
+// <<<
+echo $omar->grade, PHP_EOL;
+echo $mona->grade, PHP_EOL;
+
+=== classes-objects#3 php
+class Student {
+    public function __construct(public string $name, public int $grade) {}
+
+    // >>> اكتب describe(): بترجّع "الاسم is in grade الصف"
+    public function describe(): string {
+        return "{$this->name} is in grade {$this->grade}";
+    }
+    // <<<
+}
+@@
+$mona = new Student("Mona", 3);
+$omar = new Student("Omar", 5);
+echo $mona->describe(), PHP_EOL;
+echo $omar->describe(), PHP_EOL;
+
+=== classes-objects#4 php
+class Student {
+    public function __construct(public string $name, public int $grade) {}
+
+    public function describe(): string {
+        return "{$this->name} is in grade {$this->grade}";
+    }
+}
+@@
+$students = [
+    new Student("Mona", 3),
+    new Student("Omar", 5),
+    new Student("Sara", 4),
+];
+// >>> لف على students واطبع describe() لكل طالب
+foreach ($students as $student) {
+    echo $student->describe(), PHP_EOL;
+}
+// <<<
+
+=== classes-objects#0 python
+@@
+name1 = "Mona"
+grade1 = 3
+name2 = "Omar"
+grade2 = 5
+print(f"{name1} is in grade {grade2}")
+print(f"{name2} is in grade {grade1}")
+
+=== classes-objects#1 python
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+@@
+# >>> اعمل object اسمه mona: الاسم Mona والصف 3
+mona = Student("Mona", 3)
+# <<<
+print(mona.name)
+print(mona.grade)
+
+=== classes-objects#2 python
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+@@
+mona = Student("Mona", 3)
+omar = Student("Omar", 5)
+# >>> خلّي صف omar يبقى 6
+omar.grade = 6
+# <<<
+print(omar.grade)
+print(mona.grade)
+
+=== classes-objects#3 python
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+    # >>> اكتب describe(): بترجّع "الاسم is in grade الصف"
+    def describe(self):
+        return f"{self.name} is in grade {self.grade}"
+    # <<<
+
+@@
+mona = Student("Mona", 3)
+omar = Student("Omar", 5)
+print(mona.describe())
+print(omar.describe())
+
+=== classes-objects#4 python
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+    def describe(self):
+        return f"{self.name} is in grade {self.grade}"
+
+@@
+students = [
+    Student("Mona", 3),
+    Student("Omar", 5),
+    Student("Sara", 4),
+]
+# >>> لف على students واطبع describe() لكل طالب
+for student in students:
+    print(student.describe())
+# <<<
+
+=== classes-objects#0 js
+@@
+const name1 = "Mona";
+const grade1 = 3;
+const name2 = "Omar";
+const grade2 = 5;
+console.log(`${name1} is in grade ${grade2}`);
+console.log(`${name2} is in grade ${grade1}`);
+
+=== classes-objects#1 js
+class Student {
+  constructor(name, grade) {
+    this.name = name;
+    this.grade = grade;
+  }
+}
+@@
+// >>> اعمل object اسمه mona: الاسم Mona والصف 3
+const mona = new Student("Mona", 3);
+// <<<
+console.log(mona.name);
+console.log(mona.grade);
+
+=== classes-objects#2 js
+class Student {
+  constructor(name, grade) {
+    this.name = name;
+    this.grade = grade;
+  }
+}
+@@
+const mona = new Student("Mona", 3);
+const omar = new Student("Omar", 5);
+// >>> خلّي صف omar يبقى 6
+omar.grade = 6;
+// <<<
+console.log(omar.grade);
+console.log(mona.grade);
+
+=== classes-objects#3 js
+class Student {
+  constructor(name, grade) {
+    this.name = name;
+    this.grade = grade;
+  }
+
+  // >>> اكتب describe(): بترجّع "الاسم is in grade الصف"
+  describe() {
+    return `${this.name} is in grade ${this.grade}`;
+  }
+  // <<<
+}
+@@
+const mona = new Student("Mona", 3);
+const omar = new Student("Omar", 5);
+console.log(mona.describe());
+console.log(omar.describe());
+
+=== classes-objects#4 js
+class Student {
+  constructor(name, grade) {
+    this.name = name;
+    this.grade = grade;
+  }
+
+  describe() {
+    return `${this.name} is in grade ${this.grade}`;
+  }
+}
+@@
+const students = [
+  new Student("Mona", 3),
+  new Student("Omar", 5),
+  new Student("Sara", 4),
+];
+// >>> لف على students واطبع describe() لكل طالب
+for (const student of students) {
+  console.log(student.describe());
+}
+// <<<
+
+=== classes-objects#0 ts
+@@
+const name1 = "Mona";
+const grade1 = 3;
+const name2 = "Omar";
+const grade2 = 5;
+console.log(`${name1} is in grade ${grade2}`);
+console.log(`${name2} is in grade ${grade1}`);
+
+=== classes-objects#1 ts
+class Student {
+  name: string;
+  grade: number;
+
+  constructor(name: string, grade: number) {
+    this.name = name;
+    this.grade = grade;
+  }
+}
+@@
+// >>> اعمل object اسمه mona: الاسم Mona والصف 3
+const mona = new Student("Mona", 3);
+// <<<
+console.log(mona.name);
+console.log(mona.grade);
+
+=== classes-objects#2 ts
+class Student {
+  name: string;
+  grade: number;
+
+  constructor(name: string, grade: number) {
+    this.name = name;
+    this.grade = grade;
+  }
+}
+@@
+const mona = new Student("Mona", 3);
+const omar = new Student("Omar", 5);
+// >>> خلّي صف omar يبقى 6
+omar.grade = 6;
+// <<<
+console.log(omar.grade);
+console.log(mona.grade);
+
+=== classes-objects#3 ts
+class Student {
+  name: string;
+  grade: number;
+
+  constructor(name: string, grade: number) {
+    this.name = name;
+    this.grade = grade;
+  }
+
+  // >>> اكتب describe(): بترجّع "الاسم is in grade الصف"
+  describe(): string {
+    return `${this.name} is in grade ${this.grade}`;
+  }
+  // <<<
+}
+@@
+const mona = new Student("Mona", 3);
+const omar = new Student("Omar", 5);
+console.log(mona.describe());
+console.log(omar.describe());
+
+=== classes-objects#4 ts
+class Student {
+  name: string;
+  grade: number;
+
+  constructor(name: string, grade: number) {
+    this.name = name;
+    this.grade = grade;
+  }
+
+  describe(): string {
+    return `${this.name} is in grade ${this.grade}`;
+  }
+}
+@@
+const students = [
+  new Student("Mona", 3),
+  new Student("Omar", 5),
+  new Student("Sara", 4),
+];
+// >>> لف على students واطبع describe() لكل طالب
+for (const student of students) {
+  console.log(student.describe());
+}
+// <<<
+
+=== classes-objects#0 java
+@@
+String name1 = "Mona";
+int grade1 = 3;
+String name2 = "Omar";
+int grade2 = 5;
+System.out.println(name1 + " is in grade " + grade2);
+System.out.println(name2 + " is in grade " + grade1);
+
+=== classes-objects#1 java
+class Student {
+    String name;
+    int grade;
+
+    Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+}
+@@
+// >>> اعمل object اسمه mona: الاسم Mona والصف 3
+Student mona = new Student("Mona", 3);
+// <<<
+System.out.println(mona.name);
+System.out.println(mona.grade);
+
+=== classes-objects#2 java
+class Student {
+    String name;
+    int grade;
+
+    Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+}
+@@
+Student mona = new Student("Mona", 3);
+Student omar = new Student("Omar", 5);
+// >>> خلّي صف omar يبقى 6
+omar.grade = 6;
+// <<<
+System.out.println(omar.grade);
+System.out.println(mona.grade);
+
+=== classes-objects#3 java
+class Student {
+    String name;
+    int grade;
+
+    Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    // >>> اكتب describe(): بترجّع "الاسم is in grade الصف"
+    String describe() {
+        return this.name + " is in grade " + this.grade;
+    }
+    // <<<
+}
+@@
+Student mona = new Student("Mona", 3);
+Student omar = new Student("Omar", 5);
+System.out.println(mona.describe());
+System.out.println(omar.describe());
+
+=== classes-objects#4 java
+class Student {
+    String name;
+    int grade;
+
+    Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    String describe() {
+        return this.name + " is in grade " + this.grade;
+    }
+}
+@@
+Student[] students = {
+    new Student("Mona", 3),
+    new Student("Omar", 5),
+    new Student("Sara", 4)
+};
+// >>> لف على students واطبع describe() لكل طالب
+for (Student student : students) {
+    System.out.println(student.describe());
+}
+// <<<
+
+=== classes-objects#0 cs
+@@
+string name1 = "Mona";
+int grade1 = 3;
+string name2 = "Omar";
+int grade2 = 5;
+Console.WriteLine(name1 + " is in grade " + grade2);
+Console.WriteLine(name2 + " is in grade " + grade1);
+
+=== classes-objects#1 cs
+class Student
+{
+    public string Name;
+    public int Grade;
+
+    public Student(string name, int grade)
+    {
+        this.Name = name;
+        this.Grade = grade;
+    }
+}
+@@
+// >>> اعمل object اسمه mona: الاسم Mona والصف 3
+Student mona = new Student("Mona", 3);
+// <<<
+Console.WriteLine(mona.Name);
+Console.WriteLine(mona.Grade);
+
+=== classes-objects#2 cs
+class Student
+{
+    public string Name;
+    public int Grade;
+
+    public Student(string name, int grade)
+    {
+        this.Name = name;
+        this.Grade = grade;
+    }
+}
+@@
+Student mona = new Student("Mona", 3);
+Student omar = new Student("Omar", 5);
+// >>> خلّي صف omar يبقى 6
+omar.Grade = 6;
+// <<<
+Console.WriteLine(omar.Grade);
+Console.WriteLine(mona.Grade);
+
+=== classes-objects#3 cs
+class Student
+{
+    public string Name;
+    public int Grade;
+
+    public Student(string name, int grade)
+    {
+        this.Name = name;
+        this.Grade = grade;
+    }
+
+    // >>> اكتب describe(): بترجّع "الاسم is in grade الصف"
+    public string Describe()
+    {
+        return this.Name + " is in grade " + this.Grade;
+    }
+    // <<<
+}
+@@
+Student mona = new Student("Mona", 3);
+Student omar = new Student("Omar", 5);
+Console.WriteLine(mona.Describe());
+Console.WriteLine(omar.Describe());
+
+=== classes-objects#4 cs
+class Student
+{
+    public string Name;
+    public int Grade;
+
+    public Student(string name, int grade)
+    {
+        this.Name = name;
+        this.Grade = grade;
+    }
+
+    public string Describe()
+    {
+        return this.Name + " is in grade " + this.Grade;
+    }
+}
+@@
+Student[] students =
+{
+    new Student("Mona", 3),
+    new Student("Omar", 5),
+    new Student("Sara", 4)
+};
+// >>> لف على students واطبع describe() لكل طالب
+foreach (Student student in students)
+{
+    Console.WriteLine(student.Describe());
+}
+// <<<
+
+=== classes-objects#0 cpp
+@@
+std::string name1 = "Mona";
+int grade1 = 3;
+std::string name2 = "Omar";
+int grade2 = 5;
+std::cout << name1 << " is in grade " << grade2 << "\n";
+std::cout << name2 << " is in grade " << grade1 << "\n";
+
+=== classes-objects#1 cpp
+class Student {
+public:
+    std::string name;
+    int grade;
+
+    Student(std::string name, int grade) : name(name), grade(grade) {}
+};
+@@
+// >>> اعمل object اسمه mona: الاسم Mona والصف 3
+Student mona("Mona", 3);
+// <<<
+std::cout << mona.name << "\n";
+std::cout << mona.grade << "\n";
+
+=== classes-objects#2 cpp
+class Student {
+public:
+    std::string name;
+    int grade;
+
+    Student(std::string name, int grade) : name(name), grade(grade) {}
+};
+@@
+Student mona("Mona", 3);
+Student omar("Omar", 5);
+// >>> خلّي صف omar يبقى 6
+omar.grade = 6;
+// <<<
+std::cout << omar.grade << "\n";
+std::cout << mona.grade << "\n";
+
+=== classes-objects#3 cpp
+class Student {
+public:
+    std::string name;
+    int grade;
+
+    Student(std::string name, int grade) : name(name), grade(grade) {}
+
+    // >>> اكتب describe(): بترجّع "الاسم is in grade الصف"
+    std::string describe() const {
+        return this->name + " is in grade " + std::to_string(this->grade);
+    }
+    // <<<
+};
+@@
+Student mona("Mona", 3);
+Student omar("Omar", 5);
+std::cout << mona.describe() << "\n";
+std::cout << omar.describe() << "\n";
+
+=== classes-objects#4 cpp
+class Student {
+public:
+    std::string name;
+    int grade;
+
+    Student(std::string name, int grade) : name(name), grade(grade) {}
+
+    std::string describe() const {
+        return this->name + " is in grade " + std::to_string(this->grade);
+    }
+};
+@@
+std::vector<Student> students = {
+    Student("Mona", 3),
+    Student("Omar", 5),
+    Student("Sara", 4)
+};
+// >>> لف على students واطبع describe() لكل طالب
+for (const Student& student : students) {
+    std::cout << student.describe() << "\n";
+}
+// <<<

@@ -1,0 +1,1587 @@
+=== ocp php
+<?php
+interface Shape {
+    public function name(): string;
+
+    public function area(): int;
+}
+
+class Rectangle implements Shape {
+    public function __construct(private int $w, private int $h) {}
+
+    public function name(): string { return "Rectangle"; }
+
+    public function area(): int { return $this->w * $this->h; }
+}
+
+// اتضاف بعدين، من غير ما نفتح AreaCalculator
+class Triangle implements Shape {
+    public function __construct(private int $w, private int $h) {}
+
+    public function name(): string { return "Triangle"; }
+
+    public function area(): int { return intdiv($this->w * $this->h, 2); }
+}
+
+class AreaCalculator {
+    public function total(array $shapes): int {
+        $sum = 0;
+        foreach ($shapes as $shape) {
+            $sum += $shape->area();
+        }
+        return $sum;
+    }
+}
+
+$shapes = [new Rectangle(4, 5), new Triangle(4, 5)];
+foreach ($shapes as $shape) {
+    echo "{$shape->name()}: {$shape->area()}", PHP_EOL;
+}
+
+$calculator = new AreaCalculator();
+echo "total: ", $calculator->total($shapes), PHP_EOL;
+
+=== ocp python
+from abc import ABC, abstractmethod
+
+
+class Shape(ABC):
+    @abstractmethod
+    def name(self): ...
+
+    @abstractmethod
+    def area(self): ...
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.__w = w
+        self.__h = h
+
+    def name(self):
+        return "Rectangle"
+
+    def area(self):
+        return self.__w * self.__h
+
+
+# اتضاف بعدين، من غير ما نفتح AreaCalculator
+class Triangle(Shape):
+    def __init__(self, w, h):
+        self.__w = w
+        self.__h = h
+
+    def name(self):
+        return "Triangle"
+
+    def area(self):
+        return self.__w * self.__h // 2
+
+
+class AreaCalculator:
+    def total(self, shapes):
+        sum = 0
+        for shape in shapes:
+            sum += shape.area()
+        return sum
+
+
+shapes = [Rectangle(4, 5), Triangle(4, 5)]
+for shape in shapes:
+    print(f"{shape.name()}: {shape.area()}")
+
+calculator = AreaCalculator()
+print("total:", calculator.total(shapes))
+
+=== ocp js
+class Rectangle {
+  #w;
+  #h;
+
+  constructor(w, h) {
+    this.#w = w;
+    this.#h = h;
+  }
+
+  name() { return "Rectangle"; }
+
+  area() { return this.#w * this.#h; }
+}
+
+// اتضاف بعدين، من غير ما نفتح AreaCalculator
+class Triangle {
+  #w;
+  #h;
+
+  constructor(w, h) {
+    this.#w = w;
+    this.#h = h;
+  }
+
+  name() { return "Triangle"; }
+
+  area() { return Math.floor(this.#w * this.#h / 2); }
+}
+
+class AreaCalculator {
+  total(shapes) {
+    let sum = 0;
+    for (const shape of shapes) {
+      sum += shape.area();
+    }
+    return sum;
+  }
+}
+
+const shapes = [new Rectangle(4, 5), new Triangle(4, 5)];
+for (const shape of shapes) {
+  console.log(`${shape.name()}: ${shape.area()}`);
+}
+
+const calculator = new AreaCalculator();
+console.log(`total: ${calculator.total(shapes)}`);
+
+=== ocp ts
+interface Shape {
+  name(): string;
+
+  area(): number;
+}
+
+class Rectangle implements Shape {
+  private w: number;
+  private h: number;
+
+  constructor(w: number, h: number) {
+    this.w = w;
+    this.h = h;
+  }
+
+  name(): string { return "Rectangle"; }
+
+  area(): number { return this.w * this.h; }
+}
+
+// اتضاف بعدين، من غير ما نفتح AreaCalculator
+class Triangle implements Shape {
+  private w: number;
+  private h: number;
+
+  constructor(w: number, h: number) {
+    this.w = w;
+    this.h = h;
+  }
+
+  name(): string { return "Triangle"; }
+
+  area(): number { return Math.floor(this.w * this.h / 2); }
+}
+
+class AreaCalculator {
+  total(shapes: Shape[]): number {
+    let sum = 0;
+    for (const shape of shapes) {
+      sum += shape.area();
+    }
+    return sum;
+  }
+}
+
+const shapes: Shape[] = [new Rectangle(4, 5), new Triangle(4, 5)];
+for (const shape of shapes) {
+  console.log(`${shape.name()}: ${shape.area()}`);
+}
+
+const calculator = new AreaCalculator();
+console.log(`total: ${calculator.total(shapes)}`);
+
+=== ocp java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Shape> shapes = List.of(new Rectangle(4, 5), new Triangle(4, 5));
+        for (Shape shape : shapes) {
+            System.out.println(shape.name() + ": " + shape.area());
+        }
+
+        AreaCalculator calculator = new AreaCalculator();
+        System.out.println("total: " + calculator.total(shapes));
+    }
+}
+
+interface Shape {
+    String name();
+
+    int area();
+}
+
+class Rectangle implements Shape {
+    private int w;
+    private int h;
+
+    Rectangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override public String name() { return "Rectangle"; }
+
+    @Override public int area() { return this.w * this.h; }
+}
+
+// اتضاف بعدين، من غير ما نفتح AreaCalculator
+class Triangle implements Shape {
+    private int w;
+    private int h;
+
+    Triangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override public String name() { return "Triangle"; }
+
+    @Override public int area() { return this.w * this.h / 2; }
+}
+
+class AreaCalculator {
+    int total(List<Shape> shapes) {
+        int sum = 0;
+        for (Shape shape : shapes) {
+            sum += shape.area();
+        }
+        return sum;
+    }
+}
+
+=== ocp cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        List<IShape> shapes = new List<IShape> { new Rectangle(4, 5), new Triangle(4, 5) };
+        foreach (IShape shape in shapes)
+        {
+            Console.WriteLine(shape.Name() + ": " + shape.Area());
+        }
+
+        AreaCalculator calculator = new AreaCalculator();
+        Console.WriteLine("total: " + calculator.Total(shapes));
+    }
+}
+
+interface IShape
+{
+    string Name();
+
+    int Area();
+}
+
+class Rectangle : IShape
+{
+    private int w;
+    private int h;
+
+    public Rectangle(int w, int h)
+    {
+        this.w = w;
+        this.h = h;
+    }
+
+    public string Name() { return "Rectangle"; }
+
+    public int Area() { return this.w * this.h; }
+}
+
+// اتضاف بعدين، من غير ما نفتح AreaCalculator
+class Triangle : IShape
+{
+    private int w;
+    private int h;
+
+    public Triangle(int w, int h)
+    {
+        this.w = w;
+        this.h = h;
+    }
+
+    public string Name() { return "Triangle"; }
+
+    public int Area() { return this.w * this.h / 2; }
+}
+
+class AreaCalculator
+{
+    public int Total(List<IShape> shapes)
+    {
+        int sum = 0;
+        foreach (IShape shape in shapes)
+        {
+            sum += shape.Area();
+        }
+        return sum;
+    }
+}
+
+=== ocp cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual std::string name() const = 0;
+
+    virtual int area() const = 0;
+};
+
+class Rectangle : public Shape {
+    int w;
+    int h;
+
+public:
+    Rectangle(int w, int h) : w(w), h(h) {}
+
+    std::string name() const override { return "Rectangle"; }
+
+    int area() const override { return this->w * this->h; }
+};
+
+// اتضاف بعدين، من غير ما نفتح AreaCalculator
+class Triangle : public Shape {
+    int w;
+    int h;
+
+public:
+    Triangle(int w, int h) : w(w), h(h) {}
+
+    std::string name() const override { return "Triangle"; }
+
+    int area() const override { return this->w * this->h / 2; }
+};
+
+class AreaCalculator {
+public:
+    int total(const std::vector<std::shared_ptr<Shape>>& shapes) const {
+        int sum = 0;
+        for (const auto& shape : shapes) {
+            sum += shape->area();
+        }
+        return sum;
+    }
+};
+
+int main() {
+    std::vector<std::shared_ptr<Shape>> shapes = {std::make_shared<Rectangle>(4, 5), std::make_shared<Triangle>(4, 5)};
+    for (const auto& shape : shapes) {
+        std::cout << shape->name() << ": " << shape->area() << "\n";
+    }
+
+    AreaCalculator calculator;
+    std::cout << "total: " << calculator.total(shapes) << "\n";
+}
+
+=== ocp~ch php
+<?php
+interface Shape {
+    public function area(): int;
+}
+
+class Rectangle implements Shape {
+    public function __construct(private int $w, private int $h) {}
+
+    public function area(): int { return $this->w * $this->h; }
+}
+
+class AreaCalculator {
+    public function total(array $shapes): int {
+        $sum = 0;
+        foreach ($shapes as $shape) {
+            $sum += $shape->area();
+        }
+        return $sum;
+    }
+}
+
+// >>> اكتب Frame: شكل بياخد outer و inner، ومساحته مساحة outer ناقص مساحة inner
+class Frame implements Shape {
+    public function __construct(private Shape $outer, private Shape $inner) {}
+
+    public function area(): int { return $this->outer->area() - $this->inner->area(); }
+}
+// <<<
+
+$frame = new Frame(new Rectangle(10, 8), new Rectangle(6, 5));
+echo "frame: {$frame->area()}", PHP_EOL;
+
+$shapes = [$frame, new Rectangle(4, 5)];
+$calculator = new AreaCalculator();
+echo "total: ", $calculator->total($shapes), PHP_EOL;
+
+=== ocp~ch python
+from abc import ABC, abstractmethod
+
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self): ...
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.__w = w
+        self.__h = h
+
+    def area(self):
+        return self.__w * self.__h
+
+
+class AreaCalculator:
+    def total(self, shapes):
+        sum = 0
+        for shape in shapes:
+            sum += shape.area()
+        return sum
+
+
+# >>> اكتب Frame: شكل بياخد outer و inner، ومساحته مساحة outer ناقص مساحة inner
+class Frame(Shape):
+    def __init__(self, outer, inner):
+        self.__outer = outer
+        self.__inner = inner
+
+    def area(self):
+        return self.__outer.area() - self.__inner.area()
+# <<<
+
+
+frame = Frame(Rectangle(10, 8), Rectangle(6, 5))
+print("frame:", frame.area())
+
+shapes = [frame, Rectangle(4, 5)]
+calculator = AreaCalculator()
+print("total:", calculator.total(shapes))
+
+=== ocp~ch js
+class Rectangle {
+  #w;
+  #h;
+
+  constructor(w, h) {
+    this.#w = w;
+    this.#h = h;
+  }
+
+  area() { return this.#w * this.#h; }
+}
+
+class AreaCalculator {
+  total(shapes) {
+    let sum = 0;
+    for (const shape of shapes) {
+      sum += shape.area();
+    }
+    return sum;
+  }
+}
+
+// >>> اكتب Frame: شكل بياخد outer و inner، ومساحته مساحة outer ناقص مساحة inner
+class Frame {
+  #outer;
+  #inner;
+
+  constructor(outer, inner) {
+    this.#outer = outer;
+    this.#inner = inner;
+  }
+
+  area() { return this.#outer.area() - this.#inner.area(); }
+}
+// <<<
+
+const frame = new Frame(new Rectangle(10, 8), new Rectangle(6, 5));
+console.log(`frame: ${frame.area()}`);
+
+const shapes = [frame, new Rectangle(4, 5)];
+const calculator = new AreaCalculator();
+console.log(`total: ${calculator.total(shapes)}`);
+
+=== ocp~ch ts
+interface Shape {
+  area(): number;
+}
+
+class Rectangle implements Shape {
+  private w: number;
+  private h: number;
+
+  constructor(w: number, h: number) {
+    this.w = w;
+    this.h = h;
+  }
+
+  area(): number { return this.w * this.h; }
+}
+
+class AreaCalculator {
+  total(shapes: Shape[]): number {
+    let sum = 0;
+    for (const shape of shapes) {
+      sum += shape.area();
+    }
+    return sum;
+  }
+}
+
+// >>> اكتب Frame: شكل بياخد outer و inner، ومساحته مساحة outer ناقص مساحة inner
+class Frame implements Shape {
+  private outer: Shape;
+  private inner: Shape;
+
+  constructor(outer: Shape, inner: Shape) {
+    this.outer = outer;
+    this.inner = inner;
+  }
+
+  area(): number { return this.outer.area() - this.inner.area(); }
+}
+// <<<
+
+const frame = new Frame(new Rectangle(10, 8), new Rectangle(6, 5));
+console.log(`frame: ${frame.area()}`);
+
+const shapes: Shape[] = [frame, new Rectangle(4, 5)];
+const calculator = new AreaCalculator();
+console.log(`total: ${calculator.total(shapes)}`);
+
+=== ocp~ch java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Frame frame = new Frame(new Rectangle(10, 8), new Rectangle(6, 5));
+        System.out.println("frame: " + frame.area());
+
+        List<Shape> shapes = List.of(frame, new Rectangle(4, 5));
+        AreaCalculator calculator = new AreaCalculator();
+        System.out.println("total: " + calculator.total(shapes));
+    }
+}
+
+interface Shape {
+    int area();
+}
+
+class Rectangle implements Shape {
+    private int w;
+    private int h;
+
+    Rectangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override public int area() { return this.w * this.h; }
+}
+
+class AreaCalculator {
+    int total(List<Shape> shapes) {
+        int sum = 0;
+        for (Shape shape : shapes) {
+            sum += shape.area();
+        }
+        return sum;
+    }
+}
+
+// >>> اكتب Frame: شكل بياخد outer و inner، ومساحته مساحة outer ناقص مساحة inner
+class Frame implements Shape {
+    private Shape outer;
+    private Shape inner;
+
+    Frame(Shape outer, Shape inner) {
+        this.outer = outer;
+        this.inner = inner;
+    }
+
+    @Override public int area() { return this.outer.area() - this.inner.area(); }
+}
+// <<<
+
+=== ocp~ch cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Frame frame = new Frame(new Rectangle(10, 8), new Rectangle(6, 5));
+        Console.WriteLine("frame: " + frame.Area());
+
+        List<IShape> shapes = new List<IShape> { frame, new Rectangle(4, 5) };
+        AreaCalculator calculator = new AreaCalculator();
+        Console.WriteLine("total: " + calculator.Total(shapes));
+    }
+}
+
+interface IShape
+{
+    int Area();
+}
+
+class Rectangle : IShape
+{
+    private int w;
+    private int h;
+
+    public Rectangle(int w, int h)
+    {
+        this.w = w;
+        this.h = h;
+    }
+
+    public int Area() { return this.w * this.h; }
+}
+
+class AreaCalculator
+{
+    public int Total(List<IShape> shapes)
+    {
+        int sum = 0;
+        foreach (IShape shape in shapes)
+        {
+            sum += shape.Area();
+        }
+        return sum;
+    }
+}
+
+// >>> اكتب Frame: شكل بياخد outer و inner، ومساحته مساحة outer ناقص مساحة inner
+class Frame : IShape
+{
+    private IShape outer;
+    private IShape inner;
+
+    public Frame(IShape outer, IShape inner)
+    {
+        this.outer = outer;
+        this.inner = inner;
+    }
+
+    public int Area() { return this.outer.Area() - this.inner.Area(); }
+}
+// <<<
+
+=== ocp~ch cpp
+#include <iostream>
+#include <memory>
+#include <vector>
+
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual int area() const = 0;
+};
+
+class Rectangle : public Shape {
+    int w;
+    int h;
+
+public:
+    Rectangle(int w, int h) : w(w), h(h) {}
+
+    int area() const override { return this->w * this->h; }
+};
+
+class AreaCalculator {
+public:
+    int total(const std::vector<std::shared_ptr<Shape>>& shapes) const {
+        int sum = 0;
+        for (const auto& shape : shapes) {
+            sum += shape->area();
+        }
+        return sum;
+    }
+};
+
+// >>> اكتب Frame: شكل بياخد outer و inner، ومساحته مساحة outer ناقص مساحة inner
+class Frame : public Shape {
+    std::shared_ptr<Shape> outer;
+    std::shared_ptr<Shape> inner;
+
+public:
+    Frame(std::shared_ptr<Shape> outer, std::shared_ptr<Shape> inner)
+        : outer(outer), inner(inner) {}
+
+    int area() const override { return this->outer->area() - this->inner->area(); }
+};
+// <<<
+
+int main() {
+    auto frame = std::make_shared<Frame>(std::make_shared<Rectangle>(10, 8), std::make_shared<Rectangle>(6, 5));
+    std::cout << "frame: " << frame->area() << "\n";
+
+    std::vector<std::shared_ptr<Shape>> shapes = {frame, std::make_shared<Rectangle>(4, 5)};
+    AreaCalculator calculator;
+    std::cout << "total: " << calculator.total(shapes) << "\n";
+}
+
+=== ocp#0 php
+class Shape {
+    public function __construct(public string $kind, public int $w, public int $h) {}
+}
+
+class AreaCalculator {
+    public function area(Shape $shape): int {
+        if ($shape->kind === "square") {
+            return $shape->w * $shape->w;
+        }
+        return $shape->w * $shape->h;
+    }
+}
+@@
+$calculator = new AreaCalculator();
+echo "rectangle: ", $calculator->area(new Shape("rectangle", 4, 5)), PHP_EOL;
+
+// شكل جديد
+echo "triangle: ", $calculator->area(new Shape("triangle", 4, 5)), PHP_EOL;
+
+=== ocp#0 python
+class Shape:
+    def __init__(self, kind, w, h):
+        self.kind = kind
+        self.w = w
+        self.h = h
+
+
+class AreaCalculator:
+    def area(self, shape):
+        if shape.kind == "square":
+            return shape.w * shape.w
+        return shape.w * shape.h
+@@
+calculator = AreaCalculator()
+print("rectangle:", calculator.area(Shape("rectangle", 4, 5)))
+
+# شكل جديد
+print("triangle:", calculator.area(Shape("triangle", 4, 5)))
+
+=== ocp#0 js
+class Shape {
+  constructor(kind, w, h) {
+    this.kind = kind;
+    this.w = w;
+    this.h = h;
+  }
+}
+
+class AreaCalculator {
+  area(shape) {
+    if (shape.kind === "square") {
+      return shape.w * shape.w;
+    }
+    return shape.w * shape.h;
+  }
+}
+@@
+const calculator = new AreaCalculator();
+console.log(`rectangle: ${calculator.area(new Shape("rectangle", 4, 5))}`);
+
+// شكل جديد
+console.log(`triangle: ${calculator.area(new Shape("triangle", 4, 5))}`);
+
+=== ocp#0 ts
+class Shape {
+  kind: string;
+  w: number;
+  h: number;
+
+  constructor(kind: string, w: number, h: number) {
+    this.kind = kind;
+    this.w = w;
+    this.h = h;
+  }
+}
+
+class AreaCalculator {
+  area(shape: Shape): number {
+    if (shape.kind === "square") {
+      return shape.w * shape.w;
+    }
+    return shape.w * shape.h;
+  }
+}
+@@
+const calculator = new AreaCalculator();
+console.log(`rectangle: ${calculator.area(new Shape("rectangle", 4, 5))}`);
+
+// شكل جديد
+console.log(`triangle: ${calculator.area(new Shape("triangle", 4, 5))}`);
+
+=== ocp#0 java
+class Shape {
+    String kind;
+    int w;
+    int h;
+
+    Shape(String kind, int w, int h) {
+        this.kind = kind;
+        this.w = w;
+        this.h = h;
+    }
+}
+
+class AreaCalculator {
+    int area(Shape shape) {
+        if (shape.kind.equals("square")) {
+            return shape.w * shape.w;
+        }
+        return shape.w * shape.h;
+    }
+}
+@@
+AreaCalculator calculator = new AreaCalculator();
+System.out.println("rectangle: " + calculator.area(new Shape("rectangle", 4, 5)));
+
+// شكل جديد
+System.out.println("triangle: " + calculator.area(new Shape("triangle", 4, 5)));
+
+=== ocp#0 cs
+class Shape
+{
+    public string Kind;
+    public int W;
+    public int H;
+
+    public Shape(string kind, int w, int h)
+    {
+        this.Kind = kind;
+        this.W = w;
+        this.H = h;
+    }
+}
+
+class AreaCalculator
+{
+    public int Area(Shape shape)
+    {
+        if (shape.Kind == "square")
+        {
+            return shape.W * shape.W;
+        }
+        return shape.W * shape.H;
+    }
+}
+@@
+AreaCalculator calculator = new AreaCalculator();
+Console.WriteLine("rectangle: " + calculator.Area(new Shape("rectangle", 4, 5)));
+
+// شكل جديد
+Console.WriteLine("triangle: " + calculator.Area(new Shape("triangle", 4, 5)));
+
+=== ocp#0 cpp
+class Shape {
+public:
+    std::string kind;
+    int w;
+    int h;
+
+    Shape(std::string kind, int w, int h) : kind(kind), w(w), h(h) {}
+};
+
+class AreaCalculator {
+public:
+    int area(const Shape& shape) const {
+        if (shape.kind == "square") {
+            return shape.w * shape.w;
+        }
+        return shape.w * shape.h;
+    }
+};
+@@
+AreaCalculator calculator;
+std::cout << "rectangle: " << calculator.area(Shape("rectangle", 4, 5)) << "\n";
+
+// شكل جديد
+std::cout << "triangle: " << calculator.area(Shape("triangle", 4, 5)) << "\n";
+
+=== ocp#1 php
+interface Shape {
+    public function area(): int;
+}
+
+class Rectangle implements Shape {
+    public function __construct(private int $w, private int $h) {}
+
+    // >>> اكتب area(): المستطيل بيحسب مساحته بنفسه
+    public function area(): int { return $this->w * $this->h; }
+    // <<<
+}
+@@
+$rectangle = new Rectangle(4, 5);
+echo "rectangle: {$rectangle->area()}", PHP_EOL;
+
+=== ocp#1 python
+from abc import ABC, abstractmethod
+
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self): ...
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.__w = w
+        self.__h = h
+
+    # >>> اكتب area(): المستطيل بيحسب مساحته بنفسه
+    def area(self):
+        return self.__w * self.__h
+    # <<<
+@@
+rectangle = Rectangle(4, 5)
+print("rectangle:", rectangle.area())
+
+=== ocp#1 js
+class Rectangle {
+  #w;
+  #h;
+
+  constructor(w, h) {
+    this.#w = w;
+    this.#h = h;
+  }
+
+  // >>> اكتب area(): المستطيل بيحسب مساحته بنفسه
+  area() { return this.#w * this.#h; }
+  // <<<
+}
+@@
+const rectangle = new Rectangle(4, 5);
+console.log(`rectangle: ${rectangle.area()}`);
+
+=== ocp#1 ts
+interface Shape {
+  area(): number;
+}
+
+class Rectangle implements Shape {
+  private w: number;
+  private h: number;
+
+  constructor(w: number, h: number) {
+    this.w = w;
+    this.h = h;
+  }
+
+  // >>> اكتب area(): المستطيل بيحسب مساحته بنفسه
+  area(): number { return this.w * this.h; }
+  // <<<
+}
+@@
+const rectangle = new Rectangle(4, 5);
+console.log(`rectangle: ${rectangle.area()}`);
+
+=== ocp#1 java
+interface Shape {
+    int area();
+}
+
+class Rectangle implements Shape {
+    private int w;
+    private int h;
+
+    Rectangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    // >>> اكتب area(): المستطيل بيحسب مساحته بنفسه
+    @Override public int area() { return this.w * this.h; }
+    // <<<
+}
+@@
+Rectangle rectangle = new Rectangle(4, 5);
+System.out.println("rectangle: " + rectangle.area());
+
+=== ocp#1 cs
+interface IShape
+{
+    int Area();
+}
+
+class Rectangle : IShape
+{
+    private int w;
+    private int h;
+
+    public Rectangle(int w, int h)
+    {
+        this.w = w;
+        this.h = h;
+    }
+
+    // >>> اكتب area(): المستطيل بيحسب مساحته بنفسه
+    public int Area() { return this.w * this.h; }
+    // <<<
+}
+@@
+Rectangle rectangle = new Rectangle(4, 5);
+Console.WriteLine("rectangle: " + rectangle.Area());
+
+=== ocp#1 cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual int area() const = 0;
+};
+
+class Rectangle : public Shape {
+    int w;
+    int h;
+
+public:
+    Rectangle(int w, int h) : w(w), h(h) {}
+
+    // >>> اكتب area(): المستطيل بيحسب مساحته بنفسه
+    int area() const override { return this->w * this->h; }
+    // <<<
+};
+@@
+Rectangle rectangle(4, 5);
+std::cout << "rectangle: " << rectangle.area() << "\n";
+
+=== ocp#2 php
+interface Shape {
+    public function area(): int;
+}
+
+class Rectangle implements Shape {
+    public function __construct(private int $w, private int $h) {}
+
+    public function area(): int { return $this->w * $this->h; }
+}
+
+class AreaCalculator {
+    // >>> اكتب total(shapes): بتجمع مساحات الأشكال، من غير ما تسأل عن نوع أي واحد
+    public function total(array $shapes): int {
+        $sum = 0;
+        foreach ($shapes as $shape) {
+            $sum += $shape->area();
+        }
+        return $sum;
+    }
+    // <<<
+}
+@@
+$calculator = new AreaCalculator();
+$shapes = [new Rectangle(4, 5), new Rectangle(2, 3)];
+echo "total: ", $calculator->total($shapes), PHP_EOL;
+
+=== ocp#2 python
+from abc import ABC, abstractmethod
+
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self): ...
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.__w = w
+        self.__h = h
+
+    def area(self):
+        return self.__w * self.__h
+
+
+class AreaCalculator:
+    # >>> اكتب total(shapes): بتجمع مساحات الأشكال، من غير ما تسأل عن نوع أي واحد
+    def total(self, shapes):
+        sum = 0
+        for shape in shapes:
+            sum += shape.area()
+        return sum
+    # <<<
+@@
+calculator = AreaCalculator()
+shapes = [Rectangle(4, 5), Rectangle(2, 3)]
+print("total:", calculator.total(shapes))
+
+=== ocp#2 js
+class Rectangle {
+  #w;
+  #h;
+
+  constructor(w, h) {
+    this.#w = w;
+    this.#h = h;
+  }
+
+  area() { return this.#w * this.#h; }
+}
+
+class AreaCalculator {
+  // >>> اكتب total(shapes): بتجمع مساحات الأشكال، من غير ما تسأل عن نوع أي واحد
+  total(shapes) {
+    let sum = 0;
+    for (const shape of shapes) {
+      sum += shape.area();
+    }
+    return sum;
+  }
+  // <<<
+}
+@@
+const calculator = new AreaCalculator();
+const shapes = [new Rectangle(4, 5), new Rectangle(2, 3)];
+console.log(`total: ${calculator.total(shapes)}`);
+
+=== ocp#2 ts
+interface Shape {
+  area(): number;
+}
+
+class Rectangle implements Shape {
+  private w: number;
+  private h: number;
+
+  constructor(w: number, h: number) {
+    this.w = w;
+    this.h = h;
+  }
+
+  area(): number { return this.w * this.h; }
+}
+
+class AreaCalculator {
+  // >>> اكتب total(shapes): بتجمع مساحات الأشكال، من غير ما تسأل عن نوع أي واحد
+  total(shapes: Shape[]): number {
+    let sum = 0;
+    for (const shape of shapes) {
+      sum += shape.area();
+    }
+    return sum;
+  }
+  // <<<
+}
+@@
+const calculator = new AreaCalculator();
+const shapes: Shape[] = [new Rectangle(4, 5), new Rectangle(2, 3)];
+console.log(`total: ${calculator.total(shapes)}`);
+
+=== ocp#2 java
+interface Shape {
+    int area();
+}
+
+class Rectangle implements Shape {
+    private int w;
+    private int h;
+
+    Rectangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override public int area() { return this.w * this.h; }
+}
+
+class AreaCalculator {
+    // >>> اكتب total(shapes): بتجمع مساحات الأشكال، من غير ما تسأل عن نوع أي واحد
+    int total(List<Shape> shapes) {
+        int sum = 0;
+        for (Shape shape : shapes) {
+            sum += shape.area();
+        }
+        return sum;
+    }
+    // <<<
+}
+@@
+AreaCalculator calculator = new AreaCalculator();
+List<Shape> shapes = List.of(new Rectangle(4, 5), new Rectangle(2, 3));
+System.out.println("total: " + calculator.total(shapes));
+
+=== ocp#2 cs
+interface IShape
+{
+    int Area();
+}
+
+class Rectangle : IShape
+{
+    private int w;
+    private int h;
+
+    public Rectangle(int w, int h)
+    {
+        this.w = w;
+        this.h = h;
+    }
+
+    public int Area() { return this.w * this.h; }
+}
+
+class AreaCalculator
+{
+    // >>> اكتب total(shapes): بتجمع مساحات الأشكال، من غير ما تسأل عن نوع أي واحد
+    public int Total(List<IShape> shapes)
+    {
+        int sum = 0;
+        foreach (IShape shape in shapes)
+        {
+            sum += shape.Area();
+        }
+        return sum;
+    }
+    // <<<
+}
+@@
+AreaCalculator calculator = new AreaCalculator();
+List<IShape> shapes = new List<IShape> { new Rectangle(4, 5), new Rectangle(2, 3) };
+Console.WriteLine("total: " + calculator.Total(shapes));
+
+=== ocp#2 cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual int area() const = 0;
+};
+
+class Rectangle : public Shape {
+    int w;
+    int h;
+
+public:
+    Rectangle(int w, int h) : w(w), h(h) {}
+
+    int area() const override { return this->w * this->h; }
+};
+
+class AreaCalculator {
+public:
+    // >>> اكتب total(shapes): بتجمع مساحات الأشكال، من غير ما تسأل عن نوع أي واحد
+    int total(const std::vector<std::shared_ptr<Shape>>& shapes) const {
+        int sum = 0;
+        for (const auto& shape : shapes) {
+            sum += shape->area();
+        }
+        return sum;
+    }
+    // <<<
+};
+@@
+AreaCalculator calculator;
+std::vector<std::shared_ptr<Shape>> shapes = {std::make_shared<Rectangle>(4, 5), std::make_shared<Rectangle>(2, 3)};
+std::cout << "total: " << calculator.total(shapes) << "\n";
+
+=== ocp#3 php
+interface Shape {
+    public function area(): int;
+}
+
+class Rectangle implements Shape {
+    public function __construct(private int $w, private int $h) {}
+
+    public function area(): int { return $this->w * $this->h; }
+}
+
+class AreaCalculator {
+    public function total(array $shapes): int {
+        $sum = 0;
+        foreach ($shapes as $shape) {
+            $sum += $shape->area();
+        }
+        return $sum;
+    }
+}
+
+// >>> اكتب Triangle: بياخد w و h، ومساحته نص مساحة المستطيل
+class Triangle implements Shape {
+    public function __construct(private int $w, private int $h) {}
+
+    public function area(): int { return intdiv($this->w * $this->h, 2); }
+}
+// <<<
+@@
+$calculator = new AreaCalculator();
+$shapes = [new Rectangle(4, 5), new Triangle(4, 5)];
+echo "total: ", $calculator->total($shapes), PHP_EOL;
+
+=== ocp#3 python
+from abc import ABC, abstractmethod
+
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self): ...
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.__w = w
+        self.__h = h
+
+    def area(self):
+        return self.__w * self.__h
+
+
+class AreaCalculator:
+    def total(self, shapes):
+        sum = 0
+        for shape in shapes:
+            sum += shape.area()
+        return sum
+
+
+# >>> اكتب Triangle: بياخد w و h، ومساحته نص مساحة المستطيل
+class Triangle(Shape):
+    def __init__(self, w, h):
+        self.__w = w
+        self.__h = h
+
+    def area(self):
+        return self.__w * self.__h // 2
+# <<<
+@@
+calculator = AreaCalculator()
+shapes = [Rectangle(4, 5), Triangle(4, 5)]
+print("total:", calculator.total(shapes))
+
+=== ocp#3 js
+class Rectangle {
+  #w;
+  #h;
+
+  constructor(w, h) {
+    this.#w = w;
+    this.#h = h;
+  }
+
+  area() { return this.#w * this.#h; }
+}
+
+class AreaCalculator {
+  total(shapes) {
+    let sum = 0;
+    for (const shape of shapes) {
+      sum += shape.area();
+    }
+    return sum;
+  }
+}
+
+// >>> اكتب Triangle: بياخد w و h، ومساحته نص مساحة المستطيل
+class Triangle {
+  #w;
+  #h;
+
+  constructor(w, h) {
+    this.#w = w;
+    this.#h = h;
+  }
+
+  area() { return Math.floor(this.#w * this.#h / 2); }
+}
+// <<<
+@@
+const calculator = new AreaCalculator();
+const shapes = [new Rectangle(4, 5), new Triangle(4, 5)];
+console.log(`total: ${calculator.total(shapes)}`);
+
+=== ocp#3 ts
+interface Shape {
+  area(): number;
+}
+
+class Rectangle implements Shape {
+  private w: number;
+  private h: number;
+
+  constructor(w: number, h: number) {
+    this.w = w;
+    this.h = h;
+  }
+
+  area(): number { return this.w * this.h; }
+}
+
+class AreaCalculator {
+  total(shapes: Shape[]): number {
+    let sum = 0;
+    for (const shape of shapes) {
+      sum += shape.area();
+    }
+    return sum;
+  }
+}
+
+// >>> اكتب Triangle: بياخد w و h، ومساحته نص مساحة المستطيل
+class Triangle implements Shape {
+  private w: number;
+  private h: number;
+
+  constructor(w: number, h: number) {
+    this.w = w;
+    this.h = h;
+  }
+
+  area(): number { return Math.floor(this.w * this.h / 2); }
+}
+// <<<
+@@
+const calculator = new AreaCalculator();
+const shapes: Shape[] = [new Rectangle(4, 5), new Triangle(4, 5)];
+console.log(`total: ${calculator.total(shapes)}`);
+
+=== ocp#3 java
+interface Shape {
+    int area();
+}
+
+class Rectangle implements Shape {
+    private int w;
+    private int h;
+
+    Rectangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override public int area() { return this.w * this.h; }
+}
+
+class AreaCalculator {
+    int total(List<Shape> shapes) {
+        int sum = 0;
+        for (Shape shape : shapes) {
+            sum += shape.area();
+        }
+        return sum;
+    }
+}
+
+// >>> اكتب Triangle: بياخد w و h، ومساحته نص مساحة المستطيل
+class Triangle implements Shape {
+    private int w;
+    private int h;
+
+    Triangle(int w, int h) {
+        this.w = w;
+        this.h = h;
+    }
+
+    @Override public int area() { return this.w * this.h / 2; }
+}
+// <<<
+@@
+AreaCalculator calculator = new AreaCalculator();
+List<Shape> shapes = List.of(new Rectangle(4, 5), new Triangle(4, 5));
+System.out.println("total: " + calculator.total(shapes));
+
+=== ocp#3 cs
+interface IShape
+{
+    int Area();
+}
+
+class Rectangle : IShape
+{
+    private int w;
+    private int h;
+
+    public Rectangle(int w, int h)
+    {
+        this.w = w;
+        this.h = h;
+    }
+
+    public int Area() { return this.w * this.h; }
+}
+
+class AreaCalculator
+{
+    public int Total(List<IShape> shapes)
+    {
+        int sum = 0;
+        foreach (IShape shape in shapes)
+        {
+            sum += shape.Area();
+        }
+        return sum;
+    }
+}
+
+// >>> اكتب Triangle: بياخد w و h، ومساحته نص مساحة المستطيل
+class Triangle : IShape
+{
+    private int w;
+    private int h;
+
+    public Triangle(int w, int h)
+    {
+        this.w = w;
+        this.h = h;
+    }
+
+    public int Area() { return this.w * this.h / 2; }
+}
+// <<<
+@@
+AreaCalculator calculator = new AreaCalculator();
+List<IShape> shapes = new List<IShape> { new Rectangle(4, 5), new Triangle(4, 5) };
+Console.WriteLine("total: " + calculator.Total(shapes));
+
+=== ocp#3 cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual int area() const = 0;
+};
+
+class Rectangle : public Shape {
+    int w;
+    int h;
+
+public:
+    Rectangle(int w, int h) : w(w), h(h) {}
+
+    int area() const override { return this->w * this->h; }
+};
+
+class AreaCalculator {
+public:
+    int total(const std::vector<std::shared_ptr<Shape>>& shapes) const {
+        int sum = 0;
+        for (const auto& shape : shapes) {
+            sum += shape->area();
+        }
+        return sum;
+    }
+};
+
+// >>> اكتب Triangle: بياخد w و h، ومساحته نص مساحة المستطيل
+class Triangle : public Shape {
+    int w;
+    int h;
+
+public:
+    Triangle(int w, int h) : w(w), h(h) {}
+
+    int area() const override { return this->w * this->h / 2; }
+};
+// <<<
+@@
+AreaCalculator calculator;
+std::vector<std::shared_ptr<Shape>> shapes = {std::make_shared<Rectangle>(4, 5), std::make_shared<Triangle>(4, 5)};
+std::cout << "total: " << calculator.total(shapes) << "\n";

@@ -1,0 +1,1344 @@
+=== inheritance php
+<?php
+class Employee {
+    public function __construct(public string $name, public int $salary) {}
+
+    public function info(): string { return "{$this->name} earns {$this->salary} EGP"; }
+}
+
+// بيورث من Employee
+class Manager extends Employee {
+    public int $teamSize;
+
+    public function __construct(string $name, int $salary, int $teamSize) {
+        parent::__construct($name, $salary);
+        $this->teamSize = $teamSize;
+    }
+
+    public function info(): string { return parent::info() . " and leads " . $this->teamSize; }
+}
+
+$mona = new Employee("Mona", 8000);
+$omar = new Manager("Omar", 15000, 4);
+echo $mona->info(), PHP_EOL;
+echo $omar->info(), PHP_EOL;
+
+=== inheritance python
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def info(self):
+        return f"{self.name} earns {self.salary} EGP"
+
+
+# بيورث من Employee
+class Manager(Employee):
+    def __init__(self, name, salary, team_size):
+        super().__init__(name, salary)
+        self.team_size = team_size
+
+    def info(self):
+        return super().info() + f" and leads {self.team_size}"
+
+
+mona = Employee("Mona", 8000)
+omar = Manager("Omar", 15000, 4)
+print(mona.info())
+print(omar.info())
+
+=== inheritance js
+class Employee {
+  constructor(name, salary) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info() { return `${this.name} earns ${this.salary} EGP`; }
+}
+
+// بيورث من Employee
+class Manager extends Employee {
+  constructor(name, salary, teamSize) {
+    super(name, salary);
+    this.teamSize = teamSize;
+  }
+
+  info() { return `${super.info()} and leads ${this.teamSize}`; }
+}
+
+const mona = new Employee("Mona", 8000);
+const omar = new Manager("Omar", 15000, 4);
+console.log(mona.info());
+console.log(omar.info());
+
+=== inheritance ts
+class Employee {
+  name: string;
+  salary: number;
+
+  constructor(name: string, salary: number) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info(): string { return `${this.name} earns ${this.salary} EGP`; }
+}
+
+// بيورث من Employee
+class Manager extends Employee {
+  teamSize: number;
+
+  constructor(name: string, salary: number, teamSize: number) {
+    super(name, salary);
+    this.teamSize = teamSize;
+  }
+
+  info(): string { return `${super.info()} and leads ${this.teamSize}`; }
+}
+
+const mona = new Employee("Mona", 8000);
+const omar = new Manager("Omar", 15000, 4);
+console.log(mona.info());
+console.log(omar.info());
+
+=== inheritance java
+public class Main {
+    public static void main(String[] args) {
+        Employee mona = new Employee("Mona", 8000);
+        Manager omar = new Manager("Omar", 15000, 4);
+        System.out.println(mona.info());
+        System.out.println(omar.info());
+    }
+}
+
+class Employee {
+    String name;
+    int salary;
+
+    Employee(String name, int salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    String info() { return this.name + " earns " + this.salary + " EGP"; }
+}
+
+// بيورث من Employee
+class Manager extends Employee {
+    int teamSize;
+
+    Manager(String name, int salary, int teamSize) {
+        super(name, salary);
+        this.teamSize = teamSize;
+    }
+
+    @Override String info() { return super.info() + " and leads " + this.teamSize; }
+}
+
+=== inheritance cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Employee mona = new Employee("Mona", 8000);
+        Manager omar = new Manager("Omar", 15000, 4);
+        Console.WriteLine(mona.Info());
+        Console.WriteLine(omar.Info());
+    }
+}
+
+class Employee
+{
+    public string Name;
+    public int Salary;
+
+    public Employee(string name, int salary)
+    {
+        this.Name = name;
+        this.Salary = salary;
+    }
+
+    public virtual string Info() { return this.Name + " earns " + this.Salary + " EGP"; }
+}
+
+// بيورث من Employee
+class Manager : Employee
+{
+    public int TeamSize;
+
+    public Manager(string name, int salary, int teamSize) : base(name, salary)
+    {
+        this.TeamSize = teamSize;
+    }
+
+    public override string Info() { return base.Info() + " and leads " + this.TeamSize; }
+}
+
+=== inheritance cpp
+#include <iostream>
+#include <string>
+
+class Employee {
+public:
+    std::string name;
+    int salary;
+
+    Employee(std::string name, int salary) : name(name), salary(salary) {}
+    virtual ~Employee() = default;
+
+    virtual std::string info() const { return this->name + " earns " + std::to_string(this->salary) + " EGP"; }
+};
+
+// بيورث من Employee
+class Manager : public Employee {
+public:
+    int teamSize;
+
+    Manager(std::string name, int salary, int teamSize)
+        : Employee(name, salary), teamSize(teamSize) {}
+
+    std::string info() const override { return Employee::info() + " and leads " + std::to_string(this->teamSize); }
+};
+
+int main() {
+    Employee mona("Mona", 8000);
+    Manager omar("Omar", 15000, 4);
+    std::cout << mona.info() << "\n";
+    std::cout << omar.info() << "\n";
+}
+
+=== inheritance~ch php
+<?php
+class Employee {
+    public function __construct(public string $name, public int $salary) {}
+
+    public function info(): string { return "{$this->name} earns {$this->salary} EGP"; }
+}
+
+// >>> اكتب Intern: موظف وعنده mentor، و info() بتزوّد " and learns from" واسم الـ mentor
+class Intern extends Employee {
+    public string $mentor;
+
+    public function __construct(string $name, int $salary, string $mentor) {
+        parent::__construct($name, $salary);
+        $this->mentor = $mentor;
+    }
+
+    public function info(): string { return parent::info() . " and learns from " . $this->mentor; }
+}
+// <<<
+
+$mona = new Employee("Mona", 8000);
+$sara = new Intern("Sara", 3000, "Mona");
+echo $mona->info(), PHP_EOL;
+echo $sara->info(), PHP_EOL;
+
+=== inheritance~ch python
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def info(self):
+        return f"{self.name} earns {self.salary} EGP"
+
+
+# >>> اكتب Intern: موظف وعنده mentor، و info() بتزوّد " and learns from" واسم الـ mentor
+class Intern(Employee):
+    def __init__(self, name, salary, mentor):
+        super().__init__(name, salary)
+        self.mentor = mentor
+
+    def info(self):
+        return super().info() + f" and learns from {self.mentor}"
+# <<<
+
+
+mona = Employee("Mona", 8000)
+sara = Intern("Sara", 3000, "Mona")
+print(mona.info())
+print(sara.info())
+
+=== inheritance~ch js
+class Employee {
+  constructor(name, salary) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info() { return `${this.name} earns ${this.salary} EGP`; }
+}
+
+// >>> اكتب Intern: موظف وعنده mentor، و info() بتزوّد " and learns from" واسم الـ mentor
+class Intern extends Employee {
+  constructor(name, salary, mentor) {
+    super(name, salary);
+    this.mentor = mentor;
+  }
+
+  info() { return `${super.info()} and learns from ${this.mentor}`; }
+}
+// <<<
+
+const mona = new Employee("Mona", 8000);
+const sara = new Intern("Sara", 3000, "Mona");
+console.log(mona.info());
+console.log(sara.info());
+
+=== inheritance~ch ts
+class Employee {
+  name: string;
+  salary: number;
+
+  constructor(name: string, salary: number) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info(): string { return `${this.name} earns ${this.salary} EGP`; }
+}
+
+// >>> اكتب Intern: موظف وعنده mentor، و info() بتزوّد " and learns from" واسم الـ mentor
+class Intern extends Employee {
+  mentor: string;
+
+  constructor(name: string, salary: number, mentor: string) {
+    super(name, salary);
+    this.mentor = mentor;
+  }
+
+  info(): string { return `${super.info()} and learns from ${this.mentor}`; }
+}
+// <<<
+
+const mona = new Employee("Mona", 8000);
+const sara = new Intern("Sara", 3000, "Mona");
+console.log(mona.info());
+console.log(sara.info());
+
+=== inheritance~ch java
+public class Main {
+    public static void main(String[] args) {
+        Employee mona = new Employee("Mona", 8000);
+        Intern sara = new Intern("Sara", 3000, "Mona");
+        System.out.println(mona.info());
+        System.out.println(sara.info());
+    }
+}
+
+class Employee {
+    String name;
+    int salary;
+
+    Employee(String name, int salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    String info() { return this.name + " earns " + this.salary + " EGP"; }
+}
+
+// >>> اكتب Intern: موظف وعنده mentor، و info() بتزوّد " and learns from" واسم الـ mentor
+class Intern extends Employee {
+    String mentor;
+
+    Intern(String name, int salary, String mentor) {
+        super(name, salary);
+        this.mentor = mentor;
+    }
+
+    @Override String info() { return super.info() + " and learns from " + this.mentor; }
+}
+// <<<
+
+=== inheritance~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Employee mona = new Employee("Mona", 8000);
+        Intern sara = new Intern("Sara", 3000, "Mona");
+        Console.WriteLine(mona.Info());
+        Console.WriteLine(sara.Info());
+    }
+}
+
+class Employee
+{
+    public string Name;
+    public int Salary;
+
+    public Employee(string name, int salary)
+    {
+        this.Name = name;
+        this.Salary = salary;
+    }
+
+    public virtual string Info() { return this.Name + " earns " + this.Salary + " EGP"; }
+}
+
+// >>> اكتب Intern: موظف وعنده mentor، و info() بتزوّد " and learns from" واسم الـ mentor
+class Intern : Employee
+{
+    public string Mentor;
+
+    public Intern(string name, int salary, string mentor) : base(name, salary)
+    {
+        this.Mentor = mentor;
+    }
+
+    public override string Info() { return base.Info() + " and learns from " + this.Mentor; }
+}
+// <<<
+
+=== inheritance~ch cpp
+#include <iostream>
+#include <string>
+
+class Employee {
+public:
+    std::string name;
+    int salary;
+
+    Employee(std::string name, int salary) : name(name), salary(salary) {}
+    virtual ~Employee() = default;
+
+    virtual std::string info() const { return this->name + " earns " + std::to_string(this->salary) + " EGP"; }
+};
+
+// >>> اكتب Intern: موظف وعنده mentor، و info() بتزوّد " and learns from" واسم الـ mentor
+class Intern : public Employee {
+public:
+    std::string mentor;
+
+    Intern(std::string name, int salary, std::string mentor)
+        : Employee(name, salary), mentor(mentor) {}
+
+    std::string info() const override { return Employee::info() + " and learns from " + this->mentor; }
+};
+// <<<
+
+int main() {
+    Employee mona("Mona", 8000);
+    Intern sara("Sara", 3000, "Mona");
+    std::cout << mona.info() << "\n";
+    std::cout << sara.info() << "\n";
+}
+
+=== inheritance#0 php
+class Employee {
+    public function __construct(public string $name, public int $salary) {}
+
+    public function info(): string {
+        return "{$this->name} earns {$this->salary} EGP";
+    }
+}
+
+// نسخة من Employee
+class Manager {
+    public function __construct(public string $name, public int $salary) {}
+
+    public function info(): string {
+        return "{$this->name} earns {$this->salary}";
+    }
+}
+@@
+$mona = new Employee("Mona", 8000);
+$omar = new Manager("Omar", 15000);
+echo $mona->info(), PHP_EOL;
+echo $omar->info(), PHP_EOL;
+
+=== inheritance#0 python
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def info(self):
+        return f"{self.name} earns {self.salary} EGP"
+
+
+# نسخة من Employee
+class Manager:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def info(self):
+        return f"{self.name} earns {self.salary}"
+@@
+mona = Employee("Mona", 8000)
+omar = Manager("Omar", 15000)
+print(mona.info())
+print(omar.info())
+
+=== inheritance#0 js
+class Employee {
+  constructor(name, salary) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info() {
+    return `${this.name} earns ${this.salary} EGP`;
+  }
+}
+
+// نسخة من Employee
+class Manager {
+  constructor(name, salary) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info() {
+    return `${this.name} earns ${this.salary}`;
+  }
+}
+@@
+const mona = new Employee("Mona", 8000);
+const omar = new Manager("Omar", 15000);
+console.log(mona.info());
+console.log(omar.info());
+
+=== inheritance#0 ts
+class Employee {
+  name: string;
+  salary: number;
+
+  constructor(name: string, salary: number) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info(): string {
+    return `${this.name} earns ${this.salary} EGP`;
+  }
+}
+
+// نسخة من Employee
+class Manager {
+  name: string;
+  salary: number;
+
+  constructor(name: string, salary: number) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info(): string {
+    return `${this.name} earns ${this.salary}`;
+  }
+}
+@@
+const mona = new Employee("Mona", 8000);
+const omar = new Manager("Omar", 15000);
+console.log(mona.info());
+console.log(omar.info());
+
+=== inheritance#0 java
+class Employee {
+    String name;
+    int salary;
+
+    Employee(String name, int salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    String info() {
+        return this.name + " earns " + this.salary + " EGP";
+    }
+}
+
+// نسخة من Employee
+class Manager {
+    String name;
+    int salary;
+
+    Manager(String name, int salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    String info() {
+        return this.name + " earns " + this.salary;
+    }
+}
+@@
+Employee mona = new Employee("Mona", 8000);
+Manager omar = new Manager("Omar", 15000);
+System.out.println(mona.info());
+System.out.println(omar.info());
+
+=== inheritance#0 cs
+class Employee
+{
+    public string Name;
+    public int Salary;
+
+    public Employee(string name, int salary)
+    {
+        this.Name = name;
+        this.Salary = salary;
+    }
+
+    public string Info()
+    {
+        return this.Name + " earns " + this.Salary + " EGP";
+    }
+}
+
+// نسخة من Employee
+class Manager
+{
+    public string Name;
+    public int Salary;
+
+    public Manager(string name, int salary)
+    {
+        this.Name = name;
+        this.Salary = salary;
+    }
+
+    public string Info()
+    {
+        return this.Name + " earns " + this.Salary;
+    }
+}
+@@
+Employee mona = new Employee("Mona", 8000);
+Manager omar = new Manager("Omar", 15000);
+Console.WriteLine(mona.Info());
+Console.WriteLine(omar.Info());
+
+=== inheritance#0 cpp
+class Employee {
+public:
+    std::string name;
+    int salary;
+
+    Employee(std::string name, int salary) : name(name), salary(salary) {}
+
+    std::string info() const {
+        return this->name + " earns " + std::to_string(this->salary) + " EGP";
+    }
+};
+
+// نسخة من Employee
+class Manager {
+public:
+    std::string name;
+    int salary;
+
+    Manager(std::string name, int salary) : name(name), salary(salary) {}
+
+    std::string info() const {
+        return this->name + " earns " + std::to_string(this->salary);
+    }
+};
+@@
+Employee mona("Mona", 8000);
+Manager omar("Omar", 15000);
+std::cout << mona.info() << "\n";
+std::cout << omar.info() << "\n";
+
+=== inheritance#1 php
+class Employee {
+    public function __construct(public string $name, public int $salary) {}
+
+    public function info(): string { return "{$this->name} earns {$this->salary} EGP"; }
+}
+
+// >>> اكتب Manager بيورث من Employee، من غير أي زيادة
+class Manager extends Employee {}
+// <<<
+@@
+$mona = new Employee("Mona", 8000);
+$omar = new Manager("Omar", 15000);
+echo $mona->info(), PHP_EOL;
+echo $omar->info(), PHP_EOL;
+
+=== inheritance#1 python
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def info(self):
+        return f"{self.name} earns {self.salary} EGP"
+
+
+# >>> اكتب Manager بيورث من Employee، من غير أي زيادة
+class Manager(Employee):
+    pass
+# <<<
+@@
+mona = Employee("Mona", 8000)
+omar = Manager("Omar", 15000)
+print(mona.info())
+print(omar.info())
+
+=== inheritance#1 js
+class Employee {
+  constructor(name, salary) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info() { return `${this.name} earns ${this.salary} EGP`; }
+}
+
+// >>> اكتب Manager بيورث من Employee، من غير أي زيادة
+class Manager extends Employee {}
+// <<<
+@@
+const mona = new Employee("Mona", 8000);
+const omar = new Manager("Omar", 15000);
+console.log(mona.info());
+console.log(omar.info());
+
+=== inheritance#1 ts
+class Employee {
+  name: string;
+  salary: number;
+
+  constructor(name: string, salary: number) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info(): string { return `${this.name} earns ${this.salary} EGP`; }
+}
+
+// >>> اكتب Manager بيورث من Employee، من غير أي زيادة
+class Manager extends Employee {}
+// <<<
+@@
+const mona = new Employee("Mona", 8000);
+const omar = new Manager("Omar", 15000);
+console.log(mona.info());
+console.log(omar.info());
+
+=== inheritance#1 java
+class Employee {
+    String name;
+    int salary;
+
+    Employee(String name, int salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    String info() { return this.name + " earns " + this.salary + " EGP"; }
+}
+
+// >>> اكتب Manager بيورث من Employee، من غير أي زيادة
+class Manager extends Employee {
+    Manager(String name, int salary) {
+        super(name, salary);
+    }
+}
+// <<<
+@@
+Employee mona = new Employee("Mona", 8000);
+Manager omar = new Manager("Omar", 15000);
+System.out.println(mona.info());
+System.out.println(omar.info());
+
+=== inheritance#1 cs
+class Employee
+{
+    public string Name;
+    public int Salary;
+
+    public Employee(string name, int salary)
+    {
+        this.Name = name;
+        this.Salary = salary;
+    }
+
+    public string Info() { return this.Name + " earns " + this.Salary + " EGP"; }
+}
+
+// >>> اكتب Manager بيورث من Employee، من غير أي زيادة
+class Manager : Employee
+{
+    public Manager(string name, int salary) : base(name, salary) { }
+}
+// <<<
+@@
+Employee mona = new Employee("Mona", 8000);
+Manager omar = new Manager("Omar", 15000);
+Console.WriteLine(mona.Info());
+Console.WriteLine(omar.Info());
+
+=== inheritance#1 cpp
+class Employee {
+public:
+    std::string name;
+    int salary;
+
+    Employee(std::string name, int salary) : name(name), salary(salary) {}
+    virtual ~Employee() = default;
+
+    std::string info() const { return this->name + " earns " + std::to_string(this->salary) + " EGP"; }
+};
+
+// >>> اكتب Manager بيورث من Employee، من غير أي زيادة
+class Manager : public Employee {
+public:
+    using Employee::Employee;
+};
+// <<<
+@@
+Employee mona("Mona", 8000);
+Manager omar("Omar", 15000);
+std::cout << mona.info() << "\n";
+std::cout << omar.info() << "\n";
+
+=== inheritance#2 php
+class Employee {
+    public function __construct(public string $name, public int $salary) {}
+
+    public function info(): string { return "{$this->name} earns {$this->salary} EGP"; }
+}
+
+class Manager extends Employee {
+    // >>> اكتب lead(): بترجّع "الاسم leads the team"
+    public function lead(): string { return "{$this->name} leads the team"; }
+    // <<<
+}
+@@
+$omar = new Manager("Omar", 15000);
+echo $omar->info(), PHP_EOL;
+echo $omar->lead(), PHP_EOL;
+
+=== inheritance#2 python
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def info(self):
+        return f"{self.name} earns {self.salary} EGP"
+
+
+class Manager(Employee):
+    # >>> اكتب lead(): بترجّع "الاسم leads the team"
+    def lead(self):
+        return f"{self.name} leads the team"
+    # <<<
+@@
+omar = Manager("Omar", 15000)
+print(omar.info())
+print(omar.lead())
+
+=== inheritance#2 js
+class Employee {
+  constructor(name, salary) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info() { return `${this.name} earns ${this.salary} EGP`; }
+}
+
+class Manager extends Employee {
+  // >>> اكتب lead(): بترجّع "الاسم leads the team"
+  lead() { return `${this.name} leads the team`; }
+  // <<<
+}
+@@
+const omar = new Manager("Omar", 15000);
+console.log(omar.info());
+console.log(omar.lead());
+
+=== inheritance#2 ts
+class Employee {
+  name: string;
+  salary: number;
+
+  constructor(name: string, salary: number) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info(): string { return `${this.name} earns ${this.salary} EGP`; }
+}
+
+class Manager extends Employee {
+  // >>> اكتب lead(): بترجّع "الاسم leads the team"
+  lead(): string { return `${this.name} leads the team`; }
+  // <<<
+}
+@@
+const omar = new Manager("Omar", 15000);
+console.log(omar.info());
+console.log(omar.lead());
+
+=== inheritance#2 java
+class Employee {
+    String name;
+    int salary;
+
+    Employee(String name, int salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    String info() { return this.name + " earns " + this.salary + " EGP"; }
+}
+
+class Manager extends Employee {
+    Manager(String name, int salary) {
+        super(name, salary);
+    }
+
+    // >>> اكتب lead(): بترجّع "الاسم leads the team"
+    String lead() { return this.name + " leads the team"; }
+    // <<<
+}
+@@
+Manager omar = new Manager("Omar", 15000);
+System.out.println(omar.info());
+System.out.println(omar.lead());
+
+=== inheritance#2 cs
+class Employee
+{
+    public string Name;
+    public int Salary;
+
+    public Employee(string name, int salary)
+    {
+        this.Name = name;
+        this.Salary = salary;
+    }
+
+    public string Info() { return this.Name + " earns " + this.Salary + " EGP"; }
+}
+
+class Manager : Employee
+{
+    public Manager(string name, int salary) : base(name, salary) { }
+
+    // >>> اكتب lead(): بترجّع "الاسم leads the team"
+    public string Lead() { return this.Name + " leads the team"; }
+    // <<<
+}
+@@
+Manager omar = new Manager("Omar", 15000);
+Console.WriteLine(omar.Info());
+Console.WriteLine(omar.Lead());
+
+=== inheritance#2 cpp
+class Employee {
+public:
+    std::string name;
+    int salary;
+
+    Employee(std::string name, int salary) : name(name), salary(salary) {}
+    virtual ~Employee() = default;
+
+    std::string info() const { return this->name + " earns " + std::to_string(this->salary) + " EGP"; }
+};
+
+class Manager : public Employee {
+public:
+    using Employee::Employee;
+
+    // >>> اكتب lead(): بترجّع "الاسم leads the team"
+    std::string lead() const { return this->name + " leads the team"; }
+    // <<<
+};
+@@
+Manager omar("Omar", 15000);
+std::cout << omar.info() << "\n";
+std::cout << omar.lead() << "\n";
+
+=== inheritance#3 php
+class Employee {
+    public function __construct(public string $name, public int $salary) {}
+
+    public function info(): string { return "{$this->name} earns {$this->salary} EGP"; }
+}
+
+class Manager extends Employee {
+    public int $teamSize;
+
+    // >>> اكتب constructor: name و salary للأب، و team_size للابن
+    public function __construct(string $name, int $salary, int $teamSize) {
+        parent::__construct($name, $salary);
+        $this->teamSize = $teamSize;
+    }
+    // <<<
+}
+@@
+$omar = new Manager("Omar", 15000, 4);
+echo $omar->info(), PHP_EOL;
+echo "team: {$omar->teamSize}", PHP_EOL;
+
+=== inheritance#3 python
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def info(self):
+        return f"{self.name} earns {self.salary} EGP"
+
+
+class Manager(Employee):
+    # >>> اكتب constructor: name و salary للأب، و team_size للابن
+    def __init__(self, name, salary, team_size):
+        super().__init__(name, salary)
+        self.team_size = team_size
+    # <<<
+@@
+omar = Manager("Omar", 15000, 4)
+print(omar.info())
+print("team:", omar.team_size)
+
+=== inheritance#3 js
+class Employee {
+  constructor(name, salary) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info() { return `${this.name} earns ${this.salary} EGP`; }
+}
+
+class Manager extends Employee {
+  // >>> اكتب constructor: name و salary للأب، و team_size للابن
+  constructor(name, salary, teamSize) {
+    super(name, salary);
+    this.teamSize = teamSize;
+  }
+  // <<<
+}
+@@
+const omar = new Manager("Omar", 15000, 4);
+console.log(omar.info());
+console.log(`team: ${omar.teamSize}`);
+
+=== inheritance#3 ts
+class Employee {
+  name: string;
+  salary: number;
+
+  constructor(name: string, salary: number) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info(): string { return `${this.name} earns ${this.salary} EGP`; }
+}
+
+class Manager extends Employee {
+  teamSize: number;
+
+  // >>> اكتب constructor: name و salary للأب، و team_size للابن
+  constructor(name: string, salary: number, teamSize: number) {
+    super(name, salary);
+    this.teamSize = teamSize;
+  }
+  // <<<
+}
+@@
+const omar = new Manager("Omar", 15000, 4);
+console.log(omar.info());
+console.log(`team: ${omar.teamSize}`);
+
+=== inheritance#3 java
+class Employee {
+    String name;
+    int salary;
+
+    Employee(String name, int salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    String info() { return this.name + " earns " + this.salary + " EGP"; }
+}
+
+class Manager extends Employee {
+    int teamSize;
+
+    // >>> اكتب constructor: name و salary للأب، و team_size للابن
+    Manager(String name, int salary, int teamSize) {
+        super(name, salary);
+        this.teamSize = teamSize;
+    }
+    // <<<
+}
+@@
+Manager omar = new Manager("Omar", 15000, 4);
+System.out.println(omar.info());
+System.out.println("team: " + omar.teamSize);
+
+=== inheritance#3 cs
+class Employee
+{
+    public string Name;
+    public int Salary;
+
+    public Employee(string name, int salary)
+    {
+        this.Name = name;
+        this.Salary = salary;
+    }
+
+    public string Info() { return this.Name + " earns " + this.Salary + " EGP"; }
+}
+
+class Manager : Employee
+{
+    public int TeamSize;
+
+    // >>> اكتب constructor: name و salary للأب، و team_size للابن
+    public Manager(string name, int salary, int teamSize) : base(name, salary)
+    {
+        this.TeamSize = teamSize;
+    }
+    // <<<
+}
+@@
+Manager omar = new Manager("Omar", 15000, 4);
+Console.WriteLine(omar.Info());
+Console.WriteLine("team: " + omar.TeamSize);
+
+=== inheritance#3 cpp
+class Employee {
+public:
+    std::string name;
+    int salary;
+
+    Employee(std::string name, int salary) : name(name), salary(salary) {}
+    virtual ~Employee() = default;
+
+    std::string info() const { return this->name + " earns " + std::to_string(this->salary) + " EGP"; }
+};
+
+class Manager : public Employee {
+public:
+    int teamSize;
+
+    // >>> اكتب constructor: name و salary للأب، و team_size للابن
+    Manager(std::string name, int salary, int teamSize)
+        : Employee(name, salary), teamSize(teamSize) {}
+    // <<<
+};
+@@
+Manager omar("Omar", 15000, 4);
+std::cout << omar.info() << "\n";
+std::cout << "team: " << omar.teamSize << "\n";
+
+=== inheritance#4 php
+class Employee {
+    public function __construct(public string $name, public int $salary) {}
+
+    public function info(): string { return "{$this->name} earns {$this->salary} EGP"; }
+}
+
+class Manager extends Employee {
+    public int $teamSize;
+
+    public function __construct(string $name, int $salary, int $teamSize) {
+        parent::__construct($name, $salary);
+        $this->teamSize = $teamSize;
+    }
+
+    // >>> اكتب info(): نص الأب وبعده " and leads" وعدد الفريق
+    public function info(): string { return parent::info() . " and leads " . $this->teamSize; }
+    // <<<
+}
+@@
+$mona = new Employee("Mona", 8000);
+$omar = new Manager("Omar", 15000, 4);
+echo $mona->info(), PHP_EOL;
+echo $omar->info(), PHP_EOL;
+
+=== inheritance#4 python
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def info(self):
+        return f"{self.name} earns {self.salary} EGP"
+
+
+class Manager(Employee):
+    def __init__(self, name, salary, team_size):
+        super().__init__(name, salary)
+        self.team_size = team_size
+
+    # >>> اكتب info(): نص الأب وبعده " and leads" وعدد الفريق
+    def info(self):
+        return super().info() + f" and leads {self.team_size}"
+    # <<<
+@@
+mona = Employee("Mona", 8000)
+omar = Manager("Omar", 15000, 4)
+print(mona.info())
+print(omar.info())
+
+=== inheritance#4 js
+class Employee {
+  constructor(name, salary) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info() { return `${this.name} earns ${this.salary} EGP`; }
+}
+
+class Manager extends Employee {
+  constructor(name, salary, teamSize) {
+    super(name, salary);
+    this.teamSize = teamSize;
+  }
+
+  // >>> اكتب info(): نص الأب وبعده " and leads" وعدد الفريق
+  info() { return `${super.info()} and leads ${this.teamSize}`; }
+  // <<<
+}
+@@
+const mona = new Employee("Mona", 8000);
+const omar = new Manager("Omar", 15000, 4);
+console.log(mona.info());
+console.log(omar.info());
+
+=== inheritance#4 ts
+class Employee {
+  name: string;
+  salary: number;
+
+  constructor(name: string, salary: number) {
+    this.name = name;
+    this.salary = salary;
+  }
+
+  info(): string { return `${this.name} earns ${this.salary} EGP`; }
+}
+
+class Manager extends Employee {
+  teamSize: number;
+
+  constructor(name: string, salary: number, teamSize: number) {
+    super(name, salary);
+    this.teamSize = teamSize;
+  }
+
+  // >>> اكتب info(): نص الأب وبعده " and leads" وعدد الفريق
+  info(): string { return `${super.info()} and leads ${this.teamSize}`; }
+  // <<<
+}
+@@
+const mona = new Employee("Mona", 8000);
+const omar = new Manager("Omar", 15000, 4);
+console.log(mona.info());
+console.log(omar.info());
+
+=== inheritance#4 java
+class Employee {
+    String name;
+    int salary;
+
+    Employee(String name, int salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    String info() { return this.name + " earns " + this.salary + " EGP"; }
+}
+
+class Manager extends Employee {
+    int teamSize;
+
+    Manager(String name, int salary, int teamSize) {
+        super(name, salary);
+        this.teamSize = teamSize;
+    }
+
+    // >>> اكتب info(): نص الأب وبعده " and leads" وعدد الفريق
+    @Override String info() { return super.info() + " and leads " + this.teamSize; }
+    // <<<
+}
+@@
+Employee mona = new Employee("Mona", 8000);
+Manager omar = new Manager("Omar", 15000, 4);
+System.out.println(mona.info());
+System.out.println(omar.info());
+
+=== inheritance#4 cs
+class Employee
+{
+    public string Name;
+    public int Salary;
+
+    public Employee(string name, int salary)
+    {
+        this.Name = name;
+        this.Salary = salary;
+    }
+
+    public virtual string Info() { return this.Name + " earns " + this.Salary + " EGP"; }
+}
+
+class Manager : Employee
+{
+    public int TeamSize;
+
+    public Manager(string name, int salary, int teamSize) : base(name, salary)
+    {
+        this.TeamSize = teamSize;
+    }
+
+    // >>> اكتب info(): نص الأب وبعده " and leads" وعدد الفريق
+    public override string Info() { return base.Info() + " and leads " + this.TeamSize; }
+    // <<<
+}
+@@
+Employee mona = new Employee("Mona", 8000);
+Manager omar = new Manager("Omar", 15000, 4);
+Console.WriteLine(mona.Info());
+Console.WriteLine(omar.Info());
+
+=== inheritance#4 cpp
+class Employee {
+public:
+    std::string name;
+    int salary;
+
+    Employee(std::string name, int salary) : name(name), salary(salary) {}
+    virtual ~Employee() = default;
+
+    virtual std::string info() const { return this->name + " earns " + std::to_string(this->salary) + " EGP"; }
+};
+
+class Manager : public Employee {
+public:
+    int teamSize;
+
+    Manager(std::string name, int salary, int teamSize)
+        : Employee(name, salary), teamSize(teamSize) {}
+
+    // >>> اكتب info(): نص الأب وبعده " and leads" وعدد الفريق
+    std::string info() const override { return Employee::info() + " and leads " + std::to_string(this->teamSize); }
+    // <<<
+};
+@@
+Employee mona("Mona", 8000);
+Manager omar("Omar", 15000, 4);
+std::cout << mona.info() << "\n";
+std::cout << omar.info() << "\n";

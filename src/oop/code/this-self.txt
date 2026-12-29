@@ -1,0 +1,884 @@
+=== this-self php
+<?php
+class Counter {
+    public function __construct(public int $total) {}
+
+    public function add(int $n): Counter {
+        $this->total += $n;
+        return $this;  // بنرجّع الـ object نفسه
+    }
+}
+
+$a = new Counter(0);
+$b = new Counter(10);
+$a->add(2)->add(3);  // chaining
+$b->add(3);
+echo $a->total, PHP_EOL;
+echo $b->total, PHP_EOL;
+
+=== this-self python
+class Counter:
+    def __init__(self, total):
+        self.total = total
+
+    def add(self, n):
+        self.total += n
+        return self  # بنرجّع الـ object نفسه
+
+
+a = Counter(0)
+b = Counter(10)
+a.add(2).add(3)  # chaining
+b.add(3)
+print(a.total)
+print(b.total)
+
+=== this-self js
+class Counter {
+  constructor(total) {
+    this.total = total;
+  }
+
+  add(n) {
+    this.total += n;
+    return this;  // بنرجّع الـ object نفسه
+  }
+}
+
+const a = new Counter(0);
+const b = new Counter(10);
+a.add(2).add(3);  // chaining
+b.add(3);
+console.log(a.total);
+console.log(b.total);
+
+=== this-self ts
+class Counter {
+  total: number;
+
+  constructor(total: number) {
+    this.total = total;
+  }
+
+  add(n: number): Counter {
+    this.total += n;
+    return this;  // بنرجّع الـ object نفسه
+  }
+}
+
+const a = new Counter(0);
+const b = new Counter(10);
+a.add(2).add(3);  // chaining
+b.add(3);
+console.log(a.total);
+console.log(b.total);
+
+=== this-self java
+public class Main {
+    public static void main(String[] args) {
+        Counter a = new Counter(0);
+        Counter b = new Counter(10);
+        a.add(2).add(3);  // chaining
+        b.add(3);
+        System.out.println(a.total);
+        System.out.println(b.total);
+    }
+}
+
+class Counter {
+    int total;
+
+    Counter(int total) {
+        this.total = total;
+    }
+
+    Counter add(int n) {
+        this.total += n;
+        return this;  // بنرجّع الـ object نفسه
+    }
+}
+
+=== this-self cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Counter a = new Counter(0);
+        Counter b = new Counter(10);
+        a.Add(2).Add(3);  // chaining
+        b.Add(3);
+        Console.WriteLine(a.Total);
+        Console.WriteLine(b.Total);
+    }
+}
+
+class Counter
+{
+    public int Total;
+
+    public Counter(int total)
+    {
+        this.Total = total;
+    }
+
+    public Counter Add(int n)
+    {
+        this.Total += n;
+        return this;  // بنرجّع الـ object نفسه
+    }
+}
+
+=== this-self cpp
+#include <iostream>
+
+class Counter {
+public:
+    int total;
+
+    explicit Counter(int total) : total(total) {}
+
+    Counter& add(int n) {
+        this->total += n;
+        return *this;  // بنرجّع الـ object نفسه
+    }
+};
+
+int main() {
+    Counter a(0);
+    Counter b(10);
+    a.add(2).add(3);  // chaining
+    b.add(3);
+    std::cout << a.total << "\n";
+    std::cout << b.total << "\n";
+}
+
+=== this-self~ch php
+<?php
+class Counter {
+    public function __construct(public int $total) {}
+
+    public function add(int $n): Counter {
+        $this->total += $n;
+        return $this;
+    }
+
+    // >>> اكتب reset(): بترجّع total لصفر، وبترجّع الـ object نفسه
+    public function reset(): Counter {
+        $this->total = 0;
+        return $this;
+    }
+    // <<<
+}
+
+$counter = new Counter(5);
+$counter->add(2)->reset()->add(3)->add(4);
+echo $counter->total, PHP_EOL;
+
+=== this-self~ch python
+class Counter:
+    def __init__(self, total):
+        self.total = total
+
+    def add(self, n):
+        self.total += n
+        return self
+
+    # >>> اكتب reset(): بترجّع total لصفر، وبترجّع الـ object نفسه
+    def reset(self):
+        self.total = 0
+        return self
+    # <<<
+
+
+counter = Counter(5)
+counter.add(2).reset().add(3).add(4)
+print(counter.total)
+
+=== this-self~ch js
+class Counter {
+  constructor(total) {
+    this.total = total;
+  }
+
+  add(n) {
+    this.total += n;
+    return this;
+  }
+
+  // >>> اكتب reset(): بترجّع total لصفر، وبترجّع الـ object نفسه
+  reset() {
+    this.total = 0;
+    return this;
+  }
+  // <<<
+}
+
+const counter = new Counter(5);
+counter.add(2).reset().add(3).add(4);
+console.log(counter.total);
+
+=== this-self~ch ts
+class Counter {
+  total: number;
+
+  constructor(total: number) {
+    this.total = total;
+  }
+
+  add(n: number): Counter {
+    this.total += n;
+    return this;
+  }
+
+  // >>> اكتب reset(): بترجّع total لصفر، وبترجّع الـ object نفسه
+  reset(): Counter {
+    this.total = 0;
+    return this;
+  }
+  // <<<
+}
+
+const counter = new Counter(5);
+counter.add(2).reset().add(3).add(4);
+console.log(counter.total);
+
+=== this-self~ch java
+public class Main {
+    public static void main(String[] args) {
+        Counter counter = new Counter(5);
+        counter.add(2).reset().add(3).add(4);
+        System.out.println(counter.total);
+    }
+}
+
+class Counter {
+    int total;
+
+    Counter(int total) {
+        this.total = total;
+    }
+
+    Counter add(int n) {
+        this.total += n;
+        return this;
+    }
+
+    // >>> اكتب reset(): بترجّع total لصفر، وبترجّع الـ object نفسه
+    Counter reset() {
+        this.total = 0;
+        return this;
+    }
+    // <<<
+}
+
+=== this-self~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Counter counter = new Counter(5);
+        counter.Add(2).Reset().Add(3).Add(4);
+        Console.WriteLine(counter.Total);
+    }
+}
+
+class Counter
+{
+    public int Total;
+
+    public Counter(int total)
+    {
+        this.Total = total;
+    }
+
+    public Counter Add(int n)
+    {
+        this.Total += n;
+        return this;
+    }
+
+    // >>> اكتب reset(): بترجّع total لصفر، وبترجّع الـ object نفسه
+    public Counter Reset()
+    {
+        this.Total = 0;
+        return this;
+    }
+    // <<<
+}
+
+=== this-self~ch cpp
+#include <iostream>
+
+class Counter {
+public:
+    int total;
+
+    explicit Counter(int total) : total(total) {}
+
+    Counter& add(int n) {
+        this->total += n;
+        return *this;
+    }
+
+    // >>> اكتب reset(): بترجّع total لصفر، وبترجّع الـ object نفسه
+    Counter& reset() {
+        this->total = 0;
+        return *this;
+    }
+    // <<<
+};
+
+int main() {
+    Counter counter(5);
+    counter.add(2).reset().add(3).add(4);
+    std::cout << counter.total << "\n";
+}
+
+=== this-self#0 php
+class Counter {
+    public int $total;
+
+    public function __construct() {
+        $this->total = 0;
+    }
+
+    public function add(int $n): void {
+        $total = $this->total + $n;
+        echo "total is {$total}", PHP_EOL;
+    }
+}
+@@
+$counter = new Counter();
+$counter->add(5);
+$counter->add(3);
+
+=== this-self#0 python
+class Counter:
+    def __init__(self):
+        self.total = 0
+
+    def add(self, n):
+        total = self.total + n
+        print("total is", total)
+@@
+counter = Counter()
+counter.add(5)
+counter.add(3)
+
+=== this-self#0 js
+class Counter {
+  constructor() {
+    this.total = 0;
+  }
+
+  add(n) {
+    const total = this.total + n;
+    console.log(`total is ${total}`);
+  }
+}
+@@
+const counter = new Counter();
+counter.add(5);
+counter.add(3);
+
+=== this-self#0 ts
+class Counter {
+  total: number;
+
+  constructor() {
+    this.total = 0;
+  }
+
+  add(n: number): void {
+    const total = this.total + n;
+    console.log(`total is ${total}`);
+  }
+}
+@@
+const counter = new Counter();
+counter.add(5);
+counter.add(3);
+
+=== this-self#0 java
+class Counter {
+    int total;
+
+    Counter() {
+        this.total = 0;
+    }
+
+    void add(int n) {
+        int total = this.total + n;
+        System.out.println("total is " + total);
+    }
+}
+@@
+Counter counter = new Counter();
+counter.add(5);
+counter.add(3);
+
+=== this-self#0 cs
+class Counter
+{
+    public int Total;
+
+    public Counter()
+    {
+        this.Total = 0;
+    }
+
+    public void Add(int n)
+    {
+        int total = this.Total + n;
+        Console.WriteLine("total is " + total);
+    }
+}
+@@
+Counter counter = new Counter();
+counter.Add(5);
+counter.Add(3);
+
+=== this-self#0 cpp
+class Counter {
+public:
+    int total;
+
+    Counter() : total(0) {}
+
+    void add(int n) const {
+        int total = this->total + n;
+        std::cout << "total is " << total << "\n";
+    }
+};
+@@
+Counter counter;
+counter.add(5);
+counter.add(3);
+
+=== this-self#1 php
+class Counter {
+    public int $total;
+
+    public function __construct() {
+        $this->total = 0;
+    }
+
+    public function add(int $n): void {
+        // >>> زوّد n على total بتاع الـ object اللي اتنده عليه
+        $this->total += $n;
+        // <<<
+    }
+}
+@@
+$a = new Counter();
+$b = new Counter();
+$a->add(5);
+$a->add(3);
+$b->add(1);
+echo $a->total, PHP_EOL;
+echo $b->total, PHP_EOL;
+
+=== this-self#1 python
+class Counter:
+    def __init__(self):
+        self.total = 0
+
+    def add(self, n):
+        # >>> زوّد n على total بتاع الـ object اللي اتنده عليه
+        self.total += n
+        # <<<
+@@
+a = Counter()
+b = Counter()
+a.add(5)
+a.add(3)
+b.add(1)
+print(a.total)
+print(b.total)
+
+=== this-self#1 js
+class Counter {
+  constructor() {
+    this.total = 0;
+  }
+
+  add(n) {
+    // >>> زوّد n على total بتاع الـ object اللي اتنده عليه
+    this.total += n;
+    // <<<
+  }
+}
+@@
+const a = new Counter();
+const b = new Counter();
+a.add(5);
+a.add(3);
+b.add(1);
+console.log(a.total);
+console.log(b.total);
+
+=== this-self#1 ts
+class Counter {
+  total: number;
+
+  constructor() {
+    this.total = 0;
+  }
+
+  add(n: number): void {
+    // >>> زوّد n على total بتاع الـ object اللي اتنده عليه
+    this.total += n;
+    // <<<
+  }
+}
+@@
+const a = new Counter();
+const b = new Counter();
+a.add(5);
+a.add(3);
+b.add(1);
+console.log(a.total);
+console.log(b.total);
+
+=== this-self#1 java
+class Counter {
+    int total;
+
+    Counter() {
+        this.total = 0;
+    }
+
+    void add(int n) {
+        // >>> زوّد n على total بتاع الـ object اللي اتنده عليه
+        this.total += n;
+        // <<<
+    }
+}
+@@
+Counter a = new Counter();
+Counter b = new Counter();
+a.add(5);
+a.add(3);
+b.add(1);
+System.out.println(a.total);
+System.out.println(b.total);
+
+=== this-self#1 cs
+class Counter
+{
+    public int Total;
+
+    public Counter()
+    {
+        this.Total = 0;
+    }
+
+    public void Add(int n)
+    {
+        // >>> زوّد n على total بتاع الـ object اللي اتنده عليه
+        this.Total += n;
+        // <<<
+    }
+}
+@@
+Counter a = new Counter();
+Counter b = new Counter();
+a.Add(5);
+a.Add(3);
+b.Add(1);
+Console.WriteLine(a.Total);
+Console.WriteLine(b.Total);
+
+=== this-self#1 cpp
+class Counter {
+public:
+    int total;
+
+    Counter() : total(0) {}
+
+    void add(int n) {
+        // >>> زوّد n على total بتاع الـ object اللي اتنده عليه
+        this->total += n;
+        // <<<
+    }
+};
+@@
+Counter a;
+Counter b;
+a.add(5);
+a.add(3);
+b.add(1);
+std::cout << a.total << "\n";
+std::cout << b.total << "\n";
+
+=== this-self#2 php
+class Counter {
+    public int $total;
+
+    public function __construct(int $total) {
+        // >>> خزّن الـ parameter في الخاصية اللي بنفس الاسم
+        $this->total = $total;
+        // <<<
+    }
+
+    public function add(int $n): void {
+        $this->total += $n;
+    }
+}
+@@
+$b = new Counter(10);
+echo $b->total, PHP_EOL;
+$b->add(3);
+echo $b->total, PHP_EOL;
+
+=== this-self#2 python
+class Counter:
+    def __init__(self, total):
+        # >>> خزّن الـ parameter في الخاصية اللي بنفس الاسم
+        self.total = total
+        # <<<
+
+    def add(self, n):
+        self.total += n
+@@
+b = Counter(10)
+print(b.total)
+b.add(3)
+print(b.total)
+
+=== this-self#2 js
+class Counter {
+  constructor(total) {
+    // >>> خزّن الـ parameter في الخاصية اللي بنفس الاسم
+    this.total = total;
+    // <<<
+  }
+
+  add(n) {
+    this.total += n;
+  }
+}
+@@
+const b = new Counter(10);
+console.log(b.total);
+b.add(3);
+console.log(b.total);
+
+=== this-self#2 ts
+class Counter {
+  total: number;
+
+  constructor(total: number) {
+    // >>> خزّن الـ parameter في الخاصية اللي بنفس الاسم
+    this.total = total;
+    // <<<
+  }
+
+  add(n: number): void {
+    this.total += n;
+  }
+}
+@@
+const b = new Counter(10);
+console.log(b.total);
+b.add(3);
+console.log(b.total);
+
+=== this-self#2 java
+class Counter {
+    int total;
+
+    Counter(int total) {
+        // >>> خزّن الـ parameter في الخاصية اللي بنفس الاسم
+        this.total = total;
+        // <<<
+    }
+
+    void add(int n) {
+        this.total += n;
+    }
+}
+@@
+Counter b = new Counter(10);
+System.out.println(b.total);
+b.add(3);
+System.out.println(b.total);
+
+=== this-self#2 cs
+class Counter
+{
+    public int Total;
+
+    public Counter(int total)
+    {
+        // >>> خزّن الـ parameter في الخاصية اللي بنفس الاسم
+        this.Total = total;
+        // <<<
+    }
+
+    public void Add(int n)
+    {
+        this.Total += n;
+    }
+}
+@@
+Counter b = new Counter(10);
+Console.WriteLine(b.Total);
+b.Add(3);
+Console.WriteLine(b.Total);
+
+=== this-self#2 cpp
+class Counter {
+public:
+    int total;
+
+    explicit Counter(int total) {
+        // >>> خزّن الـ parameter في الخاصية اللي بنفس الاسم
+        this->total = total;
+        // <<<
+    }
+
+    void add(int n) {
+        this->total += n;
+    }
+};
+@@
+Counter b(10);
+std::cout << b.total << "\n";
+b.add(3);
+std::cout << b.total << "\n";
+
+=== this-self#3 php
+class Counter {
+    public function __construct(public int $total) {}
+
+    // >>> اكتب add(n): بتزوّد total وبترجّع الـ object نفسه
+    public function add(int $n): Counter {
+        $this->total += $n;
+        return $this;
+    }
+    // <<<
+}
+@@
+$a = new Counter(0);
+$a->add(2)->add(3);
+echo $a->total, PHP_EOL;
+
+=== this-self#3 python
+class Counter:
+    def __init__(self, total):
+        self.total = total
+
+    # >>> اكتب add(n): بتزوّد total وبترجّع الـ object نفسه
+    def add(self, n):
+        self.total += n
+        return self
+    # <<<
+@@
+a = Counter(0)
+a.add(2).add(3)
+print(a.total)
+
+=== this-self#3 js
+class Counter {
+  constructor(total) {
+    this.total = total;
+  }
+
+  // >>> اكتب add(n): بتزوّد total وبترجّع الـ object نفسه
+  add(n) {
+    this.total += n;
+    return this;
+  }
+  // <<<
+}
+@@
+const a = new Counter(0);
+a.add(2).add(3);
+console.log(a.total);
+
+=== this-self#3 ts
+class Counter {
+  total: number;
+
+  constructor(total: number) {
+    this.total = total;
+  }
+
+  // >>> اكتب add(n): بتزوّد total وبترجّع الـ object نفسه
+  add(n: number): Counter {
+    this.total += n;
+    return this;
+  }
+  // <<<
+}
+@@
+const a = new Counter(0);
+a.add(2).add(3);
+console.log(a.total);
+
+=== this-self#3 java
+class Counter {
+    int total;
+
+    Counter(int total) {
+        this.total = total;
+    }
+
+    // >>> اكتب add(n): بتزوّد total وبترجّع الـ object نفسه
+    Counter add(int n) {
+        this.total += n;
+        return this;
+    }
+    // <<<
+}
+@@
+Counter a = new Counter(0);
+a.add(2).add(3);
+System.out.println(a.total);
+
+=== this-self#3 cs
+class Counter
+{
+    public int Total;
+
+    public Counter(int total)
+    {
+        this.Total = total;
+    }
+
+    // >>> اكتب add(n): بتزوّد total وبترجّع الـ object نفسه
+    public Counter Add(int n)
+    {
+        this.Total += n;
+        return this;
+    }
+    // <<<
+}
+@@
+Counter a = new Counter(0);
+a.Add(2).Add(3);
+Console.WriteLine(a.Total);
+
+=== this-self#3 cpp
+class Counter {
+public:
+    int total;
+
+    explicit Counter(int total) : total(total) {}
+
+    // >>> اكتب add(n): بتزوّد total وبترجّع الـ object نفسه
+    Counter& add(int n) {
+        this->total += n;
+        return *this;
+    }
+    // <<<
+};
+@@
+Counter a(0);
+a.add(2).add(3);
+std::cout << a.total << "\n";

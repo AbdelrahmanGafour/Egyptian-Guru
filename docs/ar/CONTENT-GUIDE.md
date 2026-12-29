@@ -184,18 +184,23 @@ proxy = pair | shield | user,globe
 
 ## كتابة درس OOP
 
-> كورس الـ OOP مش معروض في الموقع دلوقتي لحد ما نعيد ترتيبه. المحتوى لسه في الريبو، ولو عايز تضمّه للـ build خلّي `PUBLISH_OOP = True` في `src/build.py`.
+المتعلم بيختار لغة واحدة ومبيشوفش غيرها، فاكتب نص الدرس للـ 7 لغات:
+
+- `[[python: نص | java,cs: نص | *: نص]]` بيسيب الجزء بتاع لغة المتعلم (`*` يعني الباقي، والسطر اللي يطلع فاضي بيتشال). متذكرش اسم لغة تانية أبدًا.
+- اكتب الأسماء جوه `code` زي نسخة JavaScript (`car.speed` و`this.name` و`describe()`)، وهي بتتحول لكل لغة (`$car->speed` و`self.name` و`Describe()`).
+- مثال واحد في الدرس بيكبر من المشكلة لحد التحدي. النموذج هو `classes-objects`. كود `slug#0`: برنامج قصير لسه فيه المشكلة، بيظهر في أول شاشة وبيطبع ناتج مفاجئ، و`## after` هو الكلام اللي بيظهر بعد ما المتعلم يكشف الـ output.
+- بعد أي تغيير في الكود شغّل `python src/oop/run_examples.py <slug>` و`python src/oop/make_traces.py` و`python src/check_oop.py`. و`python src/oop/trace_coverage.py --why` بيقولك أنهي أمثلة ملهاش عرض سطر سطر في لغة معينة.
 
 الدروس في `src/oop/content/<family>.txt` (اسم الملف مش مهم: مجموعة الدرس هي `family` في الـ header: `classes` و`encap` و`inherit` و`abstract` و`relations` و`solid`، وترتيب الكورس هو `SEQ` في `src/course_oop.py`)، كل درس block بالشكل `@ slug | العنوان بالإنجليزي | العنوان بالعربي | family | level`، وفيه نفس أقسام درس الـ pattern ومعاها `challenge` (المطلوب بالعربي) و`hint` (3 أسطر بتظهر واحد واحد).
 
-الكود في `src/oop/code/*.txt` على شكل blocks `=== slug lang` للـ 7 لغات (`php python js ts java cs cpp`)، ومعاهم `=== slug~ch lang` للتحدي. علّم الجزء اللي الطالب بيكتبه بـ `// >>> المطلوب` و `// <<<` (أو `# >>>` في Python). القواعد: كل اللغات لازم تطبع نفس النص بالظبط (اطبع الـ boolean ككلمة زي `yes`/`no` واستخدم أرقام صحيحة)؛ الـ C# يفضل C# 7.3 (`class Program { static void Main() }` الكلاسيكي)؛ أول class في Java هو `public class Main`؛ الـ C++ بـ C++17 ولازم يتكمبل من غير warnings؛ والـ TypeScript لازم يشتغل في Node بوضع strip-only (من غير enums ولا parameter properties).
+الكود في `src/oop/code/<slug>.txt`، ملف لكل درس، على شكل blocks `=== slug lang` للـ 7 لغات (`php python js ts java cs cpp`)، ومعاهم `=== slug~ch lang` للتحدي. علّم الجزء اللي الطالب بيكتبه بـ `// >>> المطلوب` و `// <<<` (أو `# >>>` في Python). القواعد: كل اللغات لازم تطبع نفس النص بالظبط (اطبع الـ boolean ككلمة زي `yes`/`no` واستخدم أرقام صحيحة)؛ الـ C# يفضل C# 7.3 (`class Program { static void Main() }` الكلاسيكي)؛ أول class في Java هو `public class Main`؛ الـ C++ بـ C++17 ولازم يتكمبل من غير warnings؛ والـ TypeScript لازم يشتغل في Node بوضع strip-only (من غير enums ولا parameter properties).
 
 ### الدرس خطوة خطوة (كل درس محتاج 3 خطوات أو أكتر)
 
 كل درس فيه قسم «الدرس خطوة خطوة»: خطوات صغيرة، كل خطوة فيها شرح قصير، ونفس الكود بالـ 7 لغات مع ناتجه الحقيقي، وتمرين «كمّل الناقص» بيتصحح أوتوماتيك.
 
 - **النص** في `src/oop/content/guide_*.txt`: `@ slug`، وبعدها `# عنوان الخطوة` لكل خطوة، وأسطر `- ` (فكرة في كل سطر)، و`? التمرين` (سطر واحد)، و`! تلميح 1 | تلميح 2 | تلميح 3`.
-- **الكود** في `src/oop/code/guide_*.txt` على شكل blocks `=== slug#1 lang` (الأرقام `#1` و`#2`... بتطابق الخطوات). اكتب التعريفات الأول، وبعدها سطر `@@`، وبعدها أوامر الـ `main`. الـ runner بيضيف الـ boilerplate (`<?php` و`import java.util.*;` و`public class Main` و`using System;` و`#include <iostream>` و`int main()`) وبيطلّع أسطر `import`/`using`/`#include` بتوعك لفوق. حط علامات `>>>`/`<<<` حوالين التمرين: الطالب بياخد starter فيه `TODO` مكانه.
+- **الكود** في ملف الدرس نفسه `src/oop/code/<slug>.txt` على شكل blocks `=== slug#1 lang` (الأرقام `#1` و`#2`... بتطابق الخطوات). اكتب التعريفات الأول، وبعدها سطر `@@`، وبعدها أوامر الـ `main`. في Java و C# الدوال اللي برا أي class بتتكتب بعد `@@` تانية، وبتتحط جوه الـ class الرئيسي. الـ runner بيضيف الـ boilerplate (`<?php` و`import java.util.*;` و`public class Main` و`using System;` و`#include <iostream>` و`int main()`) وبيطلّع أسطر `import`/`using`/`#include` بتوعك لفوق. حط علامات `>>>`/`<<<` حوالين التمرين: الطالب بياخد starter فيه `TODO` مكانه.
 - خلّي الـ starter يفشل: لو شلت كود التمرين لازم الناتج يتغيّر (فحص المتصفح بيتأكد إن الحل بينجح والـ starter لأ).
 - ماتستخدمش كلمات محجوزة كأسماء (`print` عادي كاسم method، لكن `double` أو `Fn` في PHP لأ)، وخلّي الناتج واحد في الـ 7 لغات.
 

@@ -105,7 +105,7 @@ def parse_quiz(path):
     return quiz
 
 
-def quiz_block(course, slug, items):
+def quiz_block(course, slug, items, fmt=inline):
     if not items:
         return ""
     rnd = random.Random(f"{course}/{slug}")
@@ -114,9 +114,9 @@ def quiz_block(course, slug, items):
         opts = [(it["right"], True)] + [(w, False) for w in it["wrong"]]
         rnd.shuffle(opts)
         # never leave the right answer in the same slot for every question
-        buttons = "".join(f'<button type="button" class="opt" data-ok="{int(ok)}">{inline(t)}</button>' for t, ok in opts)
-        out.append(f'<li class="qn"><p class="q">{inline(it["q"])}</p><div class="opts">{buttons}</div>'
-                   f'<p class="why" hidden>{inline(it["why"])}</p></li>')
+        buttons = "".join(f'<button type="button" class="opt" data-ok="{int(ok)}">{fmt(t)}</button>' for t, ok in opts)
+        out.append(f'<li class="qn"><p class="q">{fmt(it["q"])}</p><div class="opts">{buttons}</div>'
+                   f'<p class="why" hidden>{fmt(it["why"])}</p></li>')
     return (f'<section id="quiz" class="quiz" data-id="{course}/{slug}"><h2>اختبر نفسك</h2>'
             f'<p class="hint2">{len(items)} أسئلة سريعة. اختار إجابة وهتعرف الصح فورًا.</p><ol>{"".join(out)}</ol>'
             f'<p class="score" role="status" aria-live="polite" hidden></p>'

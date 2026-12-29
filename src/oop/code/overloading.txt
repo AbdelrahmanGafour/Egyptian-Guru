@@ -1,0 +1,785 @@
+=== overloading php
+<?php
+class Calc {
+    // دالة واحدة بتفحص اللي وصلها
+    public function add(int|string $a, int|string $b, int $c = 0): int|string {
+        if (is_string($a)) {
+            return $a . $b;
+        }
+        return $a + $b + $c;
+    }
+}
+
+$calc = new Calc();
+echo $calc->add(1, 2), PHP_EOL;
+echo $calc->add(1, 2, 3), PHP_EOL;
+echo $calc->add("a", "b"), PHP_EOL;
+
+=== overloading python
+class Calc:
+    # دالة واحدة بتفحص اللي وصلها
+    def add(self, a, b, c=0):
+        if isinstance(a, str):
+            return a + b
+        return a + b + c
+
+
+calc = Calc()
+print(calc.add(1, 2))
+print(calc.add(1, 2, 3))
+print(calc.add("a", "b"))
+
+=== overloading js
+class Calc {
+  // دالة واحدة بتفحص اللي وصلها
+  add(a, b, c = 0) {
+    if (typeof a === "string") {
+      return a + b;
+    }
+    return a + b + c;
+  }
+}
+
+const calc = new Calc();
+console.log(calc.add(1, 2));
+console.log(calc.add(1, 2, 3));
+console.log(calc.add("a", "b"));
+
+=== overloading ts
+class Calc {
+  // دالة واحدة بتفحص اللي وصلها
+  add(a: number | string, b: number | string, c: number = 0): number | string {
+    if (typeof a === "string") {
+      return `${a}${b}`;
+    }
+    return a + Number(b) + c;
+  }
+}
+
+const calc = new Calc();
+console.log(calc.add(1, 2));
+console.log(calc.add(1, 2, 3));
+console.log(calc.add("a", "b"));
+
+=== overloading java
+public class Main {
+    public static void main(String[] args) {
+        Calc calc = new Calc();
+        System.out.println(calc.add(1, 2));
+        System.out.println(calc.add(1, 2, 3));
+        System.out.println(calc.add("a", "b"));
+    }
+}
+
+class Calc {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    String add(String a, String b) {
+        return a + b;
+    }
+}
+
+=== overloading cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Calc calc = new Calc();
+        Console.WriteLine(calc.Add(1, 2));
+        Console.WriteLine(calc.Add(1, 2, 3));
+        Console.WriteLine(calc.Add("a", "b"));
+    }
+}
+
+class Calc
+{
+    public int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    public int Add(int a, int b, int c)
+    {
+        return a + b + c;
+    }
+
+    public string Add(string a, string b)
+    {
+        return a + b;
+    }
+}
+
+=== overloading cpp
+#include <iostream>
+#include <string>
+
+class Calc {
+public:
+    int add(int a, int b) const {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) const {
+        return a + b + c;
+    }
+
+    std::string add(const std::string& a, const std::string& b) const {
+        return a + b;
+    }
+};
+
+int main() {
+    Calc calc;
+    std::cout << calc.add(1, 2) << "\n";
+    std::cout << calc.add(1, 2, 3) << "\n";
+    std::cout << calc.add("a", "b") << "\n";
+}
+
+=== overloading~ch php
+<?php
+class Calc {
+    public function add(int|string $a, int|string $b): int|string {
+        // >>> لو a نص و b رقم، رجّع النص متكرر بعدد الرقم
+        if (is_string($a) && is_int($b)) {
+            return str_repeat($a, $b);
+        }
+        // <<<
+        if (is_string($a)) {
+            return $a . $b;
+        }
+        return $a + $b;
+    }
+}
+
+$calc = new Calc();
+echo $calc->add(1, 2), PHP_EOL;
+echo $calc->add("ha", "!"), PHP_EOL;
+echo $calc->add("ha", 3), PHP_EOL;
+
+=== overloading~ch python
+class Calc:
+    def add(self, a, b):
+        # >>> لو a نص و b رقم، رجّع النص متكرر بعدد الرقم
+        if isinstance(a, str) and isinstance(b, int):
+            return a * b
+        # <<<
+        return a + b
+
+
+calc = Calc()
+print(calc.add(1, 2))
+print(calc.add("ha", "!"))
+print(calc.add("ha", 3))
+
+=== overloading~ch js
+class Calc {
+  add(a, b) {
+    // >>> لو a نص و b رقم، رجّع النص متكرر بعدد الرقم
+    if (typeof a === "string" && typeof b === "number") {
+      return a.repeat(b);
+    }
+    // <<<
+    return a + b;
+  }
+}
+
+const calc = new Calc();
+console.log(calc.add(1, 2));
+console.log(calc.add("ha", "!"));
+console.log(calc.add("ha", 3));
+
+=== overloading~ch ts
+class Calc {
+  add(a: number | string, b: number | string): number | string {
+    // >>> لو a نص و b رقم، رجّع النص متكرر بعدد الرقم
+    if (typeof a === "string" && typeof b === "number") {
+      return a.repeat(b);
+    }
+    // <<<
+    if (typeof a === "string") {
+      return `${a}${b}`;
+    }
+    return a + Number(b);
+  }
+}
+
+const calc = new Calc();
+console.log(calc.add(1, 2));
+console.log(calc.add("ha", "!"));
+console.log(calc.add("ha", 3));
+
+=== overloading~ch java
+public class Main {
+    public static void main(String[] args) {
+        Calc calc = new Calc();
+        System.out.println(calc.add(1, 2));
+        System.out.println(calc.add("ha", "!"));
+        System.out.println(calc.add("ha", 3));
+    }
+}
+
+class Calc {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    String add(String a, String b) {
+        return a + b;
+    }
+
+    // >>> زوّد نسخة بتاخد نص ورقم، وبتكرر النص بعدد الرقم
+    String add(String text, int times) {
+        String result = "";
+        for (int i = 0; i < times; i++) {
+            result += text;
+        }
+        return result;
+    }
+    // <<<
+}
+
+=== overloading~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Calc calc = new Calc();
+        Console.WriteLine(calc.Add(1, 2));
+        Console.WriteLine(calc.Add("ha", "!"));
+        Console.WriteLine(calc.Add("ha", 3));
+    }
+}
+
+class Calc
+{
+    public int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    public string Add(string a, string b)
+    {
+        return a + b;
+    }
+
+    // >>> زوّد نسخة بتاخد نص ورقم، وبتكرر النص بعدد الرقم
+    public string Add(string text, int times)
+    {
+        string result = "";
+        for (int i = 0; i < times; i++)
+        {
+            result += text;
+        }
+        return result;
+    }
+    // <<<
+}
+
+=== overloading~ch cpp
+#include <iostream>
+#include <string>
+
+class Calc {
+public:
+    int add(int a, int b) const {
+        return a + b;
+    }
+
+    std::string add(const std::string& a, const std::string& b) const {
+        return a + b;
+    }
+
+    // >>> زوّد نسخة بتاخد نص ورقم، وبتكرر النص بعدد الرقم
+    std::string add(const std::string& text, int times) const {
+        std::string result;
+        for (int i = 0; i < times; i++) {
+            result += text;
+        }
+        return result;
+    }
+    // <<<
+};
+
+int main() {
+    Calc calc;
+    std::cout << calc.add(1, 2) << "\n";
+    std::cout << calc.add("ha", "!") << "\n";
+    std::cout << calc.add("ha", 3) << "\n";
+}
+
+=== overloading#0 php
+class Calc {
+    public function addTwo(int $a, int $b): int {
+        return $a + $b;
+    }
+
+    public function addThree(int $a, int $b, int $c): int {
+        return $a + $b + $c;
+    }
+
+    public function addText(string $a, string $b): string {
+        return $a . $b;
+    }
+}
+@@
+$calc = new Calc();
+echo $calc->addTwo(5, 3), PHP_EOL;
+echo $calc->addThree(5, 3, 2), PHP_EOL;
+echo $calc->addText("5", "3"), PHP_EOL;
+
+=== overloading#0 python
+class Calc:
+    def add_two(self, a, b):
+        return a + b
+
+    def add_three(self, a, b, c):
+        return a + b + c
+
+    def add_text(self, a, b):
+        return a + b
+@@
+calc = Calc()
+print(calc.add_two(5, 3))
+print(calc.add_three(5, 3, 2))
+print(calc.add_text("5", "3"))
+
+=== overloading#0 js
+class Calc {
+  addTwo(a, b) {
+    return a + b;
+  }
+
+  addThree(a, b, c) {
+    return a + b + c;
+  }
+
+  addText(a, b) {
+    return a + b;
+  }
+}
+@@
+const calc = new Calc();
+console.log(calc.addTwo(5, 3));
+console.log(calc.addThree(5, 3, 2));
+console.log(calc.addText("5", "3"));
+
+=== overloading#0 ts
+class Calc {
+  addTwo(a: number, b: number): number {
+    return a + b;
+  }
+
+  addThree(a: number, b: number, c: number): number {
+    return a + b + c;
+  }
+
+  addText(a: string, b: string): string {
+    return a + b;
+  }
+}
+@@
+const calc = new Calc();
+console.log(calc.addTwo(5, 3));
+console.log(calc.addThree(5, 3, 2));
+console.log(calc.addText("5", "3"));
+
+=== overloading#0 java
+class Calc {
+    int addTwo(int a, int b) {
+        return a + b;
+    }
+
+    int addThree(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    String addText(String a, String b) {
+        return a + b;
+    }
+}
+@@
+Calc calc = new Calc();
+System.out.println(calc.addTwo(5, 3));
+System.out.println(calc.addThree(5, 3, 2));
+System.out.println(calc.addText("5", "3"));
+
+=== overloading#0 cs
+class Calc
+{
+    public int AddTwo(int a, int b)
+    {
+        return a + b;
+    }
+
+    public int AddThree(int a, int b, int c)
+    {
+        return a + b + c;
+    }
+
+    public string AddText(string a, string b)
+    {
+        return a + b;
+    }
+}
+@@
+Calc calc = new Calc();
+Console.WriteLine(calc.AddTwo(5, 3));
+Console.WriteLine(calc.AddThree(5, 3, 2));
+Console.WriteLine(calc.AddText("5", "3"));
+
+=== overloading#0 cpp
+class Calc {
+public:
+    int addTwo(int a, int b) const {
+        return a + b;
+    }
+
+    int addThree(int a, int b, int c) const {
+        return a + b + c;
+    }
+
+    std::string addText(const std::string& a, const std::string& b) const {
+        return a + b;
+    }
+};
+@@
+Calc calc;
+std::cout << calc.addTwo(5, 3) << "\n";
+std::cout << calc.addThree(5, 3, 2) << "\n";
+std::cout << calc.addText("5", "3") << "\n";
+
+=== overloading#1 php
+class Calc {
+    // >>> خلّي add تجمع رقمين أو تلاتة
+    public function add(int $a, int $b, int $c = 0): int {
+        return $a + $b + $c;
+    }
+    // <<<
+}
+@@
+$calc = new Calc();
+echo $calc->add(1, 2), PHP_EOL;
+echo $calc->add(1, 2, 3), PHP_EOL;
+
+=== overloading#1 python
+class Calc:
+    # >>> خلّي add تجمع رقمين أو تلاتة
+    def add(self, a, b, c=0):
+        return a + b + c
+    # <<<
+@@
+calc = Calc()
+print(calc.add(1, 2))
+print(calc.add(1, 2, 3))
+
+=== overloading#1 js
+class Calc {
+  // >>> خلّي add تجمع رقمين أو تلاتة
+  add(a, b, c = 0) {
+    return a + b + c;
+  }
+  // <<<
+}
+@@
+const calc = new Calc();
+console.log(calc.add(1, 2));
+console.log(calc.add(1, 2, 3));
+
+=== overloading#1 ts
+class Calc {
+  // >>> خلّي add تجمع رقمين أو تلاتة
+  add(a: number, b: number, c: number = 0): number {
+    return a + b + c;
+  }
+  // <<<
+}
+@@
+const calc = new Calc();
+console.log(calc.add(1, 2));
+console.log(calc.add(1, 2, 3));
+
+=== overloading#1 java
+class Calc {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    // >>> زوّد نسخة من add بتجمع 3 أرقام
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+    // <<<
+}
+@@
+Calc calc = new Calc();
+System.out.println(calc.add(1, 2));
+System.out.println(calc.add(1, 2, 3));
+
+=== overloading#1 cs
+class Calc
+{
+    public int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    // >>> زوّد نسخة من add بتجمع 3 أرقام
+    public int Add(int a, int b, int c)
+    {
+        return a + b + c;
+    }
+    // <<<
+}
+@@
+Calc calc = new Calc();
+Console.WriteLine(calc.Add(1, 2));
+Console.WriteLine(calc.Add(1, 2, 3));
+
+=== overloading#1 cpp
+class Calc {
+public:
+    int add(int a, int b) const {
+        return a + b;
+    }
+
+    // >>> زوّد نسخة من add بتجمع 3 أرقام
+    int add(int a, int b, int c) const {
+        return a + b + c;
+    }
+    // <<<
+};
+@@
+Calc calc;
+std::cout << calc.add(1, 2) << "\n";
+std::cout << calc.add(1, 2, 3) << "\n";
+
+=== overloading#2 php
+class Calc {
+    public function add(int|string $a, int|string $b, int $c = 0): int|string {
+        // >>> لو a نص، رجّع النصين ملزوقين
+        if (is_string($a)) {
+            return $a . $b;
+        }
+        // <<<
+        return $a + $b + $c;
+    }
+}
+@@
+$calc = new Calc();
+echo $calc->add(1, 2), PHP_EOL;
+echo $calc->add("a", "b"), PHP_EOL;
+
+=== overloading#2 python
+class Calc:
+    def add(self, a, b, c=0):
+        # >>> لو a نص، رجّع النصين ملزوقين
+        if isinstance(a, str):
+            return a + b
+        # <<<
+        return a + b + c
+@@
+calc = Calc()
+print(calc.add(1, 2))
+print(calc.add("a", "b"))
+
+=== overloading#2 js
+class Calc {
+  add(a, b, c = 0) {
+    // >>> لو a نص، رجّع النصين ملزوقين
+    if (typeof a === "string") {
+      return a + b;
+    }
+    // <<<
+    return a + b + c;
+  }
+}
+@@
+const calc = new Calc();
+console.log(calc.add(1, 2));
+console.log(calc.add("a", "b"));
+
+=== overloading#2 ts
+class Calc {
+  add(a: number | string, b: number | string, c: number = 0): number | string {
+    // >>> لو a نص، رجّع النصين ملزوقين
+    if (typeof a === "string") {
+      return `${a}${b}`;
+    }
+    // <<<
+    return a + Number(b) + c;
+  }
+}
+@@
+const calc = new Calc();
+console.log(calc.add(1, 2));
+console.log(calc.add("a", "b"));
+
+=== overloading#2 java
+class Calc {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    // >>> زوّد نسخة من add بتاخد نصين وتلزقهم
+    String add(String a, String b) {
+        return a + b;
+    }
+    // <<<
+}
+@@
+Calc calc = new Calc();
+System.out.println(calc.add(1, 2));
+System.out.println(calc.add("a", "b"));
+
+=== overloading#2 cs
+class Calc
+{
+    public int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    // >>> زوّد نسخة من add بتاخد نصين وتلزقهم
+    public string Add(string a, string b)
+    {
+        return a + b;
+    }
+    // <<<
+}
+@@
+Calc calc = new Calc();
+Console.WriteLine(calc.Add(1, 2));
+Console.WriteLine(calc.Add("a", "b"));
+
+=== overloading#2 cpp
+class Calc {
+public:
+    int add(int a, int b) const {
+        return a + b;
+    }
+
+    // >>> زوّد نسخة من add بتاخد نصين وتلزقهم
+    std::string add(const std::string& a, const std::string& b) const {
+        return a + b;
+    }
+    // <<<
+};
+@@
+Calc calc;
+std::cout << calc.add(1, 2) << "\n";
+std::cout << calc.add("a", "b") << "\n";
+
+=== overloading#3 php
+class Calc {
+    // >>> خلّي b اختياري، ولو محدش بعته يبقى 1
+    public function add(int $a, int $b = 1): int {
+        return $a + $b;
+    }
+    // <<<
+}
+@@
+$calc = new Calc();
+echo $calc->add(5, 3), PHP_EOL;
+echo $calc->add(5), PHP_EOL;
+
+=== overloading#3 python
+class Calc:
+    # >>> خلّي b اختياري، ولو محدش بعته يبقى 1
+    def add(self, a, b=1):
+        return a + b
+    # <<<
+@@
+calc = Calc()
+print(calc.add(5, 3))
+print(calc.add(5))
+
+=== overloading#3 js
+class Calc {
+  // >>> خلّي b اختياري، ولو محدش بعته يبقى 1
+  add(a, b = 1) {
+    return a + b;
+  }
+  // <<<
+}
+@@
+const calc = new Calc();
+console.log(calc.add(5, 3));
+console.log(calc.add(5));
+
+=== overloading#3 ts
+class Calc {
+  // >>> خلّي b اختياري، ولو محدش بعته يبقى 1
+  add(a: number, b: number = 1): number {
+    return a + b;
+  }
+  // <<<
+}
+@@
+const calc = new Calc();
+console.log(calc.add(5, 3));
+console.log(calc.add(5));
+
+=== overloading#3 java
+class Calc {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    // >>> زوّد نسخة من add بتاخد رقم واحد وتزوّد عليه 1
+    int add(int a) {
+        return this.add(a, 1);
+    }
+    // <<<
+}
+@@
+Calc calc = new Calc();
+System.out.println(calc.add(5, 3));
+System.out.println(calc.add(5));
+
+=== overloading#3 cs
+class Calc
+{
+    public int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    // >>> زوّد نسخة من add بتاخد رقم واحد وتزوّد عليه 1
+    public int Add(int a)
+    {
+        return this.Add(a, 1);
+    }
+    // <<<
+}
+@@
+Calc calc = new Calc();
+Console.WriteLine(calc.Add(5, 3));
+Console.WriteLine(calc.Add(5));
+
+=== overloading#3 cpp
+class Calc {
+public:
+    int add(int a, int b) const {
+        return a + b;
+    }
+
+    // >>> زوّد نسخة من add بتاخد رقم واحد وتزوّد عليه 1
+    int add(int a) const {
+        return this->add(a, 1);
+    }
+    // <<<
+};
+@@
+Calc calc;
+std::cout << calc.add(5, 3) << "\n";
+std::cout << calc.add(5) << "\n";

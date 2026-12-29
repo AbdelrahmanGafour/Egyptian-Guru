@@ -1,0 +1,1611 @@
+=== exceptions php
+<?php
+// بتحمل معلومات مفيدة عن المشكلة
+class InsufficientFunds extends Exception {
+    public function __construct(int $need, int $have) {
+        parent::__construct("need {$need} but only {$have}");
+    }
+}
+
+class BankAccount {
+    public function __construct(public int $balance) {}
+
+    public function withdraw(int $n): int {
+        if ($n > $this->balance) {
+            throw new InsufficientFunds($n, $this->balance);  // بنرمي بدل ما نرجّع -1
+        }
+        $this->balance -= $n;
+        return $this->balance;
+    }
+}
+
+$account = new BankAccount(1000);
+try {
+    $left = $account->withdraw(300);
+    echo "left: {$left}", PHP_EOL;
+    $left = $account->withdraw(1500);
+    echo "left: {$left}", PHP_EOL;
+} catch (InsufficientFunds $e) {
+    echo "error: {$e->getMessage()}", PHP_EOL;
+} finally {
+    echo "cleanup done", PHP_EOL;
+}
+
+=== exceptions python
+# بتحمل معلومات مفيدة عن المشكلة
+class InsufficientFunds(Exception):
+    def __init__(self, need, have):
+        super().__init__(f"need {need} but only {have}")
+
+
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def withdraw(self, n):
+        if n > self.balance:
+            raise InsufficientFunds(n, self.balance)  # بنرمي بدل ما نرجّع -1
+        self.balance -= n
+        return self.balance
+
+
+account = BankAccount(1000)
+try:
+    left = account.withdraw(300)
+    print("left:", left)
+    left = account.withdraw(1500)
+    print("left:", left)
+except InsufficientFunds as e:
+    print("error:", e)
+finally:
+    print("cleanup done")
+
+=== exceptions js
+// بتحمل معلومات مفيدة عن المشكلة
+class InsufficientFunds extends Error {
+  constructor(need, have) {
+    super(`need ${need} but only ${have}`);
+  }
+}
+
+class BankAccount {
+  constructor(balance) {
+    this.balance = balance;
+  }
+
+  withdraw(n) {
+    if (n > this.balance) {
+      throw new InsufficientFunds(n, this.balance);  // بنرمي بدل ما نرجّع -1
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+
+const account = new BankAccount(1000);
+try {
+  let left = account.withdraw(300);
+  console.log(`left: ${left}`);
+  left = account.withdraw(1500);
+  console.log(`left: ${left}`);
+} catch (e) {
+  console.log(`error: ${e.message}`);
+} finally {
+  console.log("cleanup done");
+}
+
+=== exceptions ts
+// بتحمل معلومات مفيدة عن المشكلة
+class InsufficientFunds extends Error {
+  constructor(need: number, have: number) {
+    super(`need ${need} but only ${have}`);
+  }
+}
+
+class BankAccount {
+  balance: number;
+
+  constructor(balance: number) {
+    this.balance = balance;
+  }
+
+  withdraw(n: number): number {
+    if (n > this.balance) {
+      throw new InsufficientFunds(n, this.balance);  // بنرمي بدل ما نرجّع -1
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+
+const account = new BankAccount(1000);
+try {
+  let left = account.withdraw(300);
+  console.log(`left: ${left}`);
+  left = account.withdraw(1500);
+  console.log(`left: ${left}`);
+} catch (e) {
+  console.log(`error: ${(e as Error).message}`);
+} finally {
+  console.log("cleanup done");
+}
+
+=== exceptions java
+public class Main {
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount(1000);
+        try {
+            int left = account.withdraw(300);
+            System.out.println("left: " + left);
+            left = account.withdraw(1500);
+            System.out.println("left: " + left);
+        } catch (InsufficientFunds e) {
+            System.out.println("error: " + e.getMessage());
+        } finally {
+            System.out.println("cleanup done");
+        }
+    }
+}
+
+// بتحمل معلومات مفيدة عن المشكلة
+class InsufficientFunds extends RuntimeException {
+    InsufficientFunds(int need, int have) {
+        super("need " + need + " but only " + have);
+    }
+}
+
+class BankAccount {
+    int balance;
+
+    BankAccount(int balance) {
+        this.balance = balance;
+    }
+
+    int withdraw(int n) {
+        if (n > this.balance) {
+            throw new InsufficientFunds(n, this.balance);  // بنرمي بدل ما نرجّع -1
+        }
+        this.balance -= n;
+        return this.balance;
+    }
+}
+
+=== exceptions cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        BankAccount account = new BankAccount(1000);
+        try
+        {
+            int left = account.Withdraw(300);
+            Console.WriteLine("left: " + left);
+            left = account.Withdraw(1500);
+            Console.WriteLine("left: " + left);
+        }
+        catch (InsufficientFunds e)
+        {
+            Console.WriteLine("error: " + e.Message);
+        }
+        finally
+        {
+            Console.WriteLine("cleanup done");
+        }
+    }
+}
+
+// بتحمل معلومات مفيدة عن المشكلة
+class InsufficientFunds : Exception
+{
+    public InsufficientFunds(int need, int have) : base("need " + need + " but only " + have) { }
+}
+
+class BankAccount
+{
+    public int Balance;
+
+    public BankAccount(int balance)
+    {
+        this.Balance = balance;
+    }
+
+    public int Withdraw(int n)
+    {
+        if (n > this.Balance)
+        {
+            throw new InsufficientFunds(n, this.Balance);  // بنرمي بدل ما نرجّع -1
+        }
+        this.Balance -= n;
+        return this.Balance;
+    }
+}
+
+=== exceptions cpp
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
+// بتحمل معلومات مفيدة عن المشكلة
+class InsufficientFunds : public std::runtime_error {
+public:
+    InsufficientFunds(int need, int have)
+        : std::runtime_error("need " + std::to_string(need) + " but only " + std::to_string(have)) {}
+};
+
+class BankAccount {
+public:
+    int balance;
+
+    explicit BankAccount(int balance) : balance(balance) {}
+
+    int withdraw(int n) {
+        if (n > this->balance) {
+            throw InsufficientFunds(n, this->balance);  // بنرمي بدل ما نرجّع -1
+        }
+        this->balance -= n;
+        return this->balance;
+    }
+};
+
+int main() {
+    BankAccount account(1000);
+    try {
+        int left = account.withdraw(300);
+        std::cout << "left: " << left << "\n";
+        left = account.withdraw(1500);
+        std::cout << "left: " << left << "\n";
+    } catch (const InsufficientFunds& e) {
+        std::cout << "error: " << e.what() << "\n";
+    }
+    std::cout << "cleanup done" << "\n";
+}
+
+=== exceptions~ch php
+<?php
+class InsufficientFunds extends Exception {}
+
+class InvalidAmount extends Exception {}
+
+class BankAccount {
+    public function __construct(public int $balance) {}
+
+    public function withdraw(int $n): int {
+        // >>> لو n صفر أو أقل، ارمي InvalidAmount برسالة "bad amount" والرقم
+        if ($n <= 0) {
+            throw new InvalidAmount("bad amount {$n}");
+        }
+        // <<<
+        if ($n > $this->balance) {
+            throw new InsufficientFunds("not enough money");
+        }
+        $this->balance -= $n;
+        return $this->balance;
+    }
+}
+
+$account = new BankAccount(1000);
+try {
+    $left = $account->withdraw(300);
+    echo "left: {$left}", PHP_EOL;
+    $left = $account->withdraw(-500);
+    echo "left: {$left}", PHP_EOL;
+} catch (InvalidAmount $e) {
+    echo "error: {$e->getMessage()}", PHP_EOL;
+}
+echo "balance: {$account->balance}", PHP_EOL;
+
+=== exceptions~ch python
+class InsufficientFunds(Exception):
+    pass
+
+
+class InvalidAmount(Exception):
+    pass
+
+
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def withdraw(self, n):
+        # >>> لو n صفر أو أقل، ارمي InvalidAmount برسالة "bad amount" والرقم
+        if n <= 0:
+            raise InvalidAmount(f"bad amount {n}")
+        # <<<
+        if n > self.balance:
+            raise InsufficientFunds("not enough money")
+        self.balance -= n
+        return self.balance
+
+
+account = BankAccount(1000)
+try:
+    left = account.withdraw(300)
+    print("left:", left)
+    left = account.withdraw(-500)
+    print("left:", left)
+except InvalidAmount as e:
+    print("error:", e)
+print("balance:", account.balance)
+
+=== exceptions~ch js
+class InsufficientFunds extends Error {}
+
+class InvalidAmount extends Error {}
+
+class BankAccount {
+  constructor(balance) {
+    this.balance = balance;
+  }
+
+  withdraw(n) {
+    // >>> لو n صفر أو أقل، ارمي InvalidAmount برسالة "bad amount" والرقم
+    if (n <= 0) {
+      throw new InvalidAmount(`bad amount ${n}`);
+    }
+    // <<<
+    if (n > this.balance) {
+      throw new InsufficientFunds("not enough money");
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+
+const account = new BankAccount(1000);
+try {
+  let left = account.withdraw(300);
+  console.log(`left: ${left}`);
+  left = account.withdraw(-500);
+  console.log(`left: ${left}`);
+} catch (e) {
+  console.log(`error: ${e.message}`);
+}
+console.log(`balance: ${account.balance}`);
+
+=== exceptions~ch ts
+class InsufficientFunds extends Error {}
+
+class InvalidAmount extends Error {}
+
+class BankAccount {
+  balance: number;
+
+  constructor(balance: number) {
+    this.balance = balance;
+  }
+
+  withdraw(n: number): number {
+    // >>> لو n صفر أو أقل، ارمي InvalidAmount برسالة "bad amount" والرقم
+    if (n <= 0) {
+      throw new InvalidAmount(`bad amount ${n}`);
+    }
+    // <<<
+    if (n > this.balance) {
+      throw new InsufficientFunds("not enough money");
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+
+const account = new BankAccount(1000);
+try {
+  let left = account.withdraw(300);
+  console.log(`left: ${left}`);
+  left = account.withdraw(-500);
+  console.log(`left: ${left}`);
+} catch (e) {
+  console.log(`error: ${(e as Error).message}`);
+}
+console.log(`balance: ${account.balance}`);
+
+=== exceptions~ch java
+public class Main {
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount(1000);
+        try {
+            int left = account.withdraw(300);
+            System.out.println("left: " + left);
+            left = account.withdraw(-500);
+            System.out.println("left: " + left);
+        } catch (InvalidAmount e) {
+            System.out.println("error: " + e.getMessage());
+        }
+        System.out.println("balance: " + account.balance);
+    }
+}
+
+class InsufficientFunds extends RuntimeException {
+    InsufficientFunds(String message) {
+        super(message);
+    }
+}
+
+class InvalidAmount extends RuntimeException {
+    InvalidAmount(String message) {
+        super(message);
+    }
+}
+
+class BankAccount {
+    int balance;
+
+    BankAccount(int balance) {
+        this.balance = balance;
+    }
+
+    int withdraw(int n) {
+        // >>> لو n صفر أو أقل، ارمي InvalidAmount برسالة "bad amount" والرقم
+        if (n <= 0) {
+            throw new InvalidAmount("bad amount " + n);
+        }
+        // <<<
+        if (n > this.balance) {
+            throw new InsufficientFunds("not enough money");
+        }
+        this.balance -= n;
+        return this.balance;
+    }
+}
+
+=== exceptions~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        BankAccount account = new BankAccount(1000);
+        try
+        {
+            int left = account.Withdraw(300);
+            Console.WriteLine("left: " + left);
+            left = account.Withdraw(-500);
+            Console.WriteLine("left: " + left);
+        }
+        catch (InvalidAmount e)
+        {
+            Console.WriteLine("error: " + e.Message);
+        }
+        Console.WriteLine("balance: " + account.Balance);
+    }
+}
+
+class InsufficientFunds : Exception
+{
+    public InsufficientFunds(string message) : base(message) { }
+}
+
+class InvalidAmount : Exception
+{
+    public InvalidAmount(string message) : base(message) { }
+}
+
+class BankAccount
+{
+    public int Balance;
+
+    public BankAccount(int balance)
+    {
+        this.Balance = balance;
+    }
+
+    public int Withdraw(int n)
+    {
+        // >>> لو n صفر أو أقل، ارمي InvalidAmount برسالة "bad amount" والرقم
+        if (n <= 0)
+        {
+            throw new InvalidAmount("bad amount " + n);
+        }
+        // <<<
+        if (n > this.Balance)
+        {
+            throw new InsufficientFunds("not enough money");
+        }
+        this.Balance -= n;
+        return this.Balance;
+    }
+}
+
+=== exceptions~ch cpp
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
+class InsufficientFunds : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
+class InvalidAmount : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
+class BankAccount {
+public:
+    int balance;
+
+    explicit BankAccount(int balance) : balance(balance) {}
+
+    int withdraw(int n) {
+        // >>> لو n صفر أو أقل، ارمي InvalidAmount برسالة "bad amount" والرقم
+        if (n <= 0) {
+            throw InvalidAmount("bad amount " + std::to_string(n));
+        }
+        // <<<
+        if (n > this->balance) {
+            throw InsufficientFunds("not enough money");
+        }
+        this->balance -= n;
+        return this->balance;
+    }
+};
+
+int main() {
+    BankAccount account(1000);
+    try {
+        int left = account.withdraw(300);
+        std::cout << "left: " << left << "\n";
+        left = account.withdraw(-500);
+        std::cout << "left: " << left << "\n";
+    } catch (const InvalidAmount& e) {
+        std::cout << "error: " << e.what() << "\n";
+    }
+    std::cout << "balance: " << account.balance << "\n";
+}
+
+=== exceptions#0 php
+class BankAccount {
+    public function __construct(public int $balance) {}
+
+    // بترجّع الباقي، أو -1 لو الرصيد مش كفاية
+    public function withdraw(int $n): int {
+        if ($n > $this->balance) {
+            return -1;
+        }
+        $this->balance -= $n;
+        return $this->balance;
+    }
+}
+@@
+$account = new BankAccount(1000);
+$savings = 500;
+$left = $account->withdraw(1500);
+echo "total money: ", $left + $savings, PHP_EOL;
+
+=== exceptions#0 python
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+
+    # بترجّع الباقي، أو -1 لو الرصيد مش كفاية
+    def withdraw(self, n):
+        if n > self.balance:
+            return -1
+        self.balance -= n
+        return self.balance
+@@
+account = BankAccount(1000)
+savings = 500
+left = account.withdraw(1500)
+print("total money:", left + savings)
+
+=== exceptions#0 js
+class BankAccount {
+  constructor(balance) {
+    this.balance = balance;
+  }
+
+  // بترجّع الباقي، أو -1 لو الرصيد مش كفاية
+  withdraw(n) {
+    if (n > this.balance) {
+      return -1;
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+@@
+const account = new BankAccount(1000);
+const savings = 500;
+const left = account.withdraw(1500);
+console.log(`total money: ${left + savings}`);
+
+=== exceptions#0 ts
+class BankAccount {
+  balance: number;
+
+  constructor(balance: number) {
+    this.balance = balance;
+  }
+
+  // بترجّع الباقي، أو -1 لو الرصيد مش كفاية
+  withdraw(n: number): number {
+    if (n > this.balance) {
+      return -1;
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+@@
+const account = new BankAccount(1000);
+const savings = 500;
+const left = account.withdraw(1500);
+console.log(`total money: ${left + savings}`);
+
+=== exceptions#0 java
+class BankAccount {
+    int balance;
+
+    BankAccount(int balance) {
+        this.balance = balance;
+    }
+
+    // بترجّع الباقي، أو -1 لو الرصيد مش كفاية
+    int withdraw(int n) {
+        if (n > this.balance) {
+            return -1;
+        }
+        this.balance -= n;
+        return this.balance;
+    }
+}
+@@
+BankAccount account = new BankAccount(1000);
+int savings = 500;
+int left = account.withdraw(1500);
+System.out.println("total money: " + (left + savings));
+
+=== exceptions#0 cs
+class BankAccount
+{
+    public int Balance;
+
+    public BankAccount(int balance)
+    {
+        this.Balance = balance;
+    }
+
+    // بترجّع الباقي، أو -1 لو الرصيد مش كفاية
+    public int Withdraw(int n)
+    {
+        if (n > this.Balance)
+        {
+            return -1;
+        }
+        this.Balance -= n;
+        return this.Balance;
+    }
+}
+@@
+BankAccount account = new BankAccount(1000);
+int savings = 500;
+int left = account.Withdraw(1500);
+Console.WriteLine("total money: " + (left + savings));
+
+=== exceptions#0 cpp
+class BankAccount {
+public:
+    int balance;
+
+    explicit BankAccount(int balance) : balance(balance) {}
+
+    // بترجّع الباقي، أو -1 لو الرصيد مش كفاية
+    int withdraw(int n) {
+        if (n > this->balance) {
+            return -1;
+        }
+        this->balance -= n;
+        return this->balance;
+    }
+};
+@@
+BankAccount account(1000);
+int savings = 500;
+int left = account.withdraw(1500);
+std::cout << "total money: " << (left + savings) << "\n";
+
+=== exceptions#1 php
+class InsufficientFunds extends Exception {}
+
+class BankAccount {
+    public function __construct(public int $balance) {}
+
+    public function withdraw(int $n): int {
+        if ($n > $this->balance) {
+            // >>> ارمي InsufficientFunds برسالة "not enough money"
+            throw new InsufficientFunds("not enough money");
+            // <<<
+        }
+        $this->balance -= $n;
+        return $this->balance;
+    }
+}
+@@
+$account = new BankAccount(1000);
+try {
+    $left = $account->withdraw(300);
+    echo "left: {$left}", PHP_EOL;
+    $left = $account->withdraw(1500);
+    echo "left: {$left}", PHP_EOL;
+} catch (InsufficientFunds $e) {
+    echo "error: {$e->getMessage()}", PHP_EOL;
+}
+
+=== exceptions#1 python
+class InsufficientFunds(Exception):
+    pass
+
+
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def withdraw(self, n):
+        if n > self.balance:
+            # >>> ارمي InsufficientFunds برسالة "not enough money"
+            raise InsufficientFunds("not enough money")
+            # <<<
+        self.balance -= n
+        return self.balance
+@@
+account = BankAccount(1000)
+try:
+    left = account.withdraw(300)
+    print("left:", left)
+    left = account.withdraw(1500)
+    print("left:", left)
+except InsufficientFunds as e:
+    print("error:", e)
+
+=== exceptions#1 js
+class InsufficientFunds extends Error {}
+
+class BankAccount {
+  constructor(balance) {
+    this.balance = balance;
+  }
+
+  withdraw(n) {
+    if (n > this.balance) {
+      // >>> ارمي InsufficientFunds برسالة "not enough money"
+      throw new InsufficientFunds("not enough money");
+      // <<<
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+@@
+const account = new BankAccount(1000);
+try {
+  let left = account.withdraw(300);
+  console.log(`left: ${left}`);
+  left = account.withdraw(1500);
+  console.log(`left: ${left}`);
+} catch (e) {
+  console.log(`error: ${e.message}`);
+}
+
+=== exceptions#1 ts
+class InsufficientFunds extends Error {}
+
+class BankAccount {
+  balance: number;
+
+  constructor(balance: number) {
+    this.balance = balance;
+  }
+
+  withdraw(n: number): number {
+    if (n > this.balance) {
+      // >>> ارمي InsufficientFunds برسالة "not enough money"
+      throw new InsufficientFunds("not enough money");
+      // <<<
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+@@
+const account = new BankAccount(1000);
+try {
+  let left = account.withdraw(300);
+  console.log(`left: ${left}`);
+  left = account.withdraw(1500);
+  console.log(`left: ${left}`);
+} catch (e) {
+  console.log(`error: ${(e as Error).message}`);
+}
+
+=== exceptions#1 java
+class InsufficientFunds extends RuntimeException {
+    InsufficientFunds(String message) {
+        super(message);
+    }
+}
+
+class BankAccount {
+    int balance;
+
+    BankAccount(int balance) {
+        this.balance = balance;
+    }
+
+    int withdraw(int n) {
+        if (n > this.balance) {
+            // >>> ارمي InsufficientFunds برسالة "not enough money"
+            throw new InsufficientFunds("not enough money");
+            // <<<
+        }
+        this.balance -= n;
+        return this.balance;
+    }
+}
+@@
+BankAccount account = new BankAccount(1000);
+try {
+    int left = account.withdraw(300);
+    System.out.println("left: " + left);
+    left = account.withdraw(1500);
+    System.out.println("left: " + left);
+} catch (InsufficientFunds e) {
+    System.out.println("error: " + e.getMessage());
+}
+
+=== exceptions#1 cs
+class InsufficientFunds : Exception
+{
+    public InsufficientFunds(string message) : base(message) { }
+}
+
+class BankAccount
+{
+    public int Balance;
+
+    public BankAccount(int balance)
+    {
+        this.Balance = balance;
+    }
+
+    public int Withdraw(int n)
+    {
+        if (n > this.Balance)
+        {
+            // >>> ارمي InsufficientFunds برسالة "not enough money"
+            throw new InsufficientFunds("not enough money");
+            // <<<
+        }
+        this.Balance -= n;
+        return this.Balance;
+    }
+}
+@@
+BankAccount account = new BankAccount(1000);
+try
+{
+    int left = account.Withdraw(300);
+    Console.WriteLine("left: " + left);
+    left = account.Withdraw(1500);
+    Console.WriteLine("left: " + left);
+}
+catch (InsufficientFunds e)
+{
+    Console.WriteLine("error: " + e.Message);
+}
+
+=== exceptions#1 cpp
+#include <stdexcept>
+class InsufficientFunds : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
+class BankAccount {
+public:
+    int balance;
+
+    explicit BankAccount(int balance) : balance(balance) {}
+
+    int withdraw(int n) {
+        if (n > this->balance) {
+            // >>> ارمي InsufficientFunds برسالة "not enough money"
+            throw InsufficientFunds("not enough money");
+            // <<<
+        }
+        this->balance -= n;
+        return this->balance;
+    }
+};
+@@
+BankAccount account(1000);
+try {
+    int left = account.withdraw(300);
+    std::cout << "left: " << left << "\n";
+    left = account.withdraw(1500);
+    std::cout << "left: " << left << "\n";
+} catch (const InsufficientFunds& e) {
+    std::cout << "error: " << e.what() << "\n";
+}
+
+=== exceptions#2 php
+class InsufficientFunds extends Exception {}
+
+class BankAccount {
+    public function __construct(public int $balance) {}
+
+    public function withdraw(int $n): int {
+        if ($n > $this->balance) {
+            throw new InsufficientFunds("not enough money");
+        }
+        $this->balance -= $n;
+        return $this->balance;
+    }
+}
+@@
+$account = new BankAccount(1000);
+// >>> جرّب تسحب 1500 وتطبع الباقي، ولو InsufficientFunds حصلت اطبع "error:" ورسالتها
+try {
+    $left = $account->withdraw(1500);
+    echo "left: {$left}", PHP_EOL;
+} catch (InsufficientFunds $e) {
+    echo "error: {$e->getMessage()}", PHP_EOL;
+}
+// <<<
+echo "still running, balance: {$account->balance}", PHP_EOL;
+
+=== exceptions#2 python
+class InsufficientFunds(Exception):
+    pass
+
+
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def withdraw(self, n):
+        if n > self.balance:
+            raise InsufficientFunds("not enough money")
+        self.balance -= n
+        return self.balance
+@@
+account = BankAccount(1000)
+# >>> جرّب تسحب 1500 وتطبع الباقي، ولو InsufficientFunds حصلت اطبع "error:" ورسالتها
+try:
+    left = account.withdraw(1500)
+    print("left:", left)
+except InsufficientFunds as e:
+    print("error:", e)
+# <<<
+print("still running, balance:", account.balance)
+
+=== exceptions#2 js
+class InsufficientFunds extends Error {}
+
+class BankAccount {
+  constructor(balance) {
+    this.balance = balance;
+  }
+
+  withdraw(n) {
+    if (n > this.balance) {
+      throw new InsufficientFunds("not enough money");
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+@@
+const account = new BankAccount(1000);
+// >>> جرّب تسحب 1500 وتطبع الباقي، ولو InsufficientFunds حصلت اطبع "error:" ورسالتها
+try {
+  const left = account.withdraw(1500);
+  console.log(`left: ${left}`);
+} catch (e) {
+  console.log(`error: ${e.message}`);
+}
+// <<<
+console.log(`still running, balance: ${account.balance}`);
+
+=== exceptions#2 ts
+class InsufficientFunds extends Error {}
+
+class BankAccount {
+  balance: number;
+
+  constructor(balance: number) {
+    this.balance = balance;
+  }
+
+  withdraw(n: number): number {
+    if (n > this.balance) {
+      throw new InsufficientFunds("not enough money");
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+@@
+const account = new BankAccount(1000);
+// >>> جرّب تسحب 1500 وتطبع الباقي، ولو InsufficientFunds حصلت اطبع "error:" ورسالتها
+try {
+  const left = account.withdraw(1500);
+  console.log(`left: ${left}`);
+} catch (e) {
+  console.log(`error: ${(e as Error).message}`);
+}
+// <<<
+console.log(`still running, balance: ${account.balance}`);
+
+=== exceptions#2 java
+class InsufficientFunds extends RuntimeException {
+    InsufficientFunds(String message) {
+        super(message);
+    }
+}
+
+class BankAccount {
+    int balance;
+
+    BankAccount(int balance) {
+        this.balance = balance;
+    }
+
+    int withdraw(int n) {
+        if (n > this.balance) {
+            throw new InsufficientFunds("not enough money");
+        }
+        this.balance -= n;
+        return this.balance;
+    }
+}
+@@
+BankAccount account = new BankAccount(1000);
+// >>> جرّب تسحب 1500 وتطبع الباقي، ولو InsufficientFunds حصلت اطبع "error:" ورسالتها
+try {
+    int left = account.withdraw(1500);
+    System.out.println("left: " + left);
+} catch (InsufficientFunds e) {
+    System.out.println("error: " + e.getMessage());
+}
+// <<<
+System.out.println("still running, balance: " + account.balance);
+
+=== exceptions#2 cs
+class InsufficientFunds : Exception
+{
+    public InsufficientFunds(string message) : base(message) { }
+}
+
+class BankAccount
+{
+    public int Balance;
+
+    public BankAccount(int balance)
+    {
+        this.Balance = balance;
+    }
+
+    public int Withdraw(int n)
+    {
+        if (n > this.Balance)
+        {
+            throw new InsufficientFunds("not enough money");
+        }
+        this.Balance -= n;
+        return this.Balance;
+    }
+}
+@@
+BankAccount account = new BankAccount(1000);
+// >>> جرّب تسحب 1500 وتطبع الباقي، ولو InsufficientFunds حصلت اطبع "error:" ورسالتها
+try
+{
+    int left = account.Withdraw(1500);
+    Console.WriteLine("left: " + left);
+}
+catch (InsufficientFunds e)
+{
+    Console.WriteLine("error: " + e.Message);
+}
+// <<<
+Console.WriteLine("still running, balance: " + account.Balance);
+
+=== exceptions#2 cpp
+#include <stdexcept>
+class InsufficientFunds : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
+class BankAccount {
+public:
+    int balance;
+
+    explicit BankAccount(int balance) : balance(balance) {}
+
+    int withdraw(int n) {
+        if (n > this->balance) {
+            throw InsufficientFunds("not enough money");
+        }
+        this->balance -= n;
+        return this->balance;
+    }
+};
+@@
+BankAccount account(1000);
+// >>> جرّب تسحب 1500 وتطبع الباقي، ولو InsufficientFunds حصلت اطبع "error:" ورسالتها
+try {
+    int left = account.withdraw(1500);
+    std::cout << "left: " << left << "\n";
+} catch (const InsufficientFunds& e) {
+    std::cout << "error: " << e.what() << "\n";
+}
+// <<<
+std::cout << "still running, balance: " << account.balance << "\n";
+
+=== exceptions#3 php
+// >>> اكتب InsufficientFunds: بتاخد need و have، ورسالتها "need 1500 but only 1000"
+class InsufficientFunds extends Exception {
+    public function __construct(int $need, int $have) {
+        parent::__construct("need {$need} but only {$have}");
+    }
+}
+// <<<
+
+class BankAccount {
+    public function __construct(public int $balance) {}
+
+    public function withdraw(int $n): int {
+        if ($n > $this->balance) {
+            throw new InsufficientFunds($n, $this->balance);
+        }
+        $this->balance -= $n;
+        return $this->balance;
+    }
+}
+@@
+$account = new BankAccount(1000);
+try {
+    $left = $account->withdraw(1500);
+    echo "left: {$left}", PHP_EOL;
+} catch (InsufficientFunds $e) {
+    echo "error: {$e->getMessage()}", PHP_EOL;
+}
+
+=== exceptions#3 python
+# >>> اكتب InsufficientFunds: بتاخد need و have، ورسالتها "need 1500 but only 1000"
+class InsufficientFunds(Exception):
+    def __init__(self, need, have):
+        super().__init__(f"need {need} but only {have}")
+# <<<
+
+
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def withdraw(self, n):
+        if n > self.balance:
+            raise InsufficientFunds(n, self.balance)
+        self.balance -= n
+        return self.balance
+@@
+account = BankAccount(1000)
+try:
+    left = account.withdraw(1500)
+    print("left:", left)
+except InsufficientFunds as e:
+    print("error:", e)
+
+=== exceptions#3 js
+// >>> اكتب InsufficientFunds: بتاخد need و have، ورسالتها "need 1500 but only 1000"
+class InsufficientFunds extends Error {
+  constructor(need, have) {
+    super(`need ${need} but only ${have}`);
+  }
+}
+// <<<
+
+class BankAccount {
+  constructor(balance) {
+    this.balance = balance;
+  }
+
+  withdraw(n) {
+    if (n > this.balance) {
+      throw new InsufficientFunds(n, this.balance);
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+@@
+const account = new BankAccount(1000);
+try {
+  const left = account.withdraw(1500);
+  console.log(`left: ${left}`);
+} catch (e) {
+  console.log(`error: ${e.message}`);
+}
+
+=== exceptions#3 ts
+// >>> اكتب InsufficientFunds: بتاخد need و have، ورسالتها "need 1500 but only 1000"
+class InsufficientFunds extends Error {
+  constructor(need: number, have: number) {
+    super(`need ${need} but only ${have}`);
+  }
+}
+// <<<
+
+class BankAccount {
+  balance: number;
+
+  constructor(balance: number) {
+    this.balance = balance;
+  }
+
+  withdraw(n: number): number {
+    if (n > this.balance) {
+      throw new InsufficientFunds(n, this.balance);
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+@@
+const account = new BankAccount(1000);
+try {
+  const left = account.withdraw(1500);
+  console.log(`left: ${left}`);
+} catch (e) {
+  console.log(`error: ${(e as Error).message}`);
+}
+
+=== exceptions#3 java
+// >>> اكتب InsufficientFunds: بتاخد need و have، ورسالتها "need 1500 but only 1000"
+class InsufficientFunds extends RuntimeException {
+    InsufficientFunds(int need, int have) {
+        super("need " + need + " but only " + have);
+    }
+}
+// <<<
+
+class BankAccount {
+    int balance;
+
+    BankAccount(int balance) {
+        this.balance = balance;
+    }
+
+    int withdraw(int n) {
+        if (n > this.balance) {
+            throw new InsufficientFunds(n, this.balance);
+        }
+        this.balance -= n;
+        return this.balance;
+    }
+}
+@@
+BankAccount account = new BankAccount(1000);
+try {
+    int left = account.withdraw(1500);
+    System.out.println("left: " + left);
+} catch (InsufficientFunds e) {
+    System.out.println("error: " + e.getMessage());
+}
+
+=== exceptions#3 cs
+// >>> اكتب InsufficientFunds: بتاخد need و have، ورسالتها "need 1500 but only 1000"
+class InsufficientFunds : Exception
+{
+    public InsufficientFunds(int need, int have) : base("need " + need + " but only " + have) { }
+}
+// <<<
+
+class BankAccount
+{
+    public int Balance;
+
+    public BankAccount(int balance)
+    {
+        this.Balance = balance;
+    }
+
+    public int Withdraw(int n)
+    {
+        if (n > this.Balance)
+        {
+            throw new InsufficientFunds(n, this.Balance);
+        }
+        this.Balance -= n;
+        return this.Balance;
+    }
+}
+@@
+BankAccount account = new BankAccount(1000);
+try
+{
+    int left = account.Withdraw(1500);
+    Console.WriteLine("left: " + left);
+}
+catch (InsufficientFunds e)
+{
+    Console.WriteLine("error: " + e.Message);
+}
+
+=== exceptions#3 cpp
+#include <stdexcept>
+// >>> اكتب InsufficientFunds: بتاخد need و have، ورسالتها "need 1500 but only 1000"
+class InsufficientFunds : public std::runtime_error {
+public:
+    InsufficientFunds(int need, int have)
+        : std::runtime_error("need " + std::to_string(need) + " but only " + std::to_string(have)) {}
+};
+// <<<
+
+class BankAccount {
+public:
+    int balance;
+
+    explicit BankAccount(int balance) : balance(balance) {}
+
+    int withdraw(int n) {
+        if (n > this->balance) {
+            throw InsufficientFunds(n, this->balance);
+        }
+        this->balance -= n;
+        return this->balance;
+    }
+};
+@@
+BankAccount account(1000);
+try {
+    int left = account.withdraw(1500);
+    std::cout << "left: " << left << "\n";
+} catch (const InsufficientFunds& e) {
+    std::cout << "error: " << e.what() << "\n";
+}
+
+=== exceptions#4 php
+class InsufficientFunds extends Exception {}
+
+class BankAccount {
+    public function __construct(public int $balance) {}
+
+    public function withdraw(int $n): int {
+        if ($n > $this->balance) {
+            throw new InsufficientFunds("not enough money");
+        }
+        $this->balance -= $n;
+        return $this->balance;
+    }
+}
+@@
+$account = new BankAccount(1000);
+foreach ([300, 1500] as $n) {
+    // >>> اسحب n واطبع الباقي، امسك الخطأ واطبعه، وفي الحالتين اطبع "receipt printed"
+    try {
+        $left = $account->withdraw($n);
+        echo "left: {$left}", PHP_EOL;
+    } catch (InsufficientFunds $e) {
+        echo "error: {$e->getMessage()}", PHP_EOL;
+    } finally {
+        echo "receipt printed", PHP_EOL;
+    }
+    // <<<
+}
+
+=== exceptions#4 python
+class InsufficientFunds(Exception):
+    pass
+
+
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def withdraw(self, n):
+        if n > self.balance:
+            raise InsufficientFunds("not enough money")
+        self.balance -= n
+        return self.balance
+@@
+account = BankAccount(1000)
+for n in [300, 1500]:
+    # >>> اسحب n واطبع الباقي، امسك الخطأ واطبعه، وفي الحالتين اطبع "receipt printed"
+    try:
+        left = account.withdraw(n)
+        print("left:", left)
+    except InsufficientFunds as e:
+        print("error:", e)
+    finally:
+        print("receipt printed")
+    # <<<
+
+=== exceptions#4 js
+class InsufficientFunds extends Error {}
+
+class BankAccount {
+  constructor(balance) {
+    this.balance = balance;
+  }
+
+  withdraw(n) {
+    if (n > this.balance) {
+      throw new InsufficientFunds("not enough money");
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+@@
+const account = new BankAccount(1000);
+for (const n of [300, 1500]) {
+  // >>> اسحب n واطبع الباقي، امسك الخطأ واطبعه، وفي الحالتين اطبع "receipt printed"
+  try {
+    const left = account.withdraw(n);
+    console.log(`left: ${left}`);
+  } catch (e) {
+    console.log(`error: ${e.message}`);
+  } finally {
+    console.log("receipt printed");
+  }
+  // <<<
+}
+
+=== exceptions#4 ts
+class InsufficientFunds extends Error {}
+
+class BankAccount {
+  balance: number;
+
+  constructor(balance: number) {
+    this.balance = balance;
+  }
+
+  withdraw(n: number): number {
+    if (n > this.balance) {
+      throw new InsufficientFunds("not enough money");
+    }
+    this.balance -= n;
+    return this.balance;
+  }
+}
+@@
+const account = new BankAccount(1000);
+for (const n of [300, 1500]) {
+  // >>> اسحب n واطبع الباقي، امسك الخطأ واطبعه، وفي الحالتين اطبع "receipt printed"
+  try {
+    const left = account.withdraw(n);
+    console.log(`left: ${left}`);
+  } catch (e) {
+    console.log(`error: ${(e as Error).message}`);
+  } finally {
+    console.log("receipt printed");
+  }
+  // <<<
+}
+
+=== exceptions#4 java
+class InsufficientFunds extends RuntimeException {
+    InsufficientFunds(String message) {
+        super(message);
+    }
+}
+
+class BankAccount {
+    int balance;
+
+    BankAccount(int balance) {
+        this.balance = balance;
+    }
+
+    int withdraw(int n) {
+        if (n > this.balance) {
+            throw new InsufficientFunds("not enough money");
+        }
+        this.balance -= n;
+        return this.balance;
+    }
+}
+@@
+BankAccount account = new BankAccount(1000);
+for (int n : List.of(300, 1500)) {
+    // >>> اسحب n واطبع الباقي، امسك الخطأ واطبعه، وفي الحالتين اطبع "receipt printed"
+    try {
+        int left = account.withdraw(n);
+        System.out.println("left: " + left);
+    } catch (InsufficientFunds e) {
+        System.out.println("error: " + e.getMessage());
+    } finally {
+        System.out.println("receipt printed");
+    }
+    // <<<
+}
+
+=== exceptions#4 cs
+class InsufficientFunds : Exception
+{
+    public InsufficientFunds(string message) : base(message) { }
+}
+
+class BankAccount
+{
+    public int Balance;
+
+    public BankAccount(int balance)
+    {
+        this.Balance = balance;
+    }
+
+    public int Withdraw(int n)
+    {
+        if (n > this.Balance)
+        {
+            throw new InsufficientFunds("not enough money");
+        }
+        this.Balance -= n;
+        return this.Balance;
+    }
+}
+@@
+BankAccount account = new BankAccount(1000);
+foreach (int n in new List<int> { 300, 1500 })
+{
+    // >>> اسحب n واطبع الباقي، امسك الخطأ واطبعه، وفي الحالتين اطبع "receipt printed"
+    try
+    {
+        int left = account.Withdraw(n);
+        Console.WriteLine("left: " + left);
+    }
+    catch (InsufficientFunds e)
+    {
+        Console.WriteLine("error: " + e.Message);
+    }
+    finally
+    {
+        Console.WriteLine("receipt printed");
+    }
+    // <<<
+}
+
+=== exceptions#4 cpp
+#include <stdexcept>
+class InsufficientFunds : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
+class BankAccount {
+public:
+    int balance;
+
+    explicit BankAccount(int balance) : balance(balance) {}
+
+    int withdraw(int n) {
+        if (n > this->balance) {
+            throw InsufficientFunds("not enough money");
+        }
+        this->balance -= n;
+        return this->balance;
+    }
+};
+@@
+BankAccount account(1000);
+for (int n : std::vector<int>{300, 1500}) {
+    // >>> اسحب n واطبع الباقي، امسك الخطأ واطبعه، وفي الحالتين اطبع "receipt printed"
+    try {
+        int left = account.withdraw(n);
+        std::cout << "left: " << left << "\n";
+    } catch (const InsufficientFunds& e) {
+        std::cout << "error: " << e.what() << "\n";
+    }
+    std::cout << "receipt printed" << "\n";
+    // <<<
+}

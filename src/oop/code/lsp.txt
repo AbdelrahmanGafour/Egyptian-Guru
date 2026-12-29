@@ -1,0 +1,1255 @@
+=== lsp php
+<?php
+abstract class Bird {
+    abstract public function name(): string;
+
+    public function eat(): string { return "{$this->name()} is eating"; }
+}
+
+// الطيران بس للي بيطير
+abstract class FlyingBird extends Bird {
+    public function fly(): string { return "{$this->name()} is flying"; }
+}
+
+class Sparrow extends FlyingBird {
+    public function name(): string { return "Sparrow"; }
+}
+
+class Penguin extends Bird {
+    public function name(): string { return "Penguin"; }
+}
+
+function feed(Bird $bird): string {
+    return $bird->eat();
+}
+
+function launch(FlyingBird $bird): string {
+    return $bird->fly();
+}
+
+$sparrow = new Sparrow();
+$penguin = new Penguin();
+echo feed($sparrow), PHP_EOL;
+echo feed($penguin), PHP_EOL;
+echo launch($sparrow), PHP_EOL;
+
+=== lsp python
+from abc import ABC, abstractmethod
+
+
+class Bird(ABC):
+    @abstractmethod
+    def name(self): ...
+
+    def eat(self):
+        return f"{self.name()} is eating"
+
+
+# الطيران بس للي بيطير
+class FlyingBird(Bird, ABC):
+    def fly(self):
+        return f"{self.name()} is flying"
+
+
+class Sparrow(FlyingBird):
+    def name(self):
+        return "Sparrow"
+
+
+class Penguin(Bird):
+    def name(self):
+        return "Penguin"
+
+
+def feed(bird):
+    return bird.eat()
+
+
+def launch(bird):
+    return bird.fly()
+
+
+sparrow = Sparrow()
+penguin = Penguin()
+print(feed(sparrow))
+print(feed(penguin))
+print(launch(sparrow))
+
+=== lsp js
+class Bird {
+  name() { throw new Error("name() must be implemented"); }
+
+  eat() { return `${this.name()} is eating`; }
+}
+
+// الطيران بس للي بيطير
+class FlyingBird extends Bird {
+  fly() { return `${this.name()} is flying`; }
+}
+
+class Sparrow extends FlyingBird {
+  name() { return "Sparrow"; }
+}
+
+class Penguin extends Bird {
+  name() { return "Penguin"; }
+}
+
+function feed(bird) {
+  return bird.eat();
+}
+
+function launch(bird) {
+  return bird.fly();
+}
+
+const sparrow = new Sparrow();
+const penguin = new Penguin();
+console.log(feed(sparrow));
+console.log(feed(penguin));
+console.log(launch(sparrow));
+
+=== lsp ts
+abstract class Bird {
+  abstract name(): string;
+
+  eat(): string { return `${this.name()} is eating`; }
+}
+
+// الطيران بس للي بيطير
+abstract class FlyingBird extends Bird {
+  fly(): string { return `${this.name()} is flying`; }
+}
+
+class Sparrow extends FlyingBird {
+  name(): string { return "Sparrow"; }
+}
+
+class Penguin extends Bird {
+  name(): string { return "Penguin"; }
+}
+
+function feed(bird: Bird): string {
+  return bird.eat();
+}
+
+function launch(bird: FlyingBird): string {
+  return bird.fly();
+}
+
+const sparrow = new Sparrow();
+const penguin = new Penguin();
+console.log(feed(sparrow));
+console.log(feed(penguin));
+console.log(launch(sparrow));
+
+=== lsp java
+public class Main {
+    public static void main(String[] args) {
+        Sparrow sparrow = new Sparrow();
+        Penguin penguin = new Penguin();
+        System.out.println(feed(sparrow));
+        System.out.println(feed(penguin));
+        System.out.println(launch(sparrow));
+    }
+
+    static String feed(Bird bird) {
+        return bird.eat();
+    }
+
+    static String launch(FlyingBird bird) {
+        return bird.fly();
+    }
+}
+
+abstract class Bird {
+    abstract String name();
+
+    String eat() { return this.name() + " is eating"; }
+}
+
+// الطيران بس للي بيطير
+abstract class FlyingBird extends Bird {
+    String fly() { return this.name() + " is flying"; }
+}
+
+class Sparrow extends FlyingBird {
+    @Override String name() { return "Sparrow"; }
+}
+
+class Penguin extends Bird {
+    @Override String name() { return "Penguin"; }
+}
+
+=== lsp cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Sparrow sparrow = new Sparrow();
+        Penguin penguin = new Penguin();
+        Console.WriteLine(Feed(sparrow));
+        Console.WriteLine(Feed(penguin));
+        Console.WriteLine(Launch(sparrow));
+    }
+
+    static string Feed(Bird bird)
+    {
+        return bird.Eat();
+    }
+
+    static string Launch(FlyingBird bird)
+    {
+        return bird.Fly();
+    }
+}
+
+abstract class Bird
+{
+    public abstract string Name();
+
+    public string Eat() { return this.Name() + " is eating"; }
+}
+
+// الطيران بس للي بيطير
+abstract class FlyingBird : Bird
+{
+    public string Fly() { return this.Name() + " is flying"; }
+}
+
+class Sparrow : FlyingBird
+{
+    public override string Name() { return "Sparrow"; }
+}
+
+class Penguin : Bird
+{
+    public override string Name() { return "Penguin"; }
+}
+
+=== lsp cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class Bird {
+public:
+    virtual ~Bird() = default;
+
+    virtual std::string name() const = 0;
+
+    std::string eat() const { return this->name() + " is eating"; }
+};
+
+// الطيران بس للي بيطير
+class FlyingBird : public Bird {
+public:
+    virtual ~FlyingBird() = default;
+
+    std::string fly() const { return this->name() + " is flying"; }
+};
+
+class Sparrow : public FlyingBird {
+public:
+    std::string name() const override { return "Sparrow"; }
+};
+
+class Penguin : public Bird {
+public:
+    std::string name() const override { return "Penguin"; }
+};
+
+std::string feed(const std::shared_ptr<Bird>& bird) {
+    return bird->eat();
+}
+
+std::string launch(const std::shared_ptr<FlyingBird>& bird) {
+    return bird->fly();
+}
+
+int main() {
+    auto sparrow = std::make_shared<Sparrow>();
+    auto penguin = std::make_shared<Penguin>();
+    std::cout << feed(sparrow) << "\n";
+    std::cout << feed(penguin) << "\n";
+    std::cout << launch(sparrow) << "\n";
+}
+
+=== lsp~ch php
+<?php
+abstract class Bird {
+    abstract public function name(): string;
+
+    public function eat(): string { return "{$this->name()} is eating"; }
+}
+
+abstract class FlyingBird extends Bird {
+    public function fly(): string { return "{$this->name()} is flying"; }
+}
+
+class Sparrow extends FlyingBird {
+    public function name(): string { return "Sparrow"; }
+}
+
+// >>> اكتب Ostrich: طائر مش بيطير، وعنده run() بترجّع: Ostrich is running
+class Ostrich extends Bird {
+    public function name(): string { return "Ostrich"; }
+
+    public function run(): string { return "{$this->name()} is running"; }
+}
+// <<<
+
+function feed(Bird $bird): string {
+    return $bird->eat();
+}
+
+$sparrow = new Sparrow();
+$ostrich = new Ostrich();
+echo feed($sparrow), PHP_EOL;
+echo feed($ostrich), PHP_EOL;
+echo $sparrow->fly(), PHP_EOL;
+echo $ostrich->run(), PHP_EOL;
+
+=== lsp~ch python
+from abc import ABC, abstractmethod
+
+
+class Bird(ABC):
+    @abstractmethod
+    def name(self): ...
+
+    def eat(self):
+        return f"{self.name()} is eating"
+
+
+class FlyingBird(Bird, ABC):
+    def fly(self):
+        return f"{self.name()} is flying"
+
+
+class Sparrow(FlyingBird):
+    def name(self):
+        return "Sparrow"
+
+
+# >>> اكتب Ostrich: طائر مش بيطير، وعنده run() بترجّع: Ostrich is running
+class Ostrich(Bird):
+    def name(self):
+        return "Ostrich"
+
+    def run(self):
+        return f"{self.name()} is running"
+# <<<
+
+
+def feed(bird):
+    return bird.eat()
+
+
+sparrow = Sparrow()
+ostrich = Ostrich()
+print(feed(sparrow))
+print(feed(ostrich))
+print(sparrow.fly())
+print(ostrich.run())
+
+=== lsp~ch js
+class Bird {
+  name() { throw new Error("name() must be implemented"); }
+
+  eat() { return `${this.name()} is eating`; }
+}
+
+class FlyingBird extends Bird {
+  fly() { return `${this.name()} is flying`; }
+}
+
+class Sparrow extends FlyingBird {
+  name() { return "Sparrow"; }
+}
+
+// >>> اكتب Ostrich: طائر مش بيطير، وعنده run() بترجّع: Ostrich is running
+class Ostrich extends Bird {
+  name() { return "Ostrich"; }
+
+  run() { return `${this.name()} is running`; }
+}
+// <<<
+
+function feed(bird) {
+  return bird.eat();
+}
+
+const sparrow = new Sparrow();
+const ostrich = new Ostrich();
+console.log(feed(sparrow));
+console.log(feed(ostrich));
+console.log(sparrow.fly());
+console.log(ostrich.run());
+
+=== lsp~ch ts
+abstract class Bird {
+  abstract name(): string;
+
+  eat(): string { return `${this.name()} is eating`; }
+}
+
+abstract class FlyingBird extends Bird {
+  fly(): string { return `${this.name()} is flying`; }
+}
+
+class Sparrow extends FlyingBird {
+  name(): string { return "Sparrow"; }
+}
+
+// >>> اكتب Ostrich: طائر مش بيطير، وعنده run() بترجّع: Ostrich is running
+class Ostrich extends Bird {
+  name(): string { return "Ostrich"; }
+
+  run(): string { return `${this.name()} is running`; }
+}
+// <<<
+
+function feed(bird: Bird): string {
+  return bird.eat();
+}
+
+const sparrow = new Sparrow();
+const ostrich = new Ostrich();
+console.log(feed(sparrow));
+console.log(feed(ostrich));
+console.log(sparrow.fly());
+console.log(ostrich.run());
+
+=== lsp~ch java
+public class Main {
+    public static void main(String[] args) {
+        Sparrow sparrow = new Sparrow();
+        Ostrich ostrich = new Ostrich();
+        System.out.println(feed(sparrow));
+        System.out.println(feed(ostrich));
+        System.out.println(sparrow.fly());
+        System.out.println(ostrich.run());
+    }
+
+    static String feed(Bird bird) {
+        return bird.eat();
+    }
+}
+
+abstract class Bird {
+    abstract String name();
+
+    String eat() { return this.name() + " is eating"; }
+}
+
+abstract class FlyingBird extends Bird {
+    String fly() { return this.name() + " is flying"; }
+}
+
+class Sparrow extends FlyingBird {
+    @Override String name() { return "Sparrow"; }
+}
+
+// >>> اكتب Ostrich: طائر مش بيطير، وعنده run() بترجّع: Ostrich is running
+class Ostrich extends Bird {
+    @Override String name() { return "Ostrich"; }
+
+    String run() { return this.name() + " is running"; }
+}
+// <<<
+
+=== lsp~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Sparrow sparrow = new Sparrow();
+        Ostrich ostrich = new Ostrich();
+        Console.WriteLine(Feed(sparrow));
+        Console.WriteLine(Feed(ostrich));
+        Console.WriteLine(sparrow.Fly());
+        Console.WriteLine(ostrich.Run());
+    }
+
+    static string Feed(Bird bird)
+    {
+        return bird.Eat();
+    }
+}
+
+abstract class Bird
+{
+    public abstract string Name();
+
+    public string Eat() { return this.Name() + " is eating"; }
+}
+
+abstract class FlyingBird : Bird
+{
+    public string Fly() { return this.Name() + " is flying"; }
+}
+
+class Sparrow : FlyingBird
+{
+    public override string Name() { return "Sparrow"; }
+}
+
+// >>> اكتب Ostrich: طائر مش بيطير، وعنده run() بترجّع: Ostrich is running
+class Ostrich : Bird
+{
+    public override string Name() { return "Ostrich"; }
+
+    public string Run() { return this.Name() + " is running"; }
+}
+// <<<
+
+=== lsp~ch cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class Bird {
+public:
+    virtual ~Bird() = default;
+
+    virtual std::string name() const = 0;
+
+    std::string eat() const { return this->name() + " is eating"; }
+};
+
+class FlyingBird : public Bird {
+public:
+    virtual ~FlyingBird() = default;
+
+    std::string fly() const { return this->name() + " is flying"; }
+};
+
+class Sparrow : public FlyingBird {
+public:
+    std::string name() const override { return "Sparrow"; }
+};
+
+// >>> اكتب Ostrich: طائر مش بيطير، وعنده run() بترجّع: Ostrich is running
+class Ostrich : public Bird {
+public:
+    std::string name() const override { return "Ostrich"; }
+
+    std::string run() const { return this->name() + " is running"; }
+};
+// <<<
+
+std::string feed(const std::shared_ptr<Bird>& bird) {
+    return bird->eat();
+}
+
+int main() {
+    auto sparrow = std::make_shared<Sparrow>();
+    auto ostrich = std::make_shared<Ostrich>();
+    std::cout << feed(sparrow) << "\n";
+    std::cout << feed(ostrich) << "\n";
+    std::cout << sparrow->fly() << "\n";
+    std::cout << ostrich->run() << "\n";
+}
+
+=== lsp#0 php
+class Bird {
+    public function __construct(public string $name) {}
+
+    public function fly(): string { return "{$this->name} is flying"; }
+}
+
+class Penguin extends Bird {
+    public function swim(): string { return "{$this->name} is swimming"; }
+}
+@@
+$sparrow = new Bird("Sparrow");
+$penguin = new Penguin("Penguin");
+echo $penguin->swim(), PHP_EOL;
+echo $sparrow->fly(), PHP_EOL;
+echo $penguin->fly(), PHP_EOL;
+
+=== lsp#0 python
+class Bird:
+    def __init__(self, name):
+        self.name = name
+
+    def fly(self):
+        return f"{self.name} is flying"
+
+
+class Penguin(Bird):
+    def swim(self):
+        return f"{self.name} is swimming"
+@@
+sparrow = Bird("Sparrow")
+penguin = Penguin("Penguin")
+print(penguin.swim())
+print(sparrow.fly())
+print(penguin.fly())
+
+=== lsp#0 js
+class Bird {
+  constructor(name) {
+    this.name = name;
+  }
+
+  fly() { return `${this.name} is flying`; }
+}
+
+class Penguin extends Bird {
+  swim() { return `${this.name} is swimming`; }
+}
+@@
+const sparrow = new Bird("Sparrow");
+const penguin = new Penguin("Penguin");
+console.log(penguin.swim());
+console.log(sparrow.fly());
+console.log(penguin.fly());
+
+=== lsp#0 ts
+class Bird {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  fly(): string { return `${this.name} is flying`; }
+}
+
+class Penguin extends Bird {
+  swim(): string { return `${this.name} is swimming`; }
+}
+@@
+const sparrow = new Bird("Sparrow");
+const penguin = new Penguin("Penguin");
+console.log(penguin.swim());
+console.log(sparrow.fly());
+console.log(penguin.fly());
+
+=== lsp#0 java
+class Bird {
+    String name;
+
+    Bird(String name) {
+        this.name = name;
+    }
+
+    String fly() { return this.name + " is flying"; }
+}
+
+class Penguin extends Bird {
+    Penguin(String name) {
+        super(name);
+    }
+
+    String swim() { return this.name + " is swimming"; }
+}
+@@
+Bird sparrow = new Bird("Sparrow");
+Penguin penguin = new Penguin("Penguin");
+System.out.println(penguin.swim());
+System.out.println(sparrow.fly());
+System.out.println(penguin.fly());
+
+=== lsp#0 cs
+class Bird
+{
+    public string Name;
+
+    public Bird(string name)
+    {
+        this.Name = name;
+    }
+
+    public string Fly() { return this.Name + " is flying"; }
+}
+
+class Penguin : Bird
+{
+    public Penguin(string name) : base(name) { }
+
+    public string Swim() { return this.Name + " is swimming"; }
+}
+@@
+Bird sparrow = new Bird("Sparrow");
+Penguin penguin = new Penguin("Penguin");
+Console.WriteLine(penguin.Swim());
+Console.WriteLine(sparrow.Fly());
+Console.WriteLine(penguin.Fly());
+
+=== lsp#0 cpp
+class Bird {
+public:
+    std::string name;
+
+    explicit Bird(std::string name) : name(name) {}
+    virtual ~Bird() = default;
+
+    std::string fly() const { return this->name + " is flying"; }
+};
+
+class Penguin : public Bird {
+public:
+    using Bird::Bird;
+
+    std::string swim() const { return this->name + " is swimming"; }
+};
+@@
+Bird sparrow("Sparrow");
+Penguin penguin("Penguin");
+std::cout << penguin.swim() << "\n";
+std::cout << sparrow.fly() << "\n";
+std::cout << penguin.fly() << "\n";
+
+=== lsp#1 php
+abstract class Bird {
+    abstract public function name(): string;
+
+    public function eat(): string { return "{$this->name()} is eating"; }
+}
+
+// >>> اكتب FlyingBird: abstract، بتورث من Bird، وفيها fly() بترجّع نص زي: Sparrow is flying
+abstract class FlyingBird extends Bird {
+    public function fly(): string { return "{$this->name()} is flying"; }
+}
+// <<<
+
+class Sparrow extends FlyingBird {
+    public function name(): string { return "Sparrow"; }
+}
+@@
+$sparrow = new Sparrow();
+echo $sparrow->eat(), PHP_EOL;
+echo $sparrow->fly(), PHP_EOL;
+
+=== lsp#1 python
+from abc import ABC, abstractmethod
+
+
+class Bird(ABC):
+    @abstractmethod
+    def name(self): ...
+
+    def eat(self):
+        return f"{self.name()} is eating"
+
+
+# >>> اكتب FlyingBird: abstract، بتورث من Bird، وفيها fly() بترجّع نص زي: Sparrow is flying
+class FlyingBird(Bird, ABC):
+    def fly(self):
+        return f"{self.name()} is flying"
+# <<<
+
+
+class Sparrow(FlyingBird):
+    def name(self):
+        return "Sparrow"
+@@
+sparrow = Sparrow()
+print(sparrow.eat())
+print(sparrow.fly())
+
+=== lsp#1 js
+class Bird {
+  name() { throw new Error("name() must be implemented"); }
+
+  eat() { return `${this.name()} is eating`; }
+}
+
+// >>> اكتب FlyingBird: abstract، بتورث من Bird، وفيها fly() بترجّع نص زي: Sparrow is flying
+class FlyingBird extends Bird {
+  fly() { return `${this.name()} is flying`; }
+}
+// <<<
+
+class Sparrow extends FlyingBird {
+  name() { return "Sparrow"; }
+}
+@@
+const sparrow = new Sparrow();
+console.log(sparrow.eat());
+console.log(sparrow.fly());
+
+=== lsp#1 ts
+abstract class Bird {
+  abstract name(): string;
+
+  eat(): string { return `${this.name()} is eating`; }
+}
+
+// >>> اكتب FlyingBird: abstract، بتورث من Bird، وفيها fly() بترجّع نص زي: Sparrow is flying
+abstract class FlyingBird extends Bird {
+  fly(): string { return `${this.name()} is flying`; }
+}
+// <<<
+
+class Sparrow extends FlyingBird {
+  name(): string { return "Sparrow"; }
+}
+@@
+const sparrow = new Sparrow();
+console.log(sparrow.eat());
+console.log(sparrow.fly());
+
+=== lsp#1 java
+abstract class Bird {
+    abstract String name();
+
+    String eat() { return this.name() + " is eating"; }
+}
+
+// >>> اكتب FlyingBird: abstract، بتورث من Bird، وفيها fly() بترجّع نص زي: Sparrow is flying
+abstract class FlyingBird extends Bird {
+    String fly() { return this.name() + " is flying"; }
+}
+// <<<
+
+class Sparrow extends FlyingBird {
+    @Override String name() { return "Sparrow"; }
+}
+@@
+Sparrow sparrow = new Sparrow();
+System.out.println(sparrow.eat());
+System.out.println(sparrow.fly());
+
+=== lsp#1 cs
+abstract class Bird
+{
+    public abstract string Name();
+
+    public string Eat() { return this.Name() + " is eating"; }
+}
+
+// >>> اكتب FlyingBird: abstract، بتورث من Bird، وفيها fly() بترجّع نص زي: Sparrow is flying
+abstract class FlyingBird : Bird
+{
+    public string Fly() { return this.Name() + " is flying"; }
+}
+// <<<
+
+class Sparrow : FlyingBird
+{
+    public override string Name() { return "Sparrow"; }
+}
+@@
+Sparrow sparrow = new Sparrow();
+Console.WriteLine(sparrow.Eat());
+Console.WriteLine(sparrow.Fly());
+
+=== lsp#1 cpp
+class Bird {
+public:
+    virtual ~Bird() = default;
+
+    virtual std::string name() const = 0;
+
+    std::string eat() const { return this->name() + " is eating"; }
+};
+
+// >>> اكتب FlyingBird: abstract، بتورث من Bird، وفيها fly() بترجّع نص زي: Sparrow is flying
+class FlyingBird : public Bird {
+public:
+    virtual ~FlyingBird() = default;
+
+    std::string fly() const { return this->name() + " is flying"; }
+};
+// <<<
+
+class Sparrow : public FlyingBird {
+public:
+    std::string name() const override { return "Sparrow"; }
+};
+@@
+Sparrow sparrow;
+std::cout << sparrow.eat() << "\n";
+std::cout << sparrow.fly() << "\n";
+
+=== lsp#2 php
+abstract class Bird {
+    abstract public function name(): string;
+
+    public function eat(): string { return "{$this->name()} is eating"; }
+}
+
+class Sparrow extends Bird {
+    public function name(): string { return "Sparrow"; }
+}
+
+// >>> اكتب Penguin: طائر، واسمه Penguin، ومش بيطير
+class Penguin extends Bird {
+    public function name(): string { return "Penguin"; }
+}
+// <<<
+@@
+$birds = [new Sparrow(), new Penguin()];
+foreach ($birds as $bird) {
+    echo $bird->eat(), PHP_EOL;
+}
+
+=== lsp#2 python
+from abc import ABC, abstractmethod
+
+
+class Bird(ABC):
+    @abstractmethod
+    def name(self): ...
+
+    def eat(self):
+        return f"{self.name()} is eating"
+
+
+class Sparrow(Bird):
+    def name(self):
+        return "Sparrow"
+
+
+# >>> اكتب Penguin: طائر، واسمه Penguin، ومش بيطير
+class Penguin(Bird):
+    def name(self):
+        return "Penguin"
+# <<<
+@@
+birds = [Sparrow(), Penguin()]
+for bird in birds:
+    print(bird.eat())
+
+=== lsp#2 js
+class Bird {
+  name() { throw new Error("name() must be implemented"); }
+
+  eat() { return `${this.name()} is eating`; }
+}
+
+class Sparrow extends Bird {
+  name() { return "Sparrow"; }
+}
+
+// >>> اكتب Penguin: طائر، واسمه Penguin، ومش بيطير
+class Penguin extends Bird {
+  name() { return "Penguin"; }
+}
+// <<<
+@@
+const birds = [new Sparrow(), new Penguin()];
+for (const bird of birds) {
+  console.log(bird.eat());
+}
+
+=== lsp#2 ts
+abstract class Bird {
+  abstract name(): string;
+
+  eat(): string { return `${this.name()} is eating`; }
+}
+
+class Sparrow extends Bird {
+  name(): string { return "Sparrow"; }
+}
+
+// >>> اكتب Penguin: طائر، واسمه Penguin، ومش بيطير
+class Penguin extends Bird {
+  name(): string { return "Penguin"; }
+}
+// <<<
+@@
+const birds: Bird[] = [new Sparrow(), new Penguin()];
+for (const bird of birds) {
+  console.log(bird.eat());
+}
+
+=== lsp#2 java
+abstract class Bird {
+    abstract String name();
+
+    String eat() { return this.name() + " is eating"; }
+}
+
+class Sparrow extends Bird {
+    @Override String name() { return "Sparrow"; }
+}
+
+// >>> اكتب Penguin: طائر، واسمه Penguin، ومش بيطير
+class Penguin extends Bird {
+    @Override String name() { return "Penguin"; }
+}
+// <<<
+@@
+List<Bird> birds = List.of(new Sparrow(), new Penguin());
+for (Bird bird : birds) {
+    System.out.println(bird.eat());
+}
+
+=== lsp#2 cs
+abstract class Bird
+{
+    public abstract string Name();
+
+    public string Eat() { return this.Name() + " is eating"; }
+}
+
+class Sparrow : Bird
+{
+    public override string Name() { return "Sparrow"; }
+}
+
+// >>> اكتب Penguin: طائر، واسمه Penguin، ومش بيطير
+class Penguin : Bird
+{
+    public override string Name() { return "Penguin"; }
+}
+// <<<
+@@
+List<Bird> birds = new List<Bird> { new Sparrow(), new Penguin() };
+foreach (Bird bird in birds)
+{
+    Console.WriteLine(bird.Eat());
+}
+
+=== lsp#2 cpp
+class Bird {
+public:
+    virtual ~Bird() = default;
+
+    virtual std::string name() const = 0;
+
+    std::string eat() const { return this->name() + " is eating"; }
+};
+
+class Sparrow : public Bird {
+public:
+    std::string name() const override { return "Sparrow"; }
+};
+
+// >>> اكتب Penguin: طائر، واسمه Penguin، ومش بيطير
+class Penguin : public Bird {
+public:
+    std::string name() const override { return "Penguin"; }
+};
+// <<<
+@@
+std::vector<std::shared_ptr<Bird>> birds = {std::make_shared<Sparrow>(), std::make_shared<Penguin>()};
+for (const auto& bird : birds) {
+    std::cout << bird->eat() << "\n";
+}
+
+=== lsp#3 php
+abstract class Bird {
+    abstract public function name(): string;
+
+    public function eat(): string { return "{$this->name()} is eating"; }
+}
+
+abstract class FlyingBird extends Bird {
+    public function fly(): string { return "{$this->name()} is flying"; }
+}
+
+class Sparrow extends FlyingBird {
+    public function name(): string { return "Sparrow"; }
+}
+
+class Eagle extends FlyingBird {
+    public function name(): string { return "Eagle"; }
+}
+
+// >>> اكتب launch(bird): بتاخد طائر بيطير، وبترجّع ناتج fly
+function launch(FlyingBird $bird): string {
+    return $bird->fly();
+}
+// <<<
+@@
+echo launch(new Sparrow()), PHP_EOL;
+echo launch(new Eagle()), PHP_EOL;
+
+=== lsp#3 python
+from abc import ABC, abstractmethod
+
+
+class Bird(ABC):
+    @abstractmethod
+    def name(self): ...
+
+    def eat(self):
+        return f"{self.name()} is eating"
+
+
+class FlyingBird(Bird, ABC):
+    def fly(self):
+        return f"{self.name()} is flying"
+
+
+class Sparrow(FlyingBird):
+    def name(self):
+        return "Sparrow"
+
+
+class Eagle(FlyingBird):
+    def name(self):
+        return "Eagle"
+
+
+# >>> اكتب launch(bird): بتاخد طائر بيطير، وبترجّع ناتج fly
+def launch(bird):
+    return bird.fly()
+# <<<
+@@
+print(launch(Sparrow()))
+print(launch(Eagle()))
+
+=== lsp#3 js
+class Bird {
+  name() { throw new Error("name() must be implemented"); }
+
+  eat() { return `${this.name()} is eating`; }
+}
+
+class FlyingBird extends Bird {
+  fly() { return `${this.name()} is flying`; }
+}
+
+class Sparrow extends FlyingBird {
+  name() { return "Sparrow"; }
+}
+
+class Eagle extends FlyingBird {
+  name() { return "Eagle"; }
+}
+
+// >>> اكتب launch(bird): بتاخد طائر بيطير، وبترجّع ناتج fly
+function launch(bird) {
+  return bird.fly();
+}
+// <<<
+@@
+console.log(launch(new Sparrow()));
+console.log(launch(new Eagle()));
+
+=== lsp#3 ts
+abstract class Bird {
+  abstract name(): string;
+
+  eat(): string { return `${this.name()} is eating`; }
+}
+
+abstract class FlyingBird extends Bird {
+  fly(): string { return `${this.name()} is flying`; }
+}
+
+class Sparrow extends FlyingBird {
+  name(): string { return "Sparrow"; }
+}
+
+class Eagle extends FlyingBird {
+  name(): string { return "Eagle"; }
+}
+
+// >>> اكتب launch(bird): بتاخد طائر بيطير، وبترجّع ناتج fly
+function launch(bird: FlyingBird): string {
+  return bird.fly();
+}
+// <<<
+@@
+console.log(launch(new Sparrow()));
+console.log(launch(new Eagle()));
+
+=== lsp#3 java
+abstract class Bird {
+    abstract String name();
+
+    String eat() { return this.name() + " is eating"; }
+}
+
+abstract class FlyingBird extends Bird {
+    String fly() { return this.name() + " is flying"; }
+}
+
+class Sparrow extends FlyingBird {
+    @Override String name() { return "Sparrow"; }
+}
+
+class Eagle extends FlyingBird {
+    @Override String name() { return "Eagle"; }
+}
+@@
+System.out.println(launch(new Sparrow()));
+System.out.println(launch(new Eagle()));
+@@
+// >>> اكتب launch(bird): بتاخد طائر بيطير، وبترجّع ناتج fly
+static String launch(FlyingBird bird) {
+    return bird.fly();
+}
+// <<<
+
+=== lsp#3 cs
+abstract class Bird
+{
+    public abstract string Name();
+
+    public string Eat() { return this.Name() + " is eating"; }
+}
+
+abstract class FlyingBird : Bird
+{
+    public string Fly() { return this.Name() + " is flying"; }
+}
+
+class Sparrow : FlyingBird
+{
+    public override string Name() { return "Sparrow"; }
+}
+
+class Eagle : FlyingBird
+{
+    public override string Name() { return "Eagle"; }
+}
+@@
+Console.WriteLine(Launch(new Sparrow()));
+Console.WriteLine(Launch(new Eagle()));
+@@
+// >>> اكتب launch(bird): بتاخد طائر بيطير، وبترجّع ناتج fly
+static string Launch(FlyingBird bird)
+{
+    return bird.Fly();
+}
+// <<<
+
+=== lsp#3 cpp
+class Bird {
+public:
+    virtual ~Bird() = default;
+
+    virtual std::string name() const = 0;
+
+    std::string eat() const { return this->name() + " is eating"; }
+};
+
+class FlyingBird : public Bird {
+public:
+    virtual ~FlyingBird() = default;
+
+    std::string fly() const { return this->name() + " is flying"; }
+};
+
+class Sparrow : public FlyingBird {
+public:
+    std::string name() const override { return "Sparrow"; }
+};
+
+class Eagle : public FlyingBird {
+public:
+    std::string name() const override { return "Eagle"; }
+};
+
+// >>> اكتب launch(bird): بتاخد طائر بيطير، وبترجّع ناتج fly
+std::string launch(const std::shared_ptr<FlyingBird>& bird) {
+    return bird->fly();
+}
+// <<<
+@@
+std::cout << launch(std::make_shared<Sparrow>()) << "\n";
+std::cout << launch(std::make_shared<Eagle>()) << "\n";

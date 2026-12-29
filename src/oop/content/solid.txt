@@ -6,9 +6,13 @@ fan | scale | file,gear,db
 ## p
 file:Invoice | calc:بيحسب, papyrus:بيطبع, db:بيخزّن | bell:أي تغيير بيكسر الباقي ;; 1>2, 1>3, 1>4 ;; class واحد شايل ٣ شغلانات
 ## problem
-عندك `Invoice` بتحسب الإجمالي، وبتطبعه بشكل معين، وبتحفظه في الـ database. كله في class واحد.
+`Invoice` بتحسب وبتطبع وبتخزّن. المدير طلب المطبوع يبقى بالدولار، فعدّلنا دالة الطباعة بس.
 
-النهارده المدير عايز الطباعة تبقى PDF، وبكرة عايز تخزن في cloud. كل مرة بتفتح نفس الـ class اللي فيه الحساب وبتخاطر تكسره، والـ test بتاعه محتاج database عشان تختبر معادلة بسيطة.
+الفاتورة كانت 1000 جنيه. هيتخزّن كام؟
+## after
+- اتخزّن 20 جنيه بدل 1000. تعديل في **الطباعة** بوّظ **التخزين**.
+- الشغلانات التلاتة ماسكين نفس البيانات في نفس الـ class.
+- واللي عدّل مفتحش دالة التخزين أصلًا، فمش هيخطر على باله يبص عليها.
 ## s
 file:Invoice | papyrus:InvoicePrinter, db:InvoiceRepository ;; 1>2:بيتطبع, 1>3:بيتخزّن ;; كل class له شغلانة واحدة وسبب واحد يتغير
 ## solution
@@ -36,10 +40,10 @@ reason to change :: السبب الوحيد اللي يخلّيك تفتح ال�
 اعمل class لكل مسؤولية بإسم يوضحها.
 خلّي الـ classes بتنده على بعض بدل ما تتداخل.
 ## walk
-`Invoice` مبتعرفش حاجة عن الطباعة ولا التخزين.
-`InvoicePrinter.format` بتاخد الفاتورة وبتبني النص.
-`InvoiceRepository.save` بتحفظ من غير ما تحسب حاجة.
-تغيير شكل الطباعة بيلمس class واحد بس.
+`Invoice` بتعرف السعر والكمية، وبتحسب. مفيهاش طباعة ولا تخزين.
+`InvoicePrinter` خد الفاتورة وطلّع منها نص.
+`InvoiceRepository` خزّن سطر، ومعدّلش حاجة في الفاتورة.
+الإجمالي في الآخر لسه 1000. عايز المطبوع بالدولار؟ هتفتح class الطباعة بس.
 ## use
 class بدأ يكبر وبيتغير لأسباب مختلفة.
 عايز تختبر المنطق من غير database أو شاشة.
@@ -53,11 +57,11 @@ class بدأ يكبر وبيتغير لأسباب مختلفة.
 عدد الـ classes بيزيد.
 لازم تقرر الحدود صح: «مسؤولية واحدة» مش معناها «دالة واحدة».
 ## challenge
-عندك `Report` فيها `title` و`lines`. اكتب `ReportPrinter` مسؤوليتها الطباعة بس: دالة `format(report)` ترجّع «Report: Sales (3 lines)» (العنوان وعدد السطور).
+عايزين نبعت رسالة تذكير للي مدفعش. دي شغلانة رابعة، يبقى ليها class. اكتب `InvoiceReminder` فيها `message(invoice)`، بترجّع: `Please pay 1000 EGP for invoice #7`.
 ## hint
-`ReportPrinter` مفيهاش بيانات، دالة واحدة بس.
-استخدم `title` و`lines` بتوع الـ report اللي جاي.
-الشكل: `Report: ` + العنوان + ` (` + العدد + ` lines)`.
+الـ class ده مفيهوش بيانات، دالة واحدة بس.
+الرقم في `invoice.id`، والمبلغ من `invoice.total()`.
+متحسبش السعر × الكمية هنا، دي شغلانة `Invoice`.
 ## related
 encapsulation :: كل class يخبّي تفاصيله.
 ocp :: المبدأ التاني: إضافة من غير تعديل.
@@ -71,9 +75,13 @@ chain | puzzle | shield,plus
 ## p
 calc:AreaCalculator | question:if circle... else if square... | bolt:كل shape جديد = تعديل ;; 1>2, 2>3 ;; كل مرة تضيف نوع تفتح الكود الشغال
 ## problem
-`AreaCalculator` فيها `if` لكل نوع shape: لو مستطيل كذا، لو مربع كذا. عايز تضيف مثلث؟ تفتح الدالة وتضيف فرع جديد.
+`AreaCalculator` بيبص على نوع الشكل: لو مربع يحسب كذا، وغير كده يضرب العرض في الارتفاع. شغال من سنة.
 
-كل تعديل في كود شغال معناه احتمال تكسر حاجة اتختبرت قبل كده. ومع الوقت الدالة بتبقى سلسلة `if` ضخمة.
+ضفنا مثلث عرضه 4 وارتفاعه 5، ومساحته الصح 10. الـ calculator هيقول كام؟
+## after
+- قال 20، ومن غير أي error. حسبه كأنه مستطيل.
+- عشان نصلّحه لازم نفتح كود شغال ونزوّد `if`.
+- وكل شكل جديد هيعمل نفس الحكاية، واللي ينسى هيطلع بناتج غلط ساكت.
 ## s
 puzzle:Shape | calc:AreaCalculator | plus:Triangle جديد ;; 1>2:بيستخدمه, 3>1:بينفّذه ;; نضيف class جديد والـ calculator مبتتغيرش
 ## solution
@@ -87,11 +95,9 @@ plug:الشاحن | plus:جهاز جديد ;; 1>2 ;; الفيشة واحدة و�
 ## diagram
 node S 0 0 i Shape name();area()
 node R 1 0 c Rectangle w;h
-node Q 2 0 c Square side
-node T 1 1 c Triangle base;height
+node T 1 1 c Triangle w;h
 node A 0 1 c AreaCalculator total(shapes)
 edge R S impl
-edge Q S impl
 edge T S impl
 edge A S use
 ## parts
@@ -105,10 +111,10 @@ extension point :: المكان اللي بتضيف منه سلوك جديد م�
 خلّي كل نوع class ينفّذ الـ interface.
 خلّي الكود الأساسي يتعامل مع الـ interface بس.
 ## walk
-`AreaCalculator.total` بتلف على `Shape` وبتجمع `area()`.
-`Rectangle` و`Square` بيحسبوا بطريقتهم.
-`Triangle` اتضاف بعدين وشغال فوراً.
-مفيش `if` على النوع في أي مكان.
+كل شكل سألناه عن اسمه ومساحته، وجاوب عن نفسه.
+المستطيل قال 20، والمثلث قال 10.
+`AreaCalculator` جمع الاتنين، ومفيش فيه `if` على النوع.
+`Triangle` اتضاف بعدين، و`AreaCalculator` متغيّرش فيه حرف.
 ## use
 عندك `if/switch` على نوع، وكل شوية بيزيد نوع جديد.
 عايز تضيف features من غير ما تخاطر بالكود القديم.
@@ -122,11 +128,11 @@ extension point :: المكان اللي بتضيف منه سلوك جديد م�
 محتاج تتوقع نقطة التغيير صح.
 عدد الـ classes بيزيد.
 ## challenge
-`Rectangle` و`AreaCalculator` جاهزين. اكتب `Triangle` تنفّذ `Shape`، ومساحتها = القاعدة × الارتفاع ÷ 2 (قسمة صحيحة). من غير ما تلمس `AreaCalculator`.
+عايزين مساحة برواز: مستطيل كبير مفرّغ من جوه. اكتب `Frame`: بياخد شكلين، `outer` و`inner`، ومساحته الكبير ناقص الصغير. `AreaCalculator` لازم يقبله من غير ما تلمسه.
 ## hint
-`Triangle` بتاخد `base` و`height` في الـ constructor.
-`area()` بترجّع `base * height / 2`.
-`Triangle(4, 5)` مساحتها 10.
+[[js: `Frame` محتاج دالة `area()` زي باقي الأشكال. | *: `Frame` هو كمان `Shape`، زي `Rectangle` بالظبط.]]
+خزّن الشكلين في الـ constructor.
+اسأل كل واحد عن `area()` واطرح: 80 ناقص 30 يبقى 50.
 ## related
 polymorphism :: اللي بيخلّي الـ OCP يشتغل.
 interfaces :: العقد اللي الكل بينفّذه.
@@ -140,9 +146,13 @@ pair | swap | bolt,check
 ## p
 user:Bird | user:Penguin | bolt:fly() ;; 1>2, 2>3:طلبنا منه يطير ;; البطريق ورث fly بس مبيعرفش يطير
 ## problem
-عملت `Bird` فيها `fly()`. وبعدين جه `Penguin extends Bird`. البطريق مبيطيرش، فكتبت `fly()` بتاعته بترمي error أو مبتعمل حاجة.
+عندنا `Bird` بتعرف `fly()`. البطريق طائر، فخليناه يورث من `Bird` وزوّدناله `swim()`.
 
-دلوقتي أي كود بياخد `Bird` وينده `fly()` لازم يتأكد الأول مش بطريق؟ ده معناه إن الـ subclass مش بديل حقيقي للـ parent، والوراثة هنا غلط.
+ندهنا على البطريق `fly()`. إيه اللي هيحصل؟
+## after
+- اتطبع `Penguin is flying`. الكود شغال، والكلام غلط.
+- البطريق ورث `fly()` مع إنه مش محتاجها.
+- لو خليناها ترمي error، أي كود بيلف على الطيور هيقف عند أول بطريق.
 ## s
 user:Bird | user:FlyingBird, user:Penguin | user:Sparrow ;; 1>2:بتطير, 1>3:لأ, 2>4 ;; fly موجودة في الطيارة بس
 ## solution
@@ -172,10 +182,10 @@ substitutability :: أي subclass يتحط مكان الـ parent بنفس ال�
 اقسم الـ hierarchy: حط القدرات المشتركة في الـ parent بس.
 حط القدرات الإضافية في subclass وسيط (FlyingBird).
 ## walk
-`feed` بتاخد أي `Bird` وتنده `eat()`، وبتشتغل مع الاتنين.
-`launch` بتاخد `FlyingBird` بس.
-`Penguin` مش `FlyingBird`، فمش هيوصل لـ `launch` أصلاً.
-مفيش `if (bird is Penguin)` في أي مكان.
+`feed` بتقبل أي طائر: العصفور والبطريق الاتنين بياكلوا.
+`launch` [[js,python: معمولة للي بيطير بس، والـ `Penguin` معندوش `fly()` أصلًا. | *: بتقبل `FlyingBird` بس، و`Penguin` مش واحد منهم، فمينفعش يتبعت لها.]]
+كل class بيوعد باللي يقدر عليه وبس.
+مفيش في أي حتة سؤال «هو ده بطريق؟».
 ## use
 قبل ما تعمل subclass: اسأل «هل أقدر أستبدله مكان الـ parent؟».
 لو لقيت subclass بيرمي error أو بيسيب method فاضية.
@@ -189,11 +199,11 @@ substitutability :: أي subclass يتحط مكان الـ parent بنفس ال�
 محتاج تفكير أكتر وقت تصميم الـ hierarchy.
 ممكن تحتاج مستويات وسيطة زيادة.
 ## challenge
-`Bird` و`FlyingBird` و`Sparrow` جاهزين. اكتب `Ostrich` (النعامة) اللي مبتطيرش: ترث من `Bird` مش `FlyingBird`، و`name()` ترجّع «Ostrich».
+النعامة طائر، مش بتطير، بس بتجري. اكتب `Ostrich`: اسمها `Ostrich`، وعندها `run()` بترجّع `Ostrich is running`. لازم `feed` تشتغل معاها زي أي طائر.
 ## hint
-`Ostrich` ترث `Bird` مباشرة.
-عرّف `name()` بس، متعرّفش `fly`.
-`eat()` ورثتها جاهزة من `Bird`.
+اسأل نفسك: بتطير؟ لأ، يبقى بتورث من `Bird` على طول.
+اكتب `name()`، و`run()` بتستخدمها.
+`eat()` جاية جاهزة، متكتبهاش.
 ## related
 inheritance :: الأساس اللي LSP بيضبطه.
 polymorphism :: عشان الـ substitution يشتغل.
@@ -207,9 +217,13 @@ fan | plug | wrench,gear,puzzle
 ## p
 puzzle:Worker | user:Human, robot:Robot | question:eat()? ;; 1>2, 1>3, 3>4 ;; الروبوت لازم يكتب eat() وهو مبياكلش
 ## problem
-عملت `Worker` interface فيه `work()` و`eat()`. الإنسان بينفّذه تمام. بس لما جه الروبوت اضطريت يكتب `eat()` فاضية أو بترمي error.
+`Worker` بيجبر أي عامل يكتب `work()` و`eat()`. الروبوت مش بياكل، فكتبنا `eat()` بترجّع نص فاضي وعدّت.
 
-كل class بيتجبر يعتمد على methods مش بيحتاجها، وأي تغيير في `eat()` بيأثر على الروبوت مع إنه مالوش دعوة بيها.
+المطبخ بيطلب وجبة لكل واحد في الفريق. كام وجبة هتتطلب؟
+## after
+- وجبتين، وواحدة فيهم ملهاش صاحب.
+- `eat()` الفاضية سكّتت المشكلة ومحلّتهاش: الروبوت لسه بيقول «أنا باكل».
+- كل class بينفّذ `Worker` هيضطر يكتب حاجات مش بتاعته.
 ## s
 puzzle:Workable | puzzle:Eatable | user:Human, robot:Robot ;; 3>1, 3>2, 4>1 ;; الروبوت بينفّذ Workable بس
 ## solution
@@ -223,8 +237,8 @@ users:موظف | puzzle:كارنيه صغير | puzzle:كارنيه المدير
 ## diagram
 node W 0 0 i Workable work()
 node E 1 0 i Eatable eat()
-node H 0 1 c Human work();eat()
-node R 1 1 c Robot work()
+node H 1 1 c Human work();eat()
+node R 0 1 c Robot work()
 edge H W impl
 edge H E impl
 edge R W impl
@@ -239,10 +253,10 @@ Robot :: بينفّذ Workable بس.
 خلّي كل class ينفّذ اللي يخصه بس.
 خلّي كل function تطلب أصغر interface تحتاجه.
 ## walk
-`startShift` بتاخد `Workable` فبتشتغل مع الإنسان والروبوت.
-`Human` بينفّذ `Workable` و`Eatable`.
-`Robot` ماعندوش `eat()` أصلاً.
-مفيش methods فاضية ولا بترمي error.
+`Human` عنده القدرتين، و`Robot` عنده الشغل بس.
+`start_shift` محتاجة حد بيشتغل، فقبلت الاتنين.
+`lunch_break` محتاجة حد بياكل، [[js,python: والروبوت معندوش `eat()` أصلًا. | *: والروبوت مينفعش يتبعت لها.]]
+مفيش دالة فاضية في أي class.
 ## use
 classes بتكتب methods فاضية أو بترمي «not supported».
 interface بيكبر وكل مرة بتضيف له method.
@@ -256,11 +270,11 @@ interface بيكبر وكل مرة بتضيف له method.
 عدد الـ interfaces بيزيد.
 محتاج تسمّيهم صح عشان الكود يفضل مقروء.
 ## challenge
-عندك `Printable` (`print`) و`Scannable` (`scan`). اكتب `AllInOne` تنفّذ الاتنين: `print()` ترجّع «printing»، و`scan()` ترجّع «scanning».
+الروبوت مش بياكل، بس بيتشحن. [[js: اتفقنا إن اللي بيتشحن عنده `charge()`. | *: عندك `Rechargeable` فيه `charge()`.]] اكتب `Robot` بالقدرتين: `work()` بترجّع `Robot is working`، و`charge()` بترجّع `Robot is charging`. الإنسان مش هيتأثر.
 ## hint
-`AllInOne` تنفّذ الـ interface الاتنين مع بعض.
-عرّف `print` وبعدين `scan`.
-الدوال بترجّع نص، مش بتطبع.
+[[js: الـ class محتاج الدالتين. | python: الاتنين بين القوسين: `class Robot(Workable, Rechargeable):`. | cpp: `class Robot : public Workable, public Rechargeable`. | cs: `class Robot : IWorkable, IRechargeable`. | *: `class Robot implements Workable, Rechargeable`.]]
+كل دالة بترجّع نص، ومش بتطبع.
+متكتبش `eat()`. محدش طلبها.
 ## related
 interfaces :: الأساس اللي ISP بيقسّمه.
 srp :: نفس الفكرة بس على مستوى الـ classes.
@@ -274,9 +288,13 @@ stack | key | bulb,plug
 ## p
 user:LightSwitch | bulb:Bulb | question:وبعدين المروحة؟ ;; 1>2:بيعرف Bulb, 2>3 ;; الـ switch مربوط بالمصباح بالتحديد
 ## problem
-`LightSwitch` جواها `new Bulb()` مباشرة. شغالة كويس، لحد ما حد يقولك: «عايزين نفس الـ switch يشغّل المروحة».
+`LightSwitch` شغال تمام مع اللمبة. ركّبنا واحد تاني على الحيطة، وقلنا ده بتاع المروحة.
 
-لازم تفتح `LightSwitch` وتغيّرها، وتختبرها ماينفعش من غير `Bulb` حقيقي. الـ class المهم (الـ switch) بقى أسير للتفصيلة (المصباح).
+دسنا عليه. إيه اللي هيحصل؟
+## after
+- نوّر اللمبة! المفتاح بيعمل `Bulb` بنفسه جواه، وملوش أي طريقة يعرف غيرها.
+- عشان نشغّل مروحة، لازم نفتح `LightSwitch` ونعدّله.
+- المفتاح هو المهم، واللمبة تفصيلة. والمهم بقى مربوط في التفصيلة.
 ## s
 user:LightSwitch | plug:Switchable | bulb:Bulb, gear:Fan ;; 1>2:بيعتمد على, 3>2:بينفّذه, 4>2:بينفّذه ;; الاتنين بيعتمدوا على الـ abstraction
 ## solution
@@ -306,10 +324,10 @@ injection :: الجهاز بيتبعت من برا للـ constructor.
 خلّي التفصيلي ينفّذ الـ interface.
 ابعت التفصيلي للمهم من برا (constructor).
 ## walk
-`LightSwitch` بتخزّن `Switchable` وبتنده `turnOn` أو `turnOff` حسب الحالة.
-`Bulb` و`Fan` بينفّذوا نفس العقد.
-`main` بتختار مين يتوصل بمين.
-تغيير الجهاز مبيلمسش `LightSwitch`.
+`LightSwitch` خد جهاز وخزّنه. مش عارف هو إيه، عارف إنه بيتشغّل ويتقفل.
+أول دوسة على اللمبة نوّرت، والتانية طفت.
+نفس الـ class بالظبط شغّل المروحة.
+اللي قرر مين متوصّل بمين هو الكود اللي برا.
 ## use
 class مهم بيعمل `new` لتفصيلة (database، email، payment).
 عايز تختبر من غير النسخة الحقيقية (mock).
@@ -323,11 +341,11 @@ class مهم بيعمل `new` لتفصيلة (database، email، payment).
 بيزيد عدد الـ interfaces.
 لازم حد يركّب الأجزاء مع بعض (composition root).
 ## challenge
-`Notifier` و`Service` جاهزين. اكتب `SmsNotifier` تنفّذ `Notifier`: `send(msg)` ترجّع «SMS: » وبعدها الرسالة. بعدين `Service` هتشتغل معاها من غير ما تتغيّر.
+عايزين عداد كهربا يتركّب بين المفتاح والجهاز. اكتب `Meter`: بياخد جهاز، و`turn_on()` بتشغّله وبترجّع ردّه وقبله `[metered] `. المفتاح هيفتكره جهاز عادي.
 ## hint
-`SmsNotifier` تنفّذ `Notifier`.
-`send` بتاخد نص وبترجّع نص جديد.
-`"SMS: " + msg`.
+[[js: `Meter` محتاج `turn_on()` زي أي جهاز. | *: `Meter` نفسه `Switchable`، وجواه `Switchable` تاني.]]
+خزّن الجهاز في الـ constructor.
+الرد: `[metered] ` وبعدها ناتج `turn_on()` بتاعة الجهاز اللي جواه.
 ## related
 dependency-injection :: الطريقة العملية لتطبيق DIP.
 interfaces :: الـ abstraction اللي الاتنين بيتفقوا عليها.

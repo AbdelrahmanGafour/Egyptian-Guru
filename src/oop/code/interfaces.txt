@@ -1,0 +1,1233 @@
+=== interfaces php
+<?php
+interface PaymentMethod {
+    public function pay(int $amount): string;
+}
+
+class CardPayment implements PaymentMethod {
+    public function pay(int $amount): string { return "card paid {$amount}"; }
+}
+
+class WalletPayment implements PaymentMethod {
+    public function pay(int $amount): string { return "wallet paid {$amount}"; }
+}
+
+// بتتعامل مع العقد، مش مع class معين
+function checkout(PaymentMethod $method, int $amount): void {
+    echo $method->pay($amount), PHP_EOL;
+}
+
+checkout(new CardPayment(), 500);
+checkout(new WalletPayment(), 500);
+
+=== interfaces python
+from abc import ABC, abstractmethod
+
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount): ...
+
+
+class CardPayment(PaymentMethod):
+    def pay(self, amount):
+        return f"card paid {amount}"
+
+
+class WalletPayment(PaymentMethod):
+    def pay(self, amount):
+        return f"wallet paid {amount}"
+
+
+# بتتعامل مع العقد، مش مع class معين
+def checkout(method, amount):
+    print(method.pay(amount))
+
+
+checkout(CardPayment(), 500)
+checkout(WalletPayment(), 500)
+
+=== interfaces js
+// مفيش interface في اللغة: العقد بالاتفاق إن كل طريقة دفع فيها pay(amount)
+
+class CardPayment {
+  pay(amount) { return `card paid ${amount}`; }
+}
+
+class WalletPayment {
+  pay(amount) { return `wallet paid ${amount}`; }
+}
+
+// بتتعامل مع العقد، مش مع class معين
+function checkout(method, amount) {
+  console.log(method.pay(amount));
+}
+
+checkout(new CardPayment(), 500);
+checkout(new WalletPayment(), 500);
+
+=== interfaces ts
+interface PaymentMethod {
+  pay(amount: number): string;
+}
+
+class CardPayment implements PaymentMethod {
+  pay(amount: number): string { return `card paid ${amount}`; }
+}
+
+class WalletPayment implements PaymentMethod {
+  pay(amount: number): string { return `wallet paid ${amount}`; }
+}
+
+// بتتعامل مع العقد، مش مع class معين
+function checkout(method: PaymentMethod, amount: number): void {
+  console.log(method.pay(amount));
+}
+
+checkout(new CardPayment(), 500);
+checkout(new WalletPayment(), 500);
+
+=== interfaces java
+public class Main {
+    public static void main(String[] args) {
+        checkout(new CardPayment(), 500);
+        checkout(new WalletPayment(), 500);
+    }
+
+    // بتتعامل مع العقد، مش مع class معين
+    static void checkout(PaymentMethod method, int amount) {
+        System.out.println(method.pay(amount));
+    }
+}
+
+interface PaymentMethod {
+    String pay(int amount);
+}
+
+class CardPayment implements PaymentMethod {
+    @Override public String pay(int amount) { return "card paid " + amount; }
+}
+
+class WalletPayment implements PaymentMethod {
+    @Override public String pay(int amount) { return "wallet paid " + amount; }
+}
+
+=== interfaces cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Checkout(new CardPayment(), 500);
+        Checkout(new WalletPayment(), 500);
+    }
+
+    // بتتعامل مع العقد، مش مع class معين
+    static void Checkout(IPaymentMethod method, int amount)
+    {
+        Console.WriteLine(method.Pay(amount));
+    }
+}
+
+interface IPaymentMethod
+{
+    string Pay(int amount);
+}
+
+class CardPayment : IPaymentMethod
+{
+    public string Pay(int amount) { return "card paid " + amount; }
+}
+
+class WalletPayment : IPaymentMethod
+{
+    public string Pay(int amount) { return "wallet paid " + amount; }
+}
+
+=== interfaces cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class PaymentMethod {
+public:
+    virtual ~PaymentMethod() = default;
+    virtual std::string pay(int amount) const = 0;
+};
+
+class CardPayment : public PaymentMethod {
+public:
+    std::string pay(int amount) const override { return "card paid " + std::to_string(amount); }
+};
+
+class WalletPayment : public PaymentMethod {
+public:
+    std::string pay(int amount) const override { return "wallet paid " + std::to_string(amount); }
+};
+
+// بتتعامل مع العقد، مش مع class معين
+void checkout(const std::shared_ptr<PaymentMethod>& method, int amount) {
+    std::cout << method->pay(amount) << "\n";
+}
+
+int main() {
+    checkout(std::make_shared<CardPayment>(), 500);
+    checkout(std::make_shared<WalletPayment>(), 500);
+}
+
+=== interfaces~ch php
+<?php
+interface PaymentMethod {
+    public function pay(int $amount): string;
+}
+
+class CardPayment implements PaymentMethod {
+    public function pay(int $amount): string { return "card paid {$amount}"; }
+}
+
+// >>> اكتب InstallmentPayment: بياخد months، و pay بترجّع "6 payments of 100"
+class InstallmentPayment implements PaymentMethod {
+    public function __construct(public int $months) {}
+
+    public function pay(int $amount): string {
+        return $this->months . " payments of " . intdiv($amount, $this->months);
+    }
+}
+// <<<
+
+function checkout(PaymentMethod $method, int $amount): void {
+    echo $method->pay($amount), PHP_EOL;
+}
+
+checkout(new CardPayment(), 600);
+checkout(new InstallmentPayment(6), 600);
+checkout(new InstallmentPayment(3), 600);
+
+=== interfaces~ch python
+from abc import ABC, abstractmethod
+
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount): ...
+
+
+class CardPayment(PaymentMethod):
+    def pay(self, amount):
+        return f"card paid {amount}"
+
+
+# >>> اكتب InstallmentPayment: بياخد months، و pay بترجّع "6 payments of 100"
+class InstallmentPayment(PaymentMethod):
+    def __init__(self, months):
+        self.months = months
+
+    def pay(self, amount):
+        return f"{self.months} payments of {amount // self.months}"
+# <<<
+
+
+def checkout(method, amount):
+    print(method.pay(amount))
+
+
+checkout(CardPayment(), 600)
+checkout(InstallmentPayment(6), 600)
+checkout(InstallmentPayment(3), 600)
+
+=== interfaces~ch js
+// مفيش interface في اللغة: العقد بالاتفاق إن كل طريقة دفع فيها pay(amount)
+
+class CardPayment {
+  pay(amount) { return `card paid ${amount}`; }
+}
+
+// >>> اكتب InstallmentPayment: بياخد months، و pay بترجّع "6 payments of 100"
+class InstallmentPayment {
+  constructor(months) {
+    this.months = months;
+  }
+
+  pay(amount) { return `${this.months} payments of ${Math.floor(amount / this.months)}`; }
+}
+// <<<
+
+function checkout(method, amount) {
+  console.log(method.pay(amount));
+}
+
+checkout(new CardPayment(), 600);
+checkout(new InstallmentPayment(6), 600);
+checkout(new InstallmentPayment(3), 600);
+
+=== interfaces~ch ts
+interface PaymentMethod {
+  pay(amount: number): string;
+}
+
+class CardPayment implements PaymentMethod {
+  pay(amount: number): string { return `card paid ${amount}`; }
+}
+
+// >>> اكتب InstallmentPayment: بياخد months، و pay بترجّع "6 payments of 100"
+class InstallmentPayment implements PaymentMethod {
+  months: number;
+
+  constructor(months: number) {
+    this.months = months;
+  }
+
+  pay(amount: number): string { return `${this.months} payments of ${Math.floor(amount / this.months)}`; }
+}
+// <<<
+
+function checkout(method: PaymentMethod, amount: number): void {
+  console.log(method.pay(amount));
+}
+
+checkout(new CardPayment(), 600);
+checkout(new InstallmentPayment(6), 600);
+checkout(new InstallmentPayment(3), 600);
+
+=== interfaces~ch java
+public class Main {
+    public static void main(String[] args) {
+        checkout(new CardPayment(), 600);
+        checkout(new InstallmentPayment(6), 600);
+        checkout(new InstallmentPayment(3), 600);
+    }
+
+    static void checkout(PaymentMethod method, int amount) {
+        System.out.println(method.pay(amount));
+    }
+}
+
+interface PaymentMethod {
+    String pay(int amount);
+}
+
+class CardPayment implements PaymentMethod {
+    @Override public String pay(int amount) { return "card paid " + amount; }
+}
+
+// >>> اكتب InstallmentPayment: بياخد months، و pay بترجّع "6 payments of 100"
+class InstallmentPayment implements PaymentMethod {
+    int months;
+
+    InstallmentPayment(int months) {
+        this.months = months;
+    }
+
+    @Override public String pay(int amount) { return this.months + " payments of " + amount / this.months; }
+}
+// <<<
+
+=== interfaces~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Checkout(new CardPayment(), 600);
+        Checkout(new InstallmentPayment(6), 600);
+        Checkout(new InstallmentPayment(3), 600);
+    }
+
+    static void Checkout(IPaymentMethod method, int amount)
+    {
+        Console.WriteLine(method.Pay(amount));
+    }
+}
+
+interface IPaymentMethod
+{
+    string Pay(int amount);
+}
+
+class CardPayment : IPaymentMethod
+{
+    public string Pay(int amount) { return "card paid " + amount; }
+}
+
+// >>> اكتب InstallmentPayment: بياخد months، و pay بترجّع "6 payments of 100"
+class InstallmentPayment : IPaymentMethod
+{
+    public int Months;
+
+    public InstallmentPayment(int months)
+    {
+        this.Months = months;
+    }
+
+    public string Pay(int amount) { return this.Months + " payments of " + amount / this.Months; }
+}
+// <<<
+
+=== interfaces~ch cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class PaymentMethod {
+public:
+    virtual ~PaymentMethod() = default;
+    virtual std::string pay(int amount) const = 0;
+};
+
+class CardPayment : public PaymentMethod {
+public:
+    std::string pay(int amount) const override { return "card paid " + std::to_string(amount); }
+};
+
+// >>> اكتب InstallmentPayment: بياخد months، و pay بترجّع "6 payments of 100"
+class InstallmentPayment : public PaymentMethod {
+public:
+    int months;
+
+    explicit InstallmentPayment(int months) : months(months) {}
+
+    std::string pay(int amount) const override {
+        return std::to_string(this->months) + " payments of " + std::to_string(amount / this->months);
+    }
+};
+// <<<
+
+void checkout(const std::shared_ptr<PaymentMethod>& method, int amount) {
+    std::cout << method->pay(amount) << "\n";
+}
+
+int main() {
+    checkout(std::make_shared<CardPayment>(), 600);
+    checkout(std::make_shared<InstallmentPayment>(6), 600);
+    checkout(std::make_shared<InstallmentPayment>(3), 600);
+}
+
+=== interfaces#0 php
+class CardPayment {
+    public function pay(int $amount): string {
+        return "card paid {$amount}";
+    }
+}
+
+class WalletPayment {
+    public function send(int $amount): string {
+        return "wallet paid {$amount}";
+    }
+}
+
+function checkout(string $kind, int $amount): void {
+    echo "paying with {$kind}", PHP_EOL;
+    if ($kind === "card") {
+        echo (new CardPayment())->pay($amount), PHP_EOL;
+    }
+    if ($kind === "wallet") {
+        echo (new WalletPayment())->send($amount), PHP_EOL;
+    }
+}
+@@
+checkout("card", 500);
+checkout("wallet", 500);
+checkout("fawry", 500);
+
+=== interfaces#0 python
+class CardPayment:
+    def pay(self, amount):
+        return f"card paid {amount}"
+
+
+class WalletPayment:
+    def send(self, amount):
+        return f"wallet paid {amount}"
+
+
+def checkout(kind, amount):
+    print("paying with", kind)
+    if kind == "card":
+        print(CardPayment().pay(amount))
+    if kind == "wallet":
+        print(WalletPayment().send(amount))
+@@
+checkout("card", 500)
+checkout("wallet", 500)
+checkout("fawry", 500)
+
+=== interfaces#0 js
+class CardPayment {
+  pay(amount) {
+    return `card paid ${amount}`;
+  }
+}
+
+class WalletPayment {
+  send(amount) {
+    return `wallet paid ${amount}`;
+  }
+}
+
+function checkout(kind, amount) {
+  console.log(`paying with ${kind}`);
+  if (kind === "card") {
+    console.log(new CardPayment().pay(amount));
+  }
+  if (kind === "wallet") {
+    console.log(new WalletPayment().send(amount));
+  }
+}
+@@
+checkout("card", 500);
+checkout("wallet", 500);
+checkout("fawry", 500);
+
+=== interfaces#0 ts
+class CardPayment {
+  pay(amount: number): string {
+    return `card paid ${amount}`;
+  }
+}
+
+class WalletPayment {
+  send(amount: number): string {
+    return `wallet paid ${amount}`;
+  }
+}
+
+function checkout(kind: string, amount: number): void {
+  console.log(`paying with ${kind}`);
+  if (kind === "card") {
+    console.log(new CardPayment().pay(amount));
+  }
+  if (kind === "wallet") {
+    console.log(new WalletPayment().send(amount));
+  }
+}
+@@
+checkout("card", 500);
+checkout("wallet", 500);
+checkout("fawry", 500);
+
+=== interfaces#0 java
+class CardPayment {
+    String pay(int amount) {
+        return "card paid " + amount;
+    }
+}
+
+class WalletPayment {
+    String send(int amount) {
+        return "wallet paid " + amount;
+    }
+}
+@@
+checkout("card", 500);
+checkout("wallet", 500);
+checkout("fawry", 500);
+@@
+static void checkout(String kind, int amount) {
+    System.out.println("paying with " + kind);
+    if (kind.equals("card")) {
+        System.out.println(new CardPayment().pay(amount));
+    }
+    if (kind.equals("wallet")) {
+        System.out.println(new WalletPayment().send(amount));
+    }
+}
+
+=== interfaces#0 cs
+class CardPayment
+{
+    public string Pay(int amount)
+    {
+        return "card paid " + amount;
+    }
+}
+
+class WalletPayment
+{
+    public string Send(int amount)
+    {
+        return "wallet paid " + amount;
+    }
+}
+@@
+Checkout("card", 500);
+Checkout("wallet", 500);
+Checkout("fawry", 500);
+@@
+static void Checkout(string kind, int amount)
+{
+    Console.WriteLine("paying with " + kind);
+    if (kind == "card")
+    {
+        Console.WriteLine(new CardPayment().Pay(amount));
+    }
+    if (kind == "wallet")
+    {
+        Console.WriteLine(new WalletPayment().Send(amount));
+    }
+}
+
+=== interfaces#0 cpp
+class CardPayment {
+public:
+    std::string pay(int amount) const {
+        return "card paid " + std::to_string(amount);
+    }
+};
+
+class WalletPayment {
+public:
+    std::string send(int amount) const {
+        return "wallet paid " + std::to_string(amount);
+    }
+};
+
+void checkout(const std::string& kind, int amount) {
+    std::cout << "paying with " << kind << "\n";
+    if (kind == "card") {
+        std::cout << CardPayment().pay(amount) << "\n";
+    }
+    if (kind == "wallet") {
+        std::cout << WalletPayment().send(amount) << "\n";
+    }
+}
+@@
+checkout("card", 500);
+checkout("wallet", 500);
+checkout("fawry", 500);
+
+=== interfaces#1 php
+interface PaymentMethod {
+    public function pay(int $amount): string;
+}
+
+class CardPayment implements PaymentMethod {
+    public function pay(int $amount): string { return "card paid {$amount}"; }
+}
+
+class WalletPayment implements PaymentMethod {
+    // >>> نفّذ العقد: pay(amount) بترجّع "wallet paid" والمبلغ
+    public function pay(int $amount): string { return "wallet paid {$amount}"; }
+    // <<<
+}
+@@
+$card = new CardPayment();
+$wallet = new WalletPayment();
+echo $card->pay(500), PHP_EOL;
+echo $wallet->pay(500), PHP_EOL;
+
+=== interfaces#1 python
+from abc import ABC, abstractmethod
+
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount): ...
+
+
+class CardPayment(PaymentMethod):
+    def pay(self, amount):
+        return f"card paid {amount}"
+
+
+class WalletPayment(PaymentMethod):
+    # >>> نفّذ العقد: pay(amount) بترجّع "wallet paid" والمبلغ
+    def pay(self, amount):
+        return f"wallet paid {amount}"
+    # <<<
+@@
+card = CardPayment()
+wallet = WalletPayment()
+print(card.pay(500))
+print(wallet.pay(500))
+
+=== interfaces#1 js
+// العقد بالاتفاق: كل طريقة دفع فيها pay(amount)
+
+class CardPayment {
+  pay(amount) { return `card paid ${amount}`; }
+}
+
+class WalletPayment {
+  // >>> نفّذ العقد: pay(amount) بترجّع "wallet paid" والمبلغ
+  pay(amount) { return `wallet paid ${amount}`; }
+  // <<<
+}
+@@
+const card = new CardPayment();
+const wallet = new WalletPayment();
+console.log(card.pay(500));
+console.log(wallet.pay(500));
+
+=== interfaces#1 ts
+interface PaymentMethod {
+  pay(amount: number): string;
+}
+
+class CardPayment implements PaymentMethod {
+  pay(amount: number): string { return `card paid ${amount}`; }
+}
+
+class WalletPayment implements PaymentMethod {
+  // >>> نفّذ العقد: pay(amount) بترجّع "wallet paid" والمبلغ
+  pay(amount: number): string { return `wallet paid ${amount}`; }
+  // <<<
+}
+@@
+const card = new CardPayment();
+const wallet = new WalletPayment();
+console.log(card.pay(500));
+console.log(wallet.pay(500));
+
+=== interfaces#1 java
+interface PaymentMethod {
+    String pay(int amount);
+}
+
+class CardPayment implements PaymentMethod {
+    @Override public String pay(int amount) { return "card paid " + amount; }
+}
+
+class WalletPayment implements PaymentMethod {
+    // >>> نفّذ العقد: pay(amount) بترجّع "wallet paid" والمبلغ
+    @Override public String pay(int amount) { return "wallet paid " + amount; }
+    // <<<
+}
+@@
+CardPayment card = new CardPayment();
+WalletPayment wallet = new WalletPayment();
+System.out.println(card.pay(500));
+System.out.println(wallet.pay(500));
+
+=== interfaces#1 cs
+interface IPaymentMethod
+{
+    string Pay(int amount);
+}
+
+class CardPayment : IPaymentMethod
+{
+    public string Pay(int amount) { return "card paid " + amount; }
+}
+
+class WalletPayment : IPaymentMethod
+{
+    // >>> نفّذ العقد: pay(amount) بترجّع "wallet paid" والمبلغ
+    public string Pay(int amount) { return "wallet paid " + amount; }
+    // <<<
+}
+@@
+CardPayment card = new CardPayment();
+WalletPayment wallet = new WalletPayment();
+Console.WriteLine(card.Pay(500));
+Console.WriteLine(wallet.Pay(500));
+
+=== interfaces#1 cpp
+class PaymentMethod {
+public:
+    virtual ~PaymentMethod() = default;
+    virtual std::string pay(int amount) const = 0;
+};
+
+class CardPayment : public PaymentMethod {
+public:
+    std::string pay(int amount) const override { return "card paid " + std::to_string(amount); }
+};
+
+class WalletPayment : public PaymentMethod {
+public:
+    // >>> نفّذ العقد: pay(amount) بترجّع "wallet paid" والمبلغ
+    std::string pay(int amount) const override { return "wallet paid " + std::to_string(amount); }
+    // <<<
+};
+@@
+CardPayment card;
+WalletPayment wallet;
+std::cout << card.pay(500) << "\n";
+std::cout << wallet.pay(500) << "\n";
+
+=== interfaces#2 php
+interface PaymentMethod {
+    public function pay(int $amount): string;
+}
+
+class CardPayment implements PaymentMethod {
+    public function pay(int $amount): string { return "card paid {$amount}"; }
+}
+
+class WalletPayment implements PaymentMethod {
+    public function pay(int $amount): string { return "wallet paid {$amount}"; }
+}
+
+function checkout(PaymentMethod $method, int $amount): void {
+    // >>> اطبع نتيجة الدفع بأي طريقة وصلتك
+    echo $method->pay($amount), PHP_EOL;
+    // <<<
+}
+@@
+checkout(new CardPayment(), 500);
+checkout(new WalletPayment(), 500);
+
+=== interfaces#2 python
+from abc import ABC, abstractmethod
+
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount): ...
+
+
+class CardPayment(PaymentMethod):
+    def pay(self, amount):
+        return f"card paid {amount}"
+
+
+class WalletPayment(PaymentMethod):
+    def pay(self, amount):
+        return f"wallet paid {amount}"
+
+
+def checkout(method, amount):
+    # >>> اطبع نتيجة الدفع بأي طريقة وصلتك
+    print(method.pay(amount))
+    # <<<
+@@
+checkout(CardPayment(), 500)
+checkout(WalletPayment(), 500)
+
+=== interfaces#2 js
+// العقد بالاتفاق: كل طريقة دفع فيها pay(amount)
+
+class CardPayment {
+  pay(amount) { return `card paid ${amount}`; }
+}
+
+class WalletPayment {
+  pay(amount) { return `wallet paid ${amount}`; }
+}
+
+function checkout(method, amount) {
+  // >>> اطبع نتيجة الدفع بأي طريقة وصلتك
+  console.log(method.pay(amount));
+  // <<<
+}
+@@
+checkout(new CardPayment(), 500);
+checkout(new WalletPayment(), 500);
+
+=== interfaces#2 ts
+interface PaymentMethod {
+  pay(amount: number): string;
+}
+
+class CardPayment implements PaymentMethod {
+  pay(amount: number): string { return `card paid ${amount}`; }
+}
+
+class WalletPayment implements PaymentMethod {
+  pay(amount: number): string { return `wallet paid ${amount}`; }
+}
+
+function checkout(method: PaymentMethod, amount: number): void {
+  // >>> اطبع نتيجة الدفع بأي طريقة وصلتك
+  console.log(method.pay(amount));
+  // <<<
+}
+@@
+checkout(new CardPayment(), 500);
+checkout(new WalletPayment(), 500);
+
+=== interfaces#2 java
+interface PaymentMethod {
+    String pay(int amount);
+}
+
+class CardPayment implements PaymentMethod {
+    @Override public String pay(int amount) { return "card paid " + amount; }
+}
+
+class WalletPayment implements PaymentMethod {
+    @Override public String pay(int amount) { return "wallet paid " + amount; }
+}
+@@
+checkout(new CardPayment(), 500);
+checkout(new WalletPayment(), 500);
+@@
+static void checkout(PaymentMethod method, int amount) {
+    // >>> اطبع نتيجة الدفع بأي طريقة وصلتك
+    System.out.println(method.pay(amount));
+    // <<<
+}
+
+=== interfaces#2 cs
+interface IPaymentMethod
+{
+    string Pay(int amount);
+}
+
+class CardPayment : IPaymentMethod
+{
+    public string Pay(int amount) { return "card paid " + amount; }
+}
+
+class WalletPayment : IPaymentMethod
+{
+    public string Pay(int amount) { return "wallet paid " + amount; }
+}
+@@
+Checkout(new CardPayment(), 500);
+Checkout(new WalletPayment(), 500);
+@@
+static void Checkout(IPaymentMethod method, int amount)
+{
+    // >>> اطبع نتيجة الدفع بأي طريقة وصلتك
+    Console.WriteLine(method.Pay(amount));
+    // <<<
+}
+
+=== interfaces#2 cpp
+class PaymentMethod {
+public:
+    virtual ~PaymentMethod() = default;
+    virtual std::string pay(int amount) const = 0;
+};
+
+class CardPayment : public PaymentMethod {
+public:
+    std::string pay(int amount) const override { return "card paid " + std::to_string(amount); }
+};
+
+class WalletPayment : public PaymentMethod {
+public:
+    std::string pay(int amount) const override { return "wallet paid " + std::to_string(amount); }
+};
+
+void checkout(const std::shared_ptr<PaymentMethod>& method, int amount) {
+    // >>> اطبع نتيجة الدفع بأي طريقة وصلتك
+    std::cout << method->pay(amount) << "\n";
+    // <<<
+}
+@@
+checkout(std::make_shared<CardPayment>(), 500);
+checkout(std::make_shared<WalletPayment>(), 500);
+
+=== interfaces#3 php
+interface PaymentMethod {
+    public function pay(int $amount): string;
+}
+
+class CardPayment implements PaymentMethod {
+    public function pay(int $amount): string { return "card paid {$amount}"; }
+}
+
+// >>> اكتب FawryPayment: بتنفّذ العقد، وبترجّع "fawry paid" والمبلغ
+class FawryPayment implements PaymentMethod {
+    public function pay(int $amount): string { return "fawry paid {$amount}"; }
+}
+// <<<
+
+function checkout(PaymentMethod $method, int $amount): void {
+    echo $method->pay($amount), PHP_EOL;
+}
+@@
+checkout(new CardPayment(), 500);
+checkout(new FawryPayment(), 500);
+
+=== interfaces#3 python
+from abc import ABC, abstractmethod
+
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount): ...
+
+
+class CardPayment(PaymentMethod):
+    def pay(self, amount):
+        return f"card paid {amount}"
+
+
+# >>> اكتب FawryPayment: بتنفّذ العقد، وبترجّع "fawry paid" والمبلغ
+class FawryPayment(PaymentMethod):
+    def pay(self, amount):
+        return f"fawry paid {amount}"
+# <<<
+
+
+def checkout(method, amount):
+    print(method.pay(amount))
+@@
+checkout(CardPayment(), 500)
+checkout(FawryPayment(), 500)
+
+=== interfaces#3 js
+// العقد بالاتفاق: كل طريقة دفع فيها pay(amount)
+
+class CardPayment {
+  pay(amount) { return `card paid ${amount}`; }
+}
+
+// >>> اكتب FawryPayment: بتنفّذ العقد، وبترجّع "fawry paid" والمبلغ
+class FawryPayment {
+  pay(amount) { return `fawry paid ${amount}`; }
+}
+// <<<
+
+function checkout(method, amount) {
+  console.log(method.pay(amount));
+}
+@@
+checkout(new CardPayment(), 500);
+checkout(new FawryPayment(), 500);
+
+=== interfaces#3 ts
+interface PaymentMethod {
+  pay(amount: number): string;
+}
+
+class CardPayment implements PaymentMethod {
+  pay(amount: number): string { return `card paid ${amount}`; }
+}
+
+// >>> اكتب FawryPayment: بتنفّذ العقد، وبترجّع "fawry paid" والمبلغ
+class FawryPayment implements PaymentMethod {
+  pay(amount: number): string { return `fawry paid ${amount}`; }
+}
+// <<<
+
+function checkout(method: PaymentMethod, amount: number): void {
+  console.log(method.pay(amount));
+}
+@@
+checkout(new CardPayment(), 500);
+checkout(new FawryPayment(), 500);
+
+=== interfaces#3 java
+interface PaymentMethod {
+    String pay(int amount);
+}
+
+class CardPayment implements PaymentMethod {
+    @Override public String pay(int amount) { return "card paid " + amount; }
+}
+
+// >>> اكتب FawryPayment: بتنفّذ العقد، وبترجّع "fawry paid" والمبلغ
+class FawryPayment implements PaymentMethod {
+    @Override public String pay(int amount) { return "fawry paid " + amount; }
+}
+// <<<
+@@
+checkout(new CardPayment(), 500);
+checkout(new FawryPayment(), 500);
+@@
+static void checkout(PaymentMethod method, int amount) {
+    System.out.println(method.pay(amount));
+}
+
+=== interfaces#3 cs
+interface IPaymentMethod
+{
+    string Pay(int amount);
+}
+
+class CardPayment : IPaymentMethod
+{
+    public string Pay(int amount) { return "card paid " + amount; }
+}
+
+// >>> اكتب FawryPayment: بتنفّذ العقد، وبترجّع "fawry paid" والمبلغ
+class FawryPayment : IPaymentMethod
+{
+    public string Pay(int amount) { return "fawry paid " + amount; }
+}
+// <<<
+@@
+Checkout(new CardPayment(), 500);
+Checkout(new FawryPayment(), 500);
+@@
+static void Checkout(IPaymentMethod method, int amount)
+{
+    Console.WriteLine(method.Pay(amount));
+}
+
+=== interfaces#3 cpp
+class PaymentMethod {
+public:
+    virtual ~PaymentMethod() = default;
+    virtual std::string pay(int amount) const = 0;
+};
+
+class CardPayment : public PaymentMethod {
+public:
+    std::string pay(int amount) const override { return "card paid " + std::to_string(amount); }
+};
+
+// >>> اكتب FawryPayment: بتنفّذ العقد، وبترجّع "fawry paid" والمبلغ
+class FawryPayment : public PaymentMethod {
+public:
+    std::string pay(int amount) const override { return "fawry paid " + std::to_string(amount); }
+};
+// <<<
+
+void checkout(const std::shared_ptr<PaymentMethod>& method, int amount) {
+    std::cout << method->pay(amount) << "\n";
+}
+@@
+checkout(std::make_shared<CardPayment>(), 500);
+checkout(std::make_shared<FawryPayment>(), 500);
+
+=== interfaces#4 php
+interface PaymentMethod {
+    public function pay(int $amount): string;
+}
+
+interface Refundable {
+    public function refund(int $amount): string;
+}
+
+class CardPayment implements PaymentMethod, Refundable {
+    public function pay(int $amount): string { return "card paid {$amount}"; }
+
+    // >>> نفّذ العقد التاني: refund(amount) بترجّع "card refunded" والمبلغ
+    public function refund(int $amount): string { return "card refunded {$amount}"; }
+    // <<<
+}
+@@
+$card = new CardPayment();
+echo $card->pay(500), PHP_EOL;
+echo $card->refund(200), PHP_EOL;
+
+=== interfaces#4 python
+from abc import ABC, abstractmethod
+
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount): ...
+
+
+class Refundable(ABC):
+    @abstractmethod
+    def refund(self, amount): ...
+
+
+class CardPayment(PaymentMethod, Refundable):
+    def pay(self, amount):
+        return f"card paid {amount}"
+
+    # >>> نفّذ العقد التاني: refund(amount) بترجّع "card refunded" والمبلغ
+    def refund(self, amount):
+        return f"card refunded {amount}"
+    # <<<
+@@
+card = CardPayment()
+print(card.pay(500))
+print(card.refund(200))
+
+=== interfaces#4 js
+// عقدين بالاتفاق: pay(amount) للدفع، و refund(amount) للي بيرجّع فلوس
+
+class CardPayment {
+  pay(amount) { return `card paid ${amount}`; }
+
+  // >>> نفّذ العقد التاني: refund(amount) بترجّع "card refunded" والمبلغ
+  refund(amount) { return `card refunded ${amount}`; }
+  // <<<
+}
+@@
+const card = new CardPayment();
+console.log(card.pay(500));
+console.log(card.refund(200));
+
+=== interfaces#4 ts
+interface PaymentMethod {
+  pay(amount: number): string;
+}
+
+interface Refundable {
+  refund(amount: number): string;
+}
+
+class CardPayment implements PaymentMethod, Refundable {
+  pay(amount: number): string { return `card paid ${amount}`; }
+
+  // >>> نفّذ العقد التاني: refund(amount) بترجّع "card refunded" والمبلغ
+  refund(amount: number): string { return `card refunded ${amount}`; }
+  // <<<
+}
+@@
+const card = new CardPayment();
+console.log(card.pay(500));
+console.log(card.refund(200));
+
+=== interfaces#4 java
+interface PaymentMethod {
+    String pay(int amount);
+}
+
+interface Refundable {
+    String refund(int amount);
+}
+
+class CardPayment implements PaymentMethod, Refundable {
+    @Override public String pay(int amount) { return "card paid " + amount; }
+
+    // >>> نفّذ العقد التاني: refund(amount) بترجّع "card refunded" والمبلغ
+    @Override public String refund(int amount) { return "card refunded " + amount; }
+    // <<<
+}
+@@
+CardPayment card = new CardPayment();
+System.out.println(card.pay(500));
+System.out.println(card.refund(200));
+
+=== interfaces#4 cs
+interface IPaymentMethod
+{
+    string Pay(int amount);
+}
+
+interface IRefundable
+{
+    string Refund(int amount);
+}
+
+class CardPayment : IPaymentMethod, IRefundable
+{
+    public string Pay(int amount) { return "card paid " + amount; }
+
+    // >>> نفّذ العقد التاني: refund(amount) بترجّع "card refunded" والمبلغ
+    public string Refund(int amount) { return "card refunded " + amount; }
+    // <<<
+}
+@@
+CardPayment card = new CardPayment();
+Console.WriteLine(card.Pay(500));
+Console.WriteLine(card.Refund(200));
+
+=== interfaces#4 cpp
+class PaymentMethod {
+public:
+    virtual ~PaymentMethod() = default;
+    virtual std::string pay(int amount) const = 0;
+};
+
+class Refundable {
+public:
+    virtual ~Refundable() = default;
+    virtual std::string refund(int amount) const = 0;
+};
+
+class CardPayment : public PaymentMethod, public Refundable {
+public:
+    std::string pay(int amount) const override { return "card paid " + std::to_string(amount); }
+
+    // >>> نفّذ العقد التاني: refund(amount) بترجّع "card refunded" والمبلغ
+    std::string refund(int amount) const override { return "card refunded " + std::to_string(amount); }
+    // <<<
+};
+@@
+CardPayment card;
+std::cout << card.pay(500) << "\n";
+std::cout << card.refund(200) << "\n";

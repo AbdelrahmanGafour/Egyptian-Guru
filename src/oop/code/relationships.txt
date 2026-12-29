@@ -1,0 +1,1770 @@
+=== relationships php
+<?php
+class Engine {
+    public function start(): string {
+        return "V6 engine started";
+    }
+}
+
+class Car {
+    private Engine $engine;
+
+    public function __construct() {
+        $this->engine = new Engine();  // composition: العربية بتعمل المحرك بنفسها
+    }
+
+    public function start(): string {
+        return $this->engine->start();
+    }
+}
+
+class Driver {
+    public function __construct(public string $name) {}
+
+    // association: بيستخدم العربية من غير ما يحتفظ بيها
+    public function drive(Car $car): string {
+        return "{$this->name}: {$car->start()}";
+    }
+}
+
+class Player {
+    public function __construct(public string $name) {}
+}
+
+class Team {
+    private array $players;
+    public string $name;
+
+    public function __construct(string $name, array $players) {
+        $this->name = $name;
+        $this->players = $players;  // aggregation: اللاعيبة جايين من برا
+    }
+
+    public function size(): int {
+        return count($this->players);
+    }
+
+    public function disband(): void {
+        $this->players = [];
+    }
+}
+
+$car = new Car();
+$driver = new Driver("Sara");
+echo $driver->drive($car), PHP_EOL;
+
+$players = [new Player("Ali"), new Player("Hany")];
+$team = new Team("Ahly", $players);
+echo "{$team->name} has {$team->size()} players", PHP_EOL;
+$team->disband();
+echo "after disbanding: ", $team->size(), " in team, ", count($players), " players still exist", PHP_EOL;
+
+=== relationships python
+class Engine:
+    def start(self):
+        return "V6 engine started"
+
+
+class Car:
+    def __init__(self):
+        self.__engine = Engine()  # composition: العربية بتعمل المحرك بنفسها
+
+    def start(self):
+        return self.__engine.start()
+
+
+class Driver:
+    def __init__(self, name):
+        self.name = name
+
+    # association: بيستخدم العربية من غير ما يحتفظ بيها
+    def drive(self, car):
+        return f"{self.name}: {car.start()}"
+
+
+class Player:
+    def __init__(self, name):
+        self.name = name
+
+
+class Team:
+    def __init__(self, name, players):
+        self.name = name
+        self.__players = list(players)  # aggregation: اللاعيبة جايين من برا
+
+    def size(self):
+        return len(self.__players)
+
+    def disband(self):
+        self.__players.clear()
+
+
+car = Car()
+driver = Driver("Sara")
+print(driver.drive(car))
+
+players = [Player("Ali"), Player("Hany")]
+team = Team("Ahly", players)
+print(f"{team.name} has {team.size()} players")
+team.disband()
+print(f"after disbanding: {team.size()} in team, {len(players)} players still exist")
+
+=== relationships js
+class Engine {
+  start() {
+    return "V6 engine started";
+  }
+}
+
+class Car {
+  #engine;
+
+  constructor() {
+    this.#engine = new Engine();  // composition: العربية بتعمل المحرك بنفسها
+  }
+
+  start() {
+    return this.#engine.start();
+  }
+}
+
+class Driver {
+  constructor(name) {
+    this.name = name;
+  }
+
+  // association: بيستخدم العربية من غير ما يحتفظ بيها
+  drive(car) {
+    return `${this.name}: ${car.start()}`;
+  }
+}
+
+class Player {
+  constructor(name) {
+    this.name = name;
+  }
+}
+
+class Team {
+  #players;
+
+  constructor(name, players) {
+    this.name = name;
+    this.#players = [...players];  // aggregation: اللاعيبة جايين من برا
+  }
+
+  size() {
+    return this.#players.length;
+  }
+
+  disband() {
+    this.#players = [];
+  }
+}
+
+const car = new Car();
+const driver = new Driver("Sara");
+console.log(driver.drive(car));
+
+const players = [new Player("Ali"), new Player("Hany")];
+const team = new Team("Ahly", players);
+console.log(`${team.name} has ${team.size()} players`);
+team.disband();
+console.log(`after disbanding: ${team.size()} in team, ${players.length} players still exist`);
+
+=== relationships ts
+class Engine {
+  start(): string {
+    return "V6 engine started";
+  }
+}
+
+class Car {
+  private engine: Engine;
+
+  constructor() {
+    this.engine = new Engine();  // composition: العربية بتعمل المحرك بنفسها
+  }
+
+  start(): string {
+    return this.engine.start();
+  }
+}
+
+class Driver {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  // association: بيستخدم العربية من غير ما يحتفظ بيها
+  drive(car: Car): string {
+    return `${this.name}: ${car.start()}`;
+  }
+}
+
+class Player {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+}
+
+class Team {
+  private players: Player[];
+  name: string;
+
+  constructor(name: string, players: Player[]) {
+    this.name = name;
+    this.players = [...players];  // aggregation: اللاعيبة جايين من برا
+  }
+
+  size(): number {
+    return this.players.length;
+  }
+
+  disband(): void {
+    this.players = [];
+  }
+}
+
+const car = new Car();
+const driver = new Driver("Sara");
+console.log(driver.drive(car));
+
+const players = [new Player("Ali"), new Player("Hany")];
+const team = new Team("Ahly", players);
+console.log(`${team.name} has ${team.size()} players`);
+team.disband();
+console.log(`after disbanding: ${team.size()} in team, ${players.length} players still exist`);
+
+=== relationships java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Car car = new Car();
+        Driver driver = new Driver("Sara");
+        System.out.println(driver.drive(car));
+
+        List<Player> players = List.of(new Player("Ali"), new Player("Hany"));
+        Team team = new Team("Ahly", players);
+        System.out.println(team.name + " has " + team.size() + " players");
+        team.disband();
+        System.out.println("after disbanding: " + team.size() + " in team, " + players.size() + " players still exist");
+    }
+}
+
+class Engine {
+    String start() {
+        return "V6 engine started";
+    }
+}
+
+class Car {
+    private Engine engine;
+
+    Car() {
+        this.engine = new Engine();  // composition: العربية بتعمل المحرك بنفسها
+    }
+
+    String start() {
+        return this.engine.start();
+    }
+}
+
+class Driver {
+    String name;
+
+    Driver(String name) {
+        this.name = name;
+    }
+
+    // association: بيستخدم العربية من غير ما يحتفظ بيها
+    String drive(Car car) {
+        return this.name + ": " + car.start();
+    }
+}
+
+class Player {
+    String name;
+
+    Player(String name) {
+        this.name = name;
+    }
+}
+
+class Team {
+    private List<Player> players;
+    String name;
+
+    Team(String name, List<Player> players) {
+        this.name = name;
+        this.players = new ArrayList<>(players);  // aggregation: اللاعيبة جايين من برا
+    }
+
+    int size() {
+        return this.players.size();
+    }
+
+    void disband() {
+        this.players.clear();
+    }
+}
+
+=== relationships cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Car car = new Car();
+        Driver driver = new Driver("Sara");
+        Console.WriteLine(driver.Drive(car));
+
+        List<Player> players = new List<Player> { new Player("Ali"), new Player("Hany") };
+        Team team = new Team("Ahly", players);
+        Console.WriteLine(team.Name + " has " + team.Size() + " players");
+        team.Disband();
+        Console.WriteLine("after disbanding: " + team.Size() + " in team, " + players.Count + " players still exist");
+    }
+}
+
+class Engine
+{
+    public string Start()
+    {
+        return "V6 engine started";
+    }
+}
+
+class Car
+{
+    private Engine engine;
+
+    public Car()
+    {
+        this.engine = new Engine();  // composition: العربية بتعمل المحرك بنفسها
+    }
+
+    public string Start()
+    {
+        return this.engine.Start();
+    }
+}
+
+class Driver
+{
+    public string Name;
+
+    public Driver(string name)
+    {
+        this.Name = name;
+    }
+
+    // association: بيستخدم العربية من غير ما يحتفظ بيها
+    public string Drive(Car car)
+    {
+        return this.Name + ": " + car.Start();
+    }
+}
+
+class Player
+{
+    public string Name;
+
+    public Player(string name)
+    {
+        this.Name = name;
+    }
+}
+
+class Team
+{
+    private List<Player> players;
+    public string Name;
+
+    public Team(string name, List<Player> players)
+    {
+        this.Name = name;
+        this.players = new List<Player>(players);  // aggregation: اللاعيبة جايين من برا
+    }
+
+    public int Size()
+    {
+        return this.players.Count;
+    }
+
+    public void Disband()
+    {
+        this.players.Clear();
+    }
+}
+
+=== relationships cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Engine {
+public:
+    std::string start() const {
+        return "V6 engine started";
+    }
+};
+
+class Car {
+    Engine engine;
+
+public:
+    Car() : engine() {}
+
+    std::string start() const {
+        return this->engine.start();
+    }
+};
+
+class Driver {
+public:
+    std::string name;
+
+    explicit Driver(std::string name) : name(name) {}
+
+    // association: بيستخدم العربية من غير ما يحتفظ بيها
+    std::string drive(const Car& car) const {
+        return this->name + ": " + car.start();
+    }
+};
+
+class Player {
+public:
+    std::string name;
+
+    explicit Player(std::string name) : name(name) {}
+};
+
+class Team {
+    std::vector<Player> players;
+
+public:
+    std::string name;
+
+    Team(std::string name, const std::vector<Player>& players) : players(players), name(name) {}
+
+    int size() const {
+        return this->players.size();
+    }
+
+    void disband() {
+        this->players.clear();
+    }
+};
+
+int main() {
+    Car car;
+    Driver driver("Sara");
+    std::cout << driver.drive(car) << "\n";
+
+    std::vector<Player> players = {Player("Ali"), Player("Hany")};
+    Team team("Ahly", players);
+    std::cout << team.name << " has " << team.size() << " players" << "\n";
+    team.disband();
+    std::cout << "after disbanding: " << team.size() << " in team, " << players.size() << " players still exist" << "\n";
+}
+
+=== relationships~ch php
+<?php
+class Engine {
+    public function start(): string {
+        return "engine on";
+    }
+}
+
+class Radio {
+    public function play(): string {
+        return "radio on";
+    }
+}
+
+// >>> اكتب Car: بتعمل Engine و Radio جواها، و start() بترجّع "engine on, radio on"
+class Car {
+    private Engine $engine;
+    private Radio $radio;
+
+    public function __construct() {
+        $this->engine = new Engine();
+        $this->radio = new Radio();
+    }
+
+    public function start(): string {
+        return "{$this->engine->start()}, {$this->radio->play()}";
+    }
+}
+// <<<
+
+$car = new Car();
+echo $car->start(), PHP_EOL;
+
+=== relationships~ch python
+class Engine:
+    def start(self):
+        return "engine on"
+
+
+class Radio:
+    def play(self):
+        return "radio on"
+
+
+# >>> اكتب Car: بتعمل Engine و Radio جواها، و start() بترجّع "engine on, radio on"
+class Car:
+    def __init__(self):
+        self.__engine = Engine()
+        self.__radio = Radio()
+
+    def start(self):
+        return f"{self.__engine.start()}, {self.__radio.play()}"
+# <<<
+
+
+car = Car()
+print(car.start())
+
+=== relationships~ch js
+class Engine {
+  start() {
+    return "engine on";
+  }
+}
+
+class Radio {
+  play() {
+    return "radio on";
+  }
+}
+
+// >>> اكتب Car: بتعمل Engine و Radio جواها، و start() بترجّع "engine on, radio on"
+class Car {
+  #engine;
+  #radio;
+
+  constructor() {
+    this.#engine = new Engine();
+    this.#radio = new Radio();
+  }
+
+  start() {
+    return `${this.#engine.start()}, ${this.#radio.play()}`;
+  }
+}
+// <<<
+
+const car = new Car();
+console.log(car.start());
+
+=== relationships~ch ts
+class Engine {
+  start(): string {
+    return "engine on";
+  }
+}
+
+class Radio {
+  play(): string {
+    return "radio on";
+  }
+}
+
+// >>> اكتب Car: بتعمل Engine و Radio جواها، و start() بترجّع "engine on, radio on"
+class Car {
+  private engine: Engine;
+  private radio: Radio;
+
+  constructor() {
+    this.engine = new Engine();
+    this.radio = new Radio();
+  }
+
+  start(): string {
+    return `${this.engine.start()}, ${this.radio.play()}`;
+  }
+}
+// <<<
+
+const car = new Car();
+console.log(car.start());
+
+=== relationships~ch java
+public class Main {
+    public static void main(String[] args) {
+        Car car = new Car();
+        System.out.println(car.start());
+    }
+}
+
+class Engine {
+    String start() {
+        return "engine on";
+    }
+}
+
+class Radio {
+    String play() {
+        return "radio on";
+    }
+}
+
+// >>> اكتب Car: بتعمل Engine و Radio جواها، و start() بترجّع "engine on, radio on"
+class Car {
+    private Engine engine;
+    private Radio radio;
+
+    Car() {
+        this.engine = new Engine();
+        this.radio = new Radio();
+    }
+
+    String start() {
+        return this.engine.start() + ", " + this.radio.play();
+    }
+}
+// <<<
+
+=== relationships~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Car car = new Car();
+        Console.WriteLine(car.Start());
+    }
+}
+
+class Engine
+{
+    public string Start()
+    {
+        return "engine on";
+    }
+}
+
+class Radio
+{
+    public string Play()
+    {
+        return "radio on";
+    }
+}
+
+// >>> اكتب Car: بتعمل Engine و Radio جواها، و start() بترجّع "engine on, radio on"
+class Car
+{
+    private Engine engine;
+    private Radio radio;
+
+    public Car()
+    {
+        this.engine = new Engine();
+        this.radio = new Radio();
+    }
+
+    public string Start()
+    {
+        return this.engine.Start() + ", " + this.radio.Play();
+    }
+}
+// <<<
+
+=== relationships~ch cpp
+#include <iostream>
+#include <string>
+
+class Engine {
+public:
+    std::string start() const {
+        return "engine on";
+    }
+};
+
+class Radio {
+public:
+    std::string play() const {
+        return "radio on";
+    }
+};
+
+// >>> اكتب Car: بتعمل Engine و Radio جواها، و start() بترجّع "engine on, radio on"
+class Car {
+    Engine engine;
+    Radio radio;
+
+public:
+    Car() : engine(), radio() {}
+
+    std::string start() const {
+        return this->engine.start() + ", " + this->radio.play();
+    }
+};
+// <<<
+
+int main() {
+    Car car;
+    std::cout << car.start() << "\n";
+}
+
+=== relationships#0 php
+class Engine {
+    public string $state;
+
+    public function __construct() {
+        $this->state = "ok";
+    }
+}
+
+class Car {
+    public function __construct(public string $name, public Engine $engine) {}
+
+    public function crash(): void {
+        $this->engine->state = "broken";
+    }
+}
+@@
+$engine = new Engine();
+$fiat = new Car("Fiat", $engine);
+$lada = new Car("Lada", $engine);
+
+$fiat->crash();
+echo "{$fiat->name}: {$fiat->engine->state}", PHP_EOL;
+echo "{$lada->name}: {$lada->engine->state}", PHP_EOL;
+
+=== relationships#0 python
+class Engine:
+    def __init__(self):
+        self.state = "ok"
+
+
+class Car:
+    def __init__(self, name, engine):
+        self.name = name
+        self.engine = engine
+
+    def crash(self):
+        self.engine.state = "broken"
+@@
+engine = Engine()
+fiat = Car("Fiat", engine)
+lada = Car("Lada", engine)
+
+fiat.crash()
+print(f"{fiat.name}: {fiat.engine.state}")
+print(f"{lada.name}: {lada.engine.state}")
+
+=== relationships#0 js
+class Engine {
+  constructor() {
+    this.state = "ok";
+  }
+}
+
+class Car {
+  constructor(name, engine) {
+    this.name = name;
+    this.engine = engine;
+  }
+
+  crash() {
+    this.engine.state = "broken";
+  }
+}
+@@
+const engine = new Engine();
+const fiat = new Car("Fiat", engine);
+const lada = new Car("Lada", engine);
+
+fiat.crash();
+console.log(`${fiat.name}: ${fiat.engine.state}`);
+console.log(`${lada.name}: ${lada.engine.state}`);
+
+=== relationships#0 ts
+class Engine {
+  state: string;
+
+  constructor() {
+    this.state = "ok";
+  }
+}
+
+class Car {
+  name: string;
+  engine: Engine;
+
+  constructor(name: string, engine: Engine) {
+    this.name = name;
+    this.engine = engine;
+  }
+
+  crash(): void {
+    this.engine.state = "broken";
+  }
+}
+@@
+const engine = new Engine();
+const fiat = new Car("Fiat", engine);
+const lada = new Car("Lada", engine);
+
+fiat.crash();
+console.log(`${fiat.name}: ${fiat.engine.state}`);
+console.log(`${lada.name}: ${lada.engine.state}`);
+
+=== relationships#0 java
+class Engine {
+    String state;
+
+    Engine() {
+        this.state = "ok";
+    }
+}
+
+class Car {
+    String name;
+    Engine engine;
+
+    Car(String name, Engine engine) {
+        this.name = name;
+        this.engine = engine;
+    }
+
+    void crash() {
+        this.engine.state = "broken";
+    }
+}
+@@
+Engine engine = new Engine();
+Car fiat = new Car("Fiat", engine);
+Car lada = new Car("Lada", engine);
+
+fiat.crash();
+System.out.println(fiat.name + ": " + fiat.engine.state);
+System.out.println(lada.name + ": " + lada.engine.state);
+
+=== relationships#0 cs
+class Engine
+{
+    public string State;
+
+    public Engine()
+    {
+        this.State = "ok";
+    }
+}
+
+class Car
+{
+    public string Name;
+    public Engine Engine;
+
+    public Car(string name, Engine engine)
+    {
+        this.Name = name;
+        this.Engine = engine;
+    }
+
+    public void Crash()
+    {
+        this.Engine.State = "broken";
+    }
+}
+@@
+Engine engine = new Engine();
+Car fiat = new Car("Fiat", engine);
+Car lada = new Car("Lada", engine);
+
+fiat.Crash();
+Console.WriteLine(fiat.Name + ": " + fiat.Engine.State);
+Console.WriteLine(lada.Name + ": " + lada.Engine.State);
+
+=== relationships#0 cpp
+class Engine {
+public:
+    std::string state = "ok";
+};
+
+class Car {
+public:
+    std::string name;
+    Engine& engine;
+
+    Car(std::string name, Engine& engine) : name(name), engine(engine) {}
+
+    void crash() {
+        this->engine.state = "broken";
+    }
+};
+@@
+Engine engine;
+Car fiat("Fiat", engine);
+Car lada("Lada", engine);
+
+fiat.crash();
+std::cout << fiat.name << ": " << fiat.engine.state << "\n";
+std::cout << lada.name << ": " << lada.engine.state << "\n";
+
+=== relationships#1 php
+class Engine {
+    public function start(): string {
+        return "V6 engine started";
+    }
+}
+
+class Car {
+    private Engine $engine;
+
+    public function __construct() {
+        $this->engine = new Engine();  // كل عربية بتعمل محركها
+    }
+
+    // >>> اكتب start(): بتطلب من المحرك بتاعها يشتغل
+    public function start(): string {
+        return $this->engine->start();
+    }
+    // <<<
+}
+@@
+$car = new Car();
+echo $car->start(), PHP_EOL;
+
+=== relationships#1 python
+class Engine:
+    def start(self):
+        return "V6 engine started"
+
+
+class Car:
+    def __init__(self):
+        self.__engine = Engine()  # كل عربية بتعمل محركها
+
+    # >>> اكتب start(): بتطلب من المحرك بتاعها يشتغل
+    def start(self):
+        return self.__engine.start()
+    # <<<
+@@
+car = Car()
+print(car.start())
+
+=== relationships#1 js
+class Engine {
+  start() {
+    return "V6 engine started";
+  }
+}
+
+class Car {
+  #engine;
+
+  constructor() {
+    this.#engine = new Engine();  // كل عربية بتعمل محركها
+  }
+
+  // >>> اكتب start(): بتطلب من المحرك بتاعها يشتغل
+  start() {
+    return this.#engine.start();
+  }
+  // <<<
+}
+@@
+const car = new Car();
+console.log(car.start());
+
+=== relationships#1 ts
+class Engine {
+  start(): string {
+    return "V6 engine started";
+  }
+}
+
+class Car {
+  private engine: Engine;
+
+  constructor() {
+    this.engine = new Engine();  // كل عربية بتعمل محركها
+  }
+
+  // >>> اكتب start(): بتطلب من المحرك بتاعها يشتغل
+  start(): string {
+    return this.engine.start();
+  }
+  // <<<
+}
+@@
+const car = new Car();
+console.log(car.start());
+
+=== relationships#1 java
+class Engine {
+    String start() {
+        return "V6 engine started";
+    }
+}
+
+class Car {
+    private Engine engine;
+
+    Car() {
+        this.engine = new Engine();  // كل عربية بتعمل محركها
+    }
+
+    // >>> اكتب start(): بتطلب من المحرك بتاعها يشتغل
+    String start() {
+        return this.engine.start();
+    }
+    // <<<
+}
+@@
+Car car = new Car();
+System.out.println(car.start());
+
+=== relationships#1 cs
+class Engine
+{
+    public string Start()
+    {
+        return "V6 engine started";
+    }
+}
+
+class Car
+{
+    private Engine engine;
+
+    public Car()
+    {
+        this.engine = new Engine();  // كل عربية بتعمل محركها
+    }
+
+    // >>> اكتب start(): بتطلب من المحرك بتاعها يشتغل
+    public string Start()
+    {
+        return this.engine.Start();
+    }
+    // <<<
+}
+@@
+Car car = new Car();
+Console.WriteLine(car.Start());
+
+=== relationships#1 cpp
+class Engine {
+public:
+    std::string start() const {
+        return "V6 engine started";
+    }
+};
+
+class Car {
+    Engine engine;
+
+public:
+    Car() : engine() {}
+
+    // >>> اكتب start(): بتطلب من المحرك بتاعها يشتغل
+    std::string start() const {
+        return this->engine.start();
+    }
+    // <<<
+};
+@@
+Car car;
+std::cout << car.start() << "\n";
+
+=== relationships#2 php
+class Player {
+    public function __construct(public string $name) {}
+}
+
+class Team {
+    private array $players;
+    public string $name;
+
+    public function __construct(string $name, array $players) {
+        $this->name = $name;
+        $this->players = $players;
+    }
+
+    public function size(): int {
+        return count($this->players);
+    }
+}
+@@
+$players = [new Player("Ali"), new Player("Hany")];
+// >>> اعمل فريق اسمه Ahly، وابعتله قايمة اللاعيبة
+$team = new Team("Ahly", $players);
+// <<<
+echo "{$team->name} has {$team->size()} players", PHP_EOL;
+
+=== relationships#2 python
+class Player:
+    def __init__(self, name):
+        self.name = name
+
+
+class Team:
+    def __init__(self, name, players):
+        self.name = name
+        self.__players = list(players)
+
+    def size(self):
+        return len(self.__players)
+@@
+players = [Player("Ali"), Player("Hany")]
+# >>> اعمل فريق اسمه Ahly، وابعتله قايمة اللاعيبة
+team = Team("Ahly", players)
+# <<<
+print(f"{team.name} has {team.size()} players")
+
+=== relationships#2 js
+class Player {
+  constructor(name) {
+    this.name = name;
+  }
+}
+
+class Team {
+  #players;
+
+  constructor(name, players) {
+    this.name = name;
+    this.#players = [...players];
+  }
+
+  size() {
+    return this.#players.length;
+  }
+}
+@@
+const players = [new Player("Ali"), new Player("Hany")];
+// >>> اعمل فريق اسمه Ahly، وابعتله قايمة اللاعيبة
+const team = new Team("Ahly", players);
+// <<<
+console.log(`${team.name} has ${team.size()} players`);
+
+=== relationships#2 ts
+class Player {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+}
+
+class Team {
+  private players: Player[];
+  name: string;
+
+  constructor(name: string, players: Player[]) {
+    this.name = name;
+    this.players = [...players];
+  }
+
+  size(): number {
+    return this.players.length;
+  }
+}
+@@
+const players = [new Player("Ali"), new Player("Hany")];
+// >>> اعمل فريق اسمه Ahly، وابعتله قايمة اللاعيبة
+const team = new Team("Ahly", players);
+// <<<
+console.log(`${team.name} has ${team.size()} players`);
+
+=== relationships#2 java
+class Player {
+    String name;
+
+    Player(String name) {
+        this.name = name;
+    }
+}
+
+class Team {
+    private List<Player> players;
+    String name;
+
+    Team(String name, List<Player> players) {
+        this.name = name;
+        this.players = new ArrayList<>(players);
+    }
+
+    int size() {
+        return this.players.size();
+    }
+}
+@@
+List<Player> players = List.of(new Player("Ali"), new Player("Hany"));
+// >>> اعمل فريق اسمه Ahly، وابعتله قايمة اللاعيبة
+Team team = new Team("Ahly", players);
+// <<<
+System.out.println(team.name + " has " + team.size() + " players");
+
+=== relationships#2 cs
+class Player
+{
+    public string Name;
+
+    public Player(string name)
+    {
+        this.Name = name;
+    }
+}
+
+class Team
+{
+    private List<Player> players;
+    public string Name;
+
+    public Team(string name, List<Player> players)
+    {
+        this.Name = name;
+        this.players = new List<Player>(players);
+    }
+
+    public int Size()
+    {
+        return this.players.Count;
+    }
+}
+@@
+List<Player> players = new List<Player> { new Player("Ali"), new Player("Hany") };
+// >>> اعمل فريق اسمه Ahly، وابعتله قايمة اللاعيبة
+Team team = new Team("Ahly", players);
+// <<<
+Console.WriteLine(team.Name + " has " + team.Size() + " players");
+
+=== relationships#2 cpp
+class Player {
+public:
+    std::string name;
+
+    explicit Player(std::string name) : name(name) {}
+};
+
+class Team {
+    std::vector<Player> players;
+
+public:
+    std::string name;
+
+    Team(std::string name, const std::vector<Player>& players) : players(players), name(name) {}
+
+    int size() const {
+        return this->players.size();
+    }
+};
+@@
+std::vector<Player> players = {Player("Ali"), Player("Hany")};
+// >>> اعمل فريق اسمه Ahly، وابعتله قايمة اللاعيبة
+Team team("Ahly", players);
+// <<<
+std::cout << team.name << " has " << team.size() << " players" << "\n";
+
+=== relationships#3 php
+class Player {
+    public function __construct(public string $name) {}
+}
+
+class Team {
+    private array $players;
+    public string $name;
+
+    public function __construct(string $name, array $players) {
+        $this->name = $name;
+        $this->players = $players;  // نسخة من القايمة
+    }
+
+    public function size(): int {
+        return count($this->players);
+    }
+
+    // >>> اكتب disband(): بتفضّي قايمة الفريق
+    public function disband(): void {
+        $this->players = [];
+    }
+    // <<<
+}
+@@
+$players = [new Player("Ali"), new Player("Hany")];
+$team = new Team("Ahly", $players);
+$team->disband();
+echo "{$team->size()} in team", PHP_EOL;
+echo count($players), " players still exist", PHP_EOL;
+
+=== relationships#3 python
+class Player:
+    def __init__(self, name):
+        self.name = name
+
+
+class Team:
+    def __init__(self, name, players):
+        self.name = name
+        self.__players = list(players)  # نسخة من القايمة
+
+    def size(self):
+        return len(self.__players)
+
+    # >>> اكتب disband(): بتفضّي قايمة الفريق
+    def disband(self):
+        self.__players.clear()
+    # <<<
+@@
+players = [Player("Ali"), Player("Hany")]
+team = Team("Ahly", players)
+team.disband()
+print(f"{team.size()} in team")
+print(f"{len(players)} players still exist")
+
+=== relationships#3 js
+class Player {
+  constructor(name) {
+    this.name = name;
+  }
+}
+
+class Team {
+  #players;
+
+  constructor(name, players) {
+    this.name = name;
+    this.#players = [...players];  // نسخة من القايمة
+  }
+
+  size() {
+    return this.#players.length;
+  }
+
+  // >>> اكتب disband(): بتفضّي قايمة الفريق
+  disband() {
+    this.#players = [];
+  }
+  // <<<
+}
+@@
+const players = [new Player("Ali"), new Player("Hany")];
+const team = new Team("Ahly", players);
+team.disband();
+console.log(`${team.size()} in team`);
+console.log(`${players.length} players still exist`);
+
+=== relationships#3 ts
+class Player {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+}
+
+class Team {
+  private players: Player[];
+  name: string;
+
+  constructor(name: string, players: Player[]) {
+    this.name = name;
+    this.players = [...players];  // نسخة من القايمة
+  }
+
+  size(): number {
+    return this.players.length;
+  }
+
+  // >>> اكتب disband(): بتفضّي قايمة الفريق
+  disband(): void {
+    this.players = [];
+  }
+  // <<<
+}
+@@
+const players = [new Player("Ali"), new Player("Hany")];
+const team = new Team("Ahly", players);
+team.disband();
+console.log(`${team.size()} in team`);
+console.log(`${players.length} players still exist`);
+
+=== relationships#3 java
+class Player {
+    String name;
+
+    Player(String name) {
+        this.name = name;
+    }
+}
+
+class Team {
+    private List<Player> players;
+    String name;
+
+    Team(String name, List<Player> players) {
+        this.name = name;
+        this.players = new ArrayList<>(players);  // نسخة من القايمة
+    }
+
+    int size() {
+        return this.players.size();
+    }
+
+    // >>> اكتب disband(): بتفضّي قايمة الفريق
+    void disband() {
+        this.players.clear();
+    }
+    // <<<
+}
+@@
+List<Player> players = List.of(new Player("Ali"), new Player("Hany"));
+Team team = new Team("Ahly", players);
+team.disband();
+System.out.println(team.size() + " in team");
+System.out.println(players.size() + " players still exist");
+
+=== relationships#3 cs
+class Player
+{
+    public string Name;
+
+    public Player(string name)
+    {
+        this.Name = name;
+    }
+}
+
+class Team
+{
+    private List<Player> players;
+    public string Name;
+
+    public Team(string name, List<Player> players)
+    {
+        this.Name = name;
+        this.players = new List<Player>(players);  // نسخة من القايمة
+    }
+
+    public int Size()
+    {
+        return this.players.Count;
+    }
+
+    // >>> اكتب disband(): بتفضّي قايمة الفريق
+    public void Disband()
+    {
+        this.players.Clear();
+    }
+    // <<<
+}
+@@
+List<Player> players = new List<Player> { new Player("Ali"), new Player("Hany") };
+Team team = new Team("Ahly", players);
+team.Disband();
+Console.WriteLine(team.Size() + " in team");
+Console.WriteLine(players.Count + " players still exist");
+
+=== relationships#3 cpp
+class Player {
+public:
+    std::string name;
+
+    explicit Player(std::string name) : name(name) {}
+};
+
+class Team {
+    std::vector<Player> players;
+
+public:
+    std::string name;
+
+    Team(std::string name, const std::vector<Player>& players) : players(players), name(name) {}
+
+    int size() const {
+        return this->players.size();
+    }
+
+    // >>> اكتب disband(): بتفضّي قايمة الفريق
+    void disband() {
+        this->players.clear();
+    }
+    // <<<
+};
+@@
+std::vector<Player> players = {Player("Ali"), Player("Hany")};
+Team team("Ahly", players);
+team.disband();
+std::cout << team.size() << " in team" << "\n";
+std::cout << players.size() << " players still exist" << "\n";
+
+=== relationships#4 php
+class Engine {
+    public function start(): string {
+        return "V6 engine started";
+    }
+}
+
+class Car {
+    private Engine $engine;
+
+    public function __construct() {
+        $this->engine = new Engine();
+    }
+
+    public function start(): string {
+        return $this->engine->start();
+    }
+}
+
+class Driver {
+    public function __construct(public string $name) {}
+
+    // >>> اكتب drive(car): بترجّع اسم السواق، وبعده نتيجة تشغيل العربية
+    public function drive(Car $car): string {
+        return "{$this->name}: {$car->start()}";
+    }
+    // <<<
+}
+@@
+$car = new Car();
+$sara = new Driver("Sara");
+$omar = new Driver("Omar");
+echo $sara->drive($car), PHP_EOL;
+echo $omar->drive($car), PHP_EOL;
+
+=== relationships#4 python
+class Engine:
+    def start(self):
+        return "V6 engine started"
+
+
+class Car:
+    def __init__(self):
+        self.__engine = Engine()
+
+    def start(self):
+        return self.__engine.start()
+
+
+class Driver:
+    def __init__(self, name):
+        self.name = name
+
+    # >>> اكتب drive(car): بترجّع اسم السواق، وبعده نتيجة تشغيل العربية
+    def drive(self, car):
+        return f"{self.name}: {car.start()}"
+    # <<<
+@@
+car = Car()
+sara = Driver("Sara")
+omar = Driver("Omar")
+print(sara.drive(car))
+print(omar.drive(car))
+
+=== relationships#4 js
+class Engine {
+  start() {
+    return "V6 engine started";
+  }
+}
+
+class Car {
+  #engine;
+
+  constructor() {
+    this.#engine = new Engine();
+  }
+
+  start() {
+    return this.#engine.start();
+  }
+}
+
+class Driver {
+  constructor(name) {
+    this.name = name;
+  }
+
+  // >>> اكتب drive(car): بترجّع اسم السواق، وبعده نتيجة تشغيل العربية
+  drive(car) {
+    return `${this.name}: ${car.start()}`;
+  }
+  // <<<
+}
+@@
+const car = new Car();
+const sara = new Driver("Sara");
+const omar = new Driver("Omar");
+console.log(sara.drive(car));
+console.log(omar.drive(car));
+
+=== relationships#4 ts
+class Engine {
+  start(): string {
+    return "V6 engine started";
+  }
+}
+
+class Car {
+  private engine: Engine;
+
+  constructor() {
+    this.engine = new Engine();
+  }
+
+  start(): string {
+    return this.engine.start();
+  }
+}
+
+class Driver {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  // >>> اكتب drive(car): بترجّع اسم السواق، وبعده نتيجة تشغيل العربية
+  drive(car: Car): string {
+    return `${this.name}: ${car.start()}`;
+  }
+  // <<<
+}
+@@
+const car = new Car();
+const sara = new Driver("Sara");
+const omar = new Driver("Omar");
+console.log(sara.drive(car));
+console.log(omar.drive(car));
+
+=== relationships#4 java
+class Engine {
+    String start() {
+        return "V6 engine started";
+    }
+}
+
+class Car {
+    private Engine engine;
+
+    Car() {
+        this.engine = new Engine();
+    }
+
+    String start() {
+        return this.engine.start();
+    }
+}
+
+class Driver {
+    String name;
+
+    Driver(String name) {
+        this.name = name;
+    }
+
+    // >>> اكتب drive(car): بترجّع اسم السواق، وبعده نتيجة تشغيل العربية
+    String drive(Car car) {
+        return this.name + ": " + car.start();
+    }
+    // <<<
+}
+@@
+Car car = new Car();
+Driver sara = new Driver("Sara");
+Driver omar = new Driver("Omar");
+System.out.println(sara.drive(car));
+System.out.println(omar.drive(car));
+
+=== relationships#4 cs
+class Engine
+{
+    public string Start()
+    {
+        return "V6 engine started";
+    }
+}
+
+class Car
+{
+    private Engine engine;
+
+    public Car()
+    {
+        this.engine = new Engine();
+    }
+
+    public string Start()
+    {
+        return this.engine.Start();
+    }
+}
+
+class Driver
+{
+    public string Name;
+
+    public Driver(string name)
+    {
+        this.Name = name;
+    }
+
+    // >>> اكتب drive(car): بترجّع اسم السواق، وبعده نتيجة تشغيل العربية
+    public string Drive(Car car)
+    {
+        return this.Name + ": " + car.Start();
+    }
+    // <<<
+}
+@@
+Car car = new Car();
+Driver sara = new Driver("Sara");
+Driver omar = new Driver("Omar");
+Console.WriteLine(sara.Drive(car));
+Console.WriteLine(omar.Drive(car));
+
+=== relationships#4 cpp
+class Engine {
+public:
+    std::string start() const {
+        return "V6 engine started";
+    }
+};
+
+class Car {
+    Engine engine;
+
+public:
+    Car() : engine() {}
+
+    std::string start() const {
+        return this->engine.start();
+    }
+};
+
+class Driver {
+public:
+    std::string name;
+
+    explicit Driver(std::string name) : name(name) {}
+
+    // >>> اكتب drive(car): بترجّع اسم السواق، وبعده نتيجة تشغيل العربية
+    std::string drive(const Car& car) const {
+        return this->name + ": " + car.start();
+    }
+    // <<<
+};
+@@
+Car car;
+Driver sara("Sara");
+Driver omar("Omar");
+std::cout << sara.drive(car) << "\n";
+std::cout << omar.drive(car) << "\n";

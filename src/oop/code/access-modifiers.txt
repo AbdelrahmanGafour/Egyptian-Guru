@@ -1,0 +1,1136 @@
+=== access-modifiers php
+<?php
+class BankAccount {
+    private int $balance;
+
+    public function __construct(int $opening) {
+        $this->balance = $opening;  // private: الـ class بس يشوفها
+    }
+
+    public function deposit(int $n): int {
+        $this->balance += $n;
+        return $this->balance;
+    }
+
+    public function withdraw(int $n): bool {
+        if ($n > $this->balance) {
+            return false;
+        }
+        $this->balance -= $n;
+        return true;
+    }
+
+    public function balance(): int {
+        return $this->balance;
+    }
+}
+
+$acc = new BankAccount(1000);
+echo "deposit 500: ", $acc->deposit(500), PHP_EOL;
+echo "withdraw 300: ", $acc->withdraw(300) ? "ok" : "rejected", PHP_EOL;
+echo "withdraw 5000: ", $acc->withdraw(5000) ? "ok" : "rejected", PHP_EOL;
+echo "balance: {$acc->balance()}", PHP_EOL;
+
+=== access-modifiers python
+class BankAccount:
+    def __init__(self, opening):
+        self.__balance = opening  # private: الـ class بس يشوفها
+
+    def deposit(self, n):
+        self.__balance += n
+        return self.__balance
+
+    def withdraw(self, n):
+        if n > self.__balance:
+            return False
+        self.__balance -= n
+        return True
+
+    def balance(self):
+        return self.__balance
+
+
+acc = BankAccount(1000)
+print("deposit 500:", acc.deposit(500))
+print("withdraw 300:", "ok" if acc.withdraw(300) else "rejected")
+print("withdraw 5000:", "ok" if acc.withdraw(5000) else "rejected")
+print("balance:", acc.balance())
+
+=== access-modifiers js
+class BankAccount {
+  #balance;
+
+  constructor(opening) {
+    this.#balance = opening;  // private: الـ class بس يشوفها
+  }
+
+  deposit(n) {
+    this.#balance += n;
+    return this.#balance;
+  }
+
+  withdraw(n) {
+    if (n > this.#balance) {
+      return false;
+    }
+    this.#balance -= n;
+    return true;
+  }
+
+  balance() {
+    return this.#balance;
+  }
+}
+
+const acc = new BankAccount(1000);
+console.log(`deposit 500: ${acc.deposit(500)}`);
+console.log(`withdraw 300: ${acc.withdraw(300) ? "ok" : "rejected"}`);
+console.log(`withdraw 5000: ${acc.withdraw(5000) ? "ok" : "rejected"}`);
+console.log(`balance: ${acc.balance()}`);
+
+=== access-modifiers ts
+class BankAccount {
+  private _balance: number;
+
+  constructor(opening: number) {
+    this._balance = opening;  // private: الـ class بس يشوفها
+  }
+
+  deposit(n: number): number {
+    this._balance += n;
+    return this._balance;
+  }
+
+  withdraw(n: number): boolean {
+    if (n > this._balance) {
+      return false;
+    }
+    this._balance -= n;
+    return true;
+  }
+
+  balance(): number {
+    return this._balance;
+  }
+}
+
+const acc = new BankAccount(1000);
+console.log(`deposit 500: ${acc.deposit(500)}`);
+console.log(`withdraw 300: ${acc.withdraw(300) ? "ok" : "rejected"}`);
+console.log(`withdraw 5000: ${acc.withdraw(5000) ? "ok" : "rejected"}`);
+console.log(`balance: ${acc.balance()}`);
+
+=== access-modifiers java
+public class Main {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount(1000);
+        System.out.println("deposit 500: " + acc.deposit(500));
+        System.out.println("withdraw 300: " + (acc.withdraw(300) ? "ok" : "rejected"));
+        System.out.println("withdraw 5000: " + (acc.withdraw(5000) ? "ok" : "rejected"));
+        System.out.println("balance: " + acc.balance());
+    }
+}
+
+class BankAccount {
+    private int balance;
+
+    BankAccount(int opening) {
+        this.balance = opening;  // private: الـ class بس يشوفها
+    }
+
+    int deposit(int n) {
+        this.balance += n;
+        return this.balance;
+    }
+
+    boolean withdraw(int n) {
+        if (n > this.balance) {
+            return false;
+        }
+        this.balance -= n;
+        return true;
+    }
+
+    int balance() {
+        return this.balance;
+    }
+}
+
+=== access-modifiers cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        BankAccount acc = new BankAccount(1000);
+        Console.WriteLine("deposit 500: " + acc.Deposit(500));
+        Console.WriteLine("withdraw 300: " + (acc.Withdraw(300) ? "ok" : "rejected"));
+        Console.WriteLine("withdraw 5000: " + (acc.Withdraw(5000) ? "ok" : "rejected"));
+        Console.WriteLine("balance: " + acc.Balance());
+    }
+}
+
+class BankAccount
+{
+    private int balance;
+
+    public BankAccount(int opening)
+    {
+        this.balance = opening;  // private: الـ class بس يشوفها
+    }
+
+    public int Deposit(int n)
+    {
+        this.balance += n;
+        return this.balance;
+    }
+
+    public bool Withdraw(int n)
+    {
+        if (n > this.balance)
+        {
+            return false;
+        }
+        this.balance -= n;
+        return true;
+    }
+
+    public int Balance()
+    {
+        return this.balance;
+    }
+}
+
+=== access-modifiers cpp
+#include <iostream>
+
+class BankAccount {
+    int balance_;
+
+public:
+    explicit BankAccount(int opening) : balance_(opening) {}
+
+    int deposit(int n) {
+        this->balance_ += n;
+        return this->balance_;
+    }
+
+    bool withdraw(int n) {
+        if (n > this->balance_) {
+            return false;
+        }
+        this->balance_ -= n;
+        return true;
+    }
+
+    int balance() const {
+        return this->balance_;
+    }
+};
+
+int main() {
+    BankAccount acc(1000);
+    std::cout << "deposit 500: " << acc.deposit(500) << "\n";
+    std::cout << "withdraw 300: " << (acc.withdraw(300) ? "ok" : "rejected") << "\n";
+    std::cout << "withdraw 5000: " << (acc.withdraw(5000) ? "ok" : "rejected") << "\n";
+    std::cout << "balance: " << acc.balance() << "\n";
+}
+
+=== access-modifiers~ch php
+<?php
+class BankAccount {
+    private int $balance;
+
+    public function __construct(int $opening) {
+        $this->balance = $opening;
+    }
+
+    public function withdraw(int $n): bool {
+        $cost = $n + $this->fee($n);
+        if ($cost > $this->balance) {
+            return false;
+        }
+        $this->balance -= $cost;
+        return true;
+    }
+
+    public function balance(): int {
+        return $this->balance;
+    }
+
+    // >>> اكتب fee(n): دالة private بترجّع 1% من المبلغ (قسمة صحيحة)
+    private function fee(int $n): int {
+        return intdiv($n, 100);
+    }
+    // <<<
+}
+
+$acc = new BankAccount(1000);
+echo "withdraw 300: ", $acc->withdraw(300) ? "ok" : "rejected", PHP_EOL;
+echo "balance: {$acc->balance()}", PHP_EOL;
+echo "withdraw 697: ", $acc->withdraw(697) ? "ok" : "rejected", PHP_EOL;
+echo "balance: {$acc->balance()}", PHP_EOL;
+
+=== access-modifiers~ch python
+class BankAccount:
+    def __init__(self, opening):
+        self.__balance = opening
+
+    def withdraw(self, n):
+        cost = n + self.__fee(n)
+        if cost > self.__balance:
+            return False
+        self.__balance -= cost
+        return True
+
+    def balance(self):
+        return self.__balance
+
+    # >>> اكتب fee(n): دالة private بترجّع 1% من المبلغ (قسمة صحيحة)
+    def __fee(self, n):
+        return n // 100
+    # <<<
+
+
+acc = BankAccount(1000)
+print("withdraw 300:", "ok" if acc.withdraw(300) else "rejected")
+print("balance:", acc.balance())
+print("withdraw 697:", "ok" if acc.withdraw(697) else "rejected")
+print("balance:", acc.balance())
+
+=== access-modifiers~ch js
+class BankAccount {
+  #balance;
+
+  constructor(opening) {
+    this.#balance = opening;
+  }
+
+  withdraw(n) {
+    const cost = n + this.#fee(n);
+    if (cost > this.#balance) {
+      return false;
+    }
+    this.#balance -= cost;
+    return true;
+  }
+
+  balance() {
+    return this.#balance;
+  }
+
+  // >>> اكتب fee(n): دالة private بترجّع 1% من المبلغ (قسمة صحيحة)
+  #fee(n) {
+    return Math.floor(n / 100);
+  }
+  // <<<
+}
+
+const acc = new BankAccount(1000);
+console.log(`withdraw 300: ${acc.withdraw(300) ? "ok" : "rejected"}`);
+console.log(`balance: ${acc.balance()}`);
+console.log(`withdraw 697: ${acc.withdraw(697) ? "ok" : "rejected"}`);
+console.log(`balance: ${acc.balance()}`);
+
+=== access-modifiers~ch ts
+class BankAccount {
+  private _balance: number;
+
+  constructor(opening: number) {
+    this._balance = opening;
+  }
+
+  withdraw(n: number): boolean {
+    const cost = n + this.fee(n);
+    if (cost > this._balance) {
+      return false;
+    }
+    this._balance -= cost;
+    return true;
+  }
+
+  balance(): number {
+    return this._balance;
+  }
+
+  // >>> اكتب fee(n): دالة private بترجّع 1% من المبلغ (قسمة صحيحة)
+  private fee(n: number): number {
+    return Math.floor(n / 100);
+  }
+  // <<<
+}
+
+const acc = new BankAccount(1000);
+console.log(`withdraw 300: ${acc.withdraw(300) ? "ok" : "rejected"}`);
+console.log(`balance: ${acc.balance()}`);
+console.log(`withdraw 697: ${acc.withdraw(697) ? "ok" : "rejected"}`);
+console.log(`balance: ${acc.balance()}`);
+
+=== access-modifiers~ch java
+public class Main {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount(1000);
+        System.out.println("withdraw 300: " + (acc.withdraw(300) ? "ok" : "rejected"));
+        System.out.println("balance: " + acc.balance());
+        System.out.println("withdraw 697: " + (acc.withdraw(697) ? "ok" : "rejected"));
+        System.out.println("balance: " + acc.balance());
+    }
+}
+
+class BankAccount {
+    private int balance;
+
+    BankAccount(int opening) {
+        this.balance = opening;
+    }
+
+    boolean withdraw(int n) {
+        int cost = n + this.fee(n);
+        if (cost > this.balance) {
+            return false;
+        }
+        this.balance -= cost;
+        return true;
+    }
+
+    int balance() {
+        return this.balance;
+    }
+
+    // >>> اكتب fee(n): دالة private بترجّع 1% من المبلغ (قسمة صحيحة)
+    private int fee(int n) {
+        return n / 100;
+    }
+    // <<<
+}
+
+=== access-modifiers~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        BankAccount acc = new BankAccount(1000);
+        Console.WriteLine("withdraw 300: " + (acc.Withdraw(300) ? "ok" : "rejected"));
+        Console.WriteLine("balance: " + acc.Balance());
+        Console.WriteLine("withdraw 697: " + (acc.Withdraw(697) ? "ok" : "rejected"));
+        Console.WriteLine("balance: " + acc.Balance());
+    }
+}
+
+class BankAccount
+{
+    private int balance;
+
+    public BankAccount(int opening)
+    {
+        this.balance = opening;
+    }
+
+    public bool Withdraw(int n)
+    {
+        int cost = n + this.Fee(n);
+        if (cost > this.balance)
+        {
+            return false;
+        }
+        this.balance -= cost;
+        return true;
+    }
+
+    public int Balance()
+    {
+        return this.balance;
+    }
+
+    // >>> اكتب fee(n): دالة private بترجّع 1% من المبلغ (قسمة صحيحة)
+    private int Fee(int n)
+    {
+        return n / 100;
+    }
+    // <<<
+}
+
+=== access-modifiers~ch cpp
+#include <iostream>
+
+class BankAccount {
+    int balance_;
+
+public:
+    explicit BankAccount(int opening) : balance_(opening) {}
+
+    bool withdraw(int n) {
+        int cost = n + this->fee(n);
+        if (cost > this->balance_) {
+            return false;
+        }
+        this->balance_ -= cost;
+        return true;
+    }
+
+    int balance() const {
+        return this->balance_;
+    }
+
+private:
+    // >>> اكتب fee(n): دالة private بترجّع 1% من المبلغ (قسمة صحيحة)
+    int fee(int n) const {
+        return n / 100;
+    }
+    // <<<
+};
+
+int main() {
+    BankAccount acc(1000);
+    std::cout << "withdraw 300: " << (acc.withdraw(300) ? "ok" : "rejected") << "\n";
+    std::cout << "balance: " << acc.balance() << "\n";
+    std::cout << "withdraw 697: " << (acc.withdraw(697) ? "ok" : "rejected") << "\n";
+    std::cout << "balance: " << acc.balance() << "\n";
+}
+
+=== access-modifiers#0 php
+class BankAccount {
+    public int $balance;
+
+    public function __construct(int $opening) {
+        $this->balance = $opening;
+    }
+
+    public function withdraw(int $n): bool {
+        if ($n > $this->balance) {
+            return false;
+        }
+        $this->balance -= $n;
+        return true;
+    }
+}
+@@
+$acc = new BankAccount(1000);
+echo "withdraw 5000: ", $acc->withdraw(5000) ? "ok" : "rejected", PHP_EOL;
+
+// كود في صفحة تانية خالص
+$acc->balance = $acc->balance - 1500;
+echo "balance: {$acc->balance}", PHP_EOL;
+
+=== access-modifiers#0 python
+class BankAccount:
+    def __init__(self, opening):
+        self.balance = opening
+
+    def withdraw(self, n):
+        if n > self.balance:
+            return False
+        self.balance -= n
+        return True
+@@
+acc = BankAccount(1000)
+print("withdraw 5000:", "ok" if acc.withdraw(5000) else "rejected")
+
+# كود في صفحة تانية خالص
+acc.balance = acc.balance - 1500
+print("balance:", acc.balance)
+
+=== access-modifiers#0 js
+class BankAccount {
+  constructor(opening) {
+    this.balance = opening;
+  }
+
+  withdraw(n) {
+    if (n > this.balance) {
+      return false;
+    }
+    this.balance -= n;
+    return true;
+  }
+}
+@@
+const acc = new BankAccount(1000);
+console.log(`withdraw 5000: ${acc.withdraw(5000) ? "ok" : "rejected"}`);
+
+// كود في صفحة تانية خالص
+acc.balance = acc.balance - 1500;
+console.log(`balance: ${acc.balance}`);
+
+=== access-modifiers#0 ts
+class BankAccount {
+  balance: number;
+
+  constructor(opening: number) {
+    this.balance = opening;
+  }
+
+  withdraw(n: number): boolean {
+    if (n > this.balance) {
+      return false;
+    }
+    this.balance -= n;
+    return true;
+  }
+}
+@@
+const acc = new BankAccount(1000);
+console.log(`withdraw 5000: ${acc.withdraw(5000) ? "ok" : "rejected"}`);
+
+// كود في صفحة تانية خالص
+acc.balance = acc.balance - 1500;
+console.log(`balance: ${acc.balance}`);
+
+=== access-modifiers#0 java
+class BankAccount {
+    int balance;
+
+    BankAccount(int opening) {
+        this.balance = opening;
+    }
+
+    boolean withdraw(int n) {
+        if (n > this.balance) {
+            return false;
+        }
+        this.balance -= n;
+        return true;
+    }
+}
+@@
+BankAccount acc = new BankAccount(1000);
+System.out.println("withdraw 5000: " + (acc.withdraw(5000) ? "ok" : "rejected"));
+
+// كود في صفحة تانية خالص
+acc.balance = acc.balance - 1500;
+System.out.println("balance: " + acc.balance);
+
+=== access-modifiers#0 cs
+class BankAccount
+{
+    public int Balance;
+
+    public BankAccount(int opening)
+    {
+        this.Balance = opening;
+    }
+
+    public bool Withdraw(int n)
+    {
+        if (n > this.Balance)
+        {
+            return false;
+        }
+        this.Balance -= n;
+        return true;
+    }
+}
+@@
+BankAccount acc = new BankAccount(1000);
+Console.WriteLine("withdraw 5000: " + (acc.Withdraw(5000) ? "ok" : "rejected"));
+
+// كود في صفحة تانية خالص
+acc.Balance = acc.Balance - 1500;
+Console.WriteLine("balance: " + acc.Balance);
+
+=== access-modifiers#0 cpp
+class BankAccount {
+public:
+    int balance;
+
+    explicit BankAccount(int opening) : balance(opening) {}
+
+    bool withdraw(int n) {
+        if (n > this->balance) {
+            return false;
+        }
+        this->balance -= n;
+        return true;
+    }
+};
+@@
+BankAccount acc(1000);
+std::cout << "withdraw 5000: " << (acc.withdraw(5000) ? "ok" : "rejected") << "\n";
+
+// كود في صفحة تانية خالص
+acc.balance = acc.balance - 1500;
+std::cout << "balance: " << acc.balance << "\n";
+
+=== access-modifiers#1 php
+class BankAccount {
+    private int $balance;
+
+    public function __construct(int $opening) {
+        $this->balance = $opening;  // private
+    }
+
+    // >>> اكتب balance(): بترجّع الرصيد للي برا
+    public function balance(): int {
+        return $this->balance;
+    }
+    // <<<
+}
+@@
+$acc = new BankAccount(1000);
+echo "balance: {$acc->balance()}", PHP_EOL;
+
+=== access-modifiers#1 python
+class BankAccount:
+    def __init__(self, opening):
+        self.__balance = opening  # private
+
+    # >>> اكتب balance(): بترجّع الرصيد للي برا
+    def balance(self):
+        return self.__balance
+    # <<<
+@@
+acc = BankAccount(1000)
+print("balance:", acc.balance())
+
+=== access-modifiers#1 js
+class BankAccount {
+  #balance;
+
+  constructor(opening) {
+    this.#balance = opening;  // private
+  }
+
+  // >>> اكتب balance(): بترجّع الرصيد للي برا
+  balance() {
+    return this.#balance;
+  }
+  // <<<
+}
+@@
+const acc = new BankAccount(1000);
+console.log(`balance: ${acc.balance()}`);
+
+=== access-modifiers#1 ts
+class BankAccount {
+  private _balance: number;
+
+  constructor(opening: number) {
+    this._balance = opening;  // private
+  }
+
+  // >>> اكتب balance(): بترجّع الرصيد للي برا
+  balance(): number {
+    return this._balance;
+  }
+  // <<<
+}
+@@
+const acc = new BankAccount(1000);
+console.log(`balance: ${acc.balance()}`);
+
+=== access-modifiers#1 java
+class BankAccount {
+    private int balance;
+
+    BankAccount(int opening) {
+        this.balance = opening;  // private
+    }
+
+    // >>> اكتب balance(): بترجّع الرصيد للي برا
+    int balance() {
+        return this.balance;
+    }
+    // <<<
+}
+@@
+BankAccount acc = new BankAccount(1000);
+System.out.println("balance: " + acc.balance());
+
+=== access-modifiers#1 cs
+class BankAccount
+{
+    private int balance;
+
+    public BankAccount(int opening)
+    {
+        this.balance = opening;  // private
+    }
+
+    // >>> اكتب balance(): بترجّع الرصيد للي برا
+    public int Balance()
+    {
+        return this.balance;
+    }
+    // <<<
+}
+@@
+BankAccount acc = new BankAccount(1000);
+Console.WriteLine("balance: " + acc.Balance());
+
+=== access-modifiers#1 cpp
+class BankAccount {
+    int balance_;
+
+public:
+    explicit BankAccount(int opening) : balance_(opening) {}
+
+    // >>> اكتب balance(): بترجّع الرصيد للي برا
+    int balance() const {
+        return this->balance_;
+    }
+    // <<<
+};
+@@
+BankAccount acc(1000);
+std::cout << "balance: " << acc.balance() << "\n";
+
+=== access-modifiers#2 php
+class BankAccount {
+    private int $balance;
+
+    public function __construct(int $opening) {
+        $this->balance = $opening;
+    }
+
+    // >>> اكتب deposit(n): بتزوّد الرصيد وبترجّع الرصيد الجديد
+    public function deposit(int $n): int {
+        $this->balance += $n;
+        return $this->balance;
+    }
+    // <<<
+
+    public function balance(): int {
+        return $this->balance;
+    }
+}
+@@
+$acc = new BankAccount(1000);
+echo "deposit 500: ", $acc->deposit(500), PHP_EOL;
+echo "balance: {$acc->balance()}", PHP_EOL;
+
+=== access-modifiers#2 python
+class BankAccount:
+    def __init__(self, opening):
+        self.__balance = opening
+
+    # >>> اكتب deposit(n): بتزوّد الرصيد وبترجّع الرصيد الجديد
+    def deposit(self, n):
+        self.__balance += n
+        return self.__balance
+    # <<<
+
+    def balance(self):
+        return self.__balance
+@@
+acc = BankAccount(1000)
+print("deposit 500:", acc.deposit(500))
+print("balance:", acc.balance())
+
+=== access-modifiers#2 js
+class BankAccount {
+  #balance;
+
+  constructor(opening) {
+    this.#balance = opening;
+  }
+
+  // >>> اكتب deposit(n): بتزوّد الرصيد وبترجّع الرصيد الجديد
+  deposit(n) {
+    this.#balance += n;
+    return this.#balance;
+  }
+  // <<<
+
+  balance() {
+    return this.#balance;
+  }
+}
+@@
+const acc = new BankAccount(1000);
+console.log(`deposit 500: ${acc.deposit(500)}`);
+console.log(`balance: ${acc.balance()}`);
+
+=== access-modifiers#2 ts
+class BankAccount {
+  private _balance: number;
+
+  constructor(opening: number) {
+    this._balance = opening;
+  }
+
+  // >>> اكتب deposit(n): بتزوّد الرصيد وبترجّع الرصيد الجديد
+  deposit(n: number): number {
+    this._balance += n;
+    return this._balance;
+  }
+  // <<<
+
+  balance(): number {
+    return this._balance;
+  }
+}
+@@
+const acc = new BankAccount(1000);
+console.log(`deposit 500: ${acc.deposit(500)}`);
+console.log(`balance: ${acc.balance()}`);
+
+=== access-modifiers#2 java
+class BankAccount {
+    private int balance;
+
+    BankAccount(int opening) {
+        this.balance = opening;
+    }
+
+    // >>> اكتب deposit(n): بتزوّد الرصيد وبترجّع الرصيد الجديد
+    int deposit(int n) {
+        this.balance += n;
+        return this.balance;
+    }
+    // <<<
+
+    int balance() {
+        return this.balance;
+    }
+}
+@@
+BankAccount acc = new BankAccount(1000);
+System.out.println("deposit 500: " + acc.deposit(500));
+System.out.println("balance: " + acc.balance());
+
+=== access-modifiers#2 cs
+class BankAccount
+{
+    private int balance;
+
+    public BankAccount(int opening)
+    {
+        this.balance = opening;
+    }
+
+    // >>> اكتب deposit(n): بتزوّد الرصيد وبترجّع الرصيد الجديد
+    public int Deposit(int n)
+    {
+        this.balance += n;
+        return this.balance;
+    }
+    // <<<
+
+    public int Balance()
+    {
+        return this.balance;
+    }
+}
+@@
+BankAccount acc = new BankAccount(1000);
+Console.WriteLine("deposit 500: " + acc.Deposit(500));
+Console.WriteLine("balance: " + acc.Balance());
+
+=== access-modifiers#2 cpp
+class BankAccount {
+    int balance_;
+
+public:
+    explicit BankAccount(int opening) : balance_(opening) {}
+
+    // >>> اكتب deposit(n): بتزوّد الرصيد وبترجّع الرصيد الجديد
+    int deposit(int n) {
+        this->balance_ += n;
+        return this->balance_;
+    }
+    // <<<
+
+    int balance() const {
+        return this->balance_;
+    }
+};
+@@
+BankAccount acc(1000);
+std::cout << "deposit 500: " << acc.deposit(500) << "\n";
+std::cout << "balance: " << acc.balance() << "\n";
+
+=== access-modifiers#3 php
+class BankAccount {
+    private int $balance;
+
+    public function __construct(int $opening) {
+        $this->balance = $opening;
+    }
+
+    public function withdraw(int $n): bool {
+        // >>> ارفض بـ false لو المبلغ أكبر من الرصيد، غير كده اطرحه ورجّع true
+        if ($n > $this->balance) {
+            return false;
+        }
+        $this->balance -= $n;
+        return true;
+        // <<<
+    }
+
+    public function balance(): int {
+        return $this->balance;
+    }
+}
+@@
+$acc = new BankAccount(1000);
+echo "withdraw 300: ", $acc->withdraw(300) ? "ok" : "rejected", PHP_EOL;
+echo "withdraw 5000: ", $acc->withdraw(5000) ? "ok" : "rejected", PHP_EOL;
+echo "balance: {$acc->balance()}", PHP_EOL;
+
+=== access-modifiers#3 python
+class BankAccount:
+    def __init__(self, opening):
+        self.__balance = opening
+
+    def withdraw(self, n):
+        # >>> ارفض بـ false لو المبلغ أكبر من الرصيد، غير كده اطرحه ورجّع true
+        if n > self.__balance:
+            return False
+        self.__balance -= n
+        return True
+        # <<<
+
+    def balance(self):
+        return self.__balance
+@@
+acc = BankAccount(1000)
+print("withdraw 300:", "ok" if acc.withdraw(300) else "rejected")
+print("withdraw 5000:", "ok" if acc.withdraw(5000) else "rejected")
+print("balance:", acc.balance())
+
+=== access-modifiers#3 js
+class BankAccount {
+  #balance;
+
+  constructor(opening) {
+    this.#balance = opening;
+  }
+
+  withdraw(n) {
+    // >>> ارفض بـ false لو المبلغ أكبر من الرصيد، غير كده اطرحه ورجّع true
+    if (n > this.#balance) {
+      return false;
+    }
+    this.#balance -= n;
+    return true;
+    // <<<
+  }
+
+  balance() {
+    return this.#balance;
+  }
+}
+@@
+const acc = new BankAccount(1000);
+console.log(`withdraw 300: ${acc.withdraw(300) ? "ok" : "rejected"}`);
+console.log(`withdraw 5000: ${acc.withdraw(5000) ? "ok" : "rejected"}`);
+console.log(`balance: ${acc.balance()}`);
+
+=== access-modifiers#3 ts
+class BankAccount {
+  private _balance: number;
+
+  constructor(opening: number) {
+    this._balance = opening;
+  }
+
+  withdraw(n: number): boolean {
+    // >>> ارفض بـ false لو المبلغ أكبر من الرصيد، غير كده اطرحه ورجّع true
+    if (n > this._balance) {
+      return false;
+    }
+    this._balance -= n;
+    return true;
+    // <<<
+  }
+
+  balance(): number {
+    return this._balance;
+  }
+}
+@@
+const acc = new BankAccount(1000);
+console.log(`withdraw 300: ${acc.withdraw(300) ? "ok" : "rejected"}`);
+console.log(`withdraw 5000: ${acc.withdraw(5000) ? "ok" : "rejected"}`);
+console.log(`balance: ${acc.balance()}`);
+
+=== access-modifiers#3 java
+class BankAccount {
+    private int balance;
+
+    BankAccount(int opening) {
+        this.balance = opening;
+    }
+
+    boolean withdraw(int n) {
+        // >>> ارفض بـ false لو المبلغ أكبر من الرصيد، غير كده اطرحه ورجّع true
+        if (n > this.balance) {
+            return false;
+        }
+        this.balance -= n;
+        return true;
+        // <<<
+    }
+
+    int balance() {
+        return this.balance;
+    }
+}
+@@
+BankAccount acc = new BankAccount(1000);
+System.out.println("withdraw 300: " + (acc.withdraw(300) ? "ok" : "rejected"));
+System.out.println("withdraw 5000: " + (acc.withdraw(5000) ? "ok" : "rejected"));
+System.out.println("balance: " + acc.balance());
+
+=== access-modifiers#3 cs
+class BankAccount
+{
+    private int balance;
+
+    public BankAccount(int opening)
+    {
+        this.balance = opening;
+    }
+
+    public bool Withdraw(int n)
+    {
+        // >>> ارفض بـ false لو المبلغ أكبر من الرصيد، غير كده اطرحه ورجّع true
+        if (n > this.balance)
+        {
+            return false;
+        }
+        this.balance -= n;
+        return true;
+        // <<<
+    }
+
+    public int Balance()
+    {
+        return this.balance;
+    }
+}
+@@
+BankAccount acc = new BankAccount(1000);
+Console.WriteLine("withdraw 300: " + (acc.Withdraw(300) ? "ok" : "rejected"));
+Console.WriteLine("withdraw 5000: " + (acc.Withdraw(5000) ? "ok" : "rejected"));
+Console.WriteLine("balance: " + acc.Balance());
+
+=== access-modifiers#3 cpp
+class BankAccount {
+    int balance_;
+
+public:
+    explicit BankAccount(int opening) : balance_(opening) {}
+
+    bool withdraw(int n) {
+        // >>> ارفض بـ false لو المبلغ أكبر من الرصيد، غير كده اطرحه ورجّع true
+        if (n > this->balance_) {
+            return false;
+        }
+        this->balance_ -= n;
+        return true;
+        // <<<
+    }
+
+    int balance() const {
+        return this->balance_;
+    }
+};
+@@
+BankAccount acc(1000);
+std::cout << "withdraw 300: " << (acc.withdraw(300) ? "ok" : "rejected") << "\n";
+std::cout << "withdraw 5000: " << (acc.withdraw(5000) ? "ok" : "rejected") << "\n";
+std::cout << "balance: " << acc.balance() << "\n";

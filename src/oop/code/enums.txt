@@ -1,0 +1,892 @@
+=== enums php
+<?php
+enum OrderStatus: string {
+    case New = "NEW";
+    case Paid = "PAID";
+    case Shipped = "SHIPPED";
+
+    public function next(): OrderStatus {
+        return match ($this) {
+            OrderStatus::New => OrderStatus::Paid,
+            OrderStatus::Paid => OrderStatus::Shipped,
+            default => OrderStatus::Shipped,
+        };
+    }
+}
+
+foreach (OrderStatus::cases() as $s) {
+    echo $s->value, " -> ", $s->next()->value, PHP_EOL;
+}
+
+=== enums python
+from enum import Enum
+
+
+class OrderStatus(Enum):
+    NEW = "NEW"
+    PAID = "PAID"
+    SHIPPED = "SHIPPED"
+
+    def next(self):
+        if self == OrderStatus.NEW:
+            return OrderStatus.PAID
+        return OrderStatus.SHIPPED
+
+
+for s in OrderStatus:
+    print(f"{s.value} -> {s.next().value}")
+
+=== enums js
+const OrderStatus = Object.freeze({
+  New: "NEW",
+  Paid: "PAID",
+  Shipped: "SHIPPED",
+});
+
+function next(s) {
+  switch (s) {
+    case OrderStatus.New: return OrderStatus.Paid;
+    case OrderStatus.Paid: return OrderStatus.Shipped;
+    default: return OrderStatus.Shipped;
+  }
+}
+
+for (const s of Object.values(OrderStatus)) {
+  console.log(`${s} -> ${next(s)}`);
+}
+
+=== enums ts
+const OrderStatus = {
+  New: "NEW",
+  Paid: "PAID",
+  Shipped: "SHIPPED",
+} as const;
+
+type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
+
+function next(s: OrderStatus): OrderStatus {
+  switch (s) {
+    case OrderStatus.New: return OrderStatus.Paid;
+    case OrderStatus.Paid: return OrderStatus.Shipped;
+    default: return OrderStatus.Shipped;
+  }
+}
+
+for (const s of Object.values(OrderStatus)) {
+  console.log(`${s} -> ${next(s)}`);
+}
+
+=== enums java
+public class Main {
+    public static void main(String[] args) {
+        for (OrderStatus s : OrderStatus.values()) {
+            System.out.println(s + " -> " + s.next());
+        }
+    }
+}
+
+enum OrderStatus {
+    NEW, PAID, SHIPPED;
+
+    OrderStatus next() {
+        switch (this) {
+            case NEW: return PAID;
+            case PAID: return SHIPPED;
+            default: return SHIPPED;
+        }
+    }
+}
+
+=== enums cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        foreach (OrderStatus s in Enum.GetValues(typeof(OrderStatus)))
+        {
+            Console.WriteLine(s.ToString().ToUpper() + " -> " + s.Next().ToString().ToUpper());
+        }
+    }
+}
+
+enum OrderStatus { New, Paid, Shipped }
+
+static class OrderStatusExt
+{
+    public static OrderStatus Next(this OrderStatus s)
+    {
+        switch (s)
+        {
+            case OrderStatus.New: return OrderStatus.Paid;
+            case OrderStatus.Paid: return OrderStatus.Shipped;
+            default: return OrderStatus.Shipped;
+        }
+    }
+}
+
+=== enums cpp
+#include <iostream>
+#include <string>
+
+enum class OrderStatus { New, Paid, Shipped };
+
+std::string name(OrderStatus s) {
+    switch (s) {
+        case OrderStatus::New: return "NEW";
+        case OrderStatus::Paid: return "PAID";
+        default: return "SHIPPED";
+    }
+}
+
+OrderStatus next(OrderStatus s) {
+    switch (s) {
+        case OrderStatus::New: return OrderStatus::Paid;
+        case OrderStatus::Paid: return OrderStatus::Shipped;
+        default: return OrderStatus::Shipped;
+    }
+}
+
+int main() {
+    for (OrderStatus s : {OrderStatus::New, OrderStatus::Paid, OrderStatus::Shipped}) {
+        std::cout << name(s) << " -> " << name(next(s)) << "\n";
+    }
+}
+
+=== enums~ch php
+<?php
+enum OrderStatus: string {
+    case New = "NEW";
+    case Paid = "PAID";
+    case Shipped = "SHIPPED";
+
+    // >>> اكتب message(): رسالة للعميل حسب الحالة
+    public function message(): string {
+        return match ($this) {
+            OrderStatus::New => "waiting for payment",
+            OrderStatus::Paid => "packing",
+            default => "on the way",
+        };
+    }
+    // <<<
+}
+
+foreach (OrderStatus::cases() as $s) {
+    echo $s->value, ": ", $s->message(), PHP_EOL;
+}
+
+=== enums~ch python
+from enum import Enum
+
+
+class OrderStatus(Enum):
+    NEW = "NEW"
+    PAID = "PAID"
+    SHIPPED = "SHIPPED"
+
+    # >>> اكتب message(): رسالة للعميل حسب الحالة
+    def message(self):
+        if self == OrderStatus.NEW:
+            return "waiting for payment"
+        if self == OrderStatus.PAID:
+            return "packing"
+        return "on the way"
+    # <<<
+
+
+for s in OrderStatus:
+    print(f"{s.value}: {s.message()}")
+
+=== enums~ch js
+const OrderStatus = Object.freeze({
+  New: "NEW",
+  Paid: "PAID",
+  Shipped: "SHIPPED",
+});
+
+// >>> اكتب message(): رسالة للعميل حسب الحالة
+function message(s) {
+  switch (s) {
+    case OrderStatus.New: return "waiting for payment";
+    case OrderStatus.Paid: return "packing";
+    default: return "on the way";
+  }
+}
+// <<<
+
+for (const s of Object.values(OrderStatus)) {
+  console.log(`${s}: ${message(s)}`);
+}
+
+=== enums~ch ts
+const OrderStatus = {
+  New: "NEW",
+  Paid: "PAID",
+  Shipped: "SHIPPED",
+} as const;
+
+type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
+
+// >>> اكتب message(): رسالة للعميل حسب الحالة
+function message(s: OrderStatus): string {
+  switch (s) {
+    case OrderStatus.New: return "waiting for payment";
+    case OrderStatus.Paid: return "packing";
+    default: return "on the way";
+  }
+}
+// <<<
+
+for (const s of Object.values(OrderStatus)) {
+  console.log(`${s}: ${message(s)}`);
+}
+
+=== enums~ch java
+public class Main {
+    public static void main(String[] args) {
+        for (OrderStatus s : OrderStatus.values()) {
+            System.out.println(s + ": " + s.message());
+        }
+    }
+}
+
+enum OrderStatus {
+    NEW, PAID, SHIPPED;
+
+    // >>> اكتب message(): رسالة للعميل حسب الحالة
+    String message() {
+        switch (this) {
+            case NEW: return "waiting for payment";
+            case PAID: return "packing";
+            default: return "on the way";
+        }
+    }
+    // <<<
+}
+
+=== enums~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        foreach (OrderStatus s in Enum.GetValues(typeof(OrderStatus)))
+        {
+            Console.WriteLine(s.ToString().ToUpper() + ": " + s.Message());
+        }
+    }
+}
+
+enum OrderStatus { New, Paid, Shipped }
+
+static class OrderStatusExt
+{
+    // >>> اكتب message(): رسالة للعميل حسب الحالة
+    public static string Message(this OrderStatus s)
+    {
+        switch (s)
+        {
+            case OrderStatus.New: return "waiting for payment";
+            case OrderStatus.Paid: return "packing";
+            default: return "on the way";
+        }
+    }
+    // <<<
+}
+
+=== enums~ch cpp
+#include <iostream>
+#include <string>
+
+enum class OrderStatus { New, Paid, Shipped };
+
+std::string name(OrderStatus s) {
+    switch (s) {
+        case OrderStatus::New: return "NEW";
+        case OrderStatus::Paid: return "PAID";
+        default: return "SHIPPED";
+    }
+}
+
+// >>> اكتب message(): رسالة للعميل حسب الحالة
+std::string message(OrderStatus s) {
+    switch (s) {
+        case OrderStatus::New: return "waiting for payment";
+        case OrderStatus::Paid: return "packing";
+        default: return "on the way";
+    }
+}
+// <<<
+
+int main() {
+    for (OrderStatus s : {OrderStatus::New, OrderStatus::Paid, OrderStatus::Shipped}) {
+        std::cout << name(s) << ": " << message(s) << "\n";
+    }
+}
+
+=== enums#0 php
+function label(int $status): string {
+    if ($status === 0) {
+        return "NEW";
+    }
+    if ($status === 1) {
+        return "PAID";
+    }
+    if ($status === 2) {
+        return "SHIPPED";
+    }
+    return "???";
+}
+@@
+$status = 1;
+echo "order is ", label($status), PHP_EOL;
+$status = 5;
+echo "order is ", label($status), PHP_EOL;
+
+=== enums#0 python
+def label(status):
+    if status == 0:
+        return "NEW"
+    if status == 1:
+        return "PAID"
+    if status == 2:
+        return "SHIPPED"
+    return "???"
+@@
+status = 1
+print("order is", label(status))
+status = 5
+print("order is", label(status))
+
+=== enums#0 js
+function label(status) {
+  if (status === 0) {
+    return "NEW";
+  }
+  if (status === 1) {
+    return "PAID";
+  }
+  if (status === 2) {
+    return "SHIPPED";
+  }
+  return "???";
+}
+@@
+let status = 1;
+console.log(`order is ${label(status)}`);
+status = 5;
+console.log(`order is ${label(status)}`);
+
+=== enums#0 ts
+function label(status: number): string {
+  if (status === 0) {
+    return "NEW";
+  }
+  if (status === 1) {
+    return "PAID";
+  }
+  if (status === 2) {
+    return "SHIPPED";
+  }
+  return "???";
+}
+@@
+let status = 1;
+console.log(`order is ${label(status)}`);
+status = 5;
+console.log(`order is ${label(status)}`);
+
+=== enums#0 java
+@@
+int status = 1;
+System.out.println("order is " + label(status));
+status = 5;
+System.out.println("order is " + label(status));
+@@
+static String label(int status) {
+    if (status == 0) {
+        return "NEW";
+    }
+    if (status == 1) {
+        return "PAID";
+    }
+    if (status == 2) {
+        return "SHIPPED";
+    }
+    return "???";
+}
+
+=== enums#0 cs
+@@
+int status = 1;
+Console.WriteLine("order is " + Label(status));
+status = 5;
+Console.WriteLine("order is " + Label(status));
+@@
+static string Label(int status)
+{
+    if (status == 0)
+    {
+        return "NEW";
+    }
+    if (status == 1)
+    {
+        return "PAID";
+    }
+    if (status == 2)
+    {
+        return "SHIPPED";
+    }
+    return "???";
+}
+
+=== enums#0 cpp
+std::string label(int status) {
+    if (status == 0) {
+        return "NEW";
+    }
+    if (status == 1) {
+        return "PAID";
+    }
+    if (status == 2) {
+        return "SHIPPED";
+    }
+    return "???";
+}
+@@
+int status = 1;
+std::cout << "order is " << label(status) << "\n";
+status = 5;
+std::cout << "order is " << label(status) << "\n";
+
+=== enums#1 php
+// >>> اكتب OrderStatus: تلات حالات NEW و PAID و SHIPPED
+enum OrderStatus: string {
+    case New = "NEW";
+    case Paid = "PAID";
+    case Shipped = "SHIPPED";
+}
+// <<<
+@@
+$status = OrderStatus::New;
+echo "order is ", $status->value, PHP_EOL;
+$status = OrderStatus::Paid;
+echo "order is ", $status->value, PHP_EOL;
+
+=== enums#1 python
+from enum import Enum
+
+
+# >>> اكتب OrderStatus: تلات حالات NEW و PAID و SHIPPED
+class OrderStatus(Enum):
+    NEW = "NEW"
+    PAID = "PAID"
+    SHIPPED = "SHIPPED"
+# <<<
+@@
+status = OrderStatus.NEW
+print(f"order is {status.value}")
+status = OrderStatus.PAID
+print(f"order is {status.value}")
+
+=== enums#1 js
+// >>> اكتب OrderStatus: تلات حالات NEW و PAID و SHIPPED
+const OrderStatus = Object.freeze({
+  New: "NEW",
+  Paid: "PAID",
+  Shipped: "SHIPPED",
+});
+// <<<
+@@
+let status = OrderStatus.New;
+console.log(`order is ${status}`);
+status = OrderStatus.Paid;
+console.log(`order is ${status}`);
+
+=== enums#1 ts
+// >>> اكتب OrderStatus: تلات حالات NEW و PAID و SHIPPED
+const OrderStatus = {
+  New: "NEW",
+  Paid: "PAID",
+  Shipped: "SHIPPED",
+} as const;
+// <<<
+
+type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
+@@
+let status: OrderStatus = OrderStatus.New;
+console.log(`order is ${status}`);
+status = OrderStatus.Paid;
+console.log(`order is ${status}`);
+
+=== enums#1 java
+// >>> اكتب OrderStatus: تلات حالات NEW و PAID و SHIPPED
+enum OrderStatus {
+    NEW, PAID, SHIPPED
+}
+// <<<
+@@
+OrderStatus status = OrderStatus.NEW;
+System.out.println("order is " + status);
+status = OrderStatus.PAID;
+System.out.println("order is " + status);
+
+=== enums#1 cs
+// >>> اكتب OrderStatus: تلات حالات NEW و PAID و SHIPPED
+enum OrderStatus { New, Paid, Shipped }
+// <<<
+@@
+OrderStatus status = OrderStatus.New;
+Console.WriteLine("order is " + status.ToString().ToUpper());
+status = OrderStatus.Paid;
+Console.WriteLine("order is " + status.ToString().ToUpper());
+
+=== enums#1 cpp
+// >>> اكتب OrderStatus: تلات حالات NEW و PAID و SHIPPED
+enum class OrderStatus { New, Paid, Shipped };
+// <<<
+
+std::string name(OrderStatus s) {
+    switch (s) {
+        case OrderStatus::New: return "NEW";
+        case OrderStatus::Paid: return "PAID";
+        default: return "SHIPPED";
+    }
+}
+@@
+OrderStatus status = OrderStatus::New;
+std::cout << "order is " << name(status) << "\n";
+status = OrderStatus::Paid;
+std::cout << "order is " << name(status) << "\n";
+
+=== enums#2 php
+enum OrderStatus: string {
+    case New = "NEW";
+    case Paid = "PAID";
+    case Shipped = "SHIPPED";
+
+    // >>> اكتب next(): NEW بعدها PAID، و PAID بعدها SHIPPED، و SHIPPED بتفضل زي ما هي
+    public function next(): OrderStatus {
+        return match ($this) {
+            OrderStatus::New => OrderStatus::Paid,
+            OrderStatus::Paid => OrderStatus::Shipped,
+            default => OrderStatus::Shipped,
+        };
+    }
+    // <<<
+}
+@@
+$status = OrderStatus::New;
+$status = $status->next();
+echo "order is ", $status->value, PHP_EOL;
+$status = $status->next();
+echo "order is ", $status->value, PHP_EOL;
+$status = $status->next();
+echo "order is ", $status->value, PHP_EOL;
+
+=== enums#2 python
+from enum import Enum
+
+
+class OrderStatus(Enum):
+    NEW = "NEW"
+    PAID = "PAID"
+    SHIPPED = "SHIPPED"
+
+    # >>> اكتب next(): NEW بعدها PAID، و PAID بعدها SHIPPED، و SHIPPED بتفضل زي ما هي
+    def next(self):
+        if self == OrderStatus.NEW:
+            return OrderStatus.PAID
+        return OrderStatus.SHIPPED
+    # <<<
+@@
+status = OrderStatus.NEW
+status = status.next()
+print(f"order is {status.value}")
+status = status.next()
+print(f"order is {status.value}")
+status = status.next()
+print(f"order is {status.value}")
+
+=== enums#2 js
+const OrderStatus = Object.freeze({
+  New: "NEW",
+  Paid: "PAID",
+  Shipped: "SHIPPED",
+});
+
+// >>> اكتب next(): NEW بعدها PAID، و PAID بعدها SHIPPED، و SHIPPED بتفضل زي ما هي
+function next(s) {
+  switch (s) {
+    case OrderStatus.New: return OrderStatus.Paid;
+    case OrderStatus.Paid: return OrderStatus.Shipped;
+    default: return OrderStatus.Shipped;
+  }
+}
+// <<<
+@@
+let status = OrderStatus.New;
+status = next(status);
+console.log(`order is ${status}`);
+status = next(status);
+console.log(`order is ${status}`);
+status = next(status);
+console.log(`order is ${status}`);
+
+=== enums#2 ts
+const OrderStatus = {
+  New: "NEW",
+  Paid: "PAID",
+  Shipped: "SHIPPED",
+} as const;
+
+type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
+
+// >>> اكتب next(): NEW بعدها PAID، و PAID بعدها SHIPPED، و SHIPPED بتفضل زي ما هي
+function next(s: OrderStatus): OrderStatus {
+  switch (s) {
+    case OrderStatus.New: return OrderStatus.Paid;
+    case OrderStatus.Paid: return OrderStatus.Shipped;
+    default: return OrderStatus.Shipped;
+  }
+}
+// <<<
+@@
+let status: OrderStatus = OrderStatus.New;
+status = next(status);
+console.log(`order is ${status}`);
+status = next(status);
+console.log(`order is ${status}`);
+status = next(status);
+console.log(`order is ${status}`);
+
+=== enums#2 java
+enum OrderStatus {
+    NEW, PAID, SHIPPED;
+
+    // >>> اكتب next(): NEW بعدها PAID، و PAID بعدها SHIPPED، و SHIPPED بتفضل زي ما هي
+    OrderStatus next() {
+        switch (this) {
+            case NEW: return PAID;
+            case PAID: return SHIPPED;
+            default: return SHIPPED;
+        }
+    }
+    // <<<
+}
+@@
+OrderStatus status = OrderStatus.NEW;
+status = status.next();
+System.out.println("order is " + status);
+status = status.next();
+System.out.println("order is " + status);
+status = status.next();
+System.out.println("order is " + status);
+
+=== enums#2 cs
+enum OrderStatus { New, Paid, Shipped }
+
+static class OrderStatusExt
+{
+    // >>> اكتب next(): NEW بعدها PAID، و PAID بعدها SHIPPED، و SHIPPED بتفضل زي ما هي
+    public static OrderStatus Next(this OrderStatus s)
+    {
+        switch (s)
+        {
+            case OrderStatus.New: return OrderStatus.Paid;
+            case OrderStatus.Paid: return OrderStatus.Shipped;
+            default: return OrderStatus.Shipped;
+        }
+    }
+    // <<<
+}
+@@
+OrderStatus status = OrderStatus.New;
+status = status.Next();
+Console.WriteLine("order is " + status.ToString().ToUpper());
+status = status.Next();
+Console.WriteLine("order is " + status.ToString().ToUpper());
+status = status.Next();
+Console.WriteLine("order is " + status.ToString().ToUpper());
+
+=== enums#2 cpp
+enum class OrderStatus { New, Paid, Shipped };
+
+std::string name(OrderStatus s) {
+    switch (s) {
+        case OrderStatus::New: return "NEW";
+        case OrderStatus::Paid: return "PAID";
+        default: return "SHIPPED";
+    }
+}
+
+// >>> اكتب next(): NEW بعدها PAID، و PAID بعدها SHIPPED، و SHIPPED بتفضل زي ما هي
+OrderStatus next(OrderStatus s) {
+    switch (s) {
+        case OrderStatus::New: return OrderStatus::Paid;
+        case OrderStatus::Paid: return OrderStatus::Shipped;
+        default: return OrderStatus::Shipped;
+    }
+}
+// <<<
+@@
+OrderStatus status = OrderStatus::New;
+status = next(status);
+std::cout << "order is " << name(status) << "\n";
+status = next(status);
+std::cout << "order is " << name(status) << "\n";
+status = next(status);
+std::cout << "order is " << name(status) << "\n";
+
+=== enums#3 php
+enum OrderStatus: string {
+    case New = "NEW";
+    case Paid = "PAID";
+    case Shipped = "SHIPPED";
+
+    public function next(): OrderStatus {
+        return match ($this) {
+            OrderStatus::New => OrderStatus::Paid,
+            OrderStatus::Paid => OrderStatus::Shipped,
+            default => OrderStatus::Shipped,
+        };
+    }
+}
+@@
+// >>> لف على كل الحالات، واطبع كل حالة واللي بعدها
+foreach (OrderStatus::cases() as $s) {
+    echo $s->value, " -> ", $s->next()->value, PHP_EOL;
+}
+// <<<
+
+=== enums#3 python
+from enum import Enum
+
+
+class OrderStatus(Enum):
+    NEW = "NEW"
+    PAID = "PAID"
+    SHIPPED = "SHIPPED"
+
+    def next(self):
+        if self == OrderStatus.NEW:
+            return OrderStatus.PAID
+        return OrderStatus.SHIPPED
+@@
+# >>> لف على كل الحالات، واطبع كل حالة واللي بعدها
+for s in OrderStatus:
+    print(f"{s.value} -> {s.next().value}")
+# <<<
+
+=== enums#3 js
+const OrderStatus = Object.freeze({
+  New: "NEW",
+  Paid: "PAID",
+  Shipped: "SHIPPED",
+});
+
+function next(s) {
+  switch (s) {
+    case OrderStatus.New: return OrderStatus.Paid;
+    case OrderStatus.Paid: return OrderStatus.Shipped;
+    default: return OrderStatus.Shipped;
+  }
+}
+@@
+// >>> لف على كل الحالات، واطبع كل حالة واللي بعدها
+for (const s of Object.values(OrderStatus)) {
+  console.log(`${s} -> ${next(s)}`);
+}
+// <<<
+
+=== enums#3 ts
+const OrderStatus = {
+  New: "NEW",
+  Paid: "PAID",
+  Shipped: "SHIPPED",
+} as const;
+
+type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
+
+function next(s: OrderStatus): OrderStatus {
+  switch (s) {
+    case OrderStatus.New: return OrderStatus.Paid;
+    case OrderStatus.Paid: return OrderStatus.Shipped;
+    default: return OrderStatus.Shipped;
+  }
+}
+@@
+// >>> لف على كل الحالات، واطبع كل حالة واللي بعدها
+for (const s of Object.values(OrderStatus)) {
+  console.log(`${s} -> ${next(s)}`);
+}
+// <<<
+
+=== enums#3 java
+enum OrderStatus {
+    NEW, PAID, SHIPPED;
+
+    OrderStatus next() {
+        switch (this) {
+            case NEW: return PAID;
+            case PAID: return SHIPPED;
+            default: return SHIPPED;
+        }
+    }
+}
+@@
+// >>> لف على كل الحالات، واطبع كل حالة واللي بعدها
+for (OrderStatus s : OrderStatus.values()) {
+    System.out.println(s + " -> " + s.next());
+}
+// <<<
+
+=== enums#3 cs
+enum OrderStatus { New, Paid, Shipped }
+
+static class OrderStatusExt
+{
+    public static OrderStatus Next(this OrderStatus s)
+    {
+        switch (s)
+        {
+            case OrderStatus.New: return OrderStatus.Paid;
+            case OrderStatus.Paid: return OrderStatus.Shipped;
+            default: return OrderStatus.Shipped;
+        }
+    }
+}
+@@
+// >>> لف على كل الحالات، واطبع كل حالة واللي بعدها
+foreach (OrderStatus s in Enum.GetValues(typeof(OrderStatus)))
+{
+    Console.WriteLine(s.ToString().ToUpper() + " -> " + s.Next().ToString().ToUpper());
+}
+// <<<
+
+=== enums#3 cpp
+enum class OrderStatus { New, Paid, Shipped };
+
+std::string name(OrderStatus s) {
+    switch (s) {
+        case OrderStatus::New: return "NEW";
+        case OrderStatus::Paid: return "PAID";
+        default: return "SHIPPED";
+    }
+}
+
+OrderStatus next(OrderStatus s) {
+    switch (s) {
+        case OrderStatus::New: return OrderStatus::Paid;
+        case OrderStatus::Paid: return OrderStatus::Shipped;
+        default: return OrderStatus::Shipped;
+    }
+}
+@@
+// >>> لف على كل الحالات، واطبع كل حالة واللي بعدها
+for (OrderStatus s : {OrderStatus::New, OrderStatus::Paid, OrderStatus::Shipped}) {
+    std::cout << name(s) << " -> " << name(next(s)) << "\n";
+}
+// <<<

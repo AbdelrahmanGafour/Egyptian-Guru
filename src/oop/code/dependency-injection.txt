@@ -1,0 +1,1507 @@
+=== dependency-injection php
+<?php
+interface Notifier {
+    public function send(string $msg): string;
+}
+
+class EmailNotifier implements Notifier {
+    public function send(string $msg): string { return "Email: {$msg}"; }
+}
+
+class SmsNotifier implements Notifier {
+    public function send(string $msg): string { return "SMS: {$msg}"; }
+}
+
+// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier implements Notifier {
+    public array $sent;
+
+    public function __construct() {
+        $this->sent = [];
+    }
+
+    public function send(string $msg): string {
+        $this->sent[] = $msg;
+        return "fake got: {$msg}";
+    }
+}
+
+class OrderService {
+    // الـ notifier بييجي من برا
+    public function __construct(public Notifier $notifier) {}
+
+    public function confirm(int $order): string {
+        return $this->notifier->send("order {$order} confirmed");
+    }
+}
+
+$byEmail = new OrderService(new EmailNotifier());
+$bySms = new OrderService(new SmsNotifier());
+$inTest = new OrderService(new FakeNotifier());
+echo $byEmail->confirm(7), PHP_EOL;
+echo $bySms->confirm(8), PHP_EOL;
+echo $inTest->confirm(9), PHP_EOL;
+
+=== dependency-injection python
+from abc import ABC, abstractmethod
+
+
+class Notifier(ABC):
+    @abstractmethod
+    def send(self, msg): ...
+
+
+class EmailNotifier(Notifier):
+    def send(self, msg):
+        return f"Email: {msg}"
+
+
+class SmsNotifier(Notifier):
+    def send(self, msg):
+        return f"SMS: {msg}"
+
+
+# نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier(Notifier):
+    def __init__(self):
+        self.sent = []
+
+    def send(self, msg):
+        self.sent.append(msg)
+        return f"fake got: {msg}"
+
+
+class OrderService:
+    # الـ notifier بييجي من برا
+    def __init__(self, notifier):
+        self.notifier = notifier
+
+    def confirm(self, order):
+        return self.notifier.send(f"order {order} confirmed")
+
+
+by_email = OrderService(EmailNotifier())
+by_sms = OrderService(SmsNotifier())
+in_test = OrderService(FakeNotifier())
+print(by_email.confirm(7))
+print(by_sms.confirm(8))
+print(in_test.confirm(9))
+
+=== dependency-injection js
+// العقد بالاتفاق: كل طريقة إبلاغ فيها send(msg)
+
+class EmailNotifier {
+  send(msg) { return `Email: ${msg}`; }
+}
+
+class SmsNotifier {
+  send(msg) { return `SMS: ${msg}`; }
+}
+
+// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier {
+  constructor() {
+    this.sent = [];
+  }
+
+  send(msg) {
+    this.sent.push(msg);
+    return `fake got: ${msg}`;
+  }
+}
+
+class OrderService {
+  // الـ notifier بييجي من برا
+  constructor(notifier) {
+    this.notifier = notifier;
+  }
+
+  confirm(order) {
+    return this.notifier.send(`order ${order} confirmed`);
+  }
+}
+
+const byEmail = new OrderService(new EmailNotifier());
+const bySms = new OrderService(new SmsNotifier());
+const inTest = new OrderService(new FakeNotifier());
+console.log(byEmail.confirm(7));
+console.log(bySms.confirm(8));
+console.log(inTest.confirm(9));
+
+=== dependency-injection ts
+interface Notifier {
+  send(msg: string): string;
+}
+
+class EmailNotifier implements Notifier {
+  send(msg: string): string { return `Email: ${msg}`; }
+}
+
+class SmsNotifier implements Notifier {
+  send(msg: string): string { return `SMS: ${msg}`; }
+}
+
+// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier implements Notifier {
+  sent: string[];
+
+  constructor() {
+    this.sent = [];
+  }
+
+  send(msg: string): string {
+    this.sent.push(msg);
+    return `fake got: ${msg}`;
+  }
+}
+
+class OrderService {
+  notifier: Notifier;
+
+  // الـ notifier بييجي من برا
+  constructor(notifier: Notifier) {
+    this.notifier = notifier;
+  }
+
+  confirm(order: number): string {
+    return this.notifier.send(`order ${order} confirmed`);
+  }
+}
+
+const byEmail = new OrderService(new EmailNotifier());
+const bySms = new OrderService(new SmsNotifier());
+const inTest = new OrderService(new FakeNotifier());
+console.log(byEmail.confirm(7));
+console.log(bySms.confirm(8));
+console.log(inTest.confirm(9));
+
+=== dependency-injection java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        OrderService byEmail = new OrderService(new EmailNotifier());
+        OrderService bySms = new OrderService(new SmsNotifier());
+        OrderService inTest = new OrderService(new FakeNotifier());
+        System.out.println(byEmail.confirm(7));
+        System.out.println(bySms.confirm(8));
+        System.out.println(inTest.confirm(9));
+    }
+}
+
+interface Notifier {
+    String send(String msg);
+}
+
+class EmailNotifier implements Notifier {
+    @Override public String send(String msg) { return "Email: " + msg; }
+}
+
+class SmsNotifier implements Notifier {
+    @Override public String send(String msg) { return "SMS: " + msg; }
+}
+
+// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier implements Notifier {
+    List<String> sent;
+
+    FakeNotifier() {
+        this.sent = new ArrayList<>();
+    }
+
+    @Override
+    public String send(String msg) {
+        this.sent.add(msg);
+        return "fake got: " + msg;
+    }
+}
+
+class OrderService {
+    Notifier notifier;
+
+    // الـ notifier بييجي من برا
+    OrderService(Notifier notifier) {
+        this.notifier = notifier;
+    }
+
+    String confirm(int order) {
+        return this.notifier.send("order " + order + " confirmed");
+    }
+}
+
+=== dependency-injection cs
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        OrderService byEmail = new OrderService(new EmailNotifier());
+        OrderService bySms = new OrderService(new SmsNotifier());
+        OrderService inTest = new OrderService(new FakeNotifier());
+        Console.WriteLine(byEmail.Confirm(7));
+        Console.WriteLine(bySms.Confirm(8));
+        Console.WriteLine(inTest.Confirm(9));
+    }
+}
+
+interface INotifier
+{
+    string Send(string msg);
+}
+
+class EmailNotifier : INotifier
+{
+    public string Send(string msg) { return "Email: " + msg; }
+}
+
+class SmsNotifier : INotifier
+{
+    public string Send(string msg) { return "SMS: " + msg; }
+}
+
+// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier : INotifier
+{
+    public List<string> Sent;
+
+    public FakeNotifier()
+    {
+        this.Sent = new List<string>();
+    }
+
+    public string Send(string msg)
+    {
+        this.Sent.Add(msg);
+        return "fake got: " + msg;
+    }
+}
+
+class OrderService
+{
+    public INotifier Notifier;
+
+    // الـ notifier بييجي من برا
+    public OrderService(INotifier notifier)
+    {
+        this.Notifier = notifier;
+    }
+
+    public string Confirm(int order)
+    {
+        return this.Notifier.Send("order " + order + " confirmed");
+    }
+}
+
+=== dependency-injection cpp
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Notifier {
+public:
+    virtual ~Notifier() = default;
+    virtual std::string send(const std::string& msg) = 0;
+};
+
+class EmailNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) override { return "Email: " + msg; }
+};
+
+class SmsNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) override { return "SMS: " + msg; }
+};
+
+// نسخة وهمية للاختبار: بتسجّل بدل ما تبعت
+class FakeNotifier : public Notifier {
+public:
+    std::vector<std::string> sent;
+
+    FakeNotifier() : sent() {}
+
+    std::string send(const std::string& msg) override {
+        this->sent.push_back(msg);
+        return "fake got: " + msg;
+    }
+};
+
+class OrderService {
+public:
+    std::shared_ptr<Notifier> notifier;
+
+    // الـ notifier بييجي من برا
+    explicit OrderService(std::shared_ptr<Notifier> notifier) : notifier(notifier) {}
+
+    std::string confirm(int order) const {
+        return this->notifier->send("order " + std::to_string(order) + " confirmed");
+    }
+};
+
+int main() {
+    OrderService byEmail(std::make_shared<EmailNotifier>());
+    OrderService bySms(std::make_shared<SmsNotifier>());
+    OrderService inTest(std::make_shared<FakeNotifier>());
+    std::cout << byEmail.confirm(7) << "\n";
+    std::cout << bySms.confirm(8) << "\n";
+    std::cout << inTest.confirm(9) << "\n";
+}
+
+=== dependency-injection~ch php
+<?php
+interface Notifier {
+    public function send(string $msg): string;
+}
+
+class EmailNotifier implements Notifier {
+    public function send(string $msg): string { return "Email: {$msg}"; }
+}
+
+class SmsNotifier implements Notifier {
+    public function send(string $msg): string { return "SMS: {$msg}"; }
+}
+
+// >>> اكتب BothNotifier: بياخد first و second، وبيبعت بالاتنين وبينهم " + "
+class BothNotifier implements Notifier {
+    public function __construct(public Notifier $first, public Notifier $second) {}
+
+    public function send(string $msg): string { return $this->first->send($msg) . " + " . $this->second->send($msg); }
+}
+// <<<
+
+class OrderService {
+    public function __construct(public Notifier $notifier) {}
+
+    public function confirm(int $order): string {
+        return $this->notifier->send("order {$order} confirmed");
+    }
+}
+
+$service = new OrderService(new BothNotifier(new EmailNotifier(), new SmsNotifier()));
+echo $service->confirm(7), PHP_EOL;
+
+=== dependency-injection~ch python
+from abc import ABC, abstractmethod
+
+
+class Notifier(ABC):
+    @abstractmethod
+    def send(self, msg): ...
+
+
+class EmailNotifier(Notifier):
+    def send(self, msg):
+        return f"Email: {msg}"
+
+
+class SmsNotifier(Notifier):
+    def send(self, msg):
+        return f"SMS: {msg}"
+
+
+# >>> اكتب BothNotifier: بياخد first و second، وبيبعت بالاتنين وبينهم " + "
+class BothNotifier(Notifier):
+    def __init__(self, first, second):
+        self.first = first
+        self.second = second
+
+    def send(self, msg):
+        return f"{self.first.send(msg)} + {self.second.send(msg)}"
+# <<<
+
+
+class OrderService:
+    def __init__(self, notifier):
+        self.notifier = notifier
+
+    def confirm(self, order):
+        return self.notifier.send(f"order {order} confirmed")
+
+
+service = OrderService(BothNotifier(EmailNotifier(), SmsNotifier()))
+print(service.confirm(7))
+
+=== dependency-injection~ch js
+// العقد بالاتفاق: كل طريقة إبلاغ فيها send(msg)
+
+class EmailNotifier {
+  send(msg) { return `Email: ${msg}`; }
+}
+
+class SmsNotifier {
+  send(msg) { return `SMS: ${msg}`; }
+}
+
+// >>> اكتب BothNotifier: بياخد first و second، وبيبعت بالاتنين وبينهم " + "
+class BothNotifier {
+  constructor(first, second) {
+    this.first = first;
+    this.second = second;
+  }
+
+  send(msg) { return `${this.first.send(msg)} + ${this.second.send(msg)}`; }
+}
+// <<<
+
+class OrderService {
+  constructor(notifier) {
+    this.notifier = notifier;
+  }
+
+  confirm(order) {
+    return this.notifier.send(`order ${order} confirmed`);
+  }
+}
+
+const service = new OrderService(new BothNotifier(new EmailNotifier(), new SmsNotifier()));
+console.log(service.confirm(7));
+
+=== dependency-injection~ch ts
+interface Notifier {
+  send(msg: string): string;
+}
+
+class EmailNotifier implements Notifier {
+  send(msg: string): string { return `Email: ${msg}`; }
+}
+
+class SmsNotifier implements Notifier {
+  send(msg: string): string { return `SMS: ${msg}`; }
+}
+
+// >>> اكتب BothNotifier: بياخد first و second، وبيبعت بالاتنين وبينهم " + "
+class BothNotifier implements Notifier {
+  first: Notifier;
+  second: Notifier;
+
+  constructor(first: Notifier, second: Notifier) {
+    this.first = first;
+    this.second = second;
+  }
+
+  send(msg: string): string { return `${this.first.send(msg)} + ${this.second.send(msg)}`; }
+}
+// <<<
+
+class OrderService {
+  notifier: Notifier;
+
+  constructor(notifier: Notifier) {
+    this.notifier = notifier;
+  }
+
+  confirm(order: number): string {
+    return this.notifier.send(`order ${order} confirmed`);
+  }
+}
+
+const service = new OrderService(new BothNotifier(new EmailNotifier(), new SmsNotifier()));
+console.log(service.confirm(7));
+
+=== dependency-injection~ch java
+public class Main {
+    public static void main(String[] args) {
+        OrderService service = new OrderService(new BothNotifier(new EmailNotifier(), new SmsNotifier()));
+        System.out.println(service.confirm(7));
+    }
+}
+
+interface Notifier {
+    String send(String msg);
+}
+
+class EmailNotifier implements Notifier {
+    @Override public String send(String msg) { return "Email: " + msg; }
+}
+
+class SmsNotifier implements Notifier {
+    @Override public String send(String msg) { return "SMS: " + msg; }
+}
+
+// >>> اكتب BothNotifier: بياخد first و second، وبيبعت بالاتنين وبينهم " + "
+class BothNotifier implements Notifier {
+    Notifier first;
+    Notifier second;
+
+    BothNotifier(Notifier first, Notifier second) {
+        this.first = first;
+        this.second = second;
+    }
+
+    @Override public String send(String msg) { return this.first.send(msg) + " + " + this.second.send(msg); }
+}
+// <<<
+
+class OrderService {
+    Notifier notifier;
+
+    OrderService(Notifier notifier) {
+        this.notifier = notifier;
+    }
+
+    String confirm(int order) {
+        return this.notifier.send("order " + order + " confirmed");
+    }
+}
+
+=== dependency-injection~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        OrderService service = new OrderService(new BothNotifier(new EmailNotifier(), new SmsNotifier()));
+        Console.WriteLine(service.Confirm(7));
+    }
+}
+
+interface INotifier
+{
+    string Send(string msg);
+}
+
+class EmailNotifier : INotifier
+{
+    public string Send(string msg) { return "Email: " + msg; }
+}
+
+class SmsNotifier : INotifier
+{
+    public string Send(string msg) { return "SMS: " + msg; }
+}
+
+// >>> اكتب BothNotifier: بياخد first و second، وبيبعت بالاتنين وبينهم " + "
+class BothNotifier : INotifier
+{
+    public INotifier First;
+    public INotifier Second;
+
+    public BothNotifier(INotifier first, INotifier second)
+    {
+        this.First = first;
+        this.Second = second;
+    }
+
+    public string Send(string msg) { return this.First.Send(msg) + " + " + this.Second.Send(msg); }
+}
+// <<<
+
+class OrderService
+{
+    public INotifier Notifier;
+
+    public OrderService(INotifier notifier)
+    {
+        this.Notifier = notifier;
+    }
+
+    public string Confirm(int order)
+    {
+        return this.Notifier.Send("order " + order + " confirmed");
+    }
+}
+
+=== dependency-injection~ch cpp
+#include <iostream>
+#include <memory>
+#include <string>
+
+class Notifier {
+public:
+    virtual ~Notifier() = default;
+    virtual std::string send(const std::string& msg) const = 0;
+};
+
+class EmailNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) const override { return "Email: " + msg; }
+};
+
+class SmsNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) const override { return "SMS: " + msg; }
+};
+
+// >>> اكتب BothNotifier: بياخد first و second، وبيبعت بالاتنين وبينهم " + "
+class BothNotifier : public Notifier {
+public:
+    std::shared_ptr<Notifier> first;
+    std::shared_ptr<Notifier> second;
+
+    BothNotifier(std::shared_ptr<Notifier> first, std::shared_ptr<Notifier> second)
+        : first(first), second(second) {}
+
+    std::string send(const std::string& msg) const override {
+        return this->first->send(msg) + " + " + this->second->send(msg);
+    }
+};
+// <<<
+
+class OrderService {
+public:
+    std::shared_ptr<Notifier> notifier;
+
+    explicit OrderService(std::shared_ptr<Notifier> notifier) : notifier(notifier) {}
+
+    std::string confirm(int order) const {
+        return this->notifier->send("order " + std::to_string(order) + " confirmed");
+    }
+};
+
+int main() {
+    OrderService service(std::make_shared<BothNotifier>(std::make_shared<EmailNotifier>(), std::make_shared<SmsNotifier>()));
+    std::cout << service.confirm(7) << "\n";
+}
+
+=== dependency-injection#0 php
+class EmailNotifier {
+    public function send(string $msg): string {
+        return "REAL email sent: {$msg}";
+    }
+}
+
+class OrderService {
+    public EmailNotifier $notifier;
+
+    public function __construct() {
+        $this->notifier = new EmailNotifier();
+    }
+
+    public function confirm(int $order): string {
+        return $this->notifier->send("order {$order} confirmed");
+    }
+}
+@@
+// ده اختبار بس، مفيش طلب حقيقي
+$service = new OrderService();
+echo $service->confirm(9), PHP_EOL;
+
+=== dependency-injection#0 python
+class EmailNotifier:
+    def send(self, msg):
+        return f"REAL email sent: {msg}"
+
+
+class OrderService:
+    def __init__(self):
+        self.notifier = EmailNotifier()
+
+    def confirm(self, order):
+        return self.notifier.send(f"order {order} confirmed")
+@@
+# ده اختبار بس، مفيش طلب حقيقي
+service = OrderService()
+print(service.confirm(9))
+
+=== dependency-injection#0 js
+class EmailNotifier {
+  send(msg) {
+    return `REAL email sent: ${msg}`;
+  }
+}
+
+class OrderService {
+  constructor() {
+    this.notifier = new EmailNotifier();
+  }
+
+  confirm(order) {
+    return this.notifier.send(`order ${order} confirmed`);
+  }
+}
+@@
+// ده اختبار بس، مفيش طلب حقيقي
+const service = new OrderService();
+console.log(service.confirm(9));
+
+=== dependency-injection#0 ts
+class EmailNotifier {
+  send(msg: string): string {
+    return `REAL email sent: ${msg}`;
+  }
+}
+
+class OrderService {
+  notifier: EmailNotifier;
+
+  constructor() {
+    this.notifier = new EmailNotifier();
+  }
+
+  confirm(order: number): string {
+    return this.notifier.send(`order ${order} confirmed`);
+  }
+}
+@@
+// ده اختبار بس، مفيش طلب حقيقي
+const service = new OrderService();
+console.log(service.confirm(9));
+
+=== dependency-injection#0 java
+class EmailNotifier {
+    String send(String msg) {
+        return "REAL email sent: " + msg;
+    }
+}
+
+class OrderService {
+    EmailNotifier notifier;
+
+    OrderService() {
+        this.notifier = new EmailNotifier();
+    }
+
+    String confirm(int order) {
+        return this.notifier.send("order " + order + " confirmed");
+    }
+}
+@@
+// ده اختبار بس، مفيش طلب حقيقي
+OrderService service = new OrderService();
+System.out.println(service.confirm(9));
+
+=== dependency-injection#0 cs
+class EmailNotifier
+{
+    public string Send(string msg)
+    {
+        return "REAL email sent: " + msg;
+    }
+}
+
+class OrderService
+{
+    public EmailNotifier Notifier;
+
+    public OrderService()
+    {
+        this.Notifier = new EmailNotifier();
+    }
+
+    public string Confirm(int order)
+    {
+        return this.Notifier.Send("order " + order + " confirmed");
+    }
+}
+@@
+// ده اختبار بس، مفيش طلب حقيقي
+OrderService service = new OrderService();
+Console.WriteLine(service.Confirm(9));
+
+=== dependency-injection#0 cpp
+class EmailNotifier {
+public:
+    std::string send(const std::string& msg) const {
+        return "REAL email sent: " + msg;
+    }
+};
+
+class OrderService {
+public:
+    EmailNotifier notifier;
+
+    OrderService() : notifier() {}
+
+    std::string confirm(int order) const {
+        return this->notifier.send("order " + std::to_string(order) + " confirmed");
+    }
+};
+@@
+// ده اختبار بس، مفيش طلب حقيقي
+OrderService service;
+std::cout << service.confirm(9) << "\n";
+
+=== dependency-injection#1 php
+interface Notifier {
+    public function send(string $msg): string;
+}
+
+class EmailNotifier implements Notifier {
+    public function send(string $msg): string { return "Email: {$msg}"; }
+}
+
+class SmsNotifier implements Notifier {
+    public function send(string $msg): string { return "SMS: {$msg}"; }
+}
+
+class OrderService {
+    public function __construct(public Notifier $notifier) {}
+
+    // >>> اكتب confirm(order): بتبعت "order 7 confirmed" باللي وصلها
+    public function confirm(int $order): string {
+        return $this->notifier->send("order {$order} confirmed");
+    }
+    // <<<
+}
+@@
+$service = new OrderService(new EmailNotifier());
+echo $service->confirm(7), PHP_EOL;
+
+=== dependency-injection#1 python
+from abc import ABC, abstractmethod
+
+
+class Notifier(ABC):
+    @abstractmethod
+    def send(self, msg): ...
+
+
+class EmailNotifier(Notifier):
+    def send(self, msg):
+        return f"Email: {msg}"
+
+
+class SmsNotifier(Notifier):
+    def send(self, msg):
+        return f"SMS: {msg}"
+
+
+class OrderService:
+    def __init__(self, notifier):
+        self.notifier = notifier  # جاي من برا
+
+    # >>> اكتب confirm(order): بتبعت "order 7 confirmed" باللي وصلها
+    def confirm(self, order):
+        return self.notifier.send(f"order {order} confirmed")
+    # <<<
+@@
+service = OrderService(EmailNotifier())
+print(service.confirm(7))
+
+=== dependency-injection#1 js
+// العقد بالاتفاق: كل طريقة إبلاغ فيها send(msg)
+
+class EmailNotifier {
+  send(msg) { return `Email: ${msg}`; }
+}
+
+class SmsNotifier {
+  send(msg) { return `SMS: ${msg}`; }
+}
+
+class OrderService {
+  constructor(notifier) {
+    this.notifier = notifier;  // جاي من برا
+  }
+
+  // >>> اكتب confirm(order): بتبعت "order 7 confirmed" باللي وصلها
+  confirm(order) {
+    return this.notifier.send(`order ${order} confirmed`);
+  }
+  // <<<
+}
+@@
+const service = new OrderService(new EmailNotifier());
+console.log(service.confirm(7));
+
+=== dependency-injection#1 ts
+interface Notifier {
+  send(msg: string): string;
+}
+
+class EmailNotifier implements Notifier {
+  send(msg: string): string { return `Email: ${msg}`; }
+}
+
+class SmsNotifier implements Notifier {
+  send(msg: string): string { return `SMS: ${msg}`; }
+}
+
+class OrderService {
+  notifier: Notifier;
+
+  constructor(notifier: Notifier) {
+    this.notifier = notifier;  // جاي من برا
+  }
+
+  // >>> اكتب confirm(order): بتبعت "order 7 confirmed" باللي وصلها
+  confirm(order: number): string {
+    return this.notifier.send(`order ${order} confirmed`);
+  }
+  // <<<
+}
+@@
+const service = new OrderService(new EmailNotifier());
+console.log(service.confirm(7));
+
+=== dependency-injection#1 java
+interface Notifier {
+    String send(String msg);
+}
+
+class EmailNotifier implements Notifier {
+    @Override public String send(String msg) { return "Email: " + msg; }
+}
+
+class SmsNotifier implements Notifier {
+    @Override public String send(String msg) { return "SMS: " + msg; }
+}
+
+class OrderService {
+    Notifier notifier;
+
+    OrderService(Notifier notifier) {
+        this.notifier = notifier;  // جاي من برا
+    }
+
+    // >>> اكتب confirm(order): بتبعت "order 7 confirmed" باللي وصلها
+    String confirm(int order) {
+        return this.notifier.send("order " + order + " confirmed");
+    }
+    // <<<
+}
+@@
+OrderService service = new OrderService(new EmailNotifier());
+System.out.println(service.confirm(7));
+
+=== dependency-injection#1 cs
+interface INotifier
+{
+    string Send(string msg);
+}
+
+class EmailNotifier : INotifier
+{
+    public string Send(string msg) { return "Email: " + msg; }
+}
+
+class SmsNotifier : INotifier
+{
+    public string Send(string msg) { return "SMS: " + msg; }
+}
+
+class OrderService
+{
+    public INotifier Notifier;
+
+    public OrderService(INotifier notifier)
+    {
+        this.Notifier = notifier;  // جاي من برا
+    }
+
+    // >>> اكتب confirm(order): بتبعت "order 7 confirmed" باللي وصلها
+    public string Confirm(int order)
+    {
+        return this.Notifier.Send("order " + order + " confirmed");
+    }
+    // <<<
+}
+@@
+OrderService service = new OrderService(new EmailNotifier());
+Console.WriteLine(service.Confirm(7));
+
+=== dependency-injection#1 cpp
+class Notifier {
+public:
+    virtual ~Notifier() = default;
+    virtual std::string send(const std::string& msg) const = 0;
+};
+
+class EmailNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) const override { return "Email: " + msg; }
+};
+
+class SmsNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) const override { return "SMS: " + msg; }
+};
+
+class OrderService {
+public:
+    std::shared_ptr<Notifier> notifier;
+
+    explicit OrderService(std::shared_ptr<Notifier> notifier) : notifier(notifier) {}
+
+    // >>> اكتب confirm(order): بتبعت "order 7 confirmed" باللي وصلها
+    std::string confirm(int order) const {
+        return this->notifier->send("order " + std::to_string(order) + " confirmed");
+    }
+    // <<<
+};
+@@
+OrderService service(std::make_shared<EmailNotifier>());
+std::cout << service.confirm(7) << "\n";
+
+=== dependency-injection#2 php
+interface Notifier {
+    public function send(string $msg): string;
+}
+
+class EmailNotifier implements Notifier {
+    public function send(string $msg): string { return "Email: {$msg}"; }
+}
+
+class SmsNotifier implements Notifier {
+    public function send(string $msg): string { return "SMS: {$msg}"; }
+}
+
+class OrderService {
+    public function __construct(public Notifier $notifier) {}
+
+    public function confirm(int $order): string {
+        return $this->notifier->send("order {$order} confirmed");
+    }
+}
+@@
+$byEmail = new OrderService(new EmailNotifier());
+// >>> اعمل by_sms: نفس الـ service، بس بيبلّغ بـ SMS
+$bySms = new OrderService(new SmsNotifier());
+// <<<
+echo $byEmail->confirm(7), PHP_EOL;
+echo $bySms->confirm(8), PHP_EOL;
+
+=== dependency-injection#2 python
+from abc import ABC, abstractmethod
+
+
+class Notifier(ABC):
+    @abstractmethod
+    def send(self, msg): ...
+
+
+class EmailNotifier(Notifier):
+    def send(self, msg):
+        return f"Email: {msg}"
+
+
+class SmsNotifier(Notifier):
+    def send(self, msg):
+        return f"SMS: {msg}"
+
+
+class OrderService:
+    def __init__(self, notifier):
+        self.notifier = notifier
+
+    def confirm(self, order):
+        return self.notifier.send(f"order {order} confirmed")
+@@
+by_email = OrderService(EmailNotifier())
+# >>> اعمل by_sms: نفس الـ service، بس بيبلّغ بـ SMS
+by_sms = OrderService(SmsNotifier())
+# <<<
+print(by_email.confirm(7))
+print(by_sms.confirm(8))
+
+=== dependency-injection#2 js
+// العقد بالاتفاق: كل طريقة إبلاغ فيها send(msg)
+
+class EmailNotifier {
+  send(msg) { return `Email: ${msg}`; }
+}
+
+class SmsNotifier {
+  send(msg) { return `SMS: ${msg}`; }
+}
+
+class OrderService {
+  constructor(notifier) {
+    this.notifier = notifier;
+  }
+
+  confirm(order) {
+    return this.notifier.send(`order ${order} confirmed`);
+  }
+}
+@@
+const byEmail = new OrderService(new EmailNotifier());
+// >>> اعمل by_sms: نفس الـ service، بس بيبلّغ بـ SMS
+const bySms = new OrderService(new SmsNotifier());
+// <<<
+console.log(byEmail.confirm(7));
+console.log(bySms.confirm(8));
+
+=== dependency-injection#2 ts
+interface Notifier {
+  send(msg: string): string;
+}
+
+class EmailNotifier implements Notifier {
+  send(msg: string): string { return `Email: ${msg}`; }
+}
+
+class SmsNotifier implements Notifier {
+  send(msg: string): string { return `SMS: ${msg}`; }
+}
+
+class OrderService {
+  notifier: Notifier;
+
+  constructor(notifier: Notifier) {
+    this.notifier = notifier;
+  }
+
+  confirm(order: number): string {
+    return this.notifier.send(`order ${order} confirmed`);
+  }
+}
+@@
+const byEmail = new OrderService(new EmailNotifier());
+// >>> اعمل by_sms: نفس الـ service، بس بيبلّغ بـ SMS
+const bySms = new OrderService(new SmsNotifier());
+// <<<
+console.log(byEmail.confirm(7));
+console.log(bySms.confirm(8));
+
+=== dependency-injection#2 java
+interface Notifier {
+    String send(String msg);
+}
+
+class EmailNotifier implements Notifier {
+    @Override public String send(String msg) { return "Email: " + msg; }
+}
+
+class SmsNotifier implements Notifier {
+    @Override public String send(String msg) { return "SMS: " + msg; }
+}
+
+class OrderService {
+    Notifier notifier;
+
+    OrderService(Notifier notifier) {
+        this.notifier = notifier;
+    }
+
+    String confirm(int order) {
+        return this.notifier.send("order " + order + " confirmed");
+    }
+}
+@@
+OrderService byEmail = new OrderService(new EmailNotifier());
+// >>> اعمل by_sms: نفس الـ service، بس بيبلّغ بـ SMS
+OrderService bySms = new OrderService(new SmsNotifier());
+// <<<
+System.out.println(byEmail.confirm(7));
+System.out.println(bySms.confirm(8));
+
+=== dependency-injection#2 cs
+interface INotifier
+{
+    string Send(string msg);
+}
+
+class EmailNotifier : INotifier
+{
+    public string Send(string msg) { return "Email: " + msg; }
+}
+
+class SmsNotifier : INotifier
+{
+    public string Send(string msg) { return "SMS: " + msg; }
+}
+
+class OrderService
+{
+    public INotifier Notifier;
+
+    public OrderService(INotifier notifier)
+    {
+        this.Notifier = notifier;
+    }
+
+    public string Confirm(int order)
+    {
+        return this.Notifier.Send("order " + order + " confirmed");
+    }
+}
+@@
+OrderService byEmail = new OrderService(new EmailNotifier());
+// >>> اعمل by_sms: نفس الـ service، بس بيبلّغ بـ SMS
+OrderService bySms = new OrderService(new SmsNotifier());
+// <<<
+Console.WriteLine(byEmail.Confirm(7));
+Console.WriteLine(bySms.Confirm(8));
+
+=== dependency-injection#2 cpp
+class Notifier {
+public:
+    virtual ~Notifier() = default;
+    virtual std::string send(const std::string& msg) const = 0;
+};
+
+class EmailNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) const override { return "Email: " + msg; }
+};
+
+class SmsNotifier : public Notifier {
+public:
+    std::string send(const std::string& msg) const override { return "SMS: " + msg; }
+};
+
+class OrderService {
+public:
+    std::shared_ptr<Notifier> notifier;
+
+    explicit OrderService(std::shared_ptr<Notifier> notifier) : notifier(notifier) {}
+
+    std::string confirm(int order) const {
+        return this->notifier->send("order " + std::to_string(order) + " confirmed");
+    }
+};
+@@
+OrderService byEmail(std::make_shared<EmailNotifier>());
+// >>> اعمل by_sms: نفس الـ service، بس بيبلّغ بـ SMS
+OrderService bySms(std::make_shared<SmsNotifier>());
+// <<<
+std::cout << byEmail.confirm(7) << "\n";
+std::cout << bySms.confirm(8) << "\n";
+
+=== dependency-injection#3 php
+interface Notifier {
+    public function send(string $msg): string;
+}
+
+class FakeNotifier implements Notifier {
+    public array $sent;
+
+    public function __construct() {
+        $this->sent = [];
+    }
+
+    public function send(string $msg): string {
+        // >>> سجّل الرسالة في sent بدل ما تبعتها
+        $this->sent[] = $msg;
+        // <<<
+        return "fake got: {$msg}";
+    }
+}
+
+class OrderService {
+    public function __construct(public Notifier $notifier) {}
+
+    public function confirm(int $order): string {
+        return $this->notifier->send("order {$order} confirmed");
+    }
+}
+@@
+$fake = new FakeNotifier();
+$service = new OrderService($fake);
+echo $service->confirm(9), PHP_EOL;
+echo count($fake->sent) === 1 ? "test passed" : "test failed", PHP_EOL;
+
+=== dependency-injection#3 python
+from abc import ABC, abstractmethod
+
+
+class Notifier(ABC):
+    @abstractmethod
+    def send(self, msg): ...
+
+
+class FakeNotifier(Notifier):
+    def __init__(self):
+        self.sent = []
+
+    def send(self, msg):
+        # >>> سجّل الرسالة في sent بدل ما تبعتها
+        self.sent.append(msg)
+        # <<<
+        return f"fake got: {msg}"
+
+
+class OrderService:
+    def __init__(self, notifier):
+        self.notifier = notifier
+
+    def confirm(self, order):
+        return self.notifier.send(f"order {order} confirmed")
+@@
+fake = FakeNotifier()
+service = OrderService(fake)
+print(service.confirm(9))
+print("test passed" if len(fake.sent) == 1 else "test failed")
+
+=== dependency-injection#3 js
+// العقد بالاتفاق: كل طريقة إبلاغ فيها send(msg)
+
+class FakeNotifier {
+  constructor() {
+    this.sent = [];
+  }
+
+  send(msg) {
+    // >>> سجّل الرسالة في sent بدل ما تبعتها
+    this.sent.push(msg);
+    // <<<
+    return `fake got: ${msg}`;
+  }
+}
+
+class OrderService {
+  constructor(notifier) {
+    this.notifier = notifier;
+  }
+
+  confirm(order) {
+    return this.notifier.send(`order ${order} confirmed`);
+  }
+}
+@@
+const fake = new FakeNotifier();
+const service = new OrderService(fake);
+console.log(service.confirm(9));
+console.log(fake.sent.length === 1 ? "test passed" : "test failed");
+
+=== dependency-injection#3 ts
+interface Notifier {
+  send(msg: string): string;
+}
+
+class FakeNotifier implements Notifier {
+  sent: string[];
+
+  constructor() {
+    this.sent = [];
+  }
+
+  send(msg: string): string {
+    // >>> سجّل الرسالة في sent بدل ما تبعتها
+    this.sent.push(msg);
+    // <<<
+    return `fake got: ${msg}`;
+  }
+}
+
+class OrderService {
+  notifier: Notifier;
+
+  constructor(notifier: Notifier) {
+    this.notifier = notifier;
+  }
+
+  confirm(order: number): string {
+    return this.notifier.send(`order ${order} confirmed`);
+  }
+}
+@@
+const fake = new FakeNotifier();
+const service = new OrderService(fake);
+console.log(service.confirm(9));
+console.log(fake.sent.length === 1 ? "test passed" : "test failed");
+
+=== dependency-injection#3 java
+interface Notifier {
+    String send(String msg);
+}
+
+class FakeNotifier implements Notifier {
+    List<String> sent;
+
+    FakeNotifier() {
+        this.sent = new ArrayList<>();
+    }
+
+    @Override
+    public String send(String msg) {
+        // >>> سجّل الرسالة في sent بدل ما تبعتها
+        this.sent.add(msg);
+        // <<<
+        return "fake got: " + msg;
+    }
+}
+
+class OrderService {
+    Notifier notifier;
+
+    OrderService(Notifier notifier) {
+        this.notifier = notifier;
+    }
+
+    String confirm(int order) {
+        return this.notifier.send("order " + order + " confirmed");
+    }
+}
+@@
+FakeNotifier fake = new FakeNotifier();
+OrderService service = new OrderService(fake);
+System.out.println(service.confirm(9));
+System.out.println(fake.sent.size() == 1 ? "test passed" : "test failed");
+
+=== dependency-injection#3 cs
+interface INotifier
+{
+    string Send(string msg);
+}
+
+class FakeNotifier : INotifier
+{
+    public List<string> Sent;
+
+    public FakeNotifier()
+    {
+        this.Sent = new List<string>();
+    }
+
+    public string Send(string msg)
+    {
+        // >>> سجّل الرسالة في sent بدل ما تبعتها
+        this.Sent.Add(msg);
+        // <<<
+        return "fake got: " + msg;
+    }
+}
+
+class OrderService
+{
+    public INotifier Notifier;
+
+    public OrderService(INotifier notifier)
+    {
+        this.Notifier = notifier;
+    }
+
+    public string Confirm(int order)
+    {
+        return this.Notifier.Send("order " + order + " confirmed");
+    }
+}
+@@
+FakeNotifier fake = new FakeNotifier();
+OrderService service = new OrderService(fake);
+Console.WriteLine(service.Confirm(9));
+Console.WriteLine(fake.Sent.Count == 1 ? "test passed" : "test failed");
+
+=== dependency-injection#3 cpp
+class Notifier {
+public:
+    virtual ~Notifier() = default;
+    virtual std::string send(const std::string& msg) = 0;
+};
+
+class FakeNotifier : public Notifier {
+public:
+    std::vector<std::string> sent;
+
+    FakeNotifier() : sent() {}
+
+    std::string send(const std::string& msg) override {
+        // >>> سجّل الرسالة في sent بدل ما تبعتها
+        this->sent.push_back(msg);
+        // <<<
+        return "fake got: " + msg;
+    }
+};
+
+class OrderService {
+public:
+    std::shared_ptr<Notifier> notifier;
+
+    explicit OrderService(std::shared_ptr<Notifier> notifier) : notifier(notifier) {}
+
+    std::string confirm(int order) const {
+        return this->notifier->send("order " + std::to_string(order) + " confirmed");
+    }
+};
+@@
+auto fake = std::make_shared<FakeNotifier>();
+OrderService service(fake);
+std::cout << service.confirm(9) << "\n";
+std::cout << (fake->sent.size() == 1 ? "test passed" : "test failed") << "\n";

@@ -1,0 +1,1002 @@
+=== overriding php
+<?php
+class Employee {
+    public function __construct(public int $salary) {}
+
+    public function bonus(): int {
+        return intdiv($this->salary, 10);  // 10% من المرتب
+    }
+}
+
+class Manager extends Employee {
+    // نفس الاسم، ونسخة الـ Manager هي اللي بتتنده
+    public function bonus(): int { return parent::bonus() * 2 + 500; }
+}
+
+$mona = new Employee(5000);
+$omar = new Manager(10000);
+echo "Employee bonus: {$mona->bonus()}", PHP_EOL;
+echo "Manager bonus: {$omar->bonus()}", PHP_EOL;
+
+=== overriding python
+class Employee:
+    def __init__(self, salary):
+        self.salary = salary
+
+    def bonus(self):
+        return self.salary // 10  # 10% من المرتب
+
+
+class Manager(Employee):
+    # نفس الاسم، ونسخة الـ Manager هي اللي بتتنده
+    def bonus(self):
+        return super().bonus() * 2 + 500
+
+
+mona = Employee(5000)
+omar = Manager(10000)
+print("Employee bonus:", mona.bonus())
+print("Manager bonus:", omar.bonus())
+
+=== overriding js
+class Employee {
+  constructor(salary) {
+    this.salary = salary;
+  }
+
+  bonus() {
+    return Math.floor(this.salary / 10);  // 10% من المرتب
+  }
+}
+
+class Manager extends Employee {
+  // نفس الاسم، ونسخة الـ Manager هي اللي بتتنده
+  bonus() { return super.bonus() * 2 + 500; }
+}
+
+const mona = new Employee(5000);
+const omar = new Manager(10000);
+console.log(`Employee bonus: ${mona.bonus()}`);
+console.log(`Manager bonus: ${omar.bonus()}`);
+
+=== overriding ts
+class Employee {
+  salary: number;
+
+  constructor(salary: number) {
+    this.salary = salary;
+  }
+
+  bonus(): number {
+    return Math.floor(this.salary / 10);  // 10% من المرتب
+  }
+}
+
+class Manager extends Employee {
+  // نفس الاسم، ونسخة الـ Manager هي اللي بتتنده
+  bonus(): number { return super.bonus() * 2 + 500; }
+}
+
+const mona = new Employee(5000);
+const omar = new Manager(10000);
+console.log(`Employee bonus: ${mona.bonus()}`);
+console.log(`Manager bonus: ${omar.bonus()}`);
+
+=== overriding java
+public class Main {
+    public static void main(String[] args) {
+        Employee mona = new Employee(5000);
+        Manager omar = new Manager(10000);
+        System.out.println("Employee bonus: " + mona.bonus());
+        System.out.println("Manager bonus: " + omar.bonus());
+    }
+}
+
+class Employee {
+    int salary;
+
+    Employee(int salary) {
+        this.salary = salary;
+    }
+
+    int bonus() {
+        return this.salary / 10;  // 10% من المرتب
+    }
+}
+
+class Manager extends Employee {
+    Manager(int salary) {
+        super(salary);
+    }
+
+    // نفس الاسم، ونسخة الـ Manager هي اللي بتتنده
+    @Override int bonus() { return super.bonus() * 2 + 500; }
+}
+
+=== overriding cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Employee mona = new Employee(5000);
+        Manager omar = new Manager(10000);
+        Console.WriteLine("Employee bonus: " + mona.Bonus());
+        Console.WriteLine("Manager bonus: " + omar.Bonus());
+    }
+}
+
+class Employee
+{
+    public int Salary;
+
+    public Employee(int salary)
+    {
+        this.Salary = salary;
+    }
+
+    public virtual int Bonus()
+    {
+        return this.Salary / 10;  // 10% من المرتب
+    }
+}
+
+class Manager : Employee
+{
+    public Manager(int salary) : base(salary) { }
+
+    // نفس الاسم، ونسخة الـ Manager هي اللي بتتنده
+    public override int Bonus() { return base.Bonus() * 2 + 500; }
+}
+
+=== overriding cpp
+#include <iostream>
+
+class Employee {
+public:
+    int salary;
+
+    explicit Employee(int salary) : salary(salary) {}
+    virtual ~Employee() = default;
+
+    virtual int bonus() const {
+        return this->salary / 10;  // 10% من المرتب
+    }
+};
+
+class Manager : public Employee {
+public:
+    using Employee::Employee;
+
+    // نفس الاسم، ونسخة الـ Manager هي اللي بتتنده
+    int bonus() const override { return Employee::bonus() * 2 + 500; }
+};
+
+int main() {
+    Employee mona(5000);
+    Manager omar(10000);
+    std::cout << "Employee bonus: " << mona.bonus() << "\n";
+    std::cout << "Manager bonus: " << omar.bonus() << "\n";
+}
+
+=== overriding~ch php
+<?php
+class Employee {
+    public function __construct(public int $salary) {}
+
+    public function bonus(): int { return intdiv($this->salary, 10); }
+}
+
+class Manager extends Employee {
+    public function bonus(): int { return parent::bonus() * 2 + 500; }
+}
+
+// >>> اكتب Director بيورث من Manager: بونص المدير وزيادة 1000
+class Director extends Manager {
+    public function bonus(): int { return parent::bonus() + 1000; }
+}
+// <<<
+
+$omar = new Manager(10000);
+$sara = new Director(20000);
+echo "Manager bonus: {$omar->bonus()}", PHP_EOL;
+echo "Director bonus: {$sara->bonus()}", PHP_EOL;
+
+=== overriding~ch python
+class Employee:
+    def __init__(self, salary):
+        self.salary = salary
+
+    def bonus(self):
+        return self.salary // 10
+
+
+class Manager(Employee):
+    def bonus(self):
+        return super().bonus() * 2 + 500
+
+
+# >>> اكتب Director بيورث من Manager: بونص المدير وزيادة 1000
+class Director(Manager):
+    def bonus(self):
+        return super().bonus() + 1000
+# <<<
+
+
+omar = Manager(10000)
+sara = Director(20000)
+print("Manager bonus:", omar.bonus())
+print("Director bonus:", sara.bonus())
+
+=== overriding~ch js
+class Employee {
+  constructor(salary) {
+    this.salary = salary;
+  }
+
+  bonus() { return Math.floor(this.salary / 10); }
+}
+
+class Manager extends Employee {
+  bonus() { return super.bonus() * 2 + 500; }
+}
+
+// >>> اكتب Director بيورث من Manager: بونص المدير وزيادة 1000
+class Director extends Manager {
+  bonus() { return super.bonus() + 1000; }
+}
+// <<<
+
+const omar = new Manager(10000);
+const sara = new Director(20000);
+console.log(`Manager bonus: ${omar.bonus()}`);
+console.log(`Director bonus: ${sara.bonus()}`);
+
+=== overriding~ch ts
+class Employee {
+  salary: number;
+
+  constructor(salary: number) {
+    this.salary = salary;
+  }
+
+  bonus(): number { return Math.floor(this.salary / 10); }
+}
+
+class Manager extends Employee {
+  bonus(): number { return super.bonus() * 2 + 500; }
+}
+
+// >>> اكتب Director بيورث من Manager: بونص المدير وزيادة 1000
+class Director extends Manager {
+  bonus(): number { return super.bonus() + 1000; }
+}
+// <<<
+
+const omar = new Manager(10000);
+const sara = new Director(20000);
+console.log(`Manager bonus: ${omar.bonus()}`);
+console.log(`Director bonus: ${sara.bonus()}`);
+
+=== overriding~ch java
+public class Main {
+    public static void main(String[] args) {
+        Manager omar = new Manager(10000);
+        Director sara = new Director(20000);
+        System.out.println("Manager bonus: " + omar.bonus());
+        System.out.println("Director bonus: " + sara.bonus());
+    }
+}
+
+class Employee {
+    int salary;
+
+    Employee(int salary) {
+        this.salary = salary;
+    }
+
+    int bonus() { return this.salary / 10; }
+}
+
+class Manager extends Employee {
+    Manager(int salary) {
+        super(salary);
+    }
+
+    @Override int bonus() { return super.bonus() * 2 + 500; }
+}
+
+// >>> اكتب Director بيورث من Manager: بونص المدير وزيادة 1000
+class Director extends Manager {
+    Director(int salary) {
+        super(salary);
+    }
+
+    @Override int bonus() { return super.bonus() + 1000; }
+}
+// <<<
+
+=== overriding~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Manager omar = new Manager(10000);
+        Director sara = new Director(20000);
+        Console.WriteLine("Manager bonus: " + omar.Bonus());
+        Console.WriteLine("Director bonus: " + sara.Bonus());
+    }
+}
+
+class Employee
+{
+    public int Salary;
+
+    public Employee(int salary)
+    {
+        this.Salary = salary;
+    }
+
+    public virtual int Bonus() { return this.Salary / 10; }
+}
+
+class Manager : Employee
+{
+    public Manager(int salary) : base(salary) { }
+
+    public override int Bonus() { return base.Bonus() * 2 + 500; }
+}
+
+// >>> اكتب Director بيورث من Manager: بونص المدير وزيادة 1000
+class Director : Manager
+{
+    public Director(int salary) : base(salary) { }
+
+    public override int Bonus() { return base.Bonus() + 1000; }
+}
+// <<<
+
+=== overriding~ch cpp
+#include <iostream>
+
+class Employee {
+public:
+    int salary;
+
+    explicit Employee(int salary) : salary(salary) {}
+    virtual ~Employee() = default;
+
+    virtual int bonus() const { return this->salary / 10; }
+};
+
+class Manager : public Employee {
+public:
+    virtual ~Manager() = default;
+
+    using Employee::Employee;
+
+    int bonus() const override { return Employee::bonus() * 2 + 500; }
+};
+
+// >>> اكتب Director بيورث من Manager: بونص المدير وزيادة 1000
+class Director : public Manager {
+public:
+    using Manager::Manager;
+
+    int bonus() const override { return Manager::bonus() + 1000; }
+};
+// <<<
+
+int main() {
+    Manager omar(10000);
+    Director sara(20000);
+    std::cout << "Manager bonus: " << omar.bonus() << "\n";
+    std::cout << "Director bonus: " << sara.bonus() << "\n";
+}
+
+=== overriding#0 php
+class Employee {
+    public function __construct(public int $salary) {}
+
+    public function bonus(): int { return intdiv($this->salary, 10); }
+}
+
+class Manager extends Employee {
+    public function bonuss(): int { return intdiv($this->salary, 5); }
+}
+@@
+$omar = new Manager(10000);
+echo "Manager bonus: {$omar->bonus()}", PHP_EOL;
+
+=== overriding#0 python
+class Employee:
+    def __init__(self, salary):
+        self.salary = salary
+
+    def bonus(self):
+        return self.salary // 10
+
+
+class Manager(Employee):
+    def bonuss(self):
+        return self.salary // 5
+@@
+omar = Manager(10000)
+print("Manager bonus:", omar.bonus())
+
+=== overriding#0 js
+class Employee {
+  constructor(salary) {
+    this.salary = salary;
+  }
+
+  bonus() { return Math.floor(this.salary / 10); }
+}
+
+class Manager extends Employee {
+  bonuss() { return Math.floor(this.salary / 5); }
+}
+@@
+const omar = new Manager(10000);
+console.log(`Manager bonus: ${omar.bonus()}`);
+
+=== overriding#0 ts
+class Employee {
+  salary: number;
+
+  constructor(salary: number) {
+    this.salary = salary;
+  }
+
+  bonus(): number { return Math.floor(this.salary / 10); }
+}
+
+class Manager extends Employee {
+  bonuss(): number { return Math.floor(this.salary / 5); }
+}
+@@
+const omar = new Manager(10000);
+console.log(`Manager bonus: ${omar.bonus()}`);
+
+=== overriding#0 java
+class Employee {
+    int salary;
+
+    Employee(int salary) {
+        this.salary = salary;
+    }
+
+    int bonus() { return this.salary / 10; }
+}
+
+class Manager extends Employee {
+    Manager(int salary) {
+        super(salary);
+    }
+
+    int bonuss() { return this.salary / 5; }
+}
+@@
+Manager omar = new Manager(10000);
+System.out.println("Manager bonus: " + omar.bonus());
+
+=== overriding#0 cs
+class Employee
+{
+    public int Salary;
+
+    public Employee(int salary)
+    {
+        this.Salary = salary;
+    }
+
+    public int Bonus() { return this.Salary / 10; }
+}
+
+class Manager : Employee
+{
+    public Manager(int salary) : base(salary) { }
+
+    public int Bonuss() { return this.Salary / 5; }
+}
+@@
+Manager omar = new Manager(10000);
+Console.WriteLine("Manager bonus: " + omar.Bonus());
+
+=== overriding#0 cpp
+class Employee {
+public:
+    int salary;
+
+    explicit Employee(int salary) : salary(salary) {}
+    virtual ~Employee() = default;
+
+    int bonus() const { return this->salary / 10; }
+};
+
+class Manager : public Employee {
+public:
+    using Employee::Employee;
+
+    int bonuss() const { return this->salary / 5; }
+};
+@@
+Manager omar(10000);
+std::cout << "Manager bonus: " << omar.bonus() << "\n";
+
+=== overriding#1 php
+class Employee {
+    public function __construct(public int $salary) {}
+
+    public function bonus(): int { return intdiv($this->salary, 10); }
+}
+
+class Manager extends Employee {
+    // >>> اكتب bonus() للمدير: 20% من المرتب (المرتب ÷ 5)
+    public function bonus(): int { return intdiv($this->salary, 5); }
+    // <<<
+}
+@@
+$mona = new Employee(5000);
+$omar = new Manager(10000);
+echo "Employee bonus: {$mona->bonus()}", PHP_EOL;
+echo "Manager bonus: {$omar->bonus()}", PHP_EOL;
+
+=== overriding#1 python
+class Employee:
+    def __init__(self, salary):
+        self.salary = salary
+
+    def bonus(self):
+        return self.salary // 10
+
+
+class Manager(Employee):
+    # >>> اكتب bonus() للمدير: 20% من المرتب (المرتب ÷ 5)
+    def bonus(self):
+        return self.salary // 5
+    # <<<
+@@
+mona = Employee(5000)
+omar = Manager(10000)
+print("Employee bonus:", mona.bonus())
+print("Manager bonus:", omar.bonus())
+
+=== overriding#1 js
+class Employee {
+  constructor(salary) {
+    this.salary = salary;
+  }
+
+  bonus() { return Math.floor(this.salary / 10); }
+}
+
+class Manager extends Employee {
+  // >>> اكتب bonus() للمدير: 20% من المرتب (المرتب ÷ 5)
+  bonus() { return Math.floor(this.salary / 5); }
+  // <<<
+}
+@@
+const mona = new Employee(5000);
+const omar = new Manager(10000);
+console.log(`Employee bonus: ${mona.bonus()}`);
+console.log(`Manager bonus: ${omar.bonus()}`);
+
+=== overriding#1 ts
+class Employee {
+  salary: number;
+
+  constructor(salary: number) {
+    this.salary = salary;
+  }
+
+  bonus(): number { return Math.floor(this.salary / 10); }
+}
+
+class Manager extends Employee {
+  // >>> اكتب bonus() للمدير: 20% من المرتب (المرتب ÷ 5)
+  bonus(): number { return Math.floor(this.salary / 5); }
+  // <<<
+}
+@@
+const mona = new Employee(5000);
+const omar = new Manager(10000);
+console.log(`Employee bonus: ${mona.bonus()}`);
+console.log(`Manager bonus: ${omar.bonus()}`);
+
+=== overriding#1 java
+class Employee {
+    int salary;
+
+    Employee(int salary) {
+        this.salary = salary;
+    }
+
+    int bonus() { return this.salary / 10; }
+}
+
+class Manager extends Employee {
+    Manager(int salary) {
+        super(salary);
+    }
+
+    // >>> اكتب bonus() للمدير: 20% من المرتب (المرتب ÷ 5)
+    @Override int bonus() { return this.salary / 5; }
+    // <<<
+}
+@@
+Employee mona = new Employee(5000);
+Manager omar = new Manager(10000);
+System.out.println("Employee bonus: " + mona.bonus());
+System.out.println("Manager bonus: " + omar.bonus());
+
+=== overriding#1 cs
+class Employee
+{
+    public int Salary;
+
+    public Employee(int salary)
+    {
+        this.Salary = salary;
+    }
+
+    public virtual int Bonus() { return this.Salary / 10; }
+}
+
+class Manager : Employee
+{
+    public Manager(int salary) : base(salary) { }
+
+    // >>> اكتب bonus() للمدير: 20% من المرتب (المرتب ÷ 5)
+    public override int Bonus() { return this.Salary / 5; }
+    // <<<
+}
+@@
+Employee mona = new Employee(5000);
+Manager omar = new Manager(10000);
+Console.WriteLine("Employee bonus: " + mona.Bonus());
+Console.WriteLine("Manager bonus: " + omar.Bonus());
+
+=== overriding#1 cpp
+class Employee {
+public:
+    int salary;
+
+    explicit Employee(int salary) : salary(salary) {}
+    virtual ~Employee() = default;
+
+    virtual int bonus() const { return this->salary / 10; }
+};
+
+class Manager : public Employee {
+public:
+    using Employee::Employee;
+
+    // >>> اكتب bonus() للمدير: 20% من المرتب (المرتب ÷ 5)
+    int bonus() const override { return this->salary / 5; }
+    // <<<
+};
+@@
+Employee mona(5000);
+Manager omar(10000);
+std::cout << "Employee bonus: " << mona.bonus() << "\n";
+std::cout << "Manager bonus: " << omar.bonus() << "\n";
+
+=== overriding#2 php
+class Employee {
+    public function __construct(public int $salary) {}
+
+    public function bonus(): int { return intdiv($this->salary, 10); }
+}
+
+class Manager extends Employee {
+    // >>> بونص المدير: ضعف بونص الأب وزيادة 500
+    public function bonus(): int { return parent::bonus() * 2 + 500; }
+    // <<<
+}
+@@
+$omar = new Manager(10000);
+echo "Manager bonus: {$omar->bonus()}", PHP_EOL;
+
+=== overriding#2 python
+class Employee:
+    def __init__(self, salary):
+        self.salary = salary
+
+    def bonus(self):
+        return self.salary // 10
+
+
+class Manager(Employee):
+    # >>> بونص المدير: ضعف بونص الأب وزيادة 500
+    def bonus(self):
+        return super().bonus() * 2 + 500
+    # <<<
+@@
+omar = Manager(10000)
+print("Manager bonus:", omar.bonus())
+
+=== overriding#2 js
+class Employee {
+  constructor(salary) {
+    this.salary = salary;
+  }
+
+  bonus() { return Math.floor(this.salary / 10); }
+}
+
+class Manager extends Employee {
+  // >>> بونص المدير: ضعف بونص الأب وزيادة 500
+  bonus() { return super.bonus() * 2 + 500; }
+  // <<<
+}
+@@
+const omar = new Manager(10000);
+console.log(`Manager bonus: ${omar.bonus()}`);
+
+=== overriding#2 ts
+class Employee {
+  salary: number;
+
+  constructor(salary: number) {
+    this.salary = salary;
+  }
+
+  bonus(): number { return Math.floor(this.salary / 10); }
+}
+
+class Manager extends Employee {
+  // >>> بونص المدير: ضعف بونص الأب وزيادة 500
+  bonus(): number { return super.bonus() * 2 + 500; }
+  // <<<
+}
+@@
+const omar = new Manager(10000);
+console.log(`Manager bonus: ${omar.bonus()}`);
+
+=== overriding#2 java
+class Employee {
+    int salary;
+
+    Employee(int salary) {
+        this.salary = salary;
+    }
+
+    int bonus() { return this.salary / 10; }
+}
+
+class Manager extends Employee {
+    Manager(int salary) {
+        super(salary);
+    }
+
+    // >>> بونص المدير: ضعف بونص الأب وزيادة 500
+    @Override int bonus() { return super.bonus() * 2 + 500; }
+    // <<<
+}
+@@
+Manager omar = new Manager(10000);
+System.out.println("Manager bonus: " + omar.bonus());
+
+=== overriding#2 cs
+class Employee
+{
+    public int Salary;
+
+    public Employee(int salary)
+    {
+        this.Salary = salary;
+    }
+
+    public virtual int Bonus() { return this.Salary / 10; }
+}
+
+class Manager : Employee
+{
+    public Manager(int salary) : base(salary) { }
+
+    // >>> بونص المدير: ضعف بونص الأب وزيادة 500
+    public override int Bonus() { return base.Bonus() * 2 + 500; }
+    // <<<
+}
+@@
+Manager omar = new Manager(10000);
+Console.WriteLine("Manager bonus: " + omar.Bonus());
+
+=== overriding#2 cpp
+class Employee {
+public:
+    int salary;
+
+    explicit Employee(int salary) : salary(salary) {}
+    virtual ~Employee() = default;
+
+    virtual int bonus() const { return this->salary / 10; }
+};
+
+class Manager : public Employee {
+public:
+    using Employee::Employee;
+
+    // >>> بونص المدير: ضعف بونص الأب وزيادة 500
+    int bonus() const override { return Employee::bonus() * 2 + 500; }
+    // <<<
+};
+@@
+Manager omar(10000);
+std::cout << "Manager bonus: " << omar.bonus() << "\n";
+
+=== overriding#3 php
+class Employee {
+    public function __construct(public int $salary) {}
+
+    public function bonus(): int { return intdiv($this->salary, 10); }
+}
+
+class Manager extends Employee {
+    public function bonus(): int { return parent::bonus() * 2 + 500; }
+}
+@@
+$staff = [new Employee(5000), new Manager(10000), new Employee(4000)];
+$total = 0;
+foreach ($staff as $person) {
+    // >>> زوّد بونص الشخص الحالي على total
+    $total += $person->bonus();
+    // <<<
+}
+echo "total bonus: {$total}", PHP_EOL;
+
+=== overriding#3 python
+class Employee:
+    def __init__(self, salary):
+        self.salary = salary
+
+    def bonus(self):
+        return self.salary // 10
+
+
+class Manager(Employee):
+    def bonus(self):
+        return super().bonus() * 2 + 500
+@@
+staff = [Employee(5000), Manager(10000), Employee(4000)]
+total = 0
+for person in staff:
+    # >>> زوّد بونص الشخص الحالي على total
+    total += person.bonus()
+    # <<<
+print("total bonus:", total)
+
+=== overriding#3 js
+class Employee {
+  constructor(salary) {
+    this.salary = salary;
+  }
+
+  bonus() { return Math.floor(this.salary / 10); }
+}
+
+class Manager extends Employee {
+  bonus() { return super.bonus() * 2 + 500; }
+}
+@@
+const staff = [new Employee(5000), new Manager(10000), new Employee(4000)];
+let total = 0;
+for (const person of staff) {
+  // >>> زوّد بونص الشخص الحالي على total
+  total += person.bonus();
+  // <<<
+}
+console.log(`total bonus: ${total}`);
+
+=== overriding#3 ts
+class Employee {
+  salary: number;
+
+  constructor(salary: number) {
+    this.salary = salary;
+  }
+
+  bonus(): number { return Math.floor(this.salary / 10); }
+}
+
+class Manager extends Employee {
+  bonus(): number { return super.bonus() * 2 + 500; }
+}
+@@
+const staff: Employee[] = [new Employee(5000), new Manager(10000), new Employee(4000)];
+let total = 0;
+for (const person of staff) {
+  // >>> زوّد بونص الشخص الحالي على total
+  total += person.bonus();
+  // <<<
+}
+console.log(`total bonus: ${total}`);
+
+=== overriding#3 java
+class Employee {
+    int salary;
+
+    Employee(int salary) {
+        this.salary = salary;
+    }
+
+    int bonus() { return this.salary / 10; }
+}
+
+class Manager extends Employee {
+    Manager(int salary) {
+        super(salary);
+    }
+
+    @Override int bonus() { return super.bonus() * 2 + 500; }
+}
+@@
+List<Employee> staff = List.of(new Employee(5000), new Manager(10000), new Employee(4000));
+int total = 0;
+for (Employee person : staff) {
+    // >>> زوّد بونص الشخص الحالي على total
+    total += person.bonus();
+    // <<<
+}
+System.out.println("total bonus: " + total);
+
+=== overriding#3 cs
+class Employee
+{
+    public int Salary;
+
+    public Employee(int salary)
+    {
+        this.Salary = salary;
+    }
+
+    public virtual int Bonus() { return this.Salary / 10; }
+}
+
+class Manager : Employee
+{
+    public Manager(int salary) : base(salary) { }
+
+    public override int Bonus() { return base.Bonus() * 2 + 500; }
+}
+@@
+List<Employee> staff = new List<Employee> { new Employee(5000), new Manager(10000), new Employee(4000) };
+int total = 0;
+foreach (Employee person in staff)
+{
+    // >>> زوّد بونص الشخص الحالي على total
+    total += person.Bonus();
+    // <<<
+}
+Console.WriteLine("total bonus: " + total);
+
+=== overriding#3 cpp
+class Employee {
+public:
+    int salary;
+
+    explicit Employee(int salary) : salary(salary) {}
+    virtual ~Employee() = default;
+
+    virtual int bonus() const { return this->salary / 10; }
+};
+
+class Manager : public Employee {
+public:
+    using Employee::Employee;
+
+    int bonus() const override { return Employee::bonus() * 2 + 500; }
+};
+@@
+std::vector<std::shared_ptr<Employee>> staff = {std::make_shared<Employee>(5000), std::make_shared<Manager>(10000), std::make_shared<Employee>(4000)};
+int total = 0;
+for (const auto& person : staff) {
+    // >>> زوّد بونص الشخص الحالي على total
+    total += person->bonus();
+    // <<<
+}
+std::cout << "total bonus: " << total << "\n";

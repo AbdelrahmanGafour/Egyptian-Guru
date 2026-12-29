@@ -1,0 +1,1095 @@
+=== getters-setters php
+<?php
+class Person {
+    public function __construct(private int $age) {}
+
+    public function getAge(): int {
+        return $this->age;
+    }
+
+    // بيتحقق قبل ما يخزّن
+    public function setAge(int $value): void {
+        if (0 <= $value && $value <= 150) {
+            $this->age = $value;
+        }
+    }
+}
+
+$p = new Person(20);
+echo "age = {$p->getAge()}", PHP_EOL;
+$p->setAge(30);
+echo "age = {$p->getAge()}", PHP_EOL;
+$p->setAge(-5);  // مرفوض
+echo "age = {$p->getAge()}", PHP_EOL;
+
+=== getters-setters python
+class Person:
+    def __init__(self, age):
+        self._age = age
+
+    @property
+    def age(self):
+        return self._age
+
+    # بيتحقق قبل ما يخزّن
+    @age.setter
+    def age(self, value):
+        if 0 <= value <= 150:
+            self._age = value
+
+
+p = Person(20)
+print("age =", p.age)
+p.age = 30
+print("age =", p.age)
+p.age = -5  # مرفوض
+print("age =", p.age)
+
+=== getters-setters js
+class Person {
+  #age;
+
+  constructor(age) {
+    this.#age = age;
+  }
+
+  get age() {
+    return this.#age;
+  }
+
+  // بيتحقق قبل ما يخزّن
+  set age(value) {
+    if (0 <= value && value <= 150) {
+      this.#age = value;
+    }
+  }
+}
+
+const p = new Person(20);
+console.log(`age = ${p.age}`);
+p.age = 30;
+console.log(`age = ${p.age}`);
+p.age = -5;  // مرفوض
+console.log(`age = ${p.age}`);
+
+=== getters-setters ts
+class Person {
+  private _age: number;
+
+  constructor(age: number) {
+    this._age = age;
+  }
+
+  get age(): number {
+    return this._age;
+  }
+
+  // بيتحقق قبل ما يخزّن
+  set age(value: number) {
+    if (0 <= value && value <= 150) {
+      this._age = value;
+    }
+  }
+}
+
+const p = new Person(20);
+console.log(`age = ${p.age}`);
+p.age = 30;
+console.log(`age = ${p.age}`);
+p.age = -5;  // مرفوض
+console.log(`age = ${p.age}`);
+
+=== getters-setters java
+public class Main {
+    public static void main(String[] args) {
+        Person p = new Person(20);
+        System.out.println("age = " + p.getAge());
+        p.setAge(30);
+        System.out.println("age = " + p.getAge());
+        p.setAge(-5);  // مرفوض
+        System.out.println("age = " + p.getAge());
+    }
+}
+
+class Person {
+    private int age;
+
+    Person(int age) {
+        this.age = age;
+    }
+
+    int getAge() {
+        return this.age;
+    }
+
+    // بيتحقق قبل ما يخزّن
+    void setAge(int value) {
+        if (0 <= value && value <= 150) {
+            this.age = value;
+        }
+    }
+}
+
+=== getters-setters cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Person p = new Person(20);
+        Console.WriteLine("age = " + p.Age);
+        p.Age = 30;
+        Console.WriteLine("age = " + p.Age);
+        p.Age = -5;  // مرفوض
+        Console.WriteLine("age = " + p.Age);
+    }
+}
+
+class Person
+{
+    private int age;
+
+    public Person(int age)
+    {
+        this.age = age;
+    }
+
+    public int Age
+    {
+        get { return this.age; }
+        set
+        {
+            if (0 <= value && value <= 150)
+            {
+                this.age = value;
+            }
+        }
+    }
+
+    // بيتحقق قبل ما يخزّن
+}
+
+=== getters-setters cpp
+#include <iostream>
+
+class Person {
+    int age;
+
+public:
+    explicit Person(int age) : age(age) {}
+
+    int getAge() const {
+        return this->age;
+    }
+
+    // بيتحقق قبل ما يخزّن
+    void setAge(int value) {
+        if (0 <= value && value <= 150) {
+            this->age = value;
+        }
+    }
+};
+
+int main() {
+    Person p(20);
+    std::cout << "age = " << p.getAge() << "\n";
+    p.setAge(30);
+    std::cout << "age = " << p.getAge() << "\n";
+    p.setAge(-5);  // مرفوض
+    std::cout << "age = " << p.getAge() << "\n";
+}
+
+=== getters-setters~ch php
+<?php
+class Person {
+    public function __construct(private string $name, private int $age) {}
+
+    public function getAge(): int {
+        return $this->age;
+    }
+
+    public function setAge(int $value): void {
+        if (0 <= $value && $value <= 150) {
+            $this->age = $value;
+        }
+    }
+
+    public function getName(): string {
+        return $this->name;
+    }
+
+    // >>> اكتب setter للاسم: بيتجاهل الاسم الفاضي
+    public function setName(string $value): void {
+        if ($value !== "") {
+            $this->name = $value;
+        }
+    }
+    // <<<
+}
+
+$p = new Person("Mona", 20);
+$p->setName("Mona Ali");
+echo "{$p->getName()}, {$p->getAge()}", PHP_EOL;
+$p->setName("");
+$p->setAge(200);
+echo "{$p->getName()}, {$p->getAge()}", PHP_EOL;
+
+=== getters-setters~ch python
+class Person:
+    def __init__(self, name, age):
+        self._name = name
+        self._age = age
+
+    @property
+    def age(self):
+        return self._age
+
+    @age.setter
+    def age(self, value):
+        if 0 <= value <= 150:
+            self._age = value
+
+    @property
+    def name(self):
+        return self._name
+
+    # >>> اكتب setter للاسم: بيتجاهل الاسم الفاضي
+    @name.setter
+    def name(self, value):
+        if value != "":
+            self._name = value
+    # <<<
+
+
+p = Person("Mona", 20)
+p.name = "Mona Ali"
+print(f"{p.name}, {p.age}")
+p.name = ""
+p.age = 200
+print(f"{p.name}, {p.age}")
+
+=== getters-setters~ch js
+class Person {
+  #name;
+  #age;
+
+  constructor(name, age) {
+    this.#name = name;
+    this.#age = age;
+  }
+
+  get age() {
+    return this.#age;
+  }
+
+  set age(value) {
+    if (0 <= value && value <= 150) {
+      this.#age = value;
+    }
+  }
+
+  get name() {
+    return this.#name;
+  }
+
+  // >>> اكتب setter للاسم: بيتجاهل الاسم الفاضي
+  set name(value) {
+    if (value !== "") {
+      this.#name = value;
+    }
+  }
+  // <<<
+}
+
+const p = new Person("Mona", 20);
+p.name = "Mona Ali";
+console.log(`${p.name}, ${p.age}`);
+p.name = "";
+p.age = 200;
+console.log(`${p.name}, ${p.age}`);
+
+=== getters-setters~ch ts
+class Person {
+  private _name: string;
+  private _age: number;
+
+  constructor(name: string, age: number) {
+    this._name = name;
+    this._age = age;
+  }
+
+  get age(): number {
+    return this._age;
+  }
+
+  set age(value: number) {
+    if (0 <= value && value <= 150) {
+      this._age = value;
+    }
+  }
+
+  get name(): string {
+    return this._name;
+  }
+
+  // >>> اكتب setter للاسم: بيتجاهل الاسم الفاضي
+  set name(value: string) {
+    if (value !== "") {
+      this._name = value;
+    }
+  }
+  // <<<
+}
+
+const p = new Person("Mona", 20);
+p.name = "Mona Ali";
+console.log(`${p.name}, ${p.age}`);
+p.name = "";
+p.age = 200;
+console.log(`${p.name}, ${p.age}`);
+
+=== getters-setters~ch java
+public class Main {
+    public static void main(String[] args) {
+        Person p = new Person("Mona", 20);
+        p.setName("Mona Ali");
+        System.out.println(p.getName() + ", " + p.getAge());
+        p.setName("");
+        p.setAge(200);
+        System.out.println(p.getName() + ", " + p.getAge());
+    }
+}
+
+class Person {
+    private String name;
+    private int age;
+
+    Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    int getAge() {
+        return this.age;
+    }
+
+    void setAge(int value) {
+        if (0 <= value && value <= 150) {
+            this.age = value;
+        }
+    }
+
+    String getName() {
+        return this.name;
+    }
+
+    // >>> اكتب setter للاسم: بيتجاهل الاسم الفاضي
+    void setName(String value) {
+        if (!value.equals("")) {
+            this.name = value;
+        }
+    }
+    // <<<
+}
+
+=== getters-setters~ch cs
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Person p = new Person("Mona", 20);
+        p.Name = "Mona Ali";
+        Console.WriteLine(p.Name + ", " + p.Age);
+        p.Name = "";
+        p.Age = 200;
+        Console.WriteLine(p.Name + ", " + p.Age);
+    }
+}
+
+class Person
+{
+    private string name;
+    private int age;
+
+    public Person(string name, int age)
+    {
+        this.name = name;
+        this.age = age;
+    }
+
+    public int Age
+    {
+        get { return this.age; }
+        set
+        {
+            if (0 <= value && value <= 150)
+            {
+                this.age = value;
+            }
+        }
+    }
+
+    // >>> اكتب setter للاسم: بيتجاهل الاسم الفاضي
+    public string Name
+    {
+        get { return this.name; }
+        set
+        {
+            if (value != "")
+            {
+                this.name = value;
+            }
+        }
+    }
+    // <<<
+}
+
+=== getters-setters~ch cpp
+#include <iostream>
+#include <string>
+
+class Person {
+    std::string name;
+    int age;
+
+public:
+    Person(std::string name, int age) : name(name), age(age) {}
+
+    int getAge() const {
+        return this->age;
+    }
+
+    void setAge(int value) {
+        if (0 <= value && value <= 150) {
+            this->age = value;
+        }
+    }
+
+    std::string getName() const {
+        return this->name;
+    }
+
+    // >>> اكتب setter للاسم: بيتجاهل الاسم الفاضي
+    void setName(const std::string& value) {
+        if (value != "") {
+            this->name = value;
+        }
+    }
+    // <<<
+};
+
+int main() {
+    Person p("Mona", 20);
+    p.setName("Mona Ali");
+    std::cout << p.getName() << ", " << p.getAge() << "\n";
+    p.setName("");
+    p.setAge(200);
+    std::cout << p.getName() << ", " << p.getAge() << "\n";
+}
+
+=== getters-setters#0 php
+class Person {
+    public function __construct(public int $age) {}
+}
+@@
+$mona = new Person(29);
+$omar = new Person(35);
+$omar->age = -5;
+$average = intdiv($mona->age + $omar->age, 2);
+echo "average age: {$average}", PHP_EOL;
+
+=== getters-setters#0 python
+class Person:
+    def __init__(self, age):
+        self.age = age
+@@
+mona = Person(29)
+omar = Person(35)
+omar.age = -5
+average = (mona.age + omar.age) // 2
+print("average age:", average)
+
+=== getters-setters#0 js
+class Person {
+  constructor(age) {
+    this.age = age;
+  }
+}
+@@
+const mona = new Person(29);
+const omar = new Person(35);
+omar.age = -5;
+const average = Math.floor((mona.age + omar.age) / 2);
+console.log(`average age: ${average}`);
+
+=== getters-setters#0 ts
+class Person {
+  age: number;
+
+  constructor(age: number) {
+    this.age = age;
+  }
+}
+@@
+const mona = new Person(29);
+const omar = new Person(35);
+omar.age = -5;
+const average = Math.floor((mona.age + omar.age) / 2);
+console.log(`average age: ${average}`);
+
+=== getters-setters#0 java
+class Person {
+    int age;
+
+    Person(int age) {
+        this.age = age;
+    }
+}
+@@
+Person mona = new Person(29);
+Person omar = new Person(35);
+omar.age = -5;
+int average = (mona.age + omar.age) / 2;
+System.out.println("average age: " + average);
+
+=== getters-setters#0 cs
+class Person
+{
+    public int Age;
+
+    public Person(int age)
+    {
+        this.Age = age;
+    }
+}
+@@
+Person mona = new Person(29);
+Person omar = new Person(35);
+omar.Age = -5;
+int average = (mona.Age + omar.Age) / 2;
+Console.WriteLine("average age: " + average);
+
+=== getters-setters#0 cpp
+class Person {
+public:
+    int age;
+
+    explicit Person(int age) : age(age) {}
+};
+@@
+Person mona(29);
+Person omar(35);
+omar.age = -5;
+int average = (mona.age + omar.age) / 2;
+std::cout << "average age: " << average << "\n";
+
+=== getters-setters#1 php
+class Person {
+    public function __construct(private int $age) {}
+
+    // >>> اكتب getter للسن: بيرجّع القيمة المخزّنة
+    public function getAge(): int {
+        return $this->age;
+    }
+    // <<<
+}
+@@
+$p = new Person(20);
+echo "age = {$p->getAge()}", PHP_EOL;
+
+=== getters-setters#1 python
+class Person:
+    def __init__(self, age):
+        self._age = age
+
+    # >>> اكتب getter للسن: بيرجّع القيمة المخزّنة
+    @property
+    def age(self):
+        return self._age
+    # <<<
+@@
+p = Person(20)
+print("age =", p.age)
+
+=== getters-setters#1 js
+class Person {
+  #age;
+
+  constructor(age) {
+    this.#age = age;
+  }
+
+  // >>> اكتب getter للسن: بيرجّع القيمة المخزّنة
+  get age() {
+    return this.#age;
+  }
+  // <<<
+}
+@@
+const p = new Person(20);
+console.log(`age = ${p.age}`);
+
+=== getters-setters#1 ts
+class Person {
+  private _age: number;
+
+  constructor(age: number) {
+    this._age = age;
+  }
+
+  // >>> اكتب getter للسن: بيرجّع القيمة المخزّنة
+  get age(): number {
+    return this._age;
+  }
+  // <<<
+}
+@@
+const p = new Person(20);
+console.log(`age = ${p.age}`);
+
+=== getters-setters#1 java
+class Person {
+    private int age;
+
+    Person(int age) {
+        this.age = age;
+    }
+
+    // >>> اكتب getter للسن: بيرجّع القيمة المخزّنة
+    int getAge() {
+        return this.age;
+    }
+    // <<<
+}
+@@
+Person p = new Person(20);
+System.out.println("age = " + p.getAge());
+
+=== getters-setters#1 cs
+class Person
+{
+    private int age;
+
+    public Person(int age)
+    {
+        this.age = age;
+    }
+
+    // >>> اكتب getter للسن: بيرجّع القيمة المخزّنة
+    public int Age
+    {
+        get { return this.age; }
+    }
+    // <<<
+}
+@@
+Person p = new Person(20);
+Console.WriteLine("age = " + p.Age);
+
+=== getters-setters#1 cpp
+class Person {
+    int age;
+
+public:
+    explicit Person(int age) : age(age) {}
+
+    // >>> اكتب getter للسن: بيرجّع القيمة المخزّنة
+    int getAge() const {
+        return this->age;
+    }
+    // <<<
+};
+@@
+Person p(20);
+std::cout << "age = " << p.getAge() << "\n";
+
+=== getters-setters#2 php
+class Person {
+    public function __construct(private int $age) {}
+
+    public function getAge(): int {
+        return $this->age;
+    }
+
+    // >>> اكتب setter للسن: بيقبل من 0 لـ 150 بس
+    public function setAge(int $value): void {
+        if (0 <= $value && $value <= 150) {
+            $this->age = $value;
+        }
+    }
+    // <<<
+}
+@@
+$p = new Person(20);
+$p->setAge(30);
+echo "age = {$p->getAge()}", PHP_EOL;
+$p->setAge(-5);
+echo "age = {$p->getAge()}", PHP_EOL;
+
+=== getters-setters#2 python
+class Person:
+    def __init__(self, age):
+        self._age = age
+
+    @property
+    def age(self):
+        return self._age
+
+    # >>> اكتب setter للسن: بيقبل من 0 لـ 150 بس
+    @age.setter
+    def age(self, value):
+        if 0 <= value <= 150:
+            self._age = value
+    # <<<
+@@
+p = Person(20)
+p.age = 30
+print("age =", p.age)
+p.age = -5
+print("age =", p.age)
+
+=== getters-setters#2 js
+class Person {
+  #age;
+
+  constructor(age) {
+    this.#age = age;
+  }
+
+  get age() {
+    return this.#age;
+  }
+
+  // >>> اكتب setter للسن: بيقبل من 0 لـ 150 بس
+  set age(value) {
+    if (0 <= value && value <= 150) {
+      this.#age = value;
+    }
+  }
+  // <<<
+}
+@@
+const p = new Person(20);
+p.age = 30;
+console.log(`age = ${p.age}`);
+p.age = -5;
+console.log(`age = ${p.age}`);
+
+=== getters-setters#2 ts
+class Person {
+  private _age: number;
+
+  constructor(age: number) {
+    this._age = age;
+  }
+
+  get age(): number {
+    return this._age;
+  }
+
+  // >>> اكتب setter للسن: بيقبل من 0 لـ 150 بس
+  set age(value: number) {
+    if (0 <= value && value <= 150) {
+      this._age = value;
+    }
+  }
+  // <<<
+}
+@@
+const p = new Person(20);
+p.age = 30;
+console.log(`age = ${p.age}`);
+p.age = -5;
+console.log(`age = ${p.age}`);
+
+=== getters-setters#2 java
+class Person {
+    private int age;
+
+    Person(int age) {
+        this.age = age;
+    }
+
+    int getAge() {
+        return this.age;
+    }
+
+    // >>> اكتب setter للسن: بيقبل من 0 لـ 150 بس
+    void setAge(int value) {
+        if (0 <= value && value <= 150) {
+            this.age = value;
+        }
+    }
+    // <<<
+}
+@@
+Person p = new Person(20);
+p.setAge(30);
+System.out.println("age = " + p.getAge());
+p.setAge(-5);
+System.out.println("age = " + p.getAge());
+
+=== getters-setters#2 cs
+class Person
+{
+    private int age;
+
+    public Person(int age)
+    {
+        this.age = age;
+    }
+
+    // >>> اكتب setter للسن: بيقبل من 0 لـ 150 بس
+    public int Age
+    {
+        get { return this.age; }
+        set
+        {
+            if (0 <= value && value <= 150)
+            {
+                this.age = value;
+            }
+        }
+    }
+    // <<<
+}
+@@
+Person p = new Person(20);
+p.Age = 30;
+Console.WriteLine("age = " + p.Age);
+p.Age = -5;
+Console.WriteLine("age = " + p.Age);
+
+=== getters-setters#2 cpp
+class Person {
+    int age;
+
+public:
+    explicit Person(int age) : age(age) {}
+
+    int getAge() const {
+        return this->age;
+    }
+
+    // >>> اكتب setter للسن: بيقبل من 0 لـ 150 بس
+    void setAge(int value) {
+        if (0 <= value && value <= 150) {
+            this->age = value;
+        }
+    }
+    // <<<
+};
+@@
+Person p(20);
+p.setAge(30);
+std::cout << "age = " << p.getAge() << "\n";
+p.setAge(-5);
+std::cout << "age = " << p.getAge() << "\n";
+
+=== getters-setters#3 php
+class Person {
+    public function __construct(private int $age) {}
+
+    public function getAge(): int {
+        return $this->age;
+    }
+
+    public function setAge(int $value): void {
+        if (0 <= $value && $value <= 150) {
+            $this->age = $value;
+        }
+    }
+
+    // >>> اكتب getter اسمه status: بيرجّع adult من 18 سنة، وأقل من كده minor
+    public function getStatus(): string {
+        return $this->age >= 18 ? "adult" : "minor";
+    }
+    // <<<
+}
+@@
+$p = new Person(15);
+echo "{$p->getAge()} {$p->getStatus()}", PHP_EOL;
+$p->setAge(18);
+echo "{$p->getAge()} {$p->getStatus()}", PHP_EOL;
+
+=== getters-setters#3 python
+class Person:
+    def __init__(self, age):
+        self._age = age
+
+    @property
+    def age(self):
+        return self._age
+
+    @age.setter
+    def age(self, value):
+        if 0 <= value <= 150:
+            self._age = value
+
+    # >>> اكتب getter اسمه status: بيرجّع adult من 18 سنة، وأقل من كده minor
+    @property
+    def status(self):
+        return "adult" if self._age >= 18 else "minor"
+    # <<<
+@@
+p = Person(15)
+print(p.age, p.status)
+p.age = 18
+print(p.age, p.status)
+
+=== getters-setters#3 js
+class Person {
+  #age;
+
+  constructor(age) {
+    this.#age = age;
+  }
+
+  get age() {
+    return this.#age;
+  }
+
+  set age(value) {
+    if (0 <= value && value <= 150) {
+      this.#age = value;
+    }
+  }
+
+  // >>> اكتب getter اسمه status: بيرجّع adult من 18 سنة، وأقل من كده minor
+  get status() {
+    return this.#age >= 18 ? "adult" : "minor";
+  }
+  // <<<
+}
+@@
+const p = new Person(15);
+console.log(`${p.age} ${p.status}`);
+p.age = 18;
+console.log(`${p.age} ${p.status}`);
+
+=== getters-setters#3 ts
+class Person {
+  private _age: number;
+
+  constructor(age: number) {
+    this._age = age;
+  }
+
+  get age(): number {
+    return this._age;
+  }
+
+  set age(value: number) {
+    if (0 <= value && value <= 150) {
+      this._age = value;
+    }
+  }
+
+  // >>> اكتب getter اسمه status: بيرجّع adult من 18 سنة، وأقل من كده minor
+  get status(): string {
+    return this._age >= 18 ? "adult" : "minor";
+  }
+  // <<<
+}
+@@
+const p = new Person(15);
+console.log(`${p.age} ${p.status}`);
+p.age = 18;
+console.log(`${p.age} ${p.status}`);
+
+=== getters-setters#3 java
+class Person {
+    private int age;
+
+    Person(int age) {
+        this.age = age;
+    }
+
+    int getAge() {
+        return this.age;
+    }
+
+    void setAge(int value) {
+        if (0 <= value && value <= 150) {
+            this.age = value;
+        }
+    }
+
+    // >>> اكتب getter اسمه status: بيرجّع adult من 18 سنة، وأقل من كده minor
+    String getStatus() {
+        return this.age >= 18 ? "adult" : "minor";
+    }
+    // <<<
+}
+@@
+Person p = new Person(15);
+System.out.println(p.getAge() + " " + p.getStatus());
+p.setAge(18);
+System.out.println(p.getAge() + " " + p.getStatus());
+
+=== getters-setters#3 cs
+class Person
+{
+    private int age;
+
+    public Person(int age)
+    {
+        this.age = age;
+    }
+
+    public int Age
+    {
+        get { return this.age; }
+        set
+        {
+            if (0 <= value && value <= 150)
+            {
+                this.age = value;
+            }
+        }
+    }
+
+    // >>> اكتب getter اسمه status: بيرجّع adult من 18 سنة، وأقل من كده minor
+    public string Status
+    {
+        get { return this.age >= 18 ? "adult" : "minor"; }
+    }
+    // <<<
+}
+@@
+Person p = new Person(15);
+Console.WriteLine(p.Age + " " + p.Status);
+p.Age = 18;
+Console.WriteLine(p.Age + " " + p.Status);
+
+=== getters-setters#3 cpp
+class Person {
+    int age;
+
+public:
+    explicit Person(int age) : age(age) {}
+
+    int getAge() const {
+        return this->age;
+    }
+
+    void setAge(int value) {
+        if (0 <= value && value <= 150) {
+            this->age = value;
+        }
+    }
+
+    // >>> اكتب getter اسمه status: بيرجّع adult من 18 سنة، وأقل من كده minor
+    std::string getStatus() const {
+        return this->age >= 18 ? "adult" : "minor";
+    }
+    // <<<
+};
+@@
+Person p(15);
+std::cout << p.getAge() << " " << p.getStatus() << "\n";
+p.setAge(18);
+std::cout << p.getAge() << " " << p.getStatus() << "\n";
