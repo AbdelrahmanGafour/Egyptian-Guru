@@ -1,5 +1,5 @@
 """Build Egyptian Guru: one static site, four courses, shared sidebar, quizzes and progress."""
-import json, os, pathlib, shutil, sys, tarfile
+import hashlib, json, os, pathlib, re, shutil, sys, tarfile
 from common import e, inline, parse_quiz, quiz_block, done_block
 from visuals import icon, number_figures, scene, SCENES
 
@@ -73,7 +73,7 @@ def layout(cid, slug, title, main, cls="", desc=""):
     full = SITE + ": تعلّم البرمجة بالمصري" if cid is None else (f"{BY_ID[cid].TITLE_AR}" if slug == "index" else f"{title} | {BY_ID[cid].TITLE_AR} | {SITE}")
     page_id = "" if cid is None else f"{cid}/{slug}"
     extra_js = "".join(f'<script src="{base}assets/{js}"></script>\n' for js in getattr(BY_ID.get(cid), "EXTRA_JS", []))
-    return f"""<!DOCTYPE html>
+    return versioned(f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -108,7 +108,15 @@ def layout(cid, slug, title, main, cls="", desc=""):
 <script src="{base}assets/app.js"></script>
 {extra_js}</body>
 </html>
-"""
+""")
+
+
+def versioned(text):
+    """Add ?v=<content hash> to asset links: a changed file gets a new address, so no cache can serve the old copy."""
+    def tag(m):
+        data = (OUT / m[1]).read_bytes().replace(b"\r\n", b"\n")  # same hash whatever line endings the system writes
+        return f"{m[0]}?v={hashlib.sha256(data).hexdigest()[:10]}"
+    return re.sub(r"\b(assets/[\w./-]+\.(?:css|js|png|svg))\b(?!\?)", tag, text)
 
 
 def assets():
@@ -163,6 +171,8 @@ def build():
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     assets()
+    app = OUT / "assets" / "app.js"  # it loads the SQL engine itself
+    app.write_text(versioned(app.read_text(encoding="utf-8")), encoding="utf-8")
     (OUT / "index.html").write_text(layout(None, "index", SITE, home(), "home"))
     count = 1
     for c in COURSES:

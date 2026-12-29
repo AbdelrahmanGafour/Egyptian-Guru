@@ -227,7 +227,7 @@
   function loadEngine(cb) {
     if (engine) return cb(engine);
     var s = document.createElement('script');
-    s.src = base + 'assets/sqlengine.js';
+    s.src = base + 'assets/sqlengine.js?v=fe3b803434';
     s.onload = function () {
       window.makeSqlEngine().then(function (e) { engine = e; cb(e); }, function (err) { cb(null, err); });
     };
