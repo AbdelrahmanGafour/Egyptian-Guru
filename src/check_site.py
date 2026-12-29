@@ -61,7 +61,7 @@ with sync_playwright() as p:
     pg.goto((SITE / "sql/group-by.html").as_uri())
     box = pg.locator(".sqlbox").first
     box.locator(".go").click()
-    pg.wait_for_function("document.querySelector('.sqlbox .sqlout').innerText.length>5", timeout=15000)
+    pg.wait_for_selector('.sqlbox .sqlout table', timeout=15000)
     print("box out:", box.locator(".sqlout").inner_text()[:120].replace("\n", " | "))
     # playground
     pg.goto((SITE / "sql/playground.html").as_uri())

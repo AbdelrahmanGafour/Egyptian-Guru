@@ -2,7 +2,7 @@
 import json, pathlib, re
 from common import e, inline, paragraphs, points, markdown, level, parse_pages, art
 from highlight import highlight
-from visuals import icon, pick, scene, SCENES, POINT_ART, emblem
+from visuals import icon, scene, SCENES, POINT_ART, emblem
 from course_patterns import diagram, LANGS, lang_icon
 import oop_langs
 
@@ -69,16 +69,18 @@ def sentences(line):
 
 def prose(text):
     """Text as points: bullets for sentences and `- ` lines, a numbered list for `1.` lines, tables and headings as they are."""
-    out, kind, items = [], None, []
+    out, kind, items, listed = [], None, [], False
 
     def flush():
-        nonlocal kind, items
+        nonlocal kind, items, listed
         if items:
-            if kind == "ul":
+            if kind == "ul" and len(items) == 1 and not listed:
+                out.append(f"<p>{inline(items[0])}</p>")
+            elif kind == "ul":
                 out.append('<ul class="bul">' + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
             else:
                 out.append('<ol class="points steps">' + "".join(f"<li><span>{inline(i)}</span></li>" for i in items) + "</ol>")
-        kind, items = None, []
+        kind, items, listed = None, [], False
 
     def add(k, item):
         nonlocal kind
@@ -104,6 +106,7 @@ def prose(text):
             out.append(f"<h2>{inline(line[3:])}</h2>")
         elif line.startswith("- "):
             add("ul", line[2:])
+            listed = True
         elif re.match(r"\d+\. ", line):
             add("ol", re.sub(r"^\d+\. ", "", line))
         elif line.endswith(":"):
@@ -228,7 +231,7 @@ def trace_block(key):
         return ""
     return (f'<details class="trace for-block" data-for="{" ".join(have)}"><summary>شوف الـ objects وهي بتتغيّر، سطر سطر</summary>'
             f'<div class="tr-bar"><button type="button" class="tr-next">السطر الجاي</button><button type="button" class="tr-prev">ارجع سطر</button>'
-            f'<button type="button" class="tr-play">▶ شغّل لوحده</button><input type="range" min="0" value="0" aria-label="مكانك في التنفيذ"><span class="tr-count" dir="ltr"></span></div>'
+            f'<button type="button" class="tr-play">شغّل لوحده</button><input type="range" min="0" value="0" aria-label="مكانك في التنفيذ"><span class="tr-count" dir="ltr"></span></div>'
             f'<ul class="tr-say" aria-live="polite"></ul>'
             f'<div class="tr-main" dir="ltr"><ol class="tr-code" tabindex="0" aria-label="الكود"></ol><div class="tr-mem"></div></div>'
             f'<p class="outlabel">اتطبع لحد دلوقتي</p><pre class="tr-out" dir="ltr"><code></code></pre>{packs}</details>')
@@ -246,7 +249,7 @@ def code_block(slug, key=None, extra=True):
         for lang, label in LANGS if lang in EX["code"][key])
     out = f'<div class="codeset">{out}</div>'
     if key == slug:
-        out += '<details class="try"><summary>▶ جرّب الكود بنفسك: عدّل وشغّل</summary><div class="cbox" data-mode="example"></div></details>'
+        out += '<details class="try"><summary>عدّل الكود وشغّله</summary><div class="cbox" data-mode="example"></div></details>'
     return out + (trace_block(key) if extra else "")
 
 
@@ -285,12 +288,12 @@ def compare_block(p):
                     for k, x, y in (r.split(" :: ") for r in rows))
     demo = ""
     if p.get("demo") == "cart":
-        demo = """<div class="vsdemo" data-step="0"><div class="vsd-bar"><button type="button" class="vsd-next">▶ الخطوة الجاية</button><button type="button" class="vsd-reset">من الأول</button><span class="vsd-step" aria-live="polite"></span></div><div class="vs">
+        demo = """<div class="vsdemo" data-step="0"><div class="vsd-bar"><button type="button" class="vsd-next">الخطوة الجاية</button><button type="button" class="vsd-reset">من الأول</button><span class="vsd-step" aria-live="polite"></span></div><div class="vs">
 <div class="vsd-col vs-a"><h4>OOP: <code>cart</code></h4><div class="vsd-box"><b>Cart</b><div class="vsd-row">items = <i class="chip">100</i><i class="chip new" data-from="1">50</i></div>
 <div class="vsd-out" data-from="2"><code>cart.total()</code> ← <b>150</b></div></div>
-<p class="vsd-say" data-at="0">عندنا object واحد بيشيل قايمة الأسعار.</p><p class="vsd-say" data-at="1">✎ <b>نفس الـ object</b> اتعدّل: الحالة اتغيّرت من جوه.</p><p class="vsd-say" data-at="2">بيحسب من الحالة اللي جواه، فالنتيجة بتعتمد على اللي حصل قبل كده.</p></div>
-<div class="vsd-col vs-b"><h4>Functional: <code>prices</code></h4><div class="vsd-box"><div class="vsd-row" data-until="0">prices = <i class="chip">100</i></div><div class="vsd-row old" data-from="1">prices = <i class="chip">100</i> <small>🔒 زي ما هي</small></div>
-<div class="vsd-row" data-from="1">prices2 = <i class="chip">100</i><i class="chip new">50</i> <small>✚ قايمة جديدة</small></div>
+<p class="vsd-say" data-at="0">عندنا object واحد بيشيل قايمة الأسعار.</p><p class="vsd-say" data-at="1"><b>نفس الـ object</b> اتعدّل: الحالة اتغيّرت من جوه.</p><p class="vsd-say" data-at="2">بيحسب من الحالة اللي جواه، فالنتيجة بتعتمد على اللي حصل قبل كده.</p></div>
+<div class="vsd-col vs-b"><h4>Functional: <code>prices</code></h4><div class="vsd-box"><div class="vsd-row" data-until="0">prices = <i class="chip">100</i></div><div class="vsd-row old" data-from="1">prices = <i class="chip">100</i> <small>زي ما هي</small></div>
+<div class="vsd-row" data-from="1">prices2 = <i class="chip">100</i><i class="chip new">50</i> <small>قايمة جديدة</small></div>
 <div class="vsd-out" data-from="2"><code>total(prices2)</code> ← <b>150</b></div></div>
 <p class="vsd-say" data-at="0">عندنا بيانات عادية ودالة بتاخدها.</p><p class="vsd-say" data-at="1">مفيش حاجة اتعدّلت: عملنا <b>نسخة جديدة</b> والأصلية فضلت.</p><p class="vsd-say" data-at="2">نفس المدخل يدّي نفس المخرج في أي وقت.</p></div></div></div>"""
     return (f'<h2>الفرق بالرسمة</h2><div class="vs vs-table"><div class="vs-corner"></div>'
@@ -381,7 +384,7 @@ def write_assets(out):
 def render(slug):
     if slug == "index":
         fams = "".join(
-            f'<section class="band {fam}"><h2><a href="{fam}.html">{ar}</a><span dir="ltr">{en}</span></h2><p>{inline(lead)}</p>{cards(fam)}</section>'
+            f'<section class="band {fam}"><h2><a href="{fam}.html">{ar}</a> <span dir="ltr">{en}</span></h2><p>{inline(lead)}</p>{cards(fam)}</section>'
             for fam, (ar, en, lead, _) in FAMILIES.items())
         return (f'<header class="course-head"><h1>OOP بالمصري: فكّر بالـ objects</h1><p class="lead">{BLURB}</p></header>{picker()}<div class="needs-lang">{my_lang()}'
                 f'<p class="actions"><a class="button" href="what-is.html">ابدأ من الصفر</a><a class="button ghost" href="playground.html">افتح الـ Playground</a></p>{fams}</div>'), "course", False

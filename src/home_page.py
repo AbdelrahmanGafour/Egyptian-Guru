@@ -1,50 +1,50 @@
-"""The front page: three courses, progress, and how to study."""
-from common import e, inline
-from visuals import icon
+"""The front page: the courses, where the reader stopped, and the project on GitHub."""
 from cartoons import SCENES
+from common import e
 
+# course -> (subtitle, text, first lesson, its title)
 COPY = {
-    "oop": ("OOP", "30 درس من الـ class لحد SOLID",
-            "ابدأ من هنا لو الـ OOP لسه مش واضح. كل درس مشكلة في رسمة، وحلها في رسمة بتتشغل، وكود باللغة اللي تختارها، وتشوف الـ objects بتتغيّر سطر سطر.",
-            "ابدأ من الصفر", "what-is.html"),
-    "patterns": ("Design Patterns", "22 pattern من بتوع الـ OOP",
-                 "كل pattern بيبدأ بمشكلة حقيقية، وبعدين الحل في رسمة بتتشغل خطوة خطوة، وdiagram، ومثال شغال بـ PHP و Python و JavaScript و TypeScript و Java و C# و C++.",
-                 "ابدأ من الصفر", "what-is.html"),
-    "sql": ("SQL", "33 درس من أول SELECT لحد EXPLAIN",
-            "كل درس بيوريك شكل الـ data قبل وبعد، والكود بنتيجته الحقيقية، وتجرب الأمر بنفسك في المتصفح.",
-            "ابدأ أول درس", "select.html"),
-    "refactoring": ("Refactoring", "ريحة الكود الوحش وإزاي تظبطه",
-                    "كل درس كود قبل وبعد، بنفس الـ output بالظبط، عشان تتأكد إن الـ behavior ماتغيرش وإنت بتنضف.",
-                    "ابدأ الكورس", "what-is.html"),
+    "oop": ("30 درس من الـ class لحد SOLID",
+            "اختار لغتك مرة واحدة، والكورس كله يمشي بيها. كل درس برنامج صغير بيكبر معاك، وتقدر تمشي في الكود سطر سطر وتشوف الـ objects بتتغيّر.",
+            "what-is.html", "يعني إيه OOP؟"),
+    "patterns": ("22 pattern، والمثال بـ 7 لغات",
+                 "كل pattern بيبدأ بموقف هتحتاجه فيه، وبعده الحل في رسمة تمشي فيها خطوة خطوة، و class diagram، ومثال شغال بـ PHP و Python و JavaScript و TypeScript و Java و C# و C++.",
+                 "what-is.html", "يعني إيه Design Pattern؟"),
+    "sql": ("33 درس من أول SELECT لحد EXPLAIN",
+            "هتشوف الجدول قبل الأمر وبعده، وتكتب الأمر بنفسك في المتصفح على نفس الـ data. مش محتاج تسطّب حاجة عشان تجرّب.",
+            "select.html", "SELECT & FROM"),
+    "refactoring": ("14 درس عن ريحة الكود الوحش وعلاجها",
+                    "الكود قبل وبعد جنب بعض بـ PHP و Python، والـ output تحتهم واحد، فتعرف إن التنضيف ماغيّرش شغل البرنامج.",
+                    "what-is.html", "يعني إيه Refactoring؟"),
 }
+REPO = "https://github.com/AbdelrahmanGafour/Egyptian-Guru"
 
 
 def render(courses, all_lessons):
     sections = []
     for c in courses:
-        name, tag, text, cta, first = COPY[c.ID]
+        tag, text, first, first_title = COPY[c.ID]
+        name = c.TITLE_SIDE if c.ID != "sql" else "SQL"
         sections.append(
-            f'<div class="glyph-rule" aria-hidden="true"></div>'
             f'<section class="feature c-{c.ID}" id="{c.ID}"><div class="fig">{SCENES[c.ID]("")}</div><div class="txt">'
             f'<h2><a href="{c.ID}/index.html" dir="ltr">{name}</a></h2><p class="lead">{tag}</p><p>{text}</p>'
-            f'<div class="meter" data-course="{c.ID}" data-total="{len(c.LESSONS)}"><i></i><span></span></div>'
-            f'<p class="actions"><a class="cta" href="{c.ID}/index.html">اعرف أكتر عن {name} »</a>'
-            f'<a class="plain" href="{c.ID}/{first}">{cta}</a></p></div></section>')
+            f'<div class="meter" data-course="{c.ID}" data-total="{len(c.LESSONS)}" hidden><i></i><span></span></div>'
+            f'<p class="actions"><a class="cta" href="{c.ID}/index.html">افتح كورس <bdi>{name}</bdi></a></p>'
+            f'<p class="first">أول درس: <a href="{c.ID}/{first}">{e(first_title)}</a></p></div></section>')
+    first = COPY[courses[0].ID]
     return f"""<header class="hello">
 <h1 dir="ltr">Hello, world!</h1>
-<p class="lead"><strong>Egyptian Guru</strong> بيسهّل عليك تفهم كل اللي محتاج تعرفه عن الـ OOP والـ design patterns والـ SQL والـ refactoring، بالمصري، ومن غير ما تضيع بين الكتب والفيديوهات.</p>
-<p>الموقع ده بيوريك الصورة الكبيرة: إزاي المواضيع دي بتتقاطع وبتشتغل مع بعض. أغلبها اتخترع من سنين وسنين، ولسه شغال، بس الرابط بينها لسه لغز عند أغلب المبرمجين. وده بالظبط اللي الموقع بيحاول يحله.</p>
-<p class="ps"><b>P.S.</b> المحتوى بيتحدّث باستمرار. كل نقطة ليها رسمة، وكل كود اتجرّب فعلًا، وتقدر تتابع المشروع وتساهم فيه على GitHub.<span class="sign">— Egyptian Guru</span></p>
+<p class="lead"><strong>Egyptian Guru</strong> فيه {len(courses)} كورسات برمجة بالمصري: OOP و Design Patterns و SQL و Refactoring. المصطلحات سايبينها بالإنجليزي زي ما هتقابلها في الشغل.</p>
+<p>هتلاقي {len(all_lessons)} درس. الدرس بيبدأ بمشكلة، وبعدها الحل مرسوم، وبعده كود شغّلناه وحطينا الـ output بتاعه تحته، وفي الآخر كام سؤال تختبر بيهم نفسك.</p>
 </header>
 <div class="duo">
-<section class="card progress"><h2>{icon("flag", size=28)} كمّل من حيث وقفت</h2>
-<p>تقدّمك بيتحفظ في المتصفح بتاعك، من غير حساب ولا إيميل. ابدأ من أي كورس تحت.</p>
-<p class="resume" hidden><a class="button" href="#"></a></p><p class="overall" hidden></p>
-<p><a class="cta" href="{courses[0].ID}/what-is.html">ابدأ من الصفر »</a></p></section>
-<section class="card github"><h2>{icon("code", size=28)} المشروع على GitHub</h2>
-<p>الكود والمحتوى مفتوحين. لو لقيت غلطة أو عايز تضيف درس، افتح issue أو ابعت pull request.</p>
-<p><a class="cta" href="https://github.com/AbdelrahmanGafour/Egyptian-Guru" rel="noopener">افتح الريبو على GitHub »</a></p></section>
+<section class="progress"><h2>كمّل من حيث وقفت</h2>
+<p>المتصفح بيحفظ الدروس اللي خلصتها، من غير حساب ولا إيميل.</p>
+<p class="resume" hidden><a class="cta" href="#"></a></p><p class="overall" hidden></p>
+<p class="newcomer">أول مرة هنا؟ ابدأ بدرس <a href="{courses[0].ID}/{first[2]}">{first[3]}</a></p></section>
+<section class="github"><h2>لقيت غلطة؟</h2>
+<p>الكود والمحتوى مفتوحين. افتح issue على <a href="{REPO}" rel="noopener">GitHub</a>، أو صلّحها وابعت pull request.</p></section>
 </div>
 {"".join(sections)}
 <footer class="home-foot"><p>© 2026 Egyptian Guru. المحتوى تحت <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC BY-NC-SA 4.0</a> والكود تحت MIT.</p>
-<p><a href="https://github.com/AbdelrahmanGafour/Egyptian-Guru" rel="noopener">GitHub</a> · <a href="https://github.com/AbdelrahmanGafour/Egyptian-Guru/blob/main/CONTRIBUTING.md" rel="noopener">ساهم معانا</a> · <a href="patterns/glossary.html">قاموس المصطلحات</a></p></footer>"""
+<p><a href="{REPO}" rel="noopener">GitHub</a> · <a href="{REPO}/blob/main/CONTRIBUTING.md" rel="noopener">ساهم معانا</a> · <a href="patterns/glossary.html">قاموس المصطلحات</a></p></footer>"""

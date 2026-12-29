@@ -116,7 +116,7 @@
 | Factory Method و Abstract Factory | الأول بيعمل product واحد بالـ inheritance. التاني بيعمل عيلة بـ factory object. |
 | Observer و Mediator | الـ Observer بيعمل broadcast للـ subscribers. الـ Mediator بيقرر بنفسه مين يتغير. |
 
-@ glossary | قاموس المصطلحات | المصطلحات اللي بنستخدمها ومعناها ببساطة.
+@ glossary | قاموس المصطلحات | المصطلحات اللي بنستخدمها ومعناها بالمصري.
 | المصطلح | معناه |
 | Class | القالب اللي بنعمل منه الـ objects |
 | Object / Instance | نسخة من class ليها الـ state بتاعتها |

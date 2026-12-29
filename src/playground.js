@@ -143,7 +143,7 @@
         return '<button type="button" role="tab" class="lang" data-lang="' + l[0] + '" data-tip="' + l[1] + '" aria-label="' + l[1] + '"><img src="' + base + 'assets/lang/' + l[2] + '.svg" width="25" height="25" alt="" aria-hidden="true"></button>';
       }).join('') + '</div><span class="cb-engine"></span></div>' +
       '<textarea class="cb-ed" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="محرر الكود" rows="12"></textarea>' +
-      '<div class="cb-run"><button type="button" class="cb-go">▶ شغّل <small>Ctrl+Enter</small></button>' +
+      '<div class="cb-run"><button type="button" class="cb-go">شغّل <small>Ctrl+Enter</small></button>' +
       (mode === 'challenge' ? '<button type="button" class="cb-hint">لمحة</button><button type="button" class="cb-sol">شوف الحل</button>' : '') +
       '<button type="button" class="cb-reset">رجّع الأصل</button><span class="cb-status" role="status" aria-live="polite"></span></div>' +
       '<p class="cb-hintbox" hidden></p>' +
@@ -221,7 +221,7 @@
       if (r.err) { verdict.className = 'cb-verdict bad'; verdict.textContent = 'فيه error في الكود. اقرا الرسالة فوق وصلّحها وجرّب تاني.'; return; }
       if (norm(r.out) === norm(data.expected)) {
         verdict.className = 'cb-verdict good';
-        verdict.textContent = '✓ برافو! الـ output مطابق للمطلوب.';
+        verdict.textContent = 'صح. الـ output مطابق للمطلوب.';
         save('kod:ch:' + data.id, '1');
         document.dispatchEvent(new CustomEvent('kod:challenge', { detail: data.id }));
       } else {

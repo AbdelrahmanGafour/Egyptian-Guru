@@ -89,7 +89,7 @@ EgyptFactory, SaudiFactory :: factory حقيقية لكل عيلة
 اكتب factory لكل صف.
 اختار الـ factory مرة واحدة في أول الـ request ومررها للكود.
 ## walk
-`checkout()` مش عارفة أي بلد خالص، هي بس بتسأل الـ factory على invoice و gateway.
+`checkout()` ماتعرفش البلد. بتطلب من الـ factory invoice و gateway.
 `EgyptFactory` بترجّع Fawry مع ضريبة مصر، و `SaudiFactory` بترجّع Mada مع ضريبة السعودية.
 نفس الـ function بنناديها مرتين بـ factory مختلفة، والنتيجة كل مرة متظبطة على بلدها.
 ## use

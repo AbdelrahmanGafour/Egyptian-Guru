@@ -149,7 +149,7 @@ user:Employee | family:Manager extends | plus:teamSize ;; 1>2:بيورث, 2>3:ب
 ## solution
 **Inheritance** إن class (الـ **subclass**) يقول `extends` على class تاني (الـ **superclass**) فيورث خصائصه ودوالّه. بعدها بتزود اللي يخص الـ subclass بس.
 
-والـ subclass ينده كود الأب بـ [[php: `parent` | cs: `base` | cpp: اسم الأب وبعده `::` | *: `super`]]. والعلاقة دي اسمها «is-a»: Manager هو Employee.
+والـ subclass ينده كود الأب بـ [[php: `parent` | cs: `base` | cpp: اسم الأب وبعده `::` | *: `super`]]. والعلاقة دي اسمها **is-a**، يعني Manager هو Employee.
 ## a
 user:أب | family:ابن | key:الصفات ;; 1>2:بيورّث, 2>3 ;; الابن بياخد ملامح أبوه وبيتميز بحاجات تخصه
 ## analogy

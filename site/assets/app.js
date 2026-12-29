@@ -154,8 +154,9 @@
     });
     $$('.meter').forEach(function (m) {
       var t = totals[m.dataset.course] || [0, 1];
+      m.hidden = !t[0];
       $('i', m).style.width = Math.round(100 * t[0] / t[1]) + '%';
-      $('span', m).textContent = t[0] ? 'خلصت ' + t[0] + ' من ' + t[1] + ' درس' : t[1] + ' درس. لسه ما بدأتش';
+      $('span', m).textContent = 'خلصت ' + t[0] + ' من ' + t[1] + ' درس';
     });
     $$('.done').forEach(function (b) { b.setAttribute('aria-pressed', done.indexOf(b.dataset.id) > -1); });
     var overall = $('.overall');
@@ -180,8 +181,9 @@
     if (last && (window.TITLES || {})[last]) {
       var a = $('a', resume);
       a.href = last + '.html';
-      a.textContent = 'كمّل من حيث وقفت: ' + window.TITLES[last];
+      a.textContent = 'افتح درس ' + window.TITLES[last];
       resume.hidden = false;
+      $('.newcomer').hidden = true;
     }
   }
 
@@ -264,7 +266,7 @@
         if (!eng) return out.appendChild(say('err', String(err && err.message || err)));
         var r = eng.run(ta.value);
         if (r.error) return out.appendChild(say('err', r.error));
-        if (!r.results.length) return out.appendChild(say('ok', '✓ اتنفذ. ' + (r.changes ? r.changes + ' rows اتغيّرت.' : '')));
+        if (!r.results.length) return out.appendChild(say('ok', 'اتنفذ. ' + (r.changes ? r.changes + ' rows اتغيّرت.' : '')));
         r.results.forEach(function (res) {
           out.appendChild(table(res));
           var more = res.values.length - 200;
@@ -276,7 +278,7 @@
     if (reset) reset.addEventListener('click', function () { ta.value = original; out.textContent = ''; });
     var fresh = $('.fresh', box);
     if (fresh) fresh.addEventListener('click', function () {
-      loadEngine(function (eng) { if (eng) { eng.reset(); out.textContent = ''; out.appendChild(say('ok', '✓ الـ database رجعت زي أول مرة.')); } });
+      loadEngine(function (eng) { if (eng) { eng.reset(); out.textContent = ''; out.appendChild(say('ok', 'الـ database رجعت زي أول مرة.')); } });
     });
     ta.addEventListener('keydown', function (ev) {
       if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); $('.go', box).click(); }

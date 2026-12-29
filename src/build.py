@@ -1,8 +1,7 @@
 """Build Egyptian Guru: one static site, four courses, shared sidebar, quizzes and progress."""
 import json, os, pathlib, shutil, sys, tarfile
-import visuals
 from common import e, inline, parse_quiz, quiz_block, done_block
-from visuals import icon, scene, SCENES
+from visuals import icon, number_figures, scene, SCENES
 
 SRC = pathlib.Path(__file__).parent
 ROOT = SRC.parent
@@ -56,6 +55,7 @@ def nav(cid, slug, base):
 
 
 def layout(cid, slug, title, main, cls="", desc=""):
+    main = number_figures(main)
     base = "" if cid is None else "../"
     i = GLOBAL.index((cid, slug)) if cid else -1
     pager = ""
@@ -96,7 +96,7 @@ def layout(cid, slug, title, main, cls="", desc=""):
 <header class="top">
 <button id="menu" aria-expanded="false" aria-controls="side">المنيو</button>
 <a class="brand brand-m" href="{base}index.html"><img src="{base}assets/logo.png" alt="" width="38" height="52"><span>Egyptian Guru</span></a>
-<div class="search"><input id="q" type="search" placeholder="دوّر على pattern أو أمر SQL أو مشكلة" aria-label="بحث" autocomplete="off"><ul id="results" hidden></ul></div>
+<div class="search"><input id="q" type="search" placeholder="دوّر" aria-label="بحث" autocomplete="off"><ul id="results" hidden></ul></div>
 <button id="theme" aria-label="Dark mode"></button>
 </header>
 <main id="main">{main}{pager}</main>
@@ -166,7 +166,6 @@ def build():
     (OUT / "index.html").write_text(layout(None, "index", SITE, home(), "home"))
     count = 1
     for c in COURSES:
-        visuals.use_words(c.ID)
         (OUT / c.ID).mkdir(exist_ok=True)
         for slug in c.ORDER + [x for x in getattr(c, "EXTRA", [])]:
             main, cls, lesson = c.render(slug)

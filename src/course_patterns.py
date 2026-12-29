@@ -2,7 +2,7 @@
 import json, math, pathlib, re
 from common import e, inline, paragraphs, points, markdown, level, parse_pages, art
 from highlight import highlight
-from visuals import icon, pick, scene, SCENES, POINT_ART, emblem
+from visuals import icon, scene, SCENES, POINT_ART, emblem
 
 SRC = pathlib.Path(__file__).parent / "patterns"
 ID = "patterns"
@@ -50,26 +50,6 @@ for line in (SRC / "content" / "emblems.txt").read_text(encoding="utf-8").splitl
 
 
 # ---------- tiles: each pattern gets its own star polygon ----------
-def tile(slug, size=72):
-    i = list(patterns).index(slug)
-    fam = patterns[slug]["family"]
-    idx = [s for s, p in patterns.items() if p["family"] == fam].index(slug)
-    n = {"creational": [5, 6, 8, 10, 12], "structural": [6, 8, 9, 10, 12, 14, 16],
-         "behavioral": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16]}[fam][idx]
-
-    def pts(r, count, turn=0):
-        return [(50 + r * math.cos(2 * math.pi * k / count - math.pi / 2 + turn),
-                 50 + r * math.sin(2 * math.pi * k / count - math.pi / 2 + turn)) for k in range(count)]
-
-    def path(points):
-        return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in points) + "Z"
-
-    outer, inner = pts(44, n), pts(44 * (0.52 + 0.06 * (i % 3)), n, math.pi / n)
-    star = [p for pair in zip(outer, inner) for p in pair]
-    return (f'<svg class="tile {fam}" viewBox="0 0 100 100" width="{size}" height="{size}" aria-hidden="true">'
-            f'<path class="fill" d="{path(star)}"/><path class="line" d="{path(pts(44, n, math.pi / n))}"/>'
-            f'<path class="core" d="{path(pts(15, n))}"/></svg>')
-
 
 # ---------- class diagrams ----------
 def diagram(spec, title):
@@ -180,7 +160,7 @@ def code_block(slug):
 def pattern_page(p):
     fam_ar = FAMILIES[p["family"]][0]
     sl = p["slug"]
-    parts = "".join(f'<li>{art(f"{ID}/{sl}.parts", n, pick(a, "parts"))}<span><b dir="ltr">{e(a)}</b>{inline(b)}</span></li>' for n, (a, b) in enumerate((x.split(" :: ") for x in p["parts"].split("\n")), 1))
+    parts = "".join(f'<li>{art(f"{ID}/{sl}.parts", n)}<span><b dir="ltr">{e(a)}</b>{inline(b)}</span></li>' for n, (a, b) in enumerate((x.split(" :: ") for x in p["parts"].split("\n")), 1))
     related = "".join(
         f'<li><a href="{s}.html">{emblem(EMBLEMS[s], patterns[s]["family"], 48)}<b dir="ltr">{patterns[s]["en"]}</b></a><span>{inline(note)}</span></li>'
         for s, note in (x.split(" :: ") for x in p["related"].split("\n")))
@@ -194,7 +174,7 @@ def pattern_page(p):
 <nav class="toc" aria-label="أقسام الصفحة">{''.join(f'<a href="#{a}">{b}</a>' for a, b in toc)}</nav>
 <section id="problem"><h2>المشكلة</h2>{scene(f"{ID}/{p['slug']}.p")}{paragraphs(p["problem"])}</section>
 <section id="solution"><h2>الحل</h2>{scene(f"{ID}/{p['slug']}.s")}{paragraphs(p["solution"])}
-<aside>{scene(f"{ID}/{p['slug']}.a")}{paragraphs(p["analogy"])}</aside></section>
+<aside><h3>زي إيه في الحقيقة؟</h3>{scene(f"{ID}/{p['slug']}.a")}{paragraphs(p["analogy"])}</aside></section>
 <section id="structure"><h2>الـ Structure</h2><div class="figure" tabindex="0" dir="ltr">{diagram(p['diagram'], p['en'])}</div><p class="hint">اسحب الـ diagram يمين وشمال عشان تشوف الباقي.</p>
 <h3>مين بيعمل إيه</h3><ul class="points parts">{parts}</ul>
 <h3>تطبقه إزاي</h3>{points(p["steps"], "steps", "ol", key=f"{ID}/{sl}.steps")}</section>
@@ -242,12 +222,6 @@ def search_entries():
     for s, f in FAMILIES.items():
         index.append(dict(u=f"{ID}/{s}.html", t=f[0], s=f[1], c=TITLE, k=f[2]))
     return index
-
-
-def hero_mosaic():
-    return '<div class="mosaic">' + "".join("<div>" + "".join(
-        f'<a href="{ID}/{s}.html" title="{p["en"]}" aria-label="{p["en"]}">{emblem(EMBLEMS[s], p["family"], 68)}</a>'
-        for s, p in patterns.items() if p["family"] == fam) + "</div>" for fam in FAMILIES) + "</div>"
 
 
 def render(slug):

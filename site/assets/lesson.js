@@ -142,14 +142,14 @@
       prev.disabled = at === 0; next.disabled = at === steps.length - 1;
       if (next.disabled) stop();
     }
-    function stop() { clearInterval(timer); timer = null; play.textContent = '▶ شغّل لوحده'; }
+    function stop() { clearInterval(timer); timer = null; play.textContent = 'شغّل لوحده'; }
     prev.addEventListener('click', function () { stop(); show(at - 1); });
     next.addEventListener('click', function () { stop(); show(at + 1); });
     range.addEventListener('input', function () { stop(); show(+range.value); });
     play.addEventListener('click', function () {
       if (timer) return stop();
       if (at === steps.length - 1) show(0);
-      play.textContent = '❚❚ وقّف';
+      play.textContent = 'وقّف';
       timer = setInterval(function () { show(at + 1); }, still ? 2600 : 1800);
     });
     show(0);

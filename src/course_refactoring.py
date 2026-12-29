@@ -2,7 +2,7 @@
 import json, pathlib, re
 from common import e, inline, paragraphs, points, markdown, level, parse_pages
 from highlight import highlight
-from visuals import icon, pick, scene, SCENES
+from visuals import icon, scene, SCENES
 
 SRC = pathlib.Path(__file__).parent / "refactoring"
 ID = "refactoring"
@@ -10,7 +10,7 @@ EX = json.loads((SRC / "examples.json").read_text())
 TITLE = "Refactoring"
 TITLE_AR = "Refactoring"
 TITLE_SIDE = TITLE_AR
-BLURB = "ريحة الكود الوحش وإزاي تظبطه: 14 درس، وكل مثال قبل وبعد بنفس الـ output بالظبط."
+BLURB = "ريحة الكود الوحش وإزاي تظبطه: 14 درس، وكل مثال قبل وبعد بنفس الـ output."
 ICON = "scarab"
 
 FAMILIES = {
@@ -99,8 +99,8 @@ def code_block(slug, family):
             panes.append(f'<div class="pane after"><p class="plabel"><b>بعد</b><button class="copy">Copy الكود</button></p>'
                          f'<pre dir="ltr" tabindex="0"><code>{highlight(v["after"], lang)}</code></pre></div>')
         out.append(f'<div role="tabpanel" data-lang="{lang}"{hidden}><div class="ba-grid">{"".join(panes)}</div></div>')
-    note = ('<p class="same">✓ شغّلنا الأربع نسخ (PHP و Python، قبل وبعد) والـ output واحد بالظبط</p>' if "after" in versions["php"]
-            else '<p class="same">✓ شغّلنا النسختين (PHP و Python) والـ output واحد</p>')
+    note = ('<p class="same">شغّلنا الأربع نسخ (PHP و Python، قبل وبعد) والـ output طلع واحد</p>' if "after" in versions["php"]
+            else '<p class="same">شغّلنا النسختين (PHP و Python) والـ output طلع واحد</p>')
     out.append(f'<p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>{e(EX["out"][slug])}</code></pre>{note}</div>')
     return "".join(out)
 
@@ -108,7 +108,7 @@ def code_block(slug, family):
 def lesson_page(p):
     slug, fam = p["slug"], p["family"]
     smell = fam == "smells"
-    parts = "".join(f'<li><span class="pi">{icon(pick(a + " " + b, "parts"), size=34)}</span><span><b><bdi>{e(a)}</bdi></b>{inline(b)}</span></li>'
+    parts = "".join(f'<li><span><b><bdi>{e(a)}</bdi></b>{inline(b)}</span></li>'
                     for a, b in (x.split(" :: ") for x in p["parts"].split("\n")))
     related = []
     for line in p["related"].split("\n"):
@@ -130,7 +130,7 @@ def lesson_page(p):
 <nav class="toc" aria-label="أقسام الصفحة">{''.join(f'<a href="#{a}">{b}</a>' for a, b in toc)}</nav>
 <section id="problem"><h2>المشكلة</h2>{scene(f"{ID}/{slug}.p")}{paragraphs(p["problem"])}</section>
 <section id="solution"><h2>{"العلاج" if smell else "الحل"}</h2>{scene(f"{ID}/{slug}.s")}{paragraphs(p["solution"])}
-<aside>{scene(f"{ID}/{slug}.a")}{paragraphs(p["analogy"])}</aside></section>
+<aside><h3>زي إيه في الحقيقة؟</h3>{scene(f"{ID}/{slug}.a")}{paragraphs(p["analogy"])}</aside></section>
 <section id="code"><h2>{"الكود اللي ريحته وحشة" if smell else "قبل وبعد"}</h2>{code_block(slug, fam)}
 <h3>{"إيه اللي بيعمل الريحة" if smell else "إيه اللي اتغير"}</h3>{points(p["walk"], "walk", "ol")}</section>
 <section id="how"><h2>{"علامات تشوفها" if smell else "الأجزاء"}</h2><ul class="points parts">{parts}</ul>
@@ -141,22 +141,10 @@ def lesson_page(p):
 </article>"""
 
 
-def home_visual():
-    before = ("return ($platform === 'ios' || $platform === 'android')\n"
-              "    && $width < 768 && !$isTablet;")
-    after = ("$isMobilePlatform = $platform === 'ios' || $platform === 'android';\n"
-             "$isSmallScreen = $width < 768;\n"
-             "return $isMobilePlatform && $isSmallScreen && !$isTablet;")
-    return (f'<figure class="mini-ba"><div class="pane before"><p class="plabel"><b>قبل</b></p><pre dir="ltr"><code>{highlight(before, "php")}</code></pre></div>'
-            f'<p class="step-arrow"><span>Extract Variable</span></p>'
-            f'<div class="pane after"><p class="plabel"><b>بعد</b></p><pre dir="ltr"><code>{highlight(after, "php")}</code></pre></div>'
-            f'<p class="same">✓ نفس الـ output بالظبط</p></figure>')
-
-
 def render(slug):
     if slug == "index":
         fams = "".join(
-            f'<section class="band {fam}"><h2><a href="{fam}.html">{ar}</a><span dir="ltr">{en}</span></h2><p>{inline(lead)}</p>{cards(fam)}</section>'
+            f'<section class="band {fam}"><h2><a href="{fam}.html">{ar}</a> <span dir="ltr">{en}</span></h2><p>{inline(lead)}</p>{cards(fam)}</section>'
             for fam, (ar, en, lead, _) in FAMILIES.items())
         return (f'<header class="course-head"><h1>Refactoring بالمصري: نضّف الكود من غير ما تبوظه</h1><p class="lead">{BLURB}</p>'
                 f'<p class="actions"><a class="button" href="what-is.html">ابدأ الكورس</a><a class="button ghost" href="catalog.html">خريطة الريحة والعلاج</a></p></header>{fams}'), "course", False

@@ -27,11 +27,6 @@ def _shadow(cx, cy, rx, ry=16):
     return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{O}" opacity=".12"/>'
 
 
-def _star(x, y, s, fill="#ffd45c"):
-    d = f"M{x} {y - s}L{x + s * .3} {y - s * .3}L{x + s} {y}L{x + s * .3} {y + s * .3}L{x} {y + s}L{x - s * .3} {y + s * .3}L{x - s} {y}L{x - s * .3} {y - s * .3}Z"
-    return _p(d, fill, 2)
-
-
 def _gear(cx, cy, r, teeth, fill):
     pts = []
     for k in range(teeth):
@@ -104,9 +99,6 @@ def patterns(base=""):
     b.append(_c(88, 70, 40, "#ffe9a8", 0) + _gear(88, 70, 28, 9, GOLD))
     b.append(_gear(142, 20, 17, 7, TURQ))
     b.append(_mascot(14, 142, 142, base))
-    b.append(_star(60, 126, 11))
-    b.append(_star(436, 70, 9, TURQ))
-    b.append(_star(300, 20, 8, TERRA))
     return _svg("".join(b), "رسمة كارتون: بردية فيها UML وهرم من قطع البازل", "Design Patterns", LAPIS, 250)
 
 
@@ -143,9 +135,6 @@ def sql(base=""):
     b.append(_p("M170 252Q176 242 188 240", "none", 3, 'stroke="#fff"'))
     b.append(_mascot(8, 140, 138, base))
     b.append(_bubble(10, 40, 128, 50, "SELECT *", 70, 140))
-    b.append(_star(300, 24, 9, "#9af0d8"))
-    b.append(_star(436, 40, 8))
-    b.append(_star(150, 108, 7, TERRA))
     return _svg("".join(b), "رسمة كارتون: برج قاعدة بيانات بقمة هرم ولوح حجري", "SQL From Zero", MALA, 250)
 
 
@@ -173,9 +162,6 @@ def refactoring(base=""):
     b.append(_c(436, 90, 20, "#7bd88f", 4))
     b.append(f'<g transform="translate(424 78)">{icon("check", 0, 0, 24)}</g>')
     b.append(_mascot(160, 168, 128, base))
-    b.append(_star(150, 72, 9, "#fff"))
-    b.append(_star(300, 20, 10))
-    b.append(_star(440, 180, 8, "#7bd88f"))
     return _svg("".join(b), "رسمة كارتون: كود متلخبط بيتحول لهرم مترتب", "Refactoring", TERRA, 220)
 
 
@@ -209,9 +195,6 @@ def oop(base=""):
     b.append(_gear(120, 24, 17, 7, TURQ))
     b.append(_mascot(14, 142, 142, base))
     b.append(_bubble(10, 52, 128, 50, "new Car()", 70, 150))
-    b.append(_star(300, 20, 9, TERRA))
-    b.append(_star(440, 40, 9))
-    b.append(_star(150, 250, 7, TURQ))
     return _svg("".join(b), "رسمة كارتون: class على هيئة كارت تصميم بيطلّع ثلاث objects", "OOP", PURPLE, 150)
 
 

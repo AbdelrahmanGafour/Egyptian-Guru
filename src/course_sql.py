@@ -2,7 +2,7 @@
 import json, pathlib, re
 from common import e, inline, paragraphs, points, markdown, level, parse_pages
 from highlight import highlight_sql as highlight
-from visuals import icon, pick, scene, SCENES
+from visuals import FIG_NO, icon, scene, SCENES
 from sql.content import lessons
 
 SRC = pathlib.Path(__file__).parent / "sql"
@@ -77,7 +77,7 @@ def script(results):
         out.append(f'<div class="stmt">{code_block(pending, who)}{tail}</div>')
         pending.clear()
 
-    done = '<p class="ok">✓ اتنفذ من غير errors</p>'
+    done = '<p class="ok">اتنفذ من غير errors</p>'
     for r in results:
         if pending and (r["who"] != who or "error" in r):
             flush(done)
@@ -143,8 +143,8 @@ def picture(p):
         result = (f'<div class="result"><p class="arrow"><span>{inline(pic.get("label", "النتيجة"))}</span></p>'
                   f'<div class="tb">{grid(o, 8, row_class=row_class, cell_class=cell_class)}</div></div>')
     button = '<button class="run">شغّلها خطوة خطوة</button>' if why or result else ""
-    return (f'<figure class="pic"><figcaption><b>على الـ data الحقيقية</b>{button}</figcaption>'
-            f'<div class="flow"><div class="inputs">{"".join(tables)}</div>{why}{result}</div></figure>')
+    return (f'<figure class="pic"><div class="flow"><div class="inputs">{"".join(tables)}</div>{why}{result}</div>'
+            f'<figcaption><p>{FIG_NO} على الـ data بتاعة الكورس</p>{button}</figcaption></figure>')
 
 
 def badge(slug, size=34):
@@ -185,7 +185,7 @@ def playground_page():
 
 def lesson_page(p):
     slug = p["slug"]
-    parts = "".join(f'<li><span class="pi">{icon(pick(a + " " + b, "parts"), size=34)}</span><span><b><bdi>{e(a)}</bdi></b>{inline(b)}</span></li>'
+    parts = "".join(f'<li><span><b><bdi>{e(a)}</bdi></b>{inline(b)}</span></li>'
                     for a, b in (x.split(" :: ") for x in p["parts"].split("\n")))
     related = "".join(
         f'<li><a href="{s}.html">{badge(s, 28)}<b><bdi>{e(title_of(s))}</bdi></b></a><span>{inline(note)}</span></li>'
@@ -200,7 +200,7 @@ def lesson_page(p):
 <nav class="toc" aria-label="أقسام الصفحة">{''.join(f'<a href="#{a}">{b}</a>' for a, b in toc)}</nav>
 <section id="problem"><h2>المشكلة</h2>{scene(f"{ID}/{slug}.p")}{paragraphs(p["problem"])}</section>
 <section id="solution"><h2>الحل</h2>{scene(f"{ID}/{slug}.s")}{paragraphs(p["solution"])}
-<aside>{scene(f"{ID}/{slug}.a")}{paragraphs(p["analogy"])}</aside></section>
+<aside><h3>زي إيه في الحقيقة؟</h3>{scene(f"{ID}/{slug}.a")}{paragraphs(p["analogy"])}</aside></section>
 <section id="how"><h2>بيشتغل إزاي</h2>{picture(p)}
 <h3>كل جزء بيعمل إيه</h3><ul class="points parts">{parts}</ul>
 <h3>بيتنفذ بالترتيب ده</h3>{points(p["steps"], "steps", "ol")}</section>
@@ -254,7 +254,7 @@ def search_entries():
 def render(slug):
     if slug == "index":
         fams = "".join(
-            f'<section class="band {fam}"><h2><a href="{fam}.html">{ar}</a><span dir="ltr">{en}</span></h2><p>{inline(lead)}</p>{cards(fam)}</section>'
+            f'<section class="band {fam}"><h2><a href="{fam}.html">{ar}</a> <span dir="ltr">{en}</span></h2><p>{inline(lead)}</p>{cards(fam)}</section>'
             for fam, (ar, en, lead, _) in FAMILIES.items())
         return (f'<header class="course-head"><h1>SQL بالمصري، من أول <bdi>SELECT</bdi> لحد <bdi>EXPLAIN</bdi></h1><p class="lead">{BLURB}</p>'
                 f'<p class="actions"><a class="button" href="select.html">ابدأ أول درس</a><a class="button ghost" href="setup.html">جهّز الـ database</a>'

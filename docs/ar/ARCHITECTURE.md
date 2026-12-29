@@ -61,10 +61,10 @@ hero (emblem والاسم والـ intent)
 | Scenes | `src/<course>/content/scenes.txt` (للـ patterns) أو حقول `p`/`s`/`a` في الدرس | `visuals.scene()` | رسمات المشكلة والحل والتشبيه. العقد أيقونات بعناوين، والأسهم بين العقد. |
 | Class diagrams | قسم `diagram` في الـ pattern | `course_patterns.diagram()` | رسمة الـ structure على طريقة UML. |
 | شرائط النقاط | `src/patterns/content/point_art.txt` | `visuals.strip()` | رسمة صغيرة لكل نقطة في القوايم (353 نقطة). |
-| Emblems | `src/patterns/content/emblems.txt` | `visuals.emblem()` | رسمة لكل pattern في الكتالوج والهيدر وقايمة القريبة وموزاييك الرئيسية. |
+| Emblems | `src/patterns/content/emblems.txt` | `visuals.emblem()` | رسمة لكل pattern في الكتالوج والهيدر وقايمة القريبة. |
 | الأيقونات | `ICONS` في `src/visuals.py` | `visuals.icon()` | حوالي 60 أيقونة كل اللي فوق متركّب منها. |
 
-لو نقطة ملهاش شريط مرسوم، الـ build بيرجع لأيقونة واحدة بيختارها بالكلمات (`visuals.pick()`)، فنقص سطر مش بيكسر أي صفحة.
+لو نقطة ملهاش شريط مرسوم بتظهر نص بس، فنقص سطر مش بيكسر أي صفحة.
 
 ## الكود حقيقي
 

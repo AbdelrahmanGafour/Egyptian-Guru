@@ -50,7 +50,7 @@ LIMIT 4;
 تنسى الـ comma بين columns، فالتاني يتفهم على إنه alias.
 ## tips
 اكتب أسامي الـ columns صراحة.
-اكتب الـ keywords بـ capital عشان الـ query تتقري بسهولة.
+اكتب الـ keywords بـ capital عشان عينك تفرّقها عن أسامي الجداول.
 ## exercise
 هات اسم كل موظف وقسمه ومرتبه السنوي (المرتب × 12).
 ## answer

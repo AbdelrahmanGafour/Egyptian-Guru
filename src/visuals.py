@@ -135,7 +135,12 @@ def bidi(text):
     return "rtl", re.sub(r"[A-Za-z+(][A-Za-z0-9 ()+._]*[A-Za-z0-9()+]", lambda m: "\u2066" + m[0] + "\u2069", text)
 
 
-KINDS = {"p": ("قبل", "المشكلة في صورة"), "s": ("بعد", "الحل في صورة"), "a": ("مثال", "من حياتنا"), "v": ("", "الفكرة في صورة")}
+FIG_NO = "<b>رسمة</b>"  # number_figures() fills the number in, page by page
+
+
+def number_figures(html):
+    parts = html.split(FIG_NO)
+    return parts[0] + "".join(f"<b>رسمة {n}</b>{part}" for n, part in enumerate(parts[1:], 1))
 
 
 def scene(key):
@@ -162,10 +167,7 @@ def scene(key):
         for ri, (name, label) in enumerate(col):
             nodes.append(dict(cx=x + W / 2, cy=start + ri * (H + VG) + R_, col=ci, icon=name, label=label))
 
-    out = [f'<figure class="scene k-{kind}"><figcaption><b>{KINDS[kind][1]}</b>']
-    if kind in "sa":
-        out.append('<button class="play">شغّلها خطوة خطوة</button>')
-    out.append(f'</figcaption><div class="stage" dir="rtl" tabindex="0"><svg viewBox="0 0 {width} {height:.0f}" style="max-width:{width}px" role="img" aria-label="{e(note)}">')
+    out = [f'<figure class="scene k-{kind}"><div class="stage" dir="rtl" tabindex="0"><svg viewBox="0 0 {width} {height:.0f}" style="max-width:{width}px" role="img" aria-label="{e(note)}">']
     labels = []
     for n, (a, b, label) in enumerate(edges):
         p, q = nodes[a], nodes[b]
@@ -187,16 +189,17 @@ def scene(key):
         out.append(f'<g class="link" data-n="{n}" data-to="{b}"><path d="{d}"/><polygon points="{head}"/></g>')
         if label:
             w = len(label) * 7.6 + 16
-            labels.append(f'<g class="tag"><rect x="{mx - w / 2:.1f}" y="{my - 11:.1f}" width="{w:.1f}" height="22" rx="11"/>'
+            labels.append(f'<g class="tag"><rect x="{mx - w / 2:.1f}" y="{my - 11:.1f}" width="{w:.1f}" height="22"/>'
                           f'<text x="{mx:.1f}" y="{my + 4.5:.1f}" direction="{bidi(label)[0]}">{e(bidi(label)[1])}</text></g>')
     for i, n in enumerate(nodes):
         cx, cy = n["cx"], n["cy"]
-        out.append(f'<g class="node" data-i="{i}"><circle cx="{cx}" cy="{cy}" r="{R_}"/>{icon(n["icon"], cx - 23, cy - 23, 46)}')
+        out.append(f'<g class="node" data-i="{i}"><circle cx="{cx}" cy="{cy}" r="{R_}"/>{icon(n["icon"], cx - 27, cy - 27, 54)}')
         for k, part in enumerate(n["label"].split("/")):
             out.append(f'<text x="{cx}" y="{cy + R_ + 18 + k * 17}" direction="{bidi(part)[0]}">{e(bidi(part)[1])}</text>')
         out.append("</g>")
     out += labels
-    out.append(f"</svg></div><p>{e(bidi(note)[1])}</p></figure>")
+    play = '<button class="play">شغّلها خطوة خطوة</button>' if kind in "sa" else ""
+    out.append(f"</svg></div><figcaption><p>{FIG_NO} {e(bidi(note)[1])}</p>{play}</figcaption></figure>")
     return "".join(out)
 
 
@@ -227,7 +230,7 @@ def strip(key):
     arrows = []
     for i, ((name, label), w) in enumerate(zip(nodes, widths)):
         cx, cy = x - w / 2, PAD + R_
-        out.append(f'<g class="n"><circle cx="{cx:.1f}" cy="{cy}" r="{R_}"/>{icon(name, cx - 14, cy - 14, 28)}')
+        out.append(f'<g class="n">{icon(name, cx - 17, cy - 17, 34)}')
         for k, part in enumerate(label):
             out.append(f'<text x="{cx:.1f}" y="{PAD + 2 * R_ + 15 + k * 13}" direction="{bidi(part)[0]}">{e(bidi(part)[1])}</text>')
         out.append("</g>")
@@ -262,28 +265,28 @@ def emblem(spec, fam, size=120):
     n = len(sats)
     if layout in ("fan", "funnel"):
         top = layout == "fan"
-        my, sy = (34, 90) if top else (86, 30)
-        xs = {1: [60], 2: [36, 84], 3: [22, 60, 98]}[n]
+        my, sy = (28, 96) if top else (92, 24)
+        xs = {1: [60], 2: [34, 86], 3: [18, 60, 102]}[n]
         for x in xs:
-            line(60, my + (24 if top else -24), x, sy + (-17 if top else 17))
-        node(main, 60, my, 38)
+            line(60, my + (25 if top else -25), x, sy + (-20 if top else 20))
+        node(main, 60, my, 50, 0)
         for x, name in zip(xs, sats):
-            node(name, x, sy, 26)
+            node(name, x, sy, 34, 2)
     elif layout in ("chain", "pair"):
         seq = [main, *sats] if layout == "chain" else [sats[0], main, sats[1]]
-        gap = 41 if len(seq) == 3 else 52
+        gap = 43 if len(seq) == 3 else 56
         xs = [60 + (len(seq) - 1) / 2 * gap - i * gap for i in range(len(seq))]  # first on the right
         for a, b in zip(xs, xs[1:]):
-            line(a - 16, 60, b + 16, 60, arrow=layout == "chain")
+            line(a - 17, 60, b + 17, 60, arrow=layout == "chain")
         for x, name in zip(xs, seq):
-            node(name, x, 60, 22, 5)
+            node(name, x, 60, 31, 1)
     elif layout == "hub":
         pos = {2: [(24, 28), (96, 92)], 3: [(60, 20), (24, 94), (96, 94)], 4: [(26, 26), (94, 26), (26, 94), (94, 94)]}[n]
         for x, y in pos:
             line(60, 60, x, y)
-        node(main, 60, 60, 34)
+        node(main, 60, 60, 44, 3)
         for (x, y), name in zip(pos, sats):
-            node(name, x, y, 24)
+            node(name, x, y, 31, 3)
     elif layout == "rings":
         extra += ['<circle class="rg" cx="60" cy="60" r="52"/>', '<circle class="rg" cx="60" cy="60" r="43"/>']
         node(main, 60, 60, 42)
@@ -291,7 +294,7 @@ def emblem(spec, fam, size=120):
             node(sats[0], 94, 94, 24)
     elif layout == "stack":
         for k, d in ((2, 10), (1, 5)):
-            extra.append(f'<rect class="bk{k}" x="{34 - d + 12}" y="{34 - d + 12}" width="52" height="52" rx="14" transform="translate({-d} {-d})"/>')
+            extra.append(f'<rect class="bk{k}" x="{34 - d + 12}" y="{34 - d + 12}" width="52" height="52" rx="3" transform="translate({-d} {-d})"/>')
         node(main, 60, 60, 36)
         if sats:
             node(sats[0], 94, 94, 24)
@@ -302,62 +305,4 @@ def emblem(spec, fam, size=120):
             a = -math.pi / 2 + 2 * math.pi * k / n
             node(name, 60 + 46 * math.cos(a), 60 + 46 * math.sin(a), 22)
     return (f'<svg class="tile emb {fam}" viewBox="0 0 120 120" width="{size}" height="{size}" aria-hidden="true">'
-            f'<circle class="bg" cx="60" cy="60" r="58"/>' + "".join(extra) + "".join(lines) + "".join(nodes) + "</svg>")
-
-
-# the first matching word decides which drawing goes beside a point
-WORDS_SQL = [
-    (r"index|EXPLAIN|فهرس", "index"), (r"lock|FOR UPDATE|password|صلاحي|أمان|GRANT", "lock"),
-    (r"JOIN|ربط|الربط|ON ", "link"), (r"ORDER BY|ترتيب|رتّب|ترتّب", "sort"), (r"WHERE|HAVING|فلتر|شرط|الشرط", "filter"),
-    (r"SUM|COUNT|AVG|aggregate|مجموع|المتوسط|احسب", "calc"), (r"GROUP|PARTITION|مجموعة|المجموعات", "layers"),
-    (r"COMMIT|ROLLBACK|transaction", "undo"), (r"NULL|مجهول", "question"), (r"DELETE|DROP|مسح|امسح", "cross"),
-    (r"report|dashboard|reports", "chart"), (r"تاريخ|DATE|وقت|شهر|يوم", "clock"), (r"فلوس|FLOAT|DECIMAL|سعر", "coin"),
-    (r"test|جرّب|اختبر", "flask"), (r"شجر|recursive|الهياكل|CTE", "tree"), (r"application|كود|الكود|PHP", "code"),
-    (r"table|column|row", "table"), (r"user|مستخدم|عميل|العملاء", "user"),
-]
-
-
-WORDS_PATTERNS = [
-    (r"test|mock", "flask"), (r"memory|الـ memory", "chip"), (r"cache|snapshot|save|تحفظ|يحفظ|احفظ", "save"), (r"undo|restore", "undo"),
-    (r"log|logger", "file"), (r"queue|job|list|array", "list"), (r"private|permission|encapsulation", "lock"),
-    (r"tree|hierarchy|inheritance", "tree"), (r"interface", "puzzle"), (r"factory", "factory"), (r"runtime|delay|lazy|time", "clock"),
-    (r"library|plugin|provider|API", "plug"), (r"payment|market|store|price|سعر|total|خصم", "coin"), (r"client|caller|user|sales", "user"),
-    (r"loop|foreach|iterator", "undo"), (r"layer|decorator", "layers"), (r"`if|switch|match|validation|check", "question"),
-    (r"event|subscribe|notification|hook", "bell"), (r"command|method|function", "gear"), (r"object|class|product|instance", "box"),
-    (r"algorithm|strategy", "puzzle"), (r"service|system", "hub"), (r"coupling|dependency", "hub"), (r"code|كود", "code"),
-]
-WORDS_REFACTORING = [
-    (r"test|اختبار|تست|behavior|نفس النتيجة|output", "flask"), (r"switch|if|else|شرط|الشروط|conditional", "question"),
-    (r"duplicate|تكرار|متكرر|copy|نسخ", "copy"), (r"parameter|param|arguments|وسيط", "list"), (r"class|كلاس|object", "box"),
-    (r"magic|رقم|number|constant|ثابت", "coin"), (r"method|function|دالة", "gear"), (r"name|اسم|أسامي|variable", "key"),
-    (r"move|انقل|نقل", "truck"), (r"data|بيانات", "db"), (r"long|طويل", "list"), (r"early|guard|return", "shield"),
-    (r"commit|git|حفظ", "save"), (r"polymorph|subclass|interface", "puzzle"), (r"read|قراءة|يقرا|يفهم", "eye"),
-    (r"code|كود", "code"), (r"coupling|dependency", "hub"),
-]
-WORDS_OOP = [
-    (r"private|encapsul|hidden|مخفي|بيحمي|حماية", "lock"), (r"test|اختبار|mock", "flask"), (r"interface|contract|عقد", "puzzle"),
-    (r"abstract|abstraction|تجريد", "layers"), (r"inherit|extends|parent|child|وراثة|subclass|base class", "tree"),
-    (r"polymorph|override|overload|أشكال", "hub"), (r"constructor|new |ينشئ|بيعمل object|create", "factory"),
-    (r"static|shared|مشترك", "globe"), (r"exception|error|throw|خطأ|فشل", "bolt"), (r"immutab|ثابت|مبيتغيرش", "shield"),
-    (r"enum|قيم محددة|constants|ثوابت", "list"), (r"inject|dependency|اعتماد", "plug"), (r"generic|نوع|type", "box"),
-    (r"money|price|سعر|فلوس|coin|balance|رصيد", "coin"), (r"user|customer|عميل|مستخدم", "user"), (r"method|function|دالة", "gear"),
-    (r"property|attribute|field|خاصية|بيانات", "table"), (r"class|كلاس|object|أوبجكت", "box"), (r"code|كود", "code"),
-]
-WORDS = WORDS_SQL
-ACTIVE = {"words": WORDS_SQL}
-
-
-def use_words(name):
-    ACTIVE["words"] = {"sql": WORDS_SQL, "patterns": WORDS_PATTERNS, "refactoring": WORDS_REFACTORING, "oop": WORDS_OOP}[name]
-
-
-DEFAULT = {"use": "check", "avoid": "cross", "pros": "bolt", "cons": "scale", "steps": "gear", "walk": "eye", "parts": "box", "text": "bulb"}
-
-
-SPARE = ("bulb", "flag", "key", "leaf", "eye", "wrench", "layers", "puzzle")
-
-
-def pick(text, kind, used=()):
-    """A drawing that fits the words, without repeating one inside the same list."""
-    matches = [name for pattern, name in ACTIVE["words"] if re.search(pattern, text, re.I)]
-    return next(n for n in (*matches, DEFAULT[kind], *SPARE) if n not in used)
+            + "".join(extra) + "".join(lines) + "".join(nodes) + "</svg>")

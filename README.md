@@ -53,9 +53,9 @@ The problem and the solution of each lesson are small diagrams. The solution one
 
 <img src="docs/screenshots/pattern-problem.png" alt="Problem diagram for the Observer pattern" width="900">
 
-### Every point has a vector strip
+### Pattern points are drawn too
 
-Each item in "who does what", "how to apply it", "how the code works", "when to use it" and "pros and cons" has its own small illustration, so you can learn by looking before you read.
+In the Design Patterns lessons, each item in "who does what", "how to apply it", "how the code works", "when to use it" and "pros and cons" has a small drawing beside it.
 
 <img src="docs/screenshots/pattern-points.png" alt="Vector strips next to each point of the Observer pattern" width="900">
 

@@ -1,6 +1,6 @@
 """Helpers shared by all three courses: text markup, point lists, quiz blocks."""
 import html, random, re
-from visuals import icon, pick, strip, POINT_ART
+from visuals import strip, POINT_ART
 
 e = html.escape
 
@@ -23,17 +23,14 @@ def paragraphs(text):
     return "".join(f"<p>{inline(p)}</p>" for p in text.strip().split("\n\n"))
 
 
-def art(key, n, fallback):
-    """The hand-made strip for point n of a list when it exists, else the single keyword icon."""
-    k = f"{key}.{n}" if key else ""
-    return strip(k)[0] if k in POINT_ART else f'<span class="pi">{icon(fallback, size=34)}</span>'
+def art(key, n):
+    """The strip that draws point n of a list, when one was written for it."""
+    k = f"{key}.{n}"
+    return strip(k)[0] if k in POINT_ART else ""
 
 
 def points(lines, kind, tag="ul", key=None):
-    used, items = [], ""
-    for n, x in enumerate(filter(None, lines.strip().split("\n")), 1):
-        used.append(pick(x, kind, used[-7:]))
-        items += f'<li>{art(key, n, used[-1])}<span>{inline(x)}</span></li>'
+    items = "".join(f'<li>{art(key, n)}<span>{inline(x)}</span></li>' for n, x in enumerate(filter(None, lines.strip().split("\n")), 1))
     return f'<{tag} class="points {kind}">{items}</{tag}>'
 
 
@@ -118,11 +115,11 @@ def quiz_block(course, slug, items, fmt=inline):
         out.append(f'<li class="qn"><p class="q">{fmt(it["q"])}</p><div class="opts">{buttons}</div>'
                    f'<p class="why" hidden>{fmt(it["why"])}</p></li>')
     return (f'<section id="quiz" class="quiz" data-id="{course}/{slug}"><h2>اختبر نفسك</h2>'
-            f'<p class="hint2">{len(items)} أسئلة سريعة. اختار إجابة وهتعرف الصح فورًا.</p><ol>{"".join(out)}</ol>'
+            f'<p class="hint2">{len(items)} أسئلة. اختار إجابة والتصحيح يظهر تحتها.</p><ol>{"".join(out)}</ol>'
             f'<p class="score" role="status" aria-live="polite" hidden></p>'
             f'<p><button type="button" class="retry" hidden>اعمل الاختبار تاني</button></p></section>')
 
 
 def done_block(course, slug):
     return (f'<p class="donebar"><button type="button" class="done" data-id="{course}/{slug}" aria-pressed="false">'
-            f'<span class="off">علّم الدرس إنه خلص</span><span class="on">الدرس خلص ✓</span></button></p>')
+            f'<span class="off">علّم الدرس إنه خلص</span><span class="on">الدرس خلص</span></button></p>')

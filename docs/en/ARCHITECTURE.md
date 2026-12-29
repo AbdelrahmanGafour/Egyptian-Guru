@@ -51,10 +51,10 @@ Everything visual is generated as inline SVG from short text specs, so illustrat
 | Scenes | `src/<course>/content/scenes.txt` (patterns) or the `p`/`s`/`a` fields of a lesson | `visuals.scene()` | Problem, solution and analogy diagrams. Nodes are icons with labels, edges are arrows. |
 | Class diagrams | the `diagram` section of a pattern | `course_patterns.diagram()` | UML-style structure diagram. |
 | Point strips | `src/patterns/content/point_art.txt` | `visuals.strip()` | One small illustration for each point of a list (353 points). |
-| Emblems | `src/patterns/content/emblems.txt` | `visuals.emblem()` | One illustration per pattern for the catalog, header, related list and home mosaic. |
+| Emblems | `src/patterns/content/emblems.txt` | `visuals.emblem()` | One illustration per pattern for the catalog, header and related list. |
 | Icons | `ICONS` in `src/visuals.py` | `visuals.icon()` | The 60-odd icons all of the above are made from. |
 
-If a point has no hand-made strip, the build falls back to a single icon picked by keyword (`visuals.pick()`), so a missing entry never breaks a page.
+A point with no strip is shown as plain text, so a missing entry never breaks a page.
 
 ## Code examples are real
 
