@@ -82,6 +82,8 @@ hero (emblem والاسم والـ intent)
 
 ## كورس OOP: الـ runner والـ playground
 
+> كورس الـ OOP مش معروض في الموقع دلوقتي لحد ما نعيد ترتيبه. المحتوى لسه في الريبو، ولو عايز تضمّه للـ build خلّي `PUBLISH_OOP = True` في `src/build.py`.
+
 - `src/example_runner.py` هو الـ runner المشترك بين `src/patterns/run_examples.py` و `src/oop/run_examples.py`. بيشغّل كل مثال بـ 7 لغات (PHP و Python و JS و TS و Java و C# و C++)، ويفشل لو أي واحدة فيها error، وفي الـ OOP يفشل لو الناتج اختلف عن Python. النتايج بتتكتب في `examples.json`.
 - كود الـ OOP في `src/oop/code/*.txt` على شكل blocks `=== slug lang`. الدرس ليه `slug` (المثال) و `slug~ch` (التحدي). جوه `slug~ch` الأسطر بين `// >>> label` و `// <<<` (أو `# >>>` في Python) هي الجزء اللي الطالب بيكتبه: الـ runner بيحفظ الحل كامل كـ `slug~ch` وبيعمل starter فيه `TODO` كـ `slug~st`. الناتج المتوقع للتحدي هو اللي الحل طبعه.
 - الدرس خطوة خطوة: النص في `src/oop/content/guide_*.txt` والكود في `src/oop/code/guide_*.txt` على شكل blocks `slug#n` مكتوبة كتعريفات ثم سطر `@@` ثم أوامر الـ `main`. الدالة `wrap()` في `example_runner.py` بتضيف الـ boilerplate لكل لغة، وبعدها كل خطوة بتتقسم زي التحدي لـ `slug#n` و`slug#n~st`. الدالة `guide_block()` في `course_oop.py` بترسم كل خطوة (بـ `div` مش `article`، لأن الـ layout بيحط الكويز قبل كل `</article>`).

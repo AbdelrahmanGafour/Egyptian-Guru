@@ -4,13 +4,13 @@
 
 # Egyptian Guru
 
-**اتعلم البرمجة بالمصري: OOP و Design Patterns و SQL و Refactoring، وكل درس فيه رسمة وكود اتجرّب فعلًا واختبار.**
+**اتعلم البرمجة بالمصري: Design Patterns و SQL و Refactoring، وكل درس فيه رسمة وكود اتجرّب فعلًا واختبار.**
 
 [English](README.md) · [العربية](README.ar.md)
 
 [**الموقع**](https://abdelrahmangafour.github.io/Egyptian-Guru/) · [المنهج](docs/ar/CURRICULUM.md) · [المعمارية](docs/ar/ARCHITECTURE.md) · [الهوية البصرية](docs/ar/DESIGN.md) · [دليل المحتوى](docs/ar/CONTENT-GUIDE.md) · [المساهمة](CONTRIBUTING.md)
 
-![Courses](https://img.shields.io/badge/courses-4-2b4a9b) ![Lessons](https://img.shields.io/badge/lessons-99-2f7d32) ![Quiz](https://img.shields.io/badge/quizzes-99-c2410c) ![Offline](https://img.shields.io/badge/works-offline-132238) ![Code](https://img.shields.io/badge/code-MIT-blue) ![Content](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey)
+![Courses](https://img.shields.io/badge/courses-3-2b4a9b) ![Lessons](https://img.shields.io/badge/lessons-69-2f7d32) ![Quiz](https://img.shields.io/badge/quizzes-69-c2410c) ![Offline](https://img.shields.io/badge/works-offline-132238) ![Code](https://img.shields.io/badge/code-MIT-blue) ![Content](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey)
 
 <img src="docs/screenshots/home-full.png" alt="الصفحة الرئيسية لـ Egyptian Guru: قسم بالكارتون لكل كورس" width="900">
 
@@ -36,7 +36,6 @@
 
 | الكورس | الدروس | بيغطي إيه |
 |---|---:|---|
-| **OOP (البرمجة الكائنية)** | 30 | من أول class لحد SOLID: الـ classes والـ objects والتغليف والوراثة وتعدد الأشكال والتجريد والـ interface والعلاقات والتصميم ومبادئ SOLID. كل درس بيمشّيك خطوة خطوة (خطوات صغيرة وكود بـ 7 لغات بناتجه الحقيقي وتمرين «كمّل الناقص» بيتصحح أوتوماتيك) وبيخلص بتحدي بيتأكد من إجابتك في الـ playground، وفيه صفحة playground حرة. |
 | **أنماط التصميم** (Design Patterns) | 22 | الـ GoF patterns الكلاسيكية: 5 creational و7 structural و10 behavioral. أمثلة بـ PHP و Python و JavaScript و TypeScript و Java و C# و C++. |
 | **SQL من الصفر** | 33 | من `SELECT` لحد الـ window functions والـ indexes والـ transactions والأمان، ومعاهم playground في المتصفح. |
 | **Refactoring بالمصري** | 14 | ريحة الكود (code smells) والتقنيات اللي بتعالجها، وكل تقنية قبل وبعد. |
@@ -82,14 +81,6 @@
 ### Refactoring قبل وبعد
 
 <img src="docs/screenshots/refactoring-solution.png" alt="درس Extract Method" width="900">
-
-### OOP وتحديات بتجرّبها
-
-<img src="docs/screenshots/oop-solution.png" alt="درس Liskov Substitution والحل مرسوم" width="900">
-
-<img src="docs/screenshots/oop-challenge.png" alt="تحدي فيه editor وتابات اللغات وفحص تلقائي" width="900">
-
-<img src="docs/screenshots/oop-playground.png" alt="Playground حر لـ 7 لغات" width="900">
 
 ### الوضع الداكن والموبايل
 
@@ -137,7 +128,7 @@ python src/build.py                   # macOS / Linux
 ```text
 site/        الموقع الجاهز (افتح site/index.html)
 src/         الـ generator وكل المحتوى
-  oop/         30 درس OOP: النص وكود بـ 7 لغات والتحديات
+  oop/         محتوى كورس OOP (مش معروض في الموقع لحد ما نعيد ترتيبه)
   patterns/    22 درس design pattern: النص والكود والـ diagrams والرسمات
   sql/         33 درس SQL وقاعدة بيانات التمرين
   refactoring/ 14 درس refactoring

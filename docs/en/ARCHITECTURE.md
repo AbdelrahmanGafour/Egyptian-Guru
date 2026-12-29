@@ -21,7 +21,7 @@ src/visuals.py + style.css   icons, scenes     │                              
 | `src/visuals.py` | The drawing system: the icon set, the scene renderer (problem / solution / analogy diagrams), the per-point strips, and the per-pattern emblems. |
 | `src/highlight.py` | Syntax highlighting for the PHP, Python, JavaScript, TypeScript, Java, C#, C++ and SQL code blocks, with no dependencies. |
 | `src/home_page.py` | The home page: greeting, two cards, and one cartoon section per course. |
-| `src/cartoons.py` | The four cartoon scenes of the home page (OOP, Design Patterns, SQL, Refactoring), drawn as inline SVG with the logo mascot as the character. |
+| `src/cartoons.py` | The cartoon scenes of the home page, one per course, drawn as inline SVG with the logo mascot as the character. |
 | `src/style.css`, `src/app.js`, `src/theme.js` | Styles (light/dark, RTL), behaviour (step-by-step scenes, tabs, quiz, progress, search UI) and theme bootstrap. |
 | `tools/make_engine.py` | Bundles sql.js (SQLite as WebAssembly) with the practice database and MySQL-style helper functions into `src/assets/sqlengine.js`. |
 
@@ -69,6 +69,8 @@ The lesson boxes and the Playground run SQLite compiled to WebAssembly (sql.js).
 `site/` is self-contained: relative links, bundled fonts, no network requests. Progress and theme are stored in `localStorage`. GitHub Pages serves it straight from the `main` branch: the root `index.html` redirects to `site/index.html`.
 
 ## OOP course: runner and playground
+
+> The OOP course is currently off the site while it is restructured. Its source is kept in the repo; set `PUBLISH_OOP = True` in `src/build.py` to include it in the build.
 
 - `src/example_runner.py` is the shared runner behind `src/patterns/run_examples.py` and `src/oop/run_examples.py`. It runs every example in 7 languages (PHP, Python, JS, TS, Java, C#, C++), fails on any error and, for OOP, on any output that differs from Python. Results go to `examples.json`.
 - OOP code lives in `src/oop/code/*.txt` as `=== slug lang` blocks. A lesson has `slug` (the example) and `slug~ch` (the challenge). Inside `slug~ch`, the lines between `// >>> label` and `// <<<` (`# >>>` in Python) are the part the learner writes: the runner saves the clean solution as `slug~ch` and an auto-made starter with a `TODO` as `slug~st`. The expected output of a challenge is what the solution printed.

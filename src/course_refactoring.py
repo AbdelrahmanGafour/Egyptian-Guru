@@ -98,7 +98,7 @@ def code_block(slug, family):
             panes.append('<p class="step-arrow"><span>بعد التنضيف</span></p>')
             panes.append(f'<div class="pane after"><p class="plabel"><b>بعد</b><button class="copy">Copy الكود</button></p>'
                          f'<pre dir="ltr" tabindex="0"><code>{highlight(v["after"], lang)}</code></pre></div>')
-        out.append(f'<div role="tabpanel" data-lang="{lang}"{hidden}>{"".join(panes)}</div>')
+        out.append(f'<div role="tabpanel" data-lang="{lang}"{hidden}><div class="ba-grid">{"".join(panes)}</div></div>')
     note = ('<p class="same">✓ شغّلنا الأربع نسخ (PHP و Python، قبل وبعد) والـ output واحد بالظبط</p>' if "after" in versions["php"]
             else '<p class="same">✓ شغّلنا النسختين (PHP و Python) والـ output واحد</p>')
     out.append(f'<p class="outlabel">الـ Output</p><pre class="out" dir="ltr"><code>{e(EX["out"][slug])}</code></pre>{note}</div>')

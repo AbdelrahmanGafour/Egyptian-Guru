@@ -16,11 +16,10 @@ try:
     COURSES.append(course_refactoring)
 except ModuleNotFoundError:
     pass
-try:
+PUBLISH_OOP = False  # the OOP course is off the site while it is restructured; its source stays in src/oop
+if PUBLISH_OOP:
     import course_oop
     COURSES.insert(0, course_oop)  # the foundation comes first
-except FileNotFoundError:
-    pass
 BY_ID = {c.ID: c for c in COURSES}
 COLORS = {"patterns": "#2b4a9b", "sql": "#2f7d32", "refactoring": "#c2410c", "oop": "#6b3fa0"}
 
@@ -134,7 +133,7 @@ def assets():
     (a / "style.css").write_text("\n".join(faces) + "\n" + (SRC / "style.css").read_text())
     (a / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#132238"/>'
                                 '<path d="M12 9l-6 7 6 7M20 9l6 7-6 7" fill="none" stroke="#ffd45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    for f in ("theme.js", "highlight.js", "app.js", "playground.js"):
+    for f in ["theme.js", "highlight.js", "app.js"] + [c.EXTRA_JS for c in COURSES if hasattr(c, "EXTRA_JS")]:
         shutil.copy(SRC / f, a / f)
     for c in COURSES:
         if hasattr(c, "write_assets"):

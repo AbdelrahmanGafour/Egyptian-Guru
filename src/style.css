@@ -615,3 +615,13 @@ kbd{padding:.05em .4em;border:1px solid var(--line);border-bottom-width:2px;bord
 #readbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--carnelian));transform:scaleX(0);transform-origin:right center;will-change:transform}
 html[dir=ltr] #readbar i{transform-origin:left center}
 @media print{#readbar{display:none}}
+
+/* refactoring: before and after side by side, output under them */
+.ba-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));direction:ltr}
+.ba-grid .plabel{direction:rtl}
+.ba-grid .pane{min-width:0}
+.ba-grid .pane.after{border-top:0;border-inline-start:1px solid #ffffff1f}
+.ba-grid pre{overflow-x:auto;margin:0;font-size:.85rem}
+.ba-grid .step-arrow{display:none}
+.ba-grid:not(:has(.after)){grid-template-columns:minmax(0,1fr)}
+@media (max-width:900px){.ba-grid{grid-template-columns:minmax(0,1fr)}.ba-grid .pane.after{border-inline-start:0;border-top:1px solid #ffffff1f}}

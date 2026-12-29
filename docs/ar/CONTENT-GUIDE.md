@@ -184,6 +184,8 @@ proxy = pair | shield | user,globe
 
 ## كتابة درس OOP
 
+> كورس الـ OOP مش معروض في الموقع دلوقتي لحد ما نعيد ترتيبه. المحتوى لسه في الريبو، ولو عايز تضمّه للـ build خلّي `PUBLISH_OOP = True` في `src/build.py`.
+
 الدروس في `src/oop/content/<family>.txt` (اسم الملف مش مهم: مجموعة الدرس هي `family` في الـ header: `classes` و`encap` و`inherit` و`abstract` و`relations` و`solid`، وترتيب الكورس هو `SEQ` في `src/course_oop.py`)، كل درس block بالشكل `@ slug | العنوان بالإنجليزي | العنوان بالعربي | family | level`، وفيه نفس أقسام درس الـ pattern ومعاها `challenge` (المطلوب بالعربي) و`hint` (3 أسطر بتظهر واحد واحد).
 
 الكود في `src/oop/code/*.txt` على شكل blocks `=== slug lang` للـ 7 لغات (`php python js ts java cs cpp`)، ومعاهم `=== slug~ch lang` للتحدي. علّم الجزء اللي الطالب بيكتبه بـ `// >>> المطلوب` و `// <<<` (أو `# >>>` في Python). القواعد: كل اللغات لازم تطبع نفس النص بالظبط (اطبع الـ boolean ككلمة زي `yes`/`no` واستخدم أرقام صحيحة)؛ الـ C# يفضل C# 7.3 (`class Program { static void Main() }` الكلاسيكي)؛ أول class في Java هو `public class Main`؛ الـ C++ بـ C++17 ولازم يتكمبل من غير warnings؛ والـ TypeScript لازم يشتغل في Node بوضع strip-only (من غير enums ولا parameter properties).

@@ -153,6 +153,8 @@ Each lesson needs at least 2 wrong answers and an explanation (`!`). The build s
 
 ## Writing an OOP lesson
 
+> The OOP course is currently off the site while it is restructured. Its source is kept in the repo; set `PUBLISH_OOP = True` in `src/build.py` to include it in the build.
+
 Lessons live in `src/oop/content/<family>.txt` (any file name: the group of a lesson is the `family` in its header: `classes`, `encap`, `inherit`, `abstract`, `relations`, `solid`; the order of the course is `SEQ` in `src/course_oop.py`), one `@ slug | English title | Arabic title | family | level` block each, with the same sections as a pattern lesson plus `challenge` (the task, in Arabic) and `hint` (3 lines, shown one by one).
 
 Code goes in `src/oop/code/*.txt` as `=== slug lang` blocks for all 7 languages (`php python js ts java cs cpp`), plus `=== slug~ch lang` for the challenge. Mark the part the learner writes with `// >>> what to write` and `// <<<` (`# >>>` in Python). Rules: every language must print exactly the same text (print booleans as words like `yes`/`no`, use integers); C# must stay C# 7.3 (classic `class Program { static void Main() }`); Java's first class is `public class Main`; C++ is C++17 and must compile with no warnings; TypeScript must run in Node strip-only mode (no enums, no parameter properties).
